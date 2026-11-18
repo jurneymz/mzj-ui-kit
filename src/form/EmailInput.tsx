@@ -10,7 +10,7 @@ export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'rol
    * Example: ['example.co.jp', 'gmail.com']. Put your own organisation's domain at the front.
    */
   domains: readonly string[];
-  /** How many suggestions to offer at most. */
+  /** Cap on the number of suggestions. By default every match is listed; the list shows five rows and scrolls. */
   maxSuggestions?: number;
   /** Accessible name of the suggestion list. */
   listLabel?: string;
@@ -21,12 +21,12 @@ export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'rol
 }
 
 /** "hana@g" with ['gmail.com', 'example.com'] gives ['hana@gmail.com']. Nothing before the "@". */
-export function suggestEmails(value: string, domains: readonly string[], max = 5): string[] {
+export function suggestEmails(value: string, domains: readonly string[], max = Infinity): string[] {
   const at = value.indexOf('@');
   if (at < 1) return [];
   const local = value.slice(0, at);
   const typed = value.slice(at + 1).toLowerCase();
-  return domains
+  return [...new Set(domains)] // a domain listed twice is offered once
     .filter((domain) => domain.toLowerCase().startsWith(typed) && domain.toLowerCase() !== typed)
     .slice(0, max)
     .map((domain) => `${local}@${domain}`);

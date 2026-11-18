@@ -36,7 +36,7 @@ export const WithError: Story = {
 };
 /**
  * Type a name and "@": the domains appear in a list over the content below.
- * Down/Up to move, Enter to choose, Esc to close.
+ * Down/Up to move, Enter to choose, Esc to close. Five rows show at a time; the rest scroll.
  */
 export const EmailWithDomains: Story = {
   args: {
@@ -46,10 +46,11 @@ export const EmailWithDomains: Story = {
         domains={[
           'example.co.jp',
           'example.com',
+          'example.org',
           'gmail.com',
           'outlook.com',
-          'naver.com',
-          'naver.com',
+          'icloud.com',
+          'yahoo.co.jp',
           'naver.com',
         ]}
       />

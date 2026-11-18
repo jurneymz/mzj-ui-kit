@@ -12,7 +12,8 @@ export const list = style({
   left: 0,
   right: 0,
   boxSizing: 'border-box',
-  maxHeight: 264,
+  // Five 44px rows plus the padding and border. More than five scroll inside the list.
+  maxHeight: 5 * 44 + 8 + 2,
   overflowY: 'auto',
   margin: 0,
   padding: `${vars.space[4]} 0`,
