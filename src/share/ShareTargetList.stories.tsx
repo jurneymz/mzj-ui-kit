@@ -15,6 +15,8 @@ const meta = {
       { id: 'chat', label: 'Chat', href: 'https://example.com/chat', icon: <ChatGlyph /> },
     ],
   },
+  // Each target carries an icon element, so the list is not editable as raw data.
+  argTypes: { targets: { control: false } },
   decorators: [(Story) => <div style={{ maxWidth: 420 }}><Story /></div>],
 } satisfies Meta<typeof ShareTargetList>;
 export default meta;
