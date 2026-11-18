@@ -17,6 +17,31 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## Forms
+
+```tsx
+import { FormField, Input, Select, Textarea, RadioGroup, Radio, Fieldset, Checkbox } from 'mzj-ui-kit';
+
+<FormField label="Email address" required description="Example: name@example.com" error={errors.email}>
+  <Input name="email" type="email" />
+</FormField>
+
+<RadioGroup legend="How should we reply?" name="reply" required error={errors.reply}>
+  <Radio value="email">Email</Radio>
+  <Radio value="phone">Phone</Radio>
+</RadioGroup>
+```
+
+`FormField` connects the label, description and error to the control, so you never write `htmlFor`,
+`aria-describedby` or `aria-invalid` by hand. For another layout, build from `Field`, `FieldLabel`,
+`FieldDescription` and `FieldError`. To plug in your own control, call `useFieldControl`. Rules from DADS:
+
+- No placeholders (the `placeholder` prop is blocked by the types). Put examples in `description`.
+- Write "Required" as text. Do not use an asterisk or colour alone.
+- An error says what is wrong and how to fix it, and sits right under the control.
+- `required` sets `aria-required`, not the browser's own validation. Validate in your submit handler,
+  add `noValidate` to the form, and move focus to the first field with an error (see Examples / Contact form).
+
 ## Icons
 
 ```tsx
@@ -92,6 +117,7 @@ src/
   button/           Button, IconButton
   dialog/           Dialog, DialogTitle, DialogDescription, DialogClose
   copy-field/       CopyField
+  form/             FormField and its parts, Input, Textarea, Select, Checkbox, Radio, Fieldset, RadioGroup
   icons/            Icon components generated from icons-src/ (DADS + Material Symbols)
   share/            ShareTargetList
   avatar-orbit/     AvatarOrbit (decorative)

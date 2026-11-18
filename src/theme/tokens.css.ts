@@ -18,6 +18,7 @@ export const vars = createGlobalTheme(':root', {
     textSecondary: hex(gray[600]), // 5.7:1 on white
     textPlaceholder: hex(gray[536]), // 4.5:1 on white, the lightest text allowed
     textOnFill: hex(Neutral.White),
+    textDisabled: hex(gray[420]), // value of a disabled input
     background: hex(Neutral.White),
     surface: hex(Neutral.White),
     surfaceSubtle: hex(gray[50]),
@@ -45,6 +46,7 @@ export const vars = createGlobalTheme(':root', {
     successSubtle: hex(Primitive.Green[50]),
     error: hex(Semantic.Error[1]),
     errorText: hex(Semantic.Error[2]),
+    errorHover: hex(Primitive.Red[1000]),
     errorSubtle: hex(Primitive.Red[50]),
     progress: hex(Primitive.Orange[600]),
     progressText: hex(Primitive.Orange[900]), // 6.4:1 on white, 5.7:1 on the grey card

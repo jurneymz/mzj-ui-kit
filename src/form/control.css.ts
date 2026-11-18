@@ -1,0 +1,85 @@
+import { style } from '@vanilla-extract/css';
+import { recipe } from '@vanilla-extract/recipes';
+import { focusRing, forcedColors } from '../theme/focus.css';
+import { vars } from '../theme/tokens.css';
+
+const off = '&:is(:disabled, [aria-disabled="true"])';
+const live = ':not(:disabled, [aria-disabled="true"], [readonly])';
+
+/** Shared look of Input, Textarea and Select. */
+export const control = recipe({
+  base: {
+    boxSizing: 'border-box',
+    display: 'block',
+    width: '100%',
+    maxWidth: '100%',
+    margin: 0,
+    padding: `0 ${vars.space[16]}`,
+    border: `1px solid ${vars.color.border}`,
+    borderRadius: vars.radius[8],
+    background: vars.color.surface,
+    color: vars.color.text,
+    fontFamily: vars.font.sans,
+    fontSize: vars.fontSize[16],
+    lineHeight: vars.lineHeight.base,
+    ...focusRing,
+    selectors: {
+      [`&:hover${live}`]: { borderColor: vars.color.focusOutline },
+      '&[aria-invalid="true"]': { borderColor: vars.color.error },
+      [`&[aria-invalid="true"]:hover${live}`]: { borderColor: vars.color.errorHover },
+      // Read-only: can be focused and copied, cannot be edited. Dashed so it is not told apart by colour alone.
+      '&[readonly]': { borderStyle: 'dashed' },
+      [off]: {
+        borderStyle: 'solid',
+        borderColor: vars.color.disabledOnSurface,
+        background: vars.color.surfaceSubtle,
+        color: vars.color.textDisabled,
+        cursor: 'default',
+      },
+    },
+    '@media': {
+      [forcedColors]: {
+        selectors: { [off]: { borderColor: 'GrayText', color: 'GrayText' } },
+      },
+    },
+  },
+  variants: {
+    size: {
+      lg: { minHeight: 56 },
+      md: { minHeight: 48 },
+      sm: { minHeight: 40 },
+    },
+  },
+  defaultVariants: { size: 'md' },
+});
+
+export const textarea = style({
+  paddingTop: vars.space[12],
+  paddingBottom: vars.space[12],
+  resize: 'vertical',
+});
+
+export const selectWrap = style({ position: 'relative', minWidth: 0 });
+export const select = style({
+  appearance: 'none',
+  paddingRight: 48,
+  textOverflow: 'ellipsis',
+  cursor: 'pointer',
+});
+export const selectArrow = style({
+  position: 'absolute',
+  top: '50%',
+  right: vars.space[16],
+  transform: 'translateY(-50%)',
+  pointerEvents: 'none',
+  color: vars.color.text,
+  selectors: {
+    [`${select}:disabled + &`]: { color: vars.color.textDisabled },
+  },
+  '@media': {
+    [forcedColors]: {
+      color: 'ButtonText',
+      selectors: { [`${select}:disabled + &`]: { color: 'GrayText' } },
+    },
+  },
+});
