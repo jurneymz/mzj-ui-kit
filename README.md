@@ -36,6 +36,7 @@ import { FormField, Input, Select, Textarea, RadioGroup, Radio, Fieldset, Checkb
 `aria-describedby` or `aria-invalid` by hand. For another layout, build from `Field`, `FieldLabel`,
 `FieldDescription` and `FieldError`. To plug in your own control, call `useFieldControl`. Rules from DADS:
 
+- `EmailInput` completes the domain after "@" from the `domains` you pass, using the browser's own list.
 - No placeholders (the `placeholder` prop is blocked by the types). Put examples in `description`.
 - Write "Required" as text. Do not use an asterisk or colour alone.
 - An error says what is wrong and how to fix it, and sits right under the control.

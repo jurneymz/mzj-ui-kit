@@ -10,6 +10,8 @@ export {
 export type { FieldProps, FieldLabelProps, RequiredMarkProps, FormFieldProps } from './Field';
 export { Input } from './Input';
 export type { InputProps, ControlSize } from './Input';
+export { EmailInput, suggestEmails } from './EmailInput';
+export type { EmailInputProps } from './EmailInput';
 export { Textarea } from './Textarea';
 export type { TextareaProps } from './Textarea';
 export { Select } from './Select';

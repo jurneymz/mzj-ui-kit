@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field, FieldDescription, FieldError, FieldLabel, FormField, RequiredMark } from './Field';
+import { EmailInput } from './EmailInput';
 import { Input } from './Input';
 import { Select } from './Select';
 import { Textarea } from './Textarea';
@@ -31,6 +32,13 @@ export const WithError: Story = {
     description: 'Example: name@example.com',
     error: 'Enter an email address that includes @.',
     children: <Input type="email" autoComplete="email" defaultValue="hana.example.com" />,
+  },
+};
+/** Type a name and "@": the browser offers the domains. The list looks different in each browser. */
+export const EmailWithDomains: Story = {
+  args: {
+    description: 'Type "@" to choose a domain.',
+    children: <EmailInput domains={['example.co.jp', 'example.com', 'gmail.com', 'outlook.com']} />,
   },
 };
 export const WithSelect: Story = {
