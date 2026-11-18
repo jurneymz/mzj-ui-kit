@@ -1,7 +1,7 @@
 // Accessibility audit that goes beyond axe: opens every story at six settings (desktop, 320px wide,
 // reduced motion, forced colours, WCAG text spacing, 200% text) and checks reflow, clipped text,
 // text size, target size, focus indicators, heading order, nesting and console errors.
-// Usage: npm run build-storybook && npm run audit
+// Usage: pnpm build-storybook && pnpm audit:a11y
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');
 const dir=path.join(__dirname,'..','storybook-static');const PORT=6107;
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'};

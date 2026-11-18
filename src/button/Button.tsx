@@ -1,6 +1,14 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
-import { button, type ButtonVariants } from './Button.css';
+import { button } from './Button.css';
+
+// Written out by hand (not derived from the recipe) so the published types do not depend on vanilla-extract.
+export interface ButtonVariants {
+  /** Visual weight. `solid` for the main action on a screen. */
+  variant?: 'solid' | 'outline' | 'text';
+  /** Height: lg 56px, md 48px, sm 36px. */
+  size?: 'lg' | 'md' | 'sm';
+}
 
 export type ButtonProps = ComponentPropsWithoutRef<'button'> &
   ButtonVariants & {

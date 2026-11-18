@@ -1,4 +1,4 @@
-import { recipe, type RecipeVariants } from '@vanilla-extract/recipes';
+import { recipe } from '@vanilla-extract/recipes';
 import { focusRing, forcedColors } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
@@ -64,4 +64,3 @@ export const button = recipe({
   },
   defaultVariants: { variant: 'solid', size: 'md' },
 });
-export type ButtonVariants = NonNullable<RecipeVariants<typeof button>>;

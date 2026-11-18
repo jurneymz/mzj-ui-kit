@@ -1,11 +1,12 @@
 // theme
+// (focusRing, forcedColors and reduceMotion are authoring helpers for .css.ts files inside this repo;
+// they need vanilla-extract, so they are not part of the published API.)
 export { vars } from './theme/tokens.css';
-export { focusRing, forcedColors, reduceMotion } from './theme/focus.css';
 export { VisuallyHidden } from './theme/VisuallyHidden';
 
 // general-purpose parts
 export { Button } from './button/Button';
-export type { ButtonProps } from './button/Button';
+export type { ButtonProps, ButtonVariants } from './button/Button';
 export { IconButton } from './button/IconButton';
 export type { IconButtonProps } from './button/IconButton';
 export { Dialog, DialogTitle, DialogDescription, DialogClose } from './dialog/Dialog';
