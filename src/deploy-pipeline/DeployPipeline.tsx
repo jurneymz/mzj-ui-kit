@@ -41,7 +41,11 @@ export default function DeployPipeline({
   const run = usePipelineRun(stages, onComplete);
   const idle = run.status === 'idle';
   const currentLabel = run.current?.stage.label ?? '';
-  const statusLabel = idle ? 'Idle' : run.status === 'done' ? 'Deployed' : `Running · ${currentLabel}`;
+  const statusLabel = idle
+    ? 'Idle'
+    : run.status === 'done'
+      ? 'Deployed'
+      : `Running · ${currentLabel}`;
 
   return (
     <PipelineCard className={className} aria-label={title}>
@@ -70,11 +74,19 @@ export default function DeployPipeline({
       <Panel animateHeight>
         <div key={idle ? 'ready' : 'stages'} className={s.fadeIn}>
           {idle ? (
-            <ReadyPanel title="Ready to deploy" description={`Run the ${stages.length === 4 ? 'four' : stages.length}-stage pipeline against ${branch}`} />
+            <ReadyPanel
+              title="Ready to deploy"
+              description={`Run the ${stages.length === 4 ? 'four' : stages.length}-stage pipeline against ${branch}`}
+            />
           ) : (
             <StageList aria-label="Stage status">
               {run.stages.map(({ stage, status }) => (
-                <StageRow key={stage.id} label={stage.label} status={status} duration={seconds(stage.duration)} />
+                <StageRow
+                  key={stage.id}
+                  label={stage.label}
+                  status={status}
+                  duration={seconds(stage.duration)}
+                />
               ))}
             </StageList>
           )}
@@ -91,9 +103,15 @@ export default function DeployPipeline({
         total={run.total}
         action={
           run.status === 'running' ? (
-            <Button size="sm" busy>{currentLabel}...</Button>
+            <Button size="sm" busy>
+              {currentLabel}...
+            </Button>
           ) : (
-            <Button size="sm" icon={idle ? <PlayArrowIcon size={16} /> : <UpdateIcon size={16} />} onClick={run.start}>
+            <Button
+              size="sm"
+              icon={idle ? <PlayArrowIcon size={16} /> : <UpdateIcon size={16} />}
+              onClick={run.start}
+            >
               {idle ? 'Deploy' : 'Re-deploy'}
             </Button>
           )

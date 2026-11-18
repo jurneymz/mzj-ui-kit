@@ -3,8 +3,20 @@ import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 export const group = style({ display: 'grid', gap: vars.space[8], fontFamily: vars.font.sans });
-export const heading = style({ margin: 0, fontSize: vars.fontSize[16], fontWeight: vars.fontWeight.bold, color: vars.color.text });
-export const list = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))', gap: vars.space[4], margin: 0, padding: 0, listStyle: 'none' });
+export const heading = style({
+  margin: 0,
+  fontSize: vars.fontSize[16],
+  fontWeight: vars.fontWeight.bold,
+  color: vars.color.text,
+});
+export const list = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))',
+  gap: vars.space[4],
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+});
 export const target = style({
   display: 'grid',
   justifyItems: 'center',

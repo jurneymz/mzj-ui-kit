@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import * as s from './AvatarOrbit.css';
 
 // Ellipse the avatars travel on, in the orbit's own pixel space (width 400 x height 150).
-const PATH = 'M 120 78 C 120 40 190 18 290 22 C 390 26 470 50 470 80 C 470 110 400 128 290 128 C 190 128 120 116 120 78 Z';
+const PATH =
+  'M 120 78 C 120 40 190 18 290 22 C 390 26 470 50 470 80 C 470 110 400 128 290 128 C 190 128 120 116 120 78 Z';
 
 export interface AvatarOrbitProps {
   /** Short labels for the travelling circles, usually initials. Photos can be passed as nodes. */
@@ -22,7 +23,10 @@ export function AvatarOrbit({ avatars = ['AR', 'MK', 'JS', 'TN'], icon }: Avatar
         <span
           key={i}
           className={s.item}
-          style={{ offsetPath: `path('${PATH}')`, animationDelay: `${-(60 / avatars.length) * i - 6}s` }}
+          style={{
+            offsetPath: `path('${PATH}')`,
+            animationDelay: `${-(60 / avatars.length) * i - 6}s`,
+          }}
         >
           {avatar}
         </span>

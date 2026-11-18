@@ -18,14 +18,24 @@ const defaultTargets = (link: string): ShareTarget[] => {
   return [
     { id: 'email', label: 'Email', href: `mailto:?body=${url}`, icon: <InboxIcon /> },
     { id: 'imessage', label: 'iMessage', href: `sms:?&body=${url}`, icon: <ChatBubbleIcon /> },
-    { id: 'linkedin', label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`, icon: <HubIcon /> },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+      icon: <HubIcon />,
+    },
     { id: 'x', label: 'X', href: `https://x.com/intent/post?url=${url}`, icon: <CampaignIcon /> },
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${url}`, icon: <ForumIcon /> },
   ];
 };
 
 /** "Share payment link" dialog, assembled from Dialog, AvatarOrbit, CopyField and ShareTargetList. */
-export function SharePaymentLinkDialog({ open, onClose, link, targets = defaultTargets(link) }: SharePaymentLinkDialogProps) {
+export function SharePaymentLinkDialog({
+  open,
+  onClose,
+  link,
+  targets = defaultTargets(link),
+}: SharePaymentLinkDialogProps) {
   return (
     <Dialog open={open} onClose={onClose}>
       <DialogClose />
@@ -33,7 +43,9 @@ export function SharePaymentLinkDialog({ open, onClose, link, targets = defaultT
         <AvatarOrbit icon={<LinkIcon />} />
         <div className={s.heroText}>
           <DialogTitle>Share payment link</DialogTitle>
-          <DialogDescription>Send this link to your customer so they can complete their payment.</DialogDescription>
+          <DialogDescription>
+            Send this link to your customer so they can complete their payment.
+          </DialogDescription>
         </div>
       </div>
       <div className={s.content}>

@@ -14,7 +14,8 @@ const visit = (file) => {
   seen.add(file);
   const source = fs.readFileSync(file, 'utf8');
   if (source.includes('@vanilla-extract')) offenders.push(path.relative(dist, file));
-  for (const [, spec] of source.matchAll(/from '(\.[^']+)'/g)) visit(path.join(path.dirname(file), spec + '.d.ts'));
+  for (const [, spec] of source.matchAll(/from '(\.[^']+)'/g))
+    visit(path.join(path.dirname(file), spec + '.d.ts'));
 };
 visit(path.join(dist, 'index.d.ts'));
 visit(path.join(dist, 'icons', 'index.d.ts'));

@@ -19,7 +19,10 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
  * assistive technology unless a `label` is given.
  */
 export function createIcon(name: string, viewBox: string, body: ReactNode) {
-  const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon({ size = 24, label, ...rest }, ref) {
+  const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
+    { size = 24, label, ...rest },
+    ref,
+  ) {
     return (
       <svg
         ref={ref}

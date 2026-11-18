@@ -18,7 +18,14 @@ export interface StepProps {
 }
 
 /** One stage of the stepper: a list item with an icon tile, label, status and timer. */
-export function Step({ label, icon, status, time, connector, statusLabel = defaultStatusLabels[status] }: StepProps) {
+export function Step({
+  label,
+  icon,
+  status,
+  time,
+  connector,
+  statusLabel = defaultStatusLabels[status],
+}: StepProps) {
   return (
     <li className={s.item} aria-current={status === 'active' ? 'step' : undefined}>
       {connector && (
@@ -31,19 +38,33 @@ export function Step({ label, icon, status, time, connector, statusLabel = defau
           {icon}
           {status === 'active' && (
             <svg className={s.arc} viewBox="0 0 38 38">
-              <rect className={s.arcPath} x="0.75" y="0.75" width="36.5" height="36.5" rx="10" pathLength="100" />
+              <rect
+                className={s.arcPath}
+                x="0.75"
+                y="0.75"
+                width="36.5"
+                height="36.5"
+                rx="10"
+                pathLength="100"
+              />
             </svg>
           )}
           {status === 'done' && (
-            <span className={s.badge}><CompleteFillIcon size={16} /></span>
+            <span className={s.badge}>
+              <CompleteFillIcon size={16} />
+            </span>
           )}
         </span>
         <span className={s.label[status]}>{label}</span>
         <VisuallyHidden>, {statusLabel}</VisuallyHidden>
         {time ? (
-          <time className={s.time[status]} dateTime={isoDuration(time)}>{time}</time>
+          <time className={s.time[status]} dateTime={isoDuration(time)}>
+            {time}
+          </time>
         ) : (
-          <span className={s.time[status]} aria-hidden="true">--s</span>
+          <span className={s.time[status]} aria-hidden="true">
+            --s
+          </span>
         )}
       </div>
     </li>

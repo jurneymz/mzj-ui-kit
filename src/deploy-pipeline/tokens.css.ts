@@ -37,7 +37,13 @@ export const vars = {
   font: theme.font,
   fontSize: theme.fontSize,
   fontWeight: theme.fontWeight,
-  radius: { card: theme.radius[24], panel: theme.radius[16], tile: theme.radius[8], row: theme.radius[8], pill: theme.radius.full },
+  radius: {
+    card: theme.radius[24],
+    panel: theme.radius[16],
+    tile: theme.radius[8],
+    row: theme.radius[8],
+    pill: theme.radius.full,
+  },
   space: { cardInset: theme.space[12], headerInset: theme.space[12], panelGap: theme.space[12] },
   motion: {
     layout: theme.motion.layout,

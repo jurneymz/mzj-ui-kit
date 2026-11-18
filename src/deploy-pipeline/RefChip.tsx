@@ -9,12 +9,22 @@ export interface RefChipProps {
 }
 
 /** "main · a3f7c1d" pill. */
-export function RefChip({ branch, sha, labels = { branch: 'Branch', sha: 'commit' } }: RefChipProps) {
+export function RefChip({
+  branch,
+  sha,
+  labels = { branch: 'Branch', sha: 'commit' },
+}: RefChipProps) {
   return (
     <span className={s.chip}>
-      <span><VisuallyHidden>{labels.branch} </VisuallyHidden>{branch}</span>
+      <span>
+        <VisuallyHidden>{labels.branch} </VisuallyHidden>
+        {branch}
+      </span>
       <span aria-hidden="true">·</span>
-      <span className={s.sha}><VisuallyHidden>{labels.sha} </VisuallyHidden>{sha}</span>
+      <span className={s.sha}>
+        <VisuallyHidden>{labels.sha} </VisuallyHidden>
+        {sha}
+      </span>
     </span>
   );
 }

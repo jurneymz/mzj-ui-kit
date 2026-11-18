@@ -7,15 +7,21 @@ function Example({ startOpen = false }: { startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen);
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>Open dialog</Button>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open dialog
+      </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogClose />
         <div style={{ padding: '16px 56px 8px 16px' }}>
           <DialogTitle>Save your changes?</DialogTitle>
-          <DialogDescription>If you close without saving, what you entered is lost.</DialogDescription>
+          <DialogDescription>
+            If you close without saving, what you entered is lost.
+          </DialogDescription>
         </div>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', padding: 16 }}>
-          <Button variant="text" onClick={() => setOpen(false)}>Cancel</Button>
+          <Button variant="text" onClick={() => setOpen(false)}>
+            Cancel
+          </Button>
           <Button onClick={() => setOpen(false)}>Save</Button>
         </div>
       </Dialog>
@@ -23,7 +29,18 @@ function Example({ startOpen = false }: { startOpen?: boolean }) {
   );
 }
 
-const meta = { title: 'Parts/Dialog', component: Example, parameters: { layout: 'fullscreen' }, decorators: [(Story) => <div style={{ minHeight: 420, padding: 16 }}><Story /></div>] } satisfies Meta<typeof Example>;
+const meta = {
+  title: 'Parts/Dialog',
+  component: Example,
+  parameters: { layout: 'fullscreen' },
+  decorators: [
+    (Story) => (
+      <div style={{ minHeight: 420, padding: 16 }}>
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

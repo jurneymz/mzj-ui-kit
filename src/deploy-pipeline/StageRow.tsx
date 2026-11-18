@@ -14,7 +14,12 @@ export interface StageRowProps {
 }
 
 /** One line of the stage list. */
-export function StageRow({ label, status, duration, statusLabel = defaultStatusLabels[status] }: StageRowProps) {
+export function StageRow({
+  label,
+  status,
+  duration,
+  statusLabel = defaultStatusLabels[status],
+}: StageRowProps) {
   return (
     <li className={s.row[status]}>
       <StatusIcon status={status} />
@@ -23,9 +28,13 @@ export function StageRow({ label, status, duration, statusLabel = defaultStatusL
         <VisuallyHidden>, {statusLabel}</VisuallyHidden>
       </span>
       {status === 'done' && duration ? (
-        <time className={s.rowMeta} dateTime={isoDuration(duration)}>{duration}</time>
+        <time className={s.rowMeta} dateTime={isoDuration(duration)}>
+          {duration}
+        </time>
       ) : (
-        <span className={`${s.rowMeta} ${s.rowMetaFaint}`} aria-hidden="true">{status === 'active' ? '···' : '·'}</span>
+        <span className={`${s.rowMeta} ${s.rowMetaFaint}`} aria-hidden="true">
+          {status === 'active' ? '···' : '·'}
+        </span>
       )}
     </li>
   );

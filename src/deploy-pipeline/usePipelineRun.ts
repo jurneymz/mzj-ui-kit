@@ -59,12 +59,16 @@ export function usePipelineRun(stages: Stage[], onComplete?: () => void): Pipeli
       const local = elapsed - begin;
       begin += stage.duration;
       if (status === 'idle') return { stage, status: 'pending', elapsed: 0 };
-      if (status === 'done' || local >= stage.duration) return { stage, status: 'done', elapsed: stage.duration };
-      return local >= 0 ? { stage, status: 'active', elapsed: local } : { stage, status: 'pending', elapsed: 0 };
+      if (status === 'done' || local >= stage.duration)
+        return { stage, status: 'done', elapsed: stage.duration };
+      return local >= 0
+        ? { stage, status: 'active', elapsed: local }
+        : { stage, status: 'pending', elapsed: 0 };
     });
   }, [stages, elapsed, status]);
 
-  const current = status === 'done' ? states[states.length - 1] : states.find((s) => s.status === 'active');
+  const current =
+    status === 'done' ? states[states.length - 1] : states.find((s) => s.status === 'active');
 
   // Lines are spread evenly: the command at 0, the last line when the stage ends.
   const log = useMemo<LogEntry[]>(() => {

@@ -31,7 +31,11 @@ export function Panel({ className, animateHeight, style, children, ...rest }: Pa
   }, [animateHeight]);
 
   return (
-    <div className={cx(s.panel, className)} style={{ height: animateHeight ? height : undefined, ...style }} {...rest}>
+    <div
+      className={cx(s.panel, className)}
+      style={{ height: animateHeight ? height : undefined, ...style }}
+      {...rest}
+    >
       <div ref={content}>{children}</div>
     </div>
   );

@@ -43,17 +43,18 @@ Sources and licence terms are in `THIRD_PARTY_NOTICES.md`.
 
 This repo uses pnpm (`corepack enable` picks up the pinned version).
 
-| Command | What it does |
-|---|---|
-| `pnpm install` | Install dependencies |
-| `pnpm storybook` | Open Storybook at http://localhost:6006 |
-| `pnpm build-storybook` | Build the static Storybook into `storybook-static/` |
-| `pnpm icons` | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/` |
-| `pnpm build` | Build the package into `dist/` (JS, CSS, type declarations) |
-| `pnpm lint:package` | Check the package layout with publint |
-| `pnpm typecheck` | Type-check the library and the stories |
-| `pnpm audit:a11y` | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |
-| `pnpm chromatic` | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`) |
+| Command                | What it does                                                                                                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`         | Install dependencies                                                                                                                                                                                |
+| `pnpm storybook`       | Open Storybook at http://localhost:6006                                                                                                                                                             |
+| `pnpm build-storybook` | Build the static Storybook into `storybook-static/`                                                                                                                                                 |
+| `pnpm icons`           | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/`                                                                                                                             |
+| `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                         |
+| `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                               |
+| `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                              |
+| `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                  |
+| `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |
+| `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                              |
 
 ## Releasing
 

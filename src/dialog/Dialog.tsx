@@ -1,10 +1,22 @@
-import { createContext, useContext, useEffect, useId, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react';
 import { IconButton } from '../button/IconButton';
 import { CloseIcon } from '../icons';
 import { cx } from '../theme/cx';
 import * as s from './Dialog.css';
 
-interface DialogContextValue { titleId: string; descriptionId: string; close: () => void }
+interface DialogContextValue {
+  titleId: string;
+  descriptionId: string;
+  close: () => void;
+}
 const DialogContext = createContext<DialogContextValue | null>(null);
 const useDialog = (part: string) => {
   const ctx = useContext(DialogContext);
@@ -66,7 +78,5 @@ export function DialogDescription({ className, ...rest }: ComponentPropsWithoutR
 /** Round close button pinned to the top-right corner. */
 export function DialogClose({ label = 'Close' }: { label?: string }) {
   const { close } = useDialog('DialogClose');
-  return (
-    <IconButton className={s.close} aria-label={label} onClick={close} icon={<CloseIcon />} />
-  );
+  return <IconButton className={s.close} aria-label={label} onClick={close} icon={<CloseIcon />} />;
 }

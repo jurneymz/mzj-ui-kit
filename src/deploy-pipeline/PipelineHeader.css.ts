@@ -10,5 +10,10 @@ export const header = style({
   padding: `12px ${vars.space.headerInset} 4px`,
   boxSizing: 'border-box',
 });
-export const title = style({ margin: 0, fontSize: vars.fontSize[18], fontWeight: vars.fontWeight.bold, lineHeight: '24px' });
+export const title = style({
+  margin: 0,
+  fontSize: vars.fontSize[18],
+  fontWeight: vars.fontWeight.bold,
+  lineHeight: '24px',
+});
 export const spacer = style({ flex: 1 });

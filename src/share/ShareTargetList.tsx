@@ -21,18 +21,30 @@ export interface ShareTargetListProps {
 }
 
 /** Labelled section with a list of destinations. Each one is a real link with a visible label. */
-export function ShareTargetList({ heading, headingLevel = 3, targets, newTabLabel = '(opens in a new tab)' }: ShareTargetListProps) {
+export function ShareTargetList({
+  heading,
+  headingLevel = 3,
+  targets,
+  newTabLabel = '(opens in a new tab)',
+}: ShareTargetListProps) {
   const headingId = useId();
   const Heading = `h${headingLevel}` as const;
   return (
     <section className={s.group} aria-labelledby={headingId}>
-      <Heading id={headingId} className={s.heading}>{heading}</Heading>
+      <Heading id={headingId} className={s.heading}>
+        {heading}
+      </Heading>
       <ul className={s.list}>
         {targets.map((target) => (
           <li key={target.id}>
             <a className={s.target} href={target.href} target="_blank" rel="noopener noreferrer">
-              <span className={s.tile} aria-hidden="true">{target.icon}</span>
-              <span>{target.label}<VisuallyHidden> {newTabLabel}</VisuallyHidden></span>
+              <span className={s.tile} aria-hidden="true">
+                {target.icon}
+              </span>
+              <span>
+                {target.label}
+                <VisuallyHidden> {newTabLabel}</VisuallyHidden>
+              </span>
             </a>
           </li>
         ))}

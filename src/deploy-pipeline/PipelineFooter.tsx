@@ -15,12 +15,23 @@ export interface PipelineFooterProps {
 }
 
 /** Elapsed time on the left, action on the right. */
-export function PipelineFooter({ status, elapsed, total, action, labels = { idle: 'Idle', done: 'Deployed' } }: PipelineFooterProps) {
+export function PipelineFooter({
+  status,
+  elapsed,
+  total,
+  action,
+  labels = { idle: 'Idle', done: 'Deployed' },
+}: PipelineFooterProps) {
   return (
     <footer className={s.footer}>
       <span className={s.summary[status]}>
         {status === 'idle' && labels.idle}
-        {status === 'running' && (<><VisuallyHidden>{labels.elapsed ?? 'Elapsed'} </VisuallyHidden>{seconds(elapsed)} <span className={s.faint}>/</span> {seconds(total)}</>)}
+        {status === 'running' && (
+          <>
+            <VisuallyHidden>{labels.elapsed ?? 'Elapsed'} </VisuallyHidden>
+            {seconds(elapsed)} <span className={s.faint}>/</span> {seconds(total)}
+          </>
+        )}
         {status === 'done' && `${labels.done} · ${seconds(total)}`}
       </span>
       {action}

@@ -2,18 +2,50 @@ import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
 
 // New lines slide in rather than fade, so their text is at full contrast from the first frame.
-const appear = keyframes({ from: { transform: 'translateY(4px)' }, to: { transform: 'translateY(0)' } });
+const appear = keyframes({
+  from: { transform: 'translateY(4px)' },
+  to: { transform: 'translateY(0)' },
+});
 const blink = keyframes({ '0%, 55%': { opacity: 1 }, '56%, 100%': { opacity: 0 } });
 const still = { '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } } };
 
 // Tall enough for six lines so the card does not jump as lines arrive; grows if lines wrap.
-export const log = style({ minHeight: 164, boxSizing: 'border-box', margin: 0, padding: '16px', overflow: 'hidden', fontFamily: vars.font.mono, fontSize: vars.fontSize[14], lineHeight: '22px' });
+export const log = style({
+  minHeight: 164,
+  boxSizing: 'border-box',
+  margin: 0,
+  padding: '16px',
+  overflow: 'hidden',
+  fontFamily: vars.font.mono,
+  fontSize: vars.fontSize[14],
+  lineHeight: '22px',
+});
 
-const lineBase = style({ display: 'flex', gap: 8, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', animation: `${appear} 260ms ease both`, ...still });
+const lineBase = style({
+  display: 'flex',
+  gap: 8,
+  whiteSpace: 'pre-wrap',
+  overflowWrap: 'anywhere',
+  animation: `${appear} 260ms ease both`,
+  ...still,
+});
 export const line = styleVariants({
   command: [lineBase, { color: vars.color.logCommand }],
   step: [lineBase, { color: vars.color.logLine }],
   success: [lineBase, { color: vars.color.doneText }],
 });
-export const prefix = style({ flex: 'none', minWidth: '1ch', display: 'inline-flex', alignItems: 'center' });
-export const cursor = style({ display: 'inline-block', width: 8, height: 14, marginTop: 4, background: vars.color.cursor, animation: `${blink} 1100ms steps(1) infinite`, ...still });
+export const prefix = style({
+  flex: 'none',
+  minWidth: '1ch',
+  display: 'inline-flex',
+  alignItems: 'center',
+});
+export const cursor = style({
+  display: 'inline-block',
+  width: 8,
+  height: 14,
+  marginTop: 4,
+  background: vars.color.cursor,
+  animation: `${blink} 1100ms steps(1) infinite`,
+  ...still,
+});

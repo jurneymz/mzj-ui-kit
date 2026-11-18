@@ -2,7 +2,10 @@ import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react
 import { cx } from '../theme/cx';
 import { iconButton } from './IconButton.css';
 
-export interface IconButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'aria-label' | 'children'> {
+export interface IconButtonProps extends Omit<
+  ComponentPropsWithoutRef<'button'>,
+  'aria-label' | 'children'
+> {
   /** The icon to show. Any node works: an inline SVG, an icon component, an image. */
   icon: ReactNode;
   /** What the button does, for screen readers. Required because there is no visible text. */

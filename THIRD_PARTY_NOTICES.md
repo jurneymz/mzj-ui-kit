@@ -10,6 +10,7 @@ https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons
 Terms: `icons-src/dads/LICENSE.txt` (イラストレーション・アイコン素材利用規約).
 
 「イラストレーション・アイコン素材」（デジタル庁）を元に、次の編集・加工を行って提供しています。
+
 - SVG の固定色（#1A1A1C）を取り除き、周囲の文字色を継承するようにしました。
 - クリップパスなどの不要なラッパー要素を取り除き、React コンポーネントに変換しました。
 - 形状は変更していません。

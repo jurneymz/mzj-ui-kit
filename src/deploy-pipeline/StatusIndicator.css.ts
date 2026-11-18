@@ -17,7 +17,13 @@ export const indicator = styleVariants({
   done: [base, { color: vars.color.doneText }],
 });
 
-const dotBase = style({ '@media': { [forcedColors]: { background: 'CanvasText' } }, width: 8, height: 8, borderRadius: '50%', transition: `background-color ${vars.motion.fade}` });
+const dotBase = style({
+  '@media': { [forcedColors]: { background: 'CanvasText' } },
+  width: 8,
+  height: 8,
+  borderRadius: '50%',
+  transition: `background-color ${vars.motion.fade}`,
+});
 export const dot = styleVariants({
   idle: [dotBase, { background: vars.color.idleDot }],
   running: [dotBase, { background: vars.color.running }],

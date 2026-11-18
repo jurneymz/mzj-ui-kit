@@ -3,7 +3,11 @@ import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 export const field = style({ display: 'grid', gap: vars.space[8], fontFamily: vars.font.sans });
-export const label = style({ fontSize: vars.fontSize[16], fontWeight: vars.fontWeight.bold, color: vars.color.text });
+export const label = style({
+  fontSize: vars.fontSize[16],
+  fontWeight: vars.fontWeight.bold,
+  color: vars.color.text,
+});
 export const control = style({ position: 'relative' });
 export const input = style({
   boxSizing: 'border-box',
@@ -36,4 +40,9 @@ export const copy = style({
   ':hover': { background: vars.color.surfaceHover },
   ...focusRing,
 });
-export const status = style({ minHeight: 21, margin: 0, fontSize: vars.fontSize[14], color: vars.color.successText });
+export const status = style({
+  minHeight: 21,
+  margin: 0,
+  fontSize: vars.fontSize[14],
+  color: vars.color.successText,
+});

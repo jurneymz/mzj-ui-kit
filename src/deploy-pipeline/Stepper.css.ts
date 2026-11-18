@@ -20,7 +20,9 @@ export const stepper = style({
   padding: '24px 8px',
   listStyle: 'none',
   boxSizing: 'border-box',
-  '@container': { [narrow]: { flexDirection: 'column', alignItems: 'stretch', gap: 8, padding: '12px 16px' } },
+  '@container': {
+    [narrow]: { flexDirection: 'column', alignItems: 'stretch', gap: 8, padding: '12px 16px' },
+  },
 });
 
 /* ---- step ---- */
@@ -54,13 +56,40 @@ const tileBase = style({
   transition: `background-color ${vars.motion.fade}, color ${vars.motion.fade}, border-color ${vars.motion.fade}`,
 });
 export const tile = styleVariants({
-  pending: [tileBase, { background: vars.color.tile, borderColor: vars.color.tileBorder, color: vars.color.textMuted }],
-  active: [tileBase, { background: vars.color.runningTile, borderColor: vars.color.runningRing, borderWidth: 1.5, color: vars.color.runningText }],
-  done: [tileBase, { background: vars.color.doneTile, color: vars.color.doneText, '@media': { [forcedColors]: { borderColor: 'CanvasText' } } }],
+  pending: [
+    tileBase,
+    {
+      background: vars.color.tile,
+      borderColor: vars.color.tileBorder,
+      color: vars.color.textMuted,
+    },
+  ],
+  active: [
+    tileBase,
+    {
+      background: vars.color.runningTile,
+      borderColor: vars.color.runningRing,
+      borderWidth: 1.5,
+      color: vars.color.runningText,
+    },
+  ],
+  done: [
+    tileBase,
+    {
+      background: vars.color.doneTile,
+      color: vars.color.doneText,
+      '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
+    },
+  ],
 });
 
 /* rotating arc drawn over the active tile border */
-export const arc = style({ position: 'absolute', inset: -1.5, overflow: 'visible', pointerEvents: 'none' });
+export const arc = style({
+  position: 'absolute',
+  inset: -1.5,
+  overflow: 'visible',
+  pointerEvents: 'none',
+});
 export const arcPath = style({
   fill: 'none',
   stroke: vars.color.running,
@@ -86,14 +115,29 @@ export const badge = style({
   '@media': { [forcedColors]: { background: 'Canvas', color: 'CanvasText' } },
 });
 
-const labelBase = style({ '@container': { [narrow]: { marginTop: 0, whiteSpace: 'normal' } }, marginTop: 8, fontSize: vars.fontSize[14], fontWeight: vars.fontWeight.bold, lineHeight: '20px', whiteSpace: 'nowrap', transition: `color ${vars.motion.fade}` });
+const labelBase = style({
+  '@container': { [narrow]: { marginTop: 0, whiteSpace: 'normal' } },
+  marginTop: 8,
+  fontSize: vars.fontSize[14],
+  fontWeight: vars.fontWeight.bold,
+  lineHeight: '20px',
+  whiteSpace: 'nowrap',
+  transition: `color ${vars.motion.fade}`,
+});
 export const label = styleVariants({
   pending: [labelBase, { color: vars.color.textMuted }],
   active: [labelBase, { color: vars.color.text }],
   done: [labelBase, { color: vars.color.text }],
 });
 
-const timeBase = style({ '@container': { [narrow]: { marginTop: 0, marginLeft: 'auto' } }, marginTop: 4, fontFamily: vars.font.mono, fontSize: vars.fontSize[14], lineHeight: '20px', fontVariantNumeric: 'tabular-nums' });
+const timeBase = style({
+  '@container': { [narrow]: { marginTop: 0, marginLeft: 'auto' } },
+  marginTop: 4,
+  fontFamily: vars.font.mono,
+  fontSize: vars.fontSize[14],
+  lineHeight: '20px',
+  fontVariantNumeric: 'tabular-nums',
+});
 export const time = styleVariants({
   pending: [timeBase, { color: vars.color.textFaint }],
   active: [timeBase, { color: vars.color.runningText }],
@@ -101,11 +145,28 @@ export const time = styleVariants({
 });
 
 /* ---- connector ---- */
-const connectorBase = style({ '@container': { [narrow]: { display: 'none' } }, position: 'relative', flex: 1, height: 2, marginTop: 18, borderRadius: 1, transition: `background-color ${vars.motion.fade}` });
+const connectorBase = style({
+  '@container': { [narrow]: { display: 'none' } },
+  position: 'relative',
+  flex: 1,
+  height: 2,
+  marginTop: 18,
+  borderRadius: 1,
+  transition: `background-color ${vars.motion.fade}`,
+});
 export const connector = styleVariants({
-  pending: [connectorBase, { background: vars.color.line, '@media': { [forcedColors]: { background: 'GrayText' } } }],
-  active: [connectorBase, { background: vars.color.running, '@media': { [forcedColors]: { background: 'Highlight' } } }],
-  done: [connectorBase, { background: vars.color.done, '@media': { [forcedColors]: { background: 'CanvasText' } } }],
+  pending: [
+    connectorBase,
+    { background: vars.color.line, '@media': { [forcedColors]: { background: 'GrayText' } } },
+  ],
+  active: [
+    connectorBase,
+    { background: vars.color.running, '@media': { [forcedColors]: { background: 'Highlight' } } },
+  ],
+  done: [
+    connectorBase,
+    { background: vars.color.done, '@media': { [forcedColors]: { background: 'CanvasText' } } },
+  ],
 });
 export const connectorDot = style({
   position: 'absolute',

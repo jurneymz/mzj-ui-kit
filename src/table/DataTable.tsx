@@ -23,16 +23,31 @@ export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProp
       <table className={s.table}>
         <caption className={s.caption}>{caption}</caption>
         <thead>
-          <tr>{columns.map((c) => <th key={c.id} scope="col" className={s.headCell}>{c.header}</th>)}</tr>
+          <tr>
+            {columns.map((c) => (
+              <th key={c.id} scope="col" className={s.headCell}>
+                {c.header}
+              </th>
+            ))}
+          </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={rowKey(row)} className={s.row}>
               {columns.map((c) =>
                 c.rowHeader ? (
-                  <th key={c.id} scope="row" className={s.cell} style={{ textAlign: 'left', fontWeight: 'inherit' }}>{c.cell(row)}</th>
+                  <th
+                    key={c.id}
+                    scope="row"
+                    className={s.cell}
+                    style={{ textAlign: 'left', fontWeight: 'inherit' }}
+                  >
+                    {c.cell(row)}
+                  </th>
                 ) : (
-                  <td key={c.id} className={s.cell}>{c.cell(row)}</td>
+                  <td key={c.id} className={s.cell}>
+                    {c.cell(row)}
+                  </td>
                 ),
               )}
             </tr>

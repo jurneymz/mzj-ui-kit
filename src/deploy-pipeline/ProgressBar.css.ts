@@ -18,6 +18,12 @@ const fillBase = style({
 });
 export const fill = styleVariants({
   idle: [fillBase, { background: 'transparent' }],
-  running: [fillBase, { background: vars.color.running, '@media': { [forcedColors]: { background: 'Highlight' } } }],
-  done: [fillBase, { background: vars.color.done, '@media': { [forcedColors]: { background: 'Highlight' } } }],
+  running: [
+    fillBase,
+    { background: vars.color.running, '@media': { [forcedColors]: { background: 'Highlight' } } },
+  ],
+  done: [
+    fillBase,
+    { background: vars.color.done, '@media': { [forcedColors]: { background: 'Highlight' } } },
+  ],
 });

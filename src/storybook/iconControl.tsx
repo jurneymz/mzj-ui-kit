@@ -22,7 +22,11 @@ export function iconArg(prop: string, icons: Record<string, ReactNode>, { allowN
   };
   return {
     argTypes: {
-      [prop]: { control: { type: 'select' as const }, options: Object.keys(byName), table: { type: { summary: 'ReactNode' } } },
+      [prop]: {
+        control: { type: 'select' as const },
+        options: Object.keys(byName),
+        table: { type: { summary: 'ReactNode' } },
+      },
     },
     decorator,
   };

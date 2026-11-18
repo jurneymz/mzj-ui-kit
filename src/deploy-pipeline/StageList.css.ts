@@ -6,7 +6,13 @@ export const ROW_HEIGHT = 44; // DADS minimum target height
 export const ROW_GAP = 2;
 export const LIST_PADDING = 8;
 
-export const list = style({ display: 'grid', gap: ROW_GAP, margin: 0, padding: `${LIST_PADDING}px 8px`, listStyle: 'none' });
+export const list = style({
+  display: 'grid',
+  gap: ROW_GAP,
+  margin: 0,
+  padding: `${LIST_PADDING}px 8px`,
+  listStyle: 'none',
+});
 
 const rowBase = style({
   display: 'flex',
@@ -21,9 +27,22 @@ const rowBase = style({
 });
 export const row = styleVariants({
   pending: [rowBase, { color: vars.color.textMuted }],
-  active: [rowBase, { color: vars.color.text, background: vars.color.runningRow, fontWeight: vars.fontWeight.bold, '@media': { [forcedColors]: { outline: '1px solid Highlight', outlineOffset: -1 } } }],
+  active: [
+    rowBase,
+    {
+      color: vars.color.text,
+      background: vars.color.runningRow,
+      fontWeight: vars.fontWeight.bold,
+      '@media': { [forcedColors]: { outline: '1px solid Highlight', outlineOffset: -1 } },
+    },
+  ],
   done: [rowBase, { color: vars.color.textBody }],
 });
 export const rowLabel = style({ flex: 1 });
-export const rowMeta = style({ fontFamily: vars.font.mono, fontSize: vars.fontSize[14], color: vars.color.textMuted, fontVariantNumeric: 'tabular-nums' });
+export const rowMeta = style({
+  fontFamily: vars.font.mono,
+  fontSize: vars.fontSize[14],
+  color: vars.color.textMuted,
+  fontVariantNumeric: 'tabular-nums',
+});
 export const rowMetaFaint = style({ color: vars.color.textMuted });
