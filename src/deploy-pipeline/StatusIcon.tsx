@@ -1,12 +1,12 @@
-import { CheckIcon } from './icons';
+import { CompleteFillIcon } from '../icons';
 import type { StageStatus } from './types';
 import * as s from './StatusIcon.css';
 
-/** 16px status mark: empty ring, spinner, or green check. */
+/** 16px status mark: empty ring, spinner, or the filled DADS "complete" icon. */
 export function StatusIcon({ status }: { status: StageStatus }) {
   return (
     <span className={s.icon[status]} aria-hidden="true">
-      {status === 'done' && <CheckIcon width={10} height={10} />}
+      {status === 'done' && <CompleteFillIcon size={16} />}
     </span>
   );
 }

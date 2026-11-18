@@ -7,7 +7,7 @@ export interface ShareTarget {
   label: string;
   /** Where the link is sent, for example a mailto: or share URL. */
   href: string;
-  /** Supply the service's own icon here. The defaults are neutral glyphs, not brand logos. */
+  /** Any node. Pass an icon from `mzj-ui-kit/icons`, or the service's own logo where its brand rules allow. */
   icon: ReactNode;
 }
 

@@ -80,10 +80,10 @@ export const badge = style({
   display: 'grid',
   placeItems: 'center',
   borderRadius: '50%',
-  background: vars.color.doneBadge,
-  color: vars.color.onFill,
+  background: vars.color.panel, // shows through the check mark cut out of the filled icon
+  color: vars.color.doneBadge,
   boxShadow: `0 0 0 1.5px ${vars.color.panel}`,
-  '@media': { [forcedColors]: { border: '1px solid CanvasText', background: 'Canvas', color: 'CanvasText' } },
+  '@media': { [forcedColors]: { background: 'Canvas', color: 'CanvasText' } },
 });
 
 const labelBase = style({ '@container': { [narrow]: { marginTop: 0, whiteSpace: 'normal' } }, marginTop: 8, fontSize: vars.fontSize[14], fontWeight: vars.fontWeight.bold, lineHeight: '20px', whiteSpace: 'nowrap', transition: `color ${vars.motion.fade}` });

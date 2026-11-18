@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
  * The component prop itself still accepts any node.
  *
  * Usage in a story file:
- *   const icon = iconArg('icon', { Link: <LinkGlyph />, Mail: <MailGlyph /> });
+ *   const icon = iconArg('icon', { Link: <LinkIcon />, Inbox: <InboxIcon /> });
  *   const meta = { argTypes: { ...icon.argTypes }, decorators: [icon.decorator], args: { icon: 'Link' } };
  */
 export function iconArg(prop: string, icons: Record<string, ReactNode>, { allowNone = true } = {}) {

@@ -16,6 +16,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons.js"
+    },
     "./styles.css": {
       "types": "./dist/styles.css.d.ts",
       "default": "./dist/styles.css"
@@ -23,11 +27,15 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.md",
+    "icons-src/dads/LICENSE.txt",
+    "icons-src/material-symbols/LICENSE"
   ],
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "icons": "node scripts/generate-icons.cjs",
     "build": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/after-build.cjs",
     "typecheck": "tsc --noEmit",
     "audit:a11y": "node scripts/audit.cjs",

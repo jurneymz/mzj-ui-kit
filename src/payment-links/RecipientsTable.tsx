@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '../button/Button';
+import { ApartmentIcon, MeIcon } from '../icons';
 import { CellText, DataTable, type Column } from '../table/DataTable';
 import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
 import * as s from './RecipientsTable.css';
@@ -29,13 +30,7 @@ export const sampleRecipients: Recipient[] = [
   link: 'https://pay.example.com/l/6329103',
 }));
 
-const KindIcon = ({ kind }: { kind: Recipient['kind'] }) => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    {kind === 'company'
-      ? <path d="M2 14V6l4-2v10H2Zm5 0V2h7v12H7Zm2-9v1.500h3V5H9Zm0 3v1.500h3V8H9Z" />
-      : <path d="M6 7.500a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1.5 13c0-2.2 2-4 4.5-4s4.5 1.8 4.5 4H1.500Zm9.5-6a2 2 0 1 0-.9-3.800A3.5 3.5 0 0 1 10 7c.3.1.6.1 1 0Zm.5 6c0-1.5-.6-2.8-1.6-3.7 2.2-.2 4.6 1.3 4.6 3.700h-3Z" />}
-  </svg>
-);
+const KindIcon = ({ kind }: { kind: Recipient['kind'] }) => (kind === 'company' ? <ApartmentIcon size={16} /> : <MeIcon size={16} />);
 
 /** Recipients table whose "Share link" button opens the share dialog for that row. */
 export function RecipientsTable({ recipients = sampleRecipients }: { recipients?: Recipient[] }) {

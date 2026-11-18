@@ -15,10 +15,11 @@ export { CopyField } from './copy-field/CopyField';
 export type { CopyFieldProps } from './copy-field/CopyField';
 export { ShareTargetList } from './share/ShareTargetList';
 export type { ShareTarget, ShareTargetListProps } from './share/ShareTargetList';
-export * from './share/shareIcons';
 export { AvatarOrbit } from './avatar-orbit/AvatarOrbit';
 export { DataTable, CellText } from './table/DataTable';
 export type { Column, DataTableProps } from './table/DataTable';
+
+// Icons live in their own entry point: import { AddIcon } from 'mzj-ui-kit/icons'.
 
 // assembled examples
 export { SharePaymentLinkDialog } from './payment-links/SharePaymentLinkDialog';

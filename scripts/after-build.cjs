@@ -17,6 +17,7 @@ const visit = (file) => {
   for (const [, spec] of source.matchAll(/from '(\.[^']+)'/g)) visit(path.join(path.dirname(file), spec + '.d.ts'));
 };
 visit(path.join(dist, 'index.d.ts'));
+visit(path.join(dist, 'icons', 'index.d.ts'));
 if (offenders.length) {
   console.error('Published types depend on vanilla-extract:', offenders.join(', '));
   process.exit(1);

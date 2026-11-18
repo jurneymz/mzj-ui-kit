@@ -1,7 +1,7 @@
 import { Button } from '../button/Button';
 import { defaultStages } from './defaultStages';
 import { seconds } from './format';
-import { PlayIcon, RedoIcon } from './icons';
+import { PlayArrowIcon, UpdateIcon } from '../icons';
 import { LogView } from './LogView';
 import { Panel, PipelineCard } from './PipelineCard';
 import { PipelineFooter } from './PipelineFooter';
@@ -93,7 +93,7 @@ export default function DeployPipeline({
           run.status === 'running' ? (
             <Button size="sm" busy>{currentLabel}...</Button>
           ) : (
-            <Button size="sm" icon={idle ? <PlayIcon width={12} height={12} /> : <RedoIcon width={13} height={13} />} onClick={run.start}>
+            <Button size="sm" icon={idle ? <PlayArrowIcon size={16} /> : <UpdateIcon size={16} />} onClick={run.start}>
               {idle ? 'Deploy' : 'Re-deploy'}
             </Button>
           )

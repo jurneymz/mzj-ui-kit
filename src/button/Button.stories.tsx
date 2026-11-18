@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { LinkGlyph, MailGlyph } from '../share/shareIcons';
+import { DownloadIcon, InboxIcon, NewWindowIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
 import { Button } from './Button';
 
-const icon = iconArg('icon', { Link: <LinkGlyph />, Mail: <MailGlyph /> });
+const icon = iconArg('icon', { Inbox: <InboxIcon size={16} />, Download: <DownloadIcon size={16} />, NewWindow: <NewWindowIcon size={16} /> });
 
 const meta = {
   title: 'Parts/Button',
@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>;
 export const Solid: Story = {};
 export const Outline: Story = { args: { variant: 'outline' } };
 export const Text: Story = { args: { variant: 'text' } };
-export const WithIcon: Story = { args: { icon: 'Mail', children: 'Send' } };
+export const WithIcon: Story = { args: { icon: 'Download', children: 'Download' } };
 export const Busy: Story = { args: { busy: true, children: 'Saving...' } };
 export const Sizes: Story = {
   render: (args) => (

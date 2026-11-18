@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { LinkGlyph, MailGlyph, MessageGlyph } from '../share/shareIcons';
+import { ChatBubbleIcon, InboxIcon, LinkIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
 import { vars } from '../theme/tokens.css';
 import { AvatarOrbit } from './AvatarOrbit';
 
-const icon = iconArg('icon', { Link: <LinkGlyph />, Mail: <MailGlyph />, Message: <MessageGlyph /> });
+const icon = iconArg('icon', { Link: <LinkIcon />, Inbox: <InboxIcon />, Chat: <ChatBubbleIcon /> });
 
 const meta = {
   title: 'Parts/AvatarOrbit',

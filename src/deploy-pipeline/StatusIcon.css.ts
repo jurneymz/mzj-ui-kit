@@ -21,5 +21,5 @@ export const icon = styleVariants({
       [forcedColors]: { borderColor: 'Canvas', borderTopColor: 'Highlight', borderRightColor: 'Highlight' },
     },
   }],
-  done: [base, { background: vars.color.done, color: vars.color.onFill, '@media': { [forcedColors]: { border: '1.5px solid CanvasText', color: 'CanvasText' } } }],
+  done: [base, { color: vars.color.done, '@media': { [forcedColors]: { color: 'CanvasText' } } }],
 });

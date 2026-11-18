@@ -1,13 +1,9 @@
 import type { ReactNode } from 'react';
+import { ArrowRightAltIcon } from '../icons';
 import type { LogEntry, LogKind } from './types';
 import * as s from './LogView.css';
 
-const Arrow = () => (
-  <svg width="16" height="9" viewBox="0 0 14 8" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M0.5 4h12.5M10 1.2 13 4l-3 2.8" />
-  </svg>
-);
-const PREFIX: Record<LogKind, ReactNode> = { command: '$', step: <Arrow />, success: '✓' };
+const PREFIX: Record<LogKind, ReactNode> = { command: '$', step: <ArrowRightAltIcon size={16} />, success: '✓' };
 
 /** Terminal-style output. With no entries it shows a prompt and a cursor. */
 export function LogView({ entries, label = 'Pipeline output' }: { entries: LogEntry[]; label?: string }) {

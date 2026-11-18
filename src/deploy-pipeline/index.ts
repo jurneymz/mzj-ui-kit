@@ -15,7 +15,6 @@ export { StatusIcon } from './StatusIcon';
 export { ReadyPanel } from './ReadyPanel';
 export { LogView } from './LogView';
 export { PipelineFooter } from './PipelineFooter';
-export * from './icons';
 
 // logic and data
 export { usePipelineRun } from './usePipelineRun';

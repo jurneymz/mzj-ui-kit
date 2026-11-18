@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import { isoDuration } from './format';
-import { CheckIcon } from './icons';
+import { CompleteFillIcon } from '../icons';
 import { defaultStatusLabels, type StageStatus } from './types';
 import * as s from './Stepper.css';
 
@@ -35,7 +35,7 @@ export function Step({ label, icon, status, time, connector, statusLabel = defau
             </svg>
           )}
           {status === 'done' && (
-            <span className={s.badge}><CheckIcon width={10} height={10} /></span>
+            <span className={s.badge}><CompleteFillIcon size={16} /></span>
           )}
         </span>
         <span className={s.label[status]}>{label}</span>

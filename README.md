@@ -17,6 +17,28 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## Icons
+
+```tsx
+import { AddIcon, CompleteFillIcon } from 'mzj-ui-kit/icons';
+
+<AddIcon />                       // 24px, decorative, takes the text colour
+<AddIcon size={16} />             // 16, 24, 32 or 40
+<AddIcon label="Add item" />      // meaningful on its own: read out by screen readers
+```
+
+134 icons: every DADS icon in line and fill, plus 14 Material Symbols (weight 300, sharp) for what DADS
+does not cover. Browse them in Storybook under Theme / Icons. Rules, from the DADS icon guideline:
+
+- Use line icons. Use fill only to mark an active state, together with bold text.
+- Colour carries meaning. Do not colour icons for decoration.
+- Sizes are 16, 24, 32 or 40, always square.
+- If an icon is missing, add it from Material Symbols weight 300 (sharp): put the SVG in
+  `icons-src/material-symbols/`, list it in `THIRD_PARTY_NOTICES.md`, and run `pnpm icons`.
+- Component props that take an icon are typed `ReactNode`, so any icon (or a brand logo you are allowed to use) fits.
+
+Sources and licence terms are in `THIRD_PARTY_NOTICES.md`.
+
 ## Commands
 
 This repo uses pnpm (`corepack enable` picks up the pinned version).
@@ -26,6 +48,7 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 | `pnpm install` | Install dependencies |
 | `pnpm storybook` | Open Storybook at http://localhost:6006 |
 | `pnpm build-storybook` | Build the static Storybook into `storybook-static/` |
+| `pnpm icons` | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/` |
 | `pnpm build` | Build the package into `dist/` (JS, CSS, type declarations) |
 | `pnpm lint:package` | Check the package layout with publint |
 | `pnpm typecheck` | Type-check the library and the stories |
@@ -68,7 +91,8 @@ src/
   button/           Button, IconButton
   dialog/           Dialog, DialogTitle, DialogDescription, DialogClose
   copy-field/       CopyField
-  share/            ShareTargetList and neutral glyphs
+  icons/            Icon components generated from icons-src/ (DADS + Material Symbols)
+  share/            ShareTargetList
   avatar-orbit/     AvatarOrbit (decorative)
   table/            DataTable, CellText
   payment-links/    Example: recipients table and share dialog
