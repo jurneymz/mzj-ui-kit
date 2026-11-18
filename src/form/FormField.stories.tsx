@@ -34,12 +34,25 @@ export const WithError: Story = {
     children: <Input type="email" autoComplete="email" defaultValue="hana.example.com" />,
   },
 };
-/** Type a name and "@": the browser offers the domains. The list looks different in each browser. */
+/**
+ * Type a name and "@": the domains appear in a list over the content below.
+ * Down/Up to move, Enter to choose, Esc to close.
+ */
 export const EmailWithDomains: Story = {
   args: {
     description: 'Type "@" to choose a domain.',
     children: <EmailInput domains={['example.co.jp', 'example.com', 'gmail.com', 'outlook.com']} />,
   },
+  decorators: [
+    (Story) => (
+      <div style={{ minHeight: 360 }}>
+        <Story />
+        <p style={{ marginTop: 24 }}>
+          Content under the field is covered by the list, not pushed down.
+        </p>
+      </div>
+    ),
+  ],
 };
 export const WithSelect: Story = {
   args: {
