@@ -1,15 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { LinkGlyph, MailGlyph } from '../share/shareIcons';
-import { iconControl } from '../storybook/iconControl';
+import { iconArg } from '../storybook/iconControl';
 import { Button } from './Button';
+
+const icon = iconArg('icon', { Link: <LinkGlyph />, Mail: <MailGlyph /> });
 
 const meta = {
   title: 'Parts/Button',
   component: Button,
+  decorators: [icon.decorator],
   args: { children: 'Save', variant: 'solid', size: 'md' },
   argTypes: {
-    icon: iconControl({ Link: <LinkGlyph />, Mail: <MailGlyph /> }),
+    ...icon.argTypes,
     variant: { control: 'inline-radio', options: ['solid', 'outline', 'text'] }, size: { control: 'inline-radio', options: ['lg', 'md', 'sm'] },
+    type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
   },
 } satisfies Meta<typeof Button>;
 export default meta;

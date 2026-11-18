@@ -1,13 +1,26 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react';
+import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
 import { iconButton } from './IconButton.css';
 
-/** Round button that shows only an icon. The type makes `aria-label` mandatory. */
-export type IconButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'aria-label'> & { 'aria-label': string };
+export interface IconButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'aria-label' | 'children'> {
+  /** The icon to show. Any node works: an inline SVG, an icon component, an image. */
+  icon: ReactNode;
+  /** What the button does, for screen readers. Required because there is no visible text. */
+  'aria-label': string;
+}
 
+/**
+ * Round button that shows only an icon.
+ * The icon is a prop rather than children, so nothing but an icon can end up inside,
+ * and it reads the same way as `<Button icon={...}>`.
+ */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { className, type = 'button', ...rest },
+  { icon, className, type = 'button', ...rest },
   ref,
 ) {
-  return <button ref={ref} type={type} className={cx(iconButton, className)} {...rest} />;
+  return (
+    <button ref={ref} type={type} className={cx(iconButton, className)} {...rest}>
+      {icon}
+    </button>
+  );
 });

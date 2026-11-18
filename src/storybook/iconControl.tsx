@@ -1,22 +1,29 @@
+import type { Decorator } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 
 /**
  * Storybook control for a prop that takes an icon (any React node).
  *
  * Without this, Storybook shows the raw React element object in the Controls panel.
- * With it, the panel shows a dropdown of icon names, and the chosen name is swapped for the
- * real element before the story renders. The prop itself still accepts any node.
+ * With it, the panel shows a dropdown of icon names. The story's arg holds the name,
+ * and the decorator swaps it for the real element just before rendering.
+ * The component prop itself still accepts any node.
  *
  * Usage in a story file:
- *   argTypes: { icon: iconControl({ Link: <LinkGlyph />, Mail: <MailGlyph /> }) },
- *   args: { icon: 'Link' },
+ *   const icon = iconArg('icon', { Link: <LinkGlyph />, Mail: <MailGlyph /> });
+ *   const meta = { argTypes: { ...icon.argTypes }, decorators: [icon.decorator], args: { icon: 'Link' } };
  */
-export function iconControl(icons: Record<string, ReactNode>, { allowNone = true } = {}) {
-  const mapping: Record<string, ReactNode> = allowNone ? { None: undefined, ...icons } : icons;
+export function iconArg(prop: string, icons: Record<string, ReactNode>, { allowNone = true } = {}) {
+  const byName: Record<string, ReactNode> = allowNone ? { None: undefined, ...icons } : icons;
+  const decorator: Decorator = (Story, context) => {
+    const value = context.args[prop];
+    if (typeof value !== 'string' || !(value in byName)) return <Story />;
+    return <Story args={{ ...context.args, [prop]: byName[value] }} />;
+  };
   return {
-    control: { type: 'select' as const },
-    options: Object.keys(mapping),
-    mapping,
-    table: { type: { summary: 'ReactNode' } },
+    argTypes: {
+      [prop]: { control: { type: 'select' as const }, options: Object.keys(byName), table: { type: { summary: 'ReactNode' } } },
+    },
+    decorator,
   };
 }

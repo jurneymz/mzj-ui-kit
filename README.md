@@ -54,7 +54,7 @@ For public npm set `"access": "public"` in `.changeset/config.json`.
 - Every interactive element spreads `focusRing` from `src/theme/focus.css.ts`.
 - Text is 14px or larger. Click targets are 44px or larger where layout allows.
 - Public prop types are written by hand, not derived from vanilla-extract types, so the published types stay self-contained (the build fails otherwise).
-- A prop that takes an icon is typed `ReactNode`. In its story, use `iconControl` from `src/storybook/` so the Controls panel shows a dropdown of icon names instead of a raw object.
+- A prop that takes an icon is typed `ReactNode`. In its story, use `iconArg` from `src/storybook/` so the Controls panel shows a dropdown of icon names instead of a raw object.
 - Each component has a `.tsx`, a `.css.ts` and a `.stories.tsx`. Stories use made-up data only.
 - Status is never shown by colour or icon alone: add the words with `VisuallyHidden`.
 - No fixed heights around text. Content must survive 320px width, 200% text and forced colours (`pnpm audit:a11y` checks this).
