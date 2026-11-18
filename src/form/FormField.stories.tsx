@@ -41,7 +41,19 @@ export const WithError: Story = {
 export const EmailWithDomains: Story = {
   args: {
     description: 'Type "@" to choose a domain.',
-    children: <EmailInput domains={['example.co.jp', 'example.com', 'gmail.com', 'outlook.com']} />,
+    children: (
+      <EmailInput
+        domains={[
+          'example.co.jp',
+          'example.com',
+          'gmail.com',
+          'outlook.com',
+          'naver.com',
+          'naver.com',
+          'naver.com',
+        ]}
+      />
+    ),
   },
   decorators: [
     (Story) => (
