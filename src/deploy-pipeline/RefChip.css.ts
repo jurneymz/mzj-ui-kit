@@ -1,0 +1,19 @@
+import { style } from '@vanilla-extract/css';
+import { vars } from './tokens.css';
+
+export const chip = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 8,
+  height: 28,
+  padding: '0 12px',
+  border: '1px solid transparent',
+  boxSizing: 'border-box',
+  borderRadius: vars.radius.pill,
+  background: vars.color.chip,
+  fontFamily: vars.font.mono,
+  fontSize: vars.fontSize[14],
+  color: vars.color.textMuted,
+  whiteSpace: 'nowrap',
+});
+export const sha = style({ color: vars.color.chipText });
