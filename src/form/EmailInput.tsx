@@ -155,6 +155,8 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
               aria-selected={index === active}
               // Keep focus in the input so the list does not close before the click lands.
               onMouseDown={(event) => event.preventDefault()}
+              // Pointing at a row makes it the active one, so there is never a second highlight.
+              onMouseMove={() => setActive(index)}
               onClick={() => choose(email)}
             >
               <span>

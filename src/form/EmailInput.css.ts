@@ -33,17 +33,14 @@ export const option = style({
   alignItems: 'center',
   minHeight: 44,
   padding: `0 ${vars.space[16]}`,
-  // Room for the bar that marks the active option, so the text does not shift.
-  borderLeft: '4px solid transparent',
   overflowWrap: 'anywhere',
   cursor: 'pointer',
   selectors: {
-    '&:hover': { background: vars.color.surfaceHover },
-    // Active = the one Enter will pick. Marked by a bar and bold text as well as colour.
+    // Active = the one Enter will pick, by keyboard or by pointing at it. A solid fill with white text,
+    // so it is told apart by lightness (well over 3:1 against the white rows), not by hue alone.
     '&[aria-selected="true"]': {
-      borderLeftColor: vars.color.key,
-      background: vars.color.keySubtle,
-      fontWeight: vars.fontWeight.bold,
+      background: vars.color.key,
+      color: vars.color.textOnFill,
     },
   },
   '@media': {
@@ -51,7 +48,6 @@ export const option = style({
       selectors: {
         '&[aria-selected="true"]': {
           forcedColorAdjust: 'none',
-          borderLeftColor: 'Highlight',
           background: 'Highlight',
           color: 'HighlightText',
         },
