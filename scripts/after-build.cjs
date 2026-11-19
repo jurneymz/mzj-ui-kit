@@ -19,6 +19,8 @@ const visit = (file) => {
 };
 visit(path.join(dist, 'index.d.ts'));
 visit(path.join(dist, 'icons', 'index.d.ts'));
+visit(path.join(dist, 'react-hook-form', 'index.d.ts'));
+visit(path.join(dist, 'uppy', 'index.d.ts'));
 if (offenders.length) {
   console.error('Published types depend on vanilla-extract:', offenders.join(', '));
   process.exit(1);

@@ -11,13 +11,20 @@ export default defineConfig({
   build: {
     lib: {
       // Two entry points: the components, and the icon set on its own so apps only load the icons they import.
-      entry: { index: 'src/index.ts', icons: 'src/icons/index.ts' },
+      entry: {
+        index: 'src/index.ts',
+        icons: 'src/icons/index.ts',
+        // Optional adapter. Only projects that import it need react-hook-form installed.
+        'react-hook-form': 'src/react-hook-form/index.tsx',
+        // Optional adapter for projects that already upload with Uppy. Imports nothing from Uppy.
+        uppy: 'src/uppy/index.ts',
+      },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,
       cssFileName: 'styles',
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      external: ['react', 'react-dom', 'react/jsx-runtime', 'react-hook-form'],
       // The components use hooks, so Next.js App Router must treat the bundle as client code.
       output: { banner: "'use client';" },
     },

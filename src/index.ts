@@ -12,6 +12,7 @@ export type { IconButtonProps } from './button/IconButton';
 export { Dialog, DialogTitle, DialogDescription, DialogClose } from './dialog/Dialog';
 export type { DialogProps } from './dialog/Dialog';
 export * from './form';
+export * from './file-upload';
 export { CopyField } from './copy-field/CopyField';
 export type { CopyFieldProps } from './copy-field/CopyField';
 export { ShareTargetList } from './share/ShareTargetList';

@@ -20,6 +20,14 @@
       "types": "./dist/icons/index.d.ts",
       "import": "./dist/icons.js"
     },
+    "./react-hook-form": {
+      "types": "./dist/react-hook-form/index.d.ts",
+      "import": "./dist/react-hook-form.js"
+    },
+    "./uppy": {
+      "types": "./dist/uppy/index.d.ts",
+      "import": "./dist/uppy.js"
+    },
     "./styles.css": {
       "types": "./dist/styles.css.d.ts",
       "default": "./dist/styles.css"
@@ -50,16 +58,21 @@
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "react-hook-form": "^7.50.0"
   },
   "devDependencies": {
+    "@canonical/storybook-addon-form-state": "^0.47.0",
     "@changesets/cli": "^3.0.3",
     "@digital-go-jp/design-tokens": "^2.1.0",
+    "@hookform/resolvers": "^7.0.7",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
     "@storybook/react-vite": "^10.6.7",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@uppy/aws-s3": "^6.3.1",
+    "@uppy/core": "^6.3.2",
     "@vanilla-extract/css": "^1.17.0",
     "@vanilla-extract/recipes": "^0.5.5",
     "@vanilla-extract/vite-plugin": "^5.2.6",
@@ -71,13 +84,20 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
     "storybook": "^10.6.7",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "zod": "^4.6.7"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "peerDependenciesMeta": {
+    "react-hook-form": {
+      "optional": true
+    }
   }
 }

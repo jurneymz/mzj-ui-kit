@@ -44,6 +44,129 @@ import { FormField, Input, Select, Textarea, RadioGroup, Radio, Fieldset, Checkb
 - `required` sets `aria-required`, not the browser's own validation. Validate in your submit handler,
   add `noValidate` to the form, and move focus to the first field with an error (see Examples / Contact form).
 
+## React Hook Form
+
+Optional. Install `react-hook-form` and import from `mzj-ui-kit/react-hook-form`.
+You call `useForm()` yourself; the adapter removes `register`, `errors.x?.message` and the focus code.
+
+```tsx
+import { useForm } from 'react-hook-form';
+import {
+  Form,
+  RhfField,
+  RhfRadioGroup,
+  RhfCheckbox,
+  RhfFieldset,
+  RhfFileUpload,
+} from 'mzj-ui-kit/react-hook-form';
+
+const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues });
+const Field = RhfField<Values>; // typed `name`
+
+<Form form={form} onSubmit={save}>
+  <Field name="email" label="Email address" required>
+    <EmailInput domains={['example.co.jp']} />
+  </Field>
+  <RhfRadioGroup<Values> name="reply" legend="How should we reply?" required>
+    <Radio value="email">Email</Radio>
+    <Radio value="phone">Phone</Radio>
+  </RhfRadioGroup>
+  <Button type="submit">Send</Button>
+</Form>;
+```
+
+On a failed submit, focus moves to the first field with an error. Without the adapter the components
+still work with plain `register`: `<FormField label="Name" error={errors.name?.message}><Input {...register('name')} /></FormField>`.
+See Examples / Contact form (React Hook Form).
+
+## File upload
+
+```tsx
+import { FileUpload, createS3Uploader } from 'mzj-ui-kit';
+
+const upload = createS3Uploader({
+  // Your server signs; the browser never sees AWS keys.
+  presign: (file, signal) =>
+    fetch('/api/uploads/presign', { method: 'POST', body: JSON.stringify(file), signal }).then(
+      (r) => r.json(),
+    ),
+});
+
+<FileUpload
+  label="Attachments"
+  upload={upload}
+  accept=".pdf,image/*"
+  maxSize={10 * 1024 * 1024}
+  maxFiles={5}
+/>;
+```
+
+Several files upload at once (three in parallel), each with its own progress, cancel and retry.
+Inside a form use `RhfFileUpload`: the value is the list of uploaded results, and the form cannot be
+sent while a file is still uploading. For another layout use `useFileUpload`, `FileDropzone` and `FileList`.
+Any backend works: `upload` is just `(file, { signal, onProgress, name }) => Promise<result>`.
+
+### Already using Uppy
+
+Keep your Uppy instance and its upload plugin (S3 multipart, tus, ...). `mzj-ui-kit/uppy` only replaces
+Uppy's UI with this one. Uppy stays in charge of the queue, limits, retries and the upload itself.
+
+```tsx
+import { FileUpload } from 'mzj-ui-kit';
+import { useUppyUpload, uppyAccept } from 'mzj-ui-kit/uppy';
+
+const [uppy] = useState(() => new Uppy({ restrictions }).use(AwsS3, {/* your settings */}));
+const controller = useUppyUpload(uppy);
+
+<FileUpload label="Attachments" controller={controller} accept={uppyAccept(uppy)} />;
+// in a form: <RhfFileUpload name="files" label="Attachments" controller={controller} />
+```
+
+File names are NFC-normalised before they reach Uppy. The adapter imports nothing from Uppy and uses
+only `getFiles`, `addFile`, `removeFile`, `retryUpload`, `upload` and the `state-update` event.
+Tested with @uppy/core and @uppy/aws-s3 6.3; older majors have the same methods but were not run here.
+
+### Without Uppy: `createS3Uploader`
+
+What `createS3Uploader` does so uploads do not break:
+
+- Sends the file's raw bytes as the request body. No base64, no text conversion.
+- Sends the same `Content-Type` it gave to `presign` (`application/octet-stream` when the browser knows none).
+  A different value than the signed one is the usual cause of `SignatureDoesNotMatch`.
+- Gives `presign` the file name in NFC. macOS sends Korean and Japanese names decomposed (NFD).
+- Retries network errors and 5xx with a fresh signature; turns S3 error codes into readable messages.
+- One request per file: 5 GB at most, no resume. Multipart upload is not included.
+
+Server side (Node, AWS SDK v3). Not run against a real bucket from this repo: check it in yours.
+
+```ts
+import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { contentDisposition, fileExtension } from 'mzj-ui-kit';
+
+export async function presign({ name, contentType, size }: PresignRequest) {
+  // Never use the file name as the key: generate one, keep the name in your database.
+  const key = `uploads/${crypto.randomUUID()}${fileExtension(name)}`;
+  const disposition = contentDisposition(name); // ASCII-safe, carries the original name for downloads
+  const url = await getSignedUrl(
+    new S3Client({}),
+    new PutObjectCommand({
+      Bucket: BUCKET,
+      Key: key,
+      ContentType: contentType,
+      ContentDisposition: disposition,
+    }),
+    { expiresIn: 300 },
+  );
+  // Headers that were signed must be sent back unchanged.
+  return { url, key, headers: { 'Content-Type': contentType, 'Content-Disposition': disposition } };
+}
+```
+
+Also check `size` and `contentType` on the server before signing; the browser-side limits are for
+convenience, not security. The bucket needs a CORS rule that allows `PUT` from your origin, allows the
+`Content-Type` and `Content-Disposition` headers, and exposes `ETag`.
+
 ## Icons
 
 ```tsx
@@ -120,6 +243,9 @@ src/
   dialog/           Dialog, DialogTitle, DialogDescription, DialogClose
   copy-field/       CopyField
   form/             FormField and its parts, Input, Textarea, Select, Checkbox, Radio, Fieldset, RadioGroup
+  file-upload/      FileUpload and its parts, useFileUpload, createS3Uploader, file-name helpers
+  uppy/             Optional adapter: useUppyUpload drives FileUpload from an Uppy instance
+  react-hook-form/  Optional adapter: Form, RhfField, RhfRadioGroup, RhfCheckbox, RhfFieldset, RhfFileUpload
   icons/            Icon components generated from icons-src/ (DADS + Material Symbols)
   share/            ShareTargetList
   avatar-orbit/     AvatarOrbit (decorative)
