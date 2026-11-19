@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../theme/cx';
+import { mergeRefs } from '../theme/refs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import * as s from './EmailInput.css';
 import { Input, type InputProps } from './Input';
@@ -23,19 +24,24 @@ export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'rol
 /** "hana@g" with ['gmail.com', 'example.com'] gives ['hana@gmail.com']. Nothing before the "@". */
 export function suggestEmails(value: string, domains: readonly string[], max = Infinity): string[] {
   const at = value.indexOf('@');
-  if (at < 1) return [];
+  if (at < 1) return []; // nothing before the "@" yet
   const local = value.slice(0, at);
   const typed = value.slice(at + 1).toLowerCase();
-  return [...new Set(domains)] // a domain listed twice is offered once
-    .filter((domain) => domain.toLowerCase().startsWith(typed) && domain.toLowerCase() !== typed)
-    .slice(0, max)
-    .map((domain) => `${local}@${domain}`);
+
+  const unique = [...new Set(domains)]; // a domain listed twice is offered once
+  const matching = unique.filter((domain) => {
+    const lower = domain.toLowerCase();
+    if (lower === typed) return false; // already typed in full
+    return lower.startsWith(typed);
+  });
+  return matching.slice(0, max).map((domain) => `${local}@${domain}`);
 }
 
 // Changes the value the way typing does, so `onChange` fires for controlled and uncontrolled use alike.
 function typeInto(input: HTMLInputElement, value: string) {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-  setter?.call(input, value);
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  if (!descriptor || !descriptor.set) return;
+  descriptor.set.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
@@ -62,58 +68,87 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
 ) {
   const listId = useId();
   const input = useRef<HTMLInputElement | null>(null);
-  const list = useRef<HTMLUListElement>(null);
   const [inner, setInner] = useState(String(defaultValue ?? ''));
   const [focused, setFocused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(-1);
 
-  const current = value !== undefined ? String(value) : inner;
+  // Controlled when `value` is passed, otherwise the component tracks what was typed.
+  const current = String(value ?? inner);
   const suggestions = suggestEmails(current, domains, maxSuggestions);
   const open = focused && !dismissed && suggestions.length > 0;
   const typedLength = current.length;
 
+  // Ids that tie the input to the open list, for screen readers. Undefined while the list is closed.
+  let controlsId: string | undefined;
+  let activeId: string | undefined;
+  if (open) controlsId = listId;
+  if (open && active >= 0) activeId = `${listId}-${active}`;
+
+  // Keep the active row in view while moving through a scrolling list.
   useEffect(() => {
-    if (open && active >= 0) list.current?.children[active]?.scrollIntoView({ block: 'nearest' });
-  }, [open, active]);
+    if (!activeId) return;
+    const row = document.getElementById(activeId);
+    if (row) row.scrollIntoView({ block: 'nearest' });
+  }, [activeId]);
+
+  const close = () => {
+    setDismissed(true);
+    setActive(-1);
+  };
 
   const choose = (email: string) => {
     if (input.current) typeInto(input.current, email);
-    setDismissed(true);
-    setActive(-1);
+    close();
+  };
+
+  /** Down / Up: open the list if it is closed, otherwise move by one row and wrap at the ends. */
+  const move = (step: 1 | -1) => {
+    const last = suggestions.length - 1;
+    if (!open) {
+      setDismissed(false);
+      setActive(step === 1 ? 0 : last);
+      return;
+    }
+    setActive((prev) => {
+      const next = prev + step;
+      if (next > last) return 0;
+      if (next < 0) return last;
+      return next;
+    });
   };
 
   const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!suggestions.length) return;
-      event.preventDefault();
-      if (!open) {
-        setDismissed(false);
-        setActive(event.key === 'ArrowDown' ? 0 : suggestions.length - 1);
+    if (suggestions.length === 0) return;
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        move(1);
         return;
-      }
-      const step = event.key === 'ArrowDown' ? 1 : -1;
-      setActive((prev) => (prev + step + suggestions.length) % suggestions.length);
-    } else if (event.key === 'Enter' && open && active >= 0) {
-      event.preventDefault(); // choose the suggestion instead of submitting the form
-      choose(suggestions[active]);
-    } else if (event.key === 'Escape' && open) {
-      event.preventDefault(); // close the list only, not the dialog around it
-      setDismissed(true);
-      setActive(-1);
+      case 'ArrowUp':
+        event.preventDefault();
+        move(-1);
+        return;
+      case 'Enter':
+        if (!open || active < 0) return; // nothing highlighted: let the form submit
+        event.preventDefault();
+        choose(suggestions[active]);
+        return;
+      case 'Escape':
+        if (!open) return; // let the dialog around it close
+        event.preventDefault();
+        close();
+        return;
     }
   };
 
   return (
     <div className={cx(s.wrap, wrapperClassName)}>
       <Input
-        ref={(node) => {
-          input.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={mergeRefs(input, ref)}
         type="email"
         inputMode="email"
         autoComplete="email"
@@ -123,8 +158,8 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={open}
-        aria-controls={open ? listId : undefined}
-        aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
+        aria-controls={controlsId}
+        aria-activedescendant={activeId}
         value={value}
         defaultValue={defaultValue}
         onChange={(event) => {
@@ -145,7 +180,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
         }}
       />
       {open && (
-        <ul ref={list} id={listId} className={s.list} role="listbox" aria-label={listLabel}>
+        <ul id={listId} className={s.list} role="listbox" aria-label={listLabel}>
           {suggestions.map((email, index) => (
             <li
               key={email}
@@ -167,7 +202,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
           ))}
         </ul>
       )}
-      <VisuallyHidden role="status">{open ? countMessage(suggestions.length) : ''}</VisuallyHidden>
+      <VisuallyHidden role="status">{open && countMessage(suggestions.length)}</VisuallyHidden>
     </div>
   );
 });

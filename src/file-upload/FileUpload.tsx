@@ -13,10 +13,11 @@ import { FieldError } from '../form/Field';
 import { Fieldset, type FieldsetProps } from '../form/Fieldset';
 import { AttentionFillIcon, CloseIcon, CompleteFillIcon, UpdateIcon } from '../icons';
 import { cx } from '../theme/cx';
+import { mergeRefs } from '../theme/refs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import { formatBytes } from './fileName';
 import * as s from './FileUpload.css';
-import type { UploadItem, Uploader } from './types';
+import type { UploadItem, UploadStatus, Uploader } from './types';
 import {
   useFileUpload,
   type FileUploadController,
@@ -49,8 +50,8 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
     multiple = true,
     disabled = false,
     invalid = false,
-    buttonLabel = multiple ? 'Choose files' : 'Choose a file',
-    hint = multiple ? 'or drop files here' : 'or drop a file here',
+    buttonLabel,
+    hint,
     describedBy,
     className,
     ...rest
@@ -60,12 +61,29 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
+  // Default wording depends on whether one file or several are allowed.
+  const defaults = multiple
+    ? { button: 'Choose files', hint: 'or drop files here' }
+    : { button: 'Choose a file', hint: 'or drop a file here' };
+  const buttonText = buttonLabel ?? defaults.button;
+  const hintText = hint ?? defaults.hint;
+
+  const openPicker = () => {
+    if (input.current) input.current.click();
+  };
+
+  /** Hands the files on. In single-file mode only the first one counts. */
+  const take = (files: File[]) => {
+    if (files.length === 0) return;
+    if (multiple) onFiles(files);
+    else onFiles([files[0]]);
+  };
+
   const drop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragging(false);
     if (disabled) return;
-    const files = Array.from(event.dataTransfer.files);
-    if (files.length) onFiles(multiple ? files : files.slice(0, 1));
+    take(Array.from(event.dataTransfer.files));
   };
 
   return (
@@ -89,11 +107,11 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
         variant="outline"
         disabled={disabled}
         aria-describedby={describedBy}
-        onClick={() => input.current?.click()}
+        onClick={openPicker}
       >
-        {buttonLabel}
+        {buttonText}
       </Button>
-      {hint && <p className={s.hint}>{hint}</p>}
+      {hintText && <p className={s.hint}>{hintText}</p>}
       <input
         ref={input}
         type="file"
@@ -104,7 +122,7 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
         onChange={(event) => {
           const files = Array.from(event.currentTarget.files ?? []);
           event.currentTarget.value = ''; // so picking the same file again still fires
-          if (files.length) onFiles(files);
+          take(files);
         }}
       />
     </div>
@@ -141,6 +159,29 @@ export interface FileItemProps<R = unknown> {
   labels?: Partial<FileListLabels>;
 }
 
+/** Icon in front of the state text. Only the two end states have one, so they are not told apart by colour alone. */
+const stateIcon: Record<UploadStatus, ReactNode> = {
+  queued: null,
+  uploading: null,
+  done: <CompleteFillIcon size={16} />,
+  error: <AttentionFillIcon size={16} />,
+};
+
+/** The state of a file as words: "Waiting", "Uploading 40%", "Uploaded", "Failed: reason". */
+function stateText(item: UploadItem, percent: number, text: FileListLabels): string {
+  switch (item.status) {
+    case 'queued':
+      return text.queued;
+    case 'uploading':
+      return text.uploading(percent);
+    case 'done':
+      return text.done;
+    case 'error':
+      if (item.error) return `${text.error}: ${item.error}`;
+      return text.error;
+  }
+}
+
 /** One file: name, size, state in words, progress, and remove / retry buttons. */
 export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R>) {
   const text = { ...defaultFileListLabels, ...labels };
@@ -152,12 +193,8 @@ export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R
         <p className={s.meta}>
           <span>{formatBytes(item.file.size)}</span>
           <span className={s.state[item.status]}>
-            {item.status === 'done' && <CompleteFillIcon size={16} />}
-            {item.status === 'error' && <AttentionFillIcon size={16} />}
-            {item.status === 'queued' && text.queued}
-            {item.status === 'uploading' && text.uploading(percent)}
-            {item.status === 'done' && text.done}
-            {item.status === 'error' && `${text.error}: ${item.error ?? ''}`}
+            {stateIcon[item.status]}
+            {stateText(item, percent, text)}
           </span>
         </p>
       </div>
@@ -300,9 +337,11 @@ export function FileUpload<R = unknown>({
   const uploader = controller ?? builtIn;
   const changed = useRef(onChange);
   changed.current = onChange;
-  const external = controller?.items;
+  // With a controller, report its items the same way the built-in queue reports its own.
+  let external: UploadItem<R>[] | undefined;
+  if (controller) external = controller.items;
   useEffect(() => {
-    if (external) changed.current?.(external);
+    if (external && changed.current) changed.current(external);
   }, [external]);
   const button = useRef<HTMLButtonElement | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -325,8 +364,12 @@ export function FileUpload<R = unknown>({
     const item = uploader.items.find((entry) => entry.id === id);
     uploader.remove(id);
     if (item) setAnnouncement(say.removed(item.name));
-    button.current?.focus(); // the removed row's button is gone: keep focus somewhere sensible
+    // The removed row's button is gone: move focus to the choose button instead of losing it.
+    if (button.current) button.current.focus();
   };
+
+  // A disabled upload shows its files but offers no remove or retry buttons.
+  const actions = disabled ? {} : { remove, retry: uploader.retry };
 
   return (
     <Fieldset
@@ -339,11 +382,7 @@ export function FileUpload<R = unknown>({
     >
       <div className={s.body}>
         <FileDropzone
-          ref={(node) => {
-            button.current = node;
-            if (typeof buttonRef === 'function') buttonRef(node);
-            else if (buttonRef) buttonRef.current = node;
-          }}
+          ref={mergeRefs(button, buttonRef)}
           accept={options.accept}
           multiple={multiple}
           disabled={disabled}
@@ -366,8 +405,8 @@ export function FileUpload<R = unknown>({
         )}
         <FileList
           items={uploader.items}
-          onRemove={disabled ? undefined : remove}
-          onRetry={disabled ? undefined : uploader.retry}
+          onRemove={actions.remove}
+          onRetry={actions.retry}
           labels={labels}
         />
         <VisuallyHidden role="status">{announcement}</VisuallyHidden>

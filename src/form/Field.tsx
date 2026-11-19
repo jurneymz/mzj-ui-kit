@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { AttentionFillIcon } from '../icons';
 import { cx } from '../theme/cx';
+import { joinIds } from '../theme/refs';
 import * as s from './Field.css';
 
 /* ------------------------------------------------------------------ context */
@@ -18,16 +19,31 @@ import * as s from './Field.css';
 type Part = 'description' | 'error';
 
 interface FieldContextValue {
-  controlId: string;
-  descriptionId: string;
-  errorId: string;
+  /** Undefined outside a `Field`. */
+  controlId: string | undefined;
+  descriptionId: string | undefined;
+  errorId: string | undefined;
   has: Record<Part, boolean>;
   invalid: boolean;
   required: boolean;
   register: (part: Part) => () => void;
 }
 
-const FieldContext = createContext<FieldContextValue | null>(null);
+/**
+ * What a control sees when it is not inside a `Field`. Having a complete value here means
+ * the code below never has to ask "is there a field?" before reading from it.
+ */
+const noField: FieldContextValue = {
+  controlId: undefined,
+  descriptionId: undefined,
+  errorId: undefined,
+  has: { description: false, error: false },
+  invalid: false,
+  required: false,
+  register: () => () => undefined,
+};
+
+const FieldContext = createContext<FieldContextValue>(noField);
 
 interface ControlAria {
   id?: string;
@@ -43,22 +59,22 @@ interface ControlAria {
  */
 export function useFieldControl<P extends ControlAria>(props: P, invalid?: boolean): P {
   const field = useContext(FieldContext);
-  const isInvalid = invalid ?? field?.invalid ?? false;
-  const describedBy =
-    [
-      props['aria-describedby'],
-      field?.has.description ? field.descriptionId : undefined,
-      field?.has.error && isInvalid ? field.errorId : undefined,
-    ]
-      .filter(Boolean)
-      .join(' ') || undefined;
-  return {
-    ...props,
-    id: props.id ?? field?.controlId,
-    'aria-describedby': describedBy,
-    'aria-invalid': props['aria-invalid'] ?? (isInvalid || undefined),
-    'aria-required': props['aria-required'] ?? (field?.required || undefined),
-  };
+
+  // The control's own `invalid` prop wins; otherwise the field decides.
+  let isInvalid = field.invalid;
+  if (invalid !== undefined) isInvalid = invalid;
+
+  const result = { ...props };
+  // Anything the caller set explicitly is kept. The field only fills in what is missing.
+  if (result.id === undefined) result.id = field.controlId;
+  if (result['aria-invalid'] === undefined && isInvalid) result['aria-invalid'] = true;
+  if (result['aria-required'] === undefined && field.required) result['aria-required'] = true;
+  result['aria-describedby'] = joinIds(
+    props['aria-describedby'],
+    field.has.description && field.descriptionId,
+    field.has.error && isInvalid && field.errorId,
+  );
+  return result;
 }
 
 /* -------------------------------------------------------------------- parts */
@@ -123,7 +139,7 @@ export function FieldLabel({
 }: FieldLabelProps) {
   const field = useContext(FieldContext);
   return (
-    <label className={cx(s.label[size], className)} htmlFor={htmlFor ?? field?.controlId} {...rest}>
+    <label className={cx(s.label[size], className)} htmlFor={htmlFor ?? field.controlId} {...rest}>
       {children}
     </label>
   );
@@ -146,18 +162,18 @@ export function RequiredMark({ className, children = 'Required', ...rest }: Requ
 /** Help text placed before the control so it is read before typing. Announced with the control. */
 export function FieldDescription({ className, id, ...rest }: ComponentPropsWithoutRef<'p'>) {
   const field = useContext(FieldContext);
-  const register = field?.register;
-  useEffect(() => register?.('description'), [register]);
-  return <p className={cx(s.description, className)} id={id ?? field?.descriptionId} {...rest} />;
+  const { register } = field;
+  useEffect(() => register('description'), [register]);
+  return <p className={cx(s.description, className)} id={id ?? field.descriptionId} {...rest} />;
 }
 
 /** What is wrong and how to fix it. Rendering it marks the control invalid and links the message to it. */
 export function FieldError({ className, id, children, ...rest }: ComponentPropsWithoutRef<'p'>) {
   const field = useContext(FieldContext);
-  const register = field?.register;
-  useEffect(() => register?.('error'), [register]);
+  const { register } = field;
+  useEffect(() => register('error'), [register]);
   return (
-    <p className={cx(s.error, className)} id={id ?? field?.errorId} {...rest}>
+    <p className={cx(s.error, className)} id={id ?? field.errorId} {...rest}>
       <AttentionFillIcon size={16} className={s.errorIcon} />
       <span>{children}</span>
     </p>

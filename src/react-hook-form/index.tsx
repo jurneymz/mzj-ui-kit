@@ -44,9 +44,14 @@ import { Fieldset, RadioGroup, type FieldsetProps, type RadioGroupProps } from '
 export function useFieldError<T extends FieldValues>(name: FieldPath<T>): string | undefined {
   const { control } = useFormContext<T>();
   const { errors } = useFormState({ control, name });
-  const error = get(errors, name) as { message?: unknown } | undefined;
+  return messageOf(get(errors, name));
+}
+
+/** The text to show for a React Hook Form error. A rule without a message still needs something on screen. */
+function messageOf(error: { message?: unknown } | undefined): string | undefined {
   if (!error) return undefined;
-  return typeof error.message === 'string' && error.message ? error.message : 'Invalid value';
+  if (typeof error.message === 'string' && error.message !== '') return error.message;
+  return 'Invalid value';
 }
 
 export interface FormProps<T extends FieldValues> extends Omit<
@@ -84,11 +89,17 @@ export function Form<T extends FieldValues>({
           noValidate
           {...rest}
           onSubmit={(event) => {
-            const blocked = [...guards.current].flatMap(([name, guard]) => {
+            // Ask every guard first (e.g. "a file is still uploading").
+            const blocked: { name: Path<T>; message: string }[] = [];
+            for (const [name, guard] of guards.current) {
               const message = guard();
-              return message ? [{ name: name as Path<T>, message }] : [];
-            });
-            if (!blocked.length) return form.handleSubmit(onSubmit, onInvalid)(event);
+              if (message) blocked.push({ name: name as Path<T>, message });
+            }
+
+            if (blocked.length === 0) {
+              void form.handleSubmit(onSubmit, onInvalid)(event);
+              return;
+            }
             event.preventDefault();
             for (const { name, message } of blocked)
               form.setError(name, { type: 'guard', message });
@@ -127,9 +138,15 @@ export function RhfField<T extends FieldValues = FieldValues>({
   const { register } = useFormContext<T>();
   const error = useFieldError<T>(name);
   const field = register(name, rules);
+
+  // A function child gets the register props to place itself; an element child gets them added.
+  let control: ReactNode;
+  if (typeof children === 'function') control = children(field);
+  else control = cloneElement(children, field);
+
   return (
     <FormField error={error} {...rest}>
-      {typeof children === 'function' ? children(field) : cloneElement(children, field)}
+      {control}
     </FormField>
   );
 }
@@ -184,16 +201,19 @@ export function RhfRadioGroup<T extends FieldValues = FieldValues>({
   const groupId = id ?? auto;
   const { control } = useFormContext<T>();
   const { field, fieldState } = useController({ control, name, rules });
-  const group = () => document.getElementById(groupId);
   // On a failed submit React Hook Form focuses the field: send that to the selected (or first) radio.
   const { ref } = field;
   useEffect(() => {
     ref({
-      focus: () =>
-        (
-          group()?.querySelector<HTMLInputElement>('input:checked:not(:disabled)') ??
-          group()?.querySelector<HTMLInputElement>('input:not(:disabled)')
-        )?.focus(),
+      focus: () => {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        // The selected radio if there is one, otherwise the first that can be used.
+        const target =
+          group.querySelector<HTMLInputElement>('input:checked:not(:disabled)') ??
+          group.querySelector<HTMLInputElement>('input:not(:disabled)');
+        if (target) target.focus();
+      },
     });
   });
   return (
@@ -201,10 +221,10 @@ export function RhfRadioGroup<T extends FieldValues = FieldValues>({
       {...rest}
       id={groupId}
       name={field.name}
-      value={field.value == null ? '' : String(field.value)}
+      value={String(field.value ?? '')}
       onChange={field.onChange}
       onBlur={field.onBlur}
-      error={fieldState.error ? fieldState.error.message || 'Invalid value' : undefined}
+      error={messageOf(fieldState.error)}
     />
   );
 }
@@ -250,21 +270,26 @@ export function RhfFileUpload<T extends FieldValues = FieldValues, R = unknown>(
   }, [uploadingMessage, failedMessage]);
 
   useEffect(() => {
-    guards?.set(name, blocked);
-    return () => void guards?.delete(name);
+    if (!guards) return; // used outside `Form`: nothing to register with
+    guards.set(name, blocked);
+    return () => void guards.delete(name);
   }, [guards, name, blocked]);
 
   return (
     <FileUpload<R>
       {...rest}
       buttonRef={field.ref}
-      error={fieldState.error ? fieldState.error.message || 'Invalid value' : undefined}
+      error={messageOf(fieldState.error)}
       onChange={(items) => {
         state.current = items;
         // Drop the "still uploading" message once it is no longer true.
-        if (fieldState.error?.type === 'guard' && !blocked()) clearErrors(name);
+        const guardShown = fieldState.error !== undefined && fieldState.error.type === 'guard';
+        if (guardShown && !blocked()) clearErrors(name);
+
+        // The form value is the results of the finished files. Only report it when it really changed.
         const done = items.filter((item) => item.status === 'done').map((item) => item.result as R);
-        if (JSON.stringify(done) !== JSON.stringify(field.value ?? [])) field.onChange(done);
+        const previous = field.value ?? [];
+        if (JSON.stringify(done) !== JSON.stringify(previous)) field.onChange(done);
         onChange?.(items);
       }}
     />

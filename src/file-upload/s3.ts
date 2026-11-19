@@ -80,6 +80,18 @@ function explain(status: number, body: string): S3UploadError {
 const header = (headers: Record<string, string>, name: string) =>
   Object.entries(headers).find(([key]) => key.toLowerCase() === name.toLowerCase())?.[1];
 
+/** ETag without its quotes. Undefined when the bucket's CORS rules do not expose the header. */
+function readEtag(xhr: XMLHttpRequest): string | undefined {
+  let raw: string | null = null;
+  try {
+    raw = xhr.getResponseHeader('ETag');
+  } catch {
+    return undefined;
+  }
+  if (!raw) return undefined;
+  return raw.replace(/"/g, '');
+}
+
 function send(
   file: File,
   target: PresignedUpload,
@@ -96,13 +108,7 @@ function send(
     };
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) {
-        let etag: string | undefined;
-        try {
-          etag = xhr.getResponseHeader('ETag')?.replace(/"/g, '') || undefined;
-        } catch {
-          etag = undefined; // header not exposed by CORS
-        }
-        resolve({ etag });
+        resolve({ etag: readEtag(xhr) });
       } else reject(explain(xhr.status, xhr.responseText));
     };
     xhr.onerror = () => reject(explain(0, ''));

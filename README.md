@@ -189,6 +189,18 @@ does not cover. Browse them in Storybook under Theme / Icons. Rules, from the DA
 
 Sources and licence terms are in `THIRD_PARTY_NOTICES.md`.
 
+## Code style
+
+Written so the next person can follow a value from where it is decided to where it is used.
+
+- No nested ternaries. A ternary is for one plain either/or; anything more is `if` with early returns,
+  a `switch`, or a small named function (`statusOf`, `stateText`, `messageOf`).
+- A default is resolved once, near the top, into a named variable. No chains like `a ?? b?.c ?? d`.
+- A context that may be missing has a complete default value (`noField`, `noGroup`), so readers of it
+  never write `?.`. The "am I inside a Field?" question is answered in one place.
+- `?.()` is kept for one thing: calling an optional callback prop (`onChange?.(event)`).
+- Shared plumbing lives in `theme/refs.ts`: `mergeRefs`, `joinIds`.
+
 ## Commands
 
 This repo uses pnpm (`corepack enable` picks up the pinned version).

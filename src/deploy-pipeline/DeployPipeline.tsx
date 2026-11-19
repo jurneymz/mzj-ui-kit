@@ -14,7 +14,7 @@ import { StageRow } from './StageRow';
 import { StatusIndicator } from './StatusIndicator';
 import { Step } from './Step';
 import { Stepper } from './Stepper';
-import type { Stage } from './types';
+import type { RunStatus, Stage } from './types';
 import { usePipelineRun } from './usePipelineRun';
 import * as s from './DeployPipeline.css';
 
@@ -26,6 +26,37 @@ export interface DeployPipelineProps {
   /** Defaults to `defaultStages`. */
   stages?: Stage[];
   onComplete?: () => void;
+}
+
+/** The footer button: busy while running, "Deploy" before the first run, "Re-deploy" after it. */
+function RunButton({
+  status,
+  currentLabel,
+  onStart,
+}: {
+  status: RunStatus;
+  currentLabel: string;
+  onStart: () => void;
+}) {
+  if (status === 'running') {
+    return (
+      <Button size="sm" busy>
+        {currentLabel}...
+      </Button>
+    );
+  }
+  if (status === 'idle') {
+    return (
+      <Button size="sm" icon={<PlayArrowIcon size={16} />} onClick={onStart}>
+        Deploy
+      </Button>
+    );
+  }
+  return (
+    <Button size="sm" icon={<UpdateIcon size={16} />} onClick={onStart}>
+      Re-deploy
+    </Button>
+  );
 }
 
 /** The assembled widget. Every part below is exported, so copy this file to build your own arrangement. */
@@ -40,12 +71,12 @@ export default function DeployPipeline({
   const stages = stagesProp ?? defaultStages;
   const run = usePipelineRun(stages, onComplete);
   const idle = run.status === 'idle';
-  const currentLabel = run.current?.stage.label ?? '';
-  const statusLabel = idle
-    ? 'Idle'
-    : run.status === 'done'
-      ? 'Deployed'
-      : `Running · ${currentLabel}`;
+  let currentLabel = '';
+  if (run.current) currentLabel = run.current.stage.label;
+
+  let statusLabel = `Running · ${currentLabel}`;
+  if (run.status === 'idle') statusLabel = 'Idle';
+  if (run.status === 'done') statusLabel = 'Deployed';
 
   return (
     <PipelineCard className={className} aria-label={title}>
@@ -101,21 +132,7 @@ export default function DeployPipeline({
         status={run.status}
         elapsed={run.elapsed}
         total={run.total}
-        action={
-          run.status === 'running' ? (
-            <Button size="sm" busy>
-              {currentLabel}...
-            </Button>
-          ) : (
-            <Button
-              size="sm"
-              icon={idle ? <PlayArrowIcon size={16} /> : <UpdateIcon size={16} />}
-              onClick={run.start}
-            >
-              {idle ? 'Deploy' : 'Re-deploy'}
-            </Button>
-          )
-        }
+        action={<RunButton status={run.status} currentLabel={currentLabel} onStart={run.start} />}
       />
     </PipelineCard>
   );

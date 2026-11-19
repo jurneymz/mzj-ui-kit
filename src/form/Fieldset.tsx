@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../theme/cx';
+import { joinIds } from '../theme/refs';
 import { FieldDescription, FieldError, RequiredMark } from './Field';
 import * as s from './Fieldset.css';
 
@@ -16,14 +17,28 @@ export type ChoiceSize = 'sm' | 'md' | 'lg';
 
 interface GroupContextValue {
   invalid: boolean;
-  size?: ChoiceSize;
+  size: ChoiceSize;
   /** Set by RadioGroup only. */
   radio?: { name: string; value: string | undefined; select: (value: string) => void };
 }
 
-const GroupContext = createContext<GroupContextValue | null>(null);
-/** State that `Checkbox` and `Radio` read from the group around them. */
-export const useChoiceGroup = () => useContext(GroupContext);
+/** What a `Checkbox` or `Radio` sees when it stands alone, so it never has to check for a group. */
+const noGroup: GroupContextValue = { invalid: false, size: 'md', radio: undefined };
+
+const GroupContext = createContext<GroupContextValue>(noGroup);
+
+/**
+ * Size, error state and radio wiring for a `Checkbox` or `Radio`.
+ * The control's own props win; anything it leaves out comes from the group around it.
+ */
+export function useChoiceGroup(own: { size?: ChoiceSize; invalid?: boolean }) {
+  const group = useContext(GroupContext);
+  return {
+    size: own.size ?? group.size,
+    invalid: own.invalid ?? group.invalid,
+    radio: group.radio,
+  };
+}
 
 export interface FieldsetProps extends Omit<ComponentPropsWithoutRef<'fieldset'>, 'children'> {
   /** The question the group answers. Read out before each option. */
@@ -51,7 +66,7 @@ function FieldsetBase({
   error,
   required,
   requiredLabel,
-  size,
+  size = 'md',
   orientation = 'vertical',
   radio,
   className,
@@ -61,10 +76,11 @@ function FieldsetBase({
   const id = useId();
   const invalid = Boolean(error);
   const group = useMemo(() => ({ invalid, size, radio }), [invalid, size, radio]);
-  const describedBy =
-    [rest['aria-describedby'], description && `${id}-description`, error && `${id}-error`]
-      .filter(Boolean)
-      .join(' ') || undefined;
+  const describedBy = joinIds(
+    rest['aria-describedby'],
+    Boolean(description) && `${id}-description`,
+    invalid && `${id}-error`,
+  );
   return (
     <fieldset {...rest} className={cx(s.fieldset, className)} aria-describedby={describedBy}>
       <legend className={s.legend}>
@@ -101,7 +117,7 @@ export function RadioGroup({
 }: RadioGroupProps) {
   const auto = useId();
   const [inner, setInner] = useState(defaultValue);
-  const current = value !== undefined ? value : inner;
+  const current = value ?? inner;
   const select = useCallback(
     (next: string) => {
       setInner(next);

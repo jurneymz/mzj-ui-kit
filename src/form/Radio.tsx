@@ -23,10 +23,13 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   { value, children, size, invalid, className, labelClassName, onChange, onClick, ...rest },
   ref,
 ) {
-  const group = useChoiceGroup();
-  const scale = size ?? group?.size ?? 'md';
-  const isInvalid = invalid ?? group?.invalid ?? false;
-  const radio = group?.radio;
+  const { size: scale, invalid: isInvalid, radio } = useChoiceGroup({ size, invalid });
+  // aria-disabled keeps the radio focusable; it must not change.
+  const locked = Boolean(rest['aria-disabled']);
+
+  // Inside a RadioGroup the group owns the name and decides which radio is selected.
+  let groupProps = {};
+  if (radio) groupProps = { name: radio.name, checked: radio.value === value };
 
   return (
     <label className={cx(s.root[scale], labelClassName)}>
@@ -37,14 +40,14 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
           value={value}
           className={cx(s.radio, className)}
           aria-invalid={isInvalid || undefined}
-          {...(radio ? { name: radio.name, checked: radio.value === value } : null)}
+          {...groupProps}
           onChange={(event) => {
-            if (rest['aria-disabled']) return;
-            radio?.select(value);
+            if (locked) return;
+            if (radio) radio.select(value);
             onChange?.(event);
           }}
           onClick={(event) => {
-            if (rest['aria-disabled']) event.preventDefault();
+            if (locked) event.preventDefault();
             onClick?.(event);
           }}
           {...rest}

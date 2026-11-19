@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { normalizeFileName } from '../file-upload/fileName';
-import type { Rejection, UploadItem } from '../file-upload/types';
+import type { Rejection, UploadItem, UploadStatus } from '../file-upload/types';
 import type { FileUploadController } from '../file-upload/useFileUpload';
 
 /**
@@ -80,44 +80,65 @@ export interface UseUppyUploadOptions {
   failedMessage?: string;
 }
 
-function toItem(file: UppyFileLike): UploadItem<UppyUploadResult> {
-  const progress = file.progress ?? {};
-  const name = normalizeFileName(String(file.meta?.name ?? file.name ?? ''));
-  const data = file.data instanceof Blob ? file.data : new Blob([]);
-  const blob = data instanceof File ? data : new File([data], name, { type: file.type });
-  const total = progress.bytesTotal || file.size || 0;
-  const status = file.error
-    ? 'error'
-    : progress.uploadComplete
-      ? 'done'
-      : progress.uploadStarted
-        ? 'uploading'
-        : 'queued';
+function statusOf(file: UppyFileLike): UploadStatus {
+  if (file.error) return 'error';
+  if (!file.progress) return 'queued';
+  if (file.progress.uploadComplete) return 'done';
+  if (file.progress.uploadStarted) return 'uploading';
+  return 'queued';
+}
+
+/** Fraction uploaded, 0 to 1. Prefers byte counts; falls back to Uppy's percentage. */
+function progressOf(file: UppyFileLike, status: UploadStatus): number {
+  if (status === 'done') return 1;
+  if (!file.progress) return 0;
+
+  const { bytesUploaded, bytesTotal, percentage } = file.progress;
+  const total = bytesTotal || file.size || 0;
+  if (typeof bytesUploaded === 'number' && total > 0) return Math.min(bytesUploaded / total, 1);
+  if (typeof percentage === 'number') return percentage / 100;
+  return 0;
+}
+
+/** The browser File behind an Uppy file. Uppy may hold a plain Blob, which is wrapped to get a name. */
+function fileOf(file: UppyFileLike, name: string): File {
+  if (file.data instanceof File) return file.data;
+  if (file.data instanceof Blob) return new File([file.data], name, { type: file.type });
+  return new File([], name, { type: file.type });
+}
+
+function nameOf(file: UppyFileLike): string {
+  if (file.meta && typeof file.meta.name === 'string') return normalizeFileName(file.meta.name);
+  return normalizeFileName(file.name ?? '');
+}
+
+function resultOf(file: UppyFileLike, name: string, blob: File): UppyUploadResult {
+  const response = file.response ?? {};
   return {
+    id: file.id,
+    name,
+    size: file.size ?? blob.size,
+    contentType: file.type || 'application/octet-stream',
+    uploadURL: file.uploadURL ?? response.uploadURL,
+    meta: file.meta ?? {},
+    body: response.body,
+  };
+}
+
+function toItem(file: UppyFileLike, failedMessage: string): UploadItem<UppyUploadResult> {
+  const name = nameOf(file);
+  const blob = fileOf(file, name);
+  const status = statusOf(file);
+  const item: UploadItem<UppyUploadResult> = {
     id: file.id,
     file: blob,
     name,
     status,
-    progress:
-      status === 'done'
-        ? 1
-        : typeof progress.bytesUploaded === 'number' && total > 0
-          ? Math.min(progress.bytesUploaded / total, 1)
-          : (progress.percentage ?? 0) / 100,
-    error: file.error || undefined,
-    result:
-      status === 'done'
-        ? {
-            id: file.id,
-            name,
-            size: file.size ?? blob.size,
-            contentType: file.type || 'application/octet-stream',
-            uploadURL: file.uploadURL ?? file.response?.uploadURL,
-            meta: file.meta ?? {},
-            body: file.response?.body,
-          }
-        : undefined,
+    progress: progressOf(file, status),
   };
+  if (status === 'error') item.error = file.error || failedMessage;
+  if (status === 'done') item.result = resultOf(file, name, blob);
+  return item;
 }
 
 // Same reference while nothing visible changed, so React (and `onChange`) only fire on real changes.
@@ -147,11 +168,7 @@ export function useUppyUpload(
   { autoStart = true, failedMessage = 'Upload failed. Try again.' }: UseUppyUploadOptions = {},
 ): FileUploadController<UppyUploadResult> {
   const read = useCallback(
-    () =>
-      uppy.getFiles().map((file) => {
-        const item = toItem(file);
-        return item.status === 'error' && !item.error ? { ...item, error: failedMessage } : item;
-      }),
+    () => uppy.getFiles().map((file) => toItem(file, failedMessage)),
     [uppy, failedMessage],
   );
   const [items, setItems] = useState(read);
@@ -182,11 +199,9 @@ export function useUppyUpload(
           added += 1;
         } catch (error) {
           // Uppy throws when a restriction is broken; its message already says which one.
-          rejected.push({
-            name,
-            reason: 'type',
-            message: error instanceof Error ? error.message : failedMessage,
-          });
+          let message = failedMessage;
+          if (error instanceof Error) message = error.message;
+          rejected.push({ name, reason: 'type', message });
         }
       }
       setRejections(rejected);
@@ -218,5 +233,8 @@ export function useUppyUpload(
 
 /** `accept` string for `FileUpload` from Uppy's `restrictions.allowedFileTypes`. */
 export function uppyAccept(uppy: UppyLike): string | undefined {
-  return uppy.opts.restrictions?.allowedFileTypes?.join(',') || undefined;
+  const { restrictions } = uppy.opts;
+  if (!restrictions || !restrictions.allowedFileTypes) return undefined;
+  if (restrictions.allowedFileTypes.length === 0) return undefined;
+  return restrictions.allowedFileTypes.join(',');
 }

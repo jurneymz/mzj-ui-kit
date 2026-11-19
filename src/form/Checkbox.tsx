@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../theme/cx';
+import { mergeRefs } from '../theme/refs';
 import * as s from './choice.css';
 import { useChoiceGroup, type ChoiceSize } from './Fieldset';
 
@@ -27,9 +28,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   { children, size, invalid, indeterminate = false, className, labelClassName, onClick, ...rest },
   ref,
 ) {
-  const group = useChoiceGroup();
-  const scale = size ?? group?.size ?? 'md';
-  const isInvalid = invalid ?? group?.invalid ?? false;
+  const { size: scale, invalid: isInvalid } = useChoiceGroup({ size, invalid });
   const inner = useRef<HTMLInputElement | null>(null);
   useEffect(() => {
     if (inner.current) inner.current.indeterminate = indeterminate;
@@ -39,11 +38,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     <label className={cx(s.root[scale], labelClassName)}>
       <span className={s.box[scale]}>
         <input
-          ref={(node) => {
-            inner.current = node;
-            if (typeof ref === 'function') ref(node);
-            else if (ref) ref.current = node;
-          }}
+          ref={mergeRefs(inner, ref)}
           type="checkbox"
           className={cx(s.checkbox, className)}
           aria-invalid={isInvalid || undefined}
