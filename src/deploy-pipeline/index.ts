@@ -2,7 +2,8 @@ export { default as DeployPipeline } from './DeployPipeline';
 export type { DeployPipelineProps } from './DeployPipeline';
 
 // parts
-export { PipelineCard, Panel } from './PipelineCard';
+export { PipelineCard } from './PipelineCard';
+export { Panel } from './Panel';
 export { PipelineHeader } from './PipelineHeader';
 export { RefChip } from './RefChip';
 export { StatusIndicator } from './StatusIndicator';

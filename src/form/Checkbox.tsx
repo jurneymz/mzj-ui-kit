@@ -8,8 +8,9 @@ import {
 } from 'react';
 import { cx } from '../theme/cx';
 import { mergeRefs } from '../theme/refs';
+import { CheckboxMark } from './CheckboxMark';
 import * as s from './choice.css';
-import { useChoiceGroup, type ChoiceSize } from './Fieldset';
+import { useChoiceGroup, type ChoiceSize } from './ChoiceGroupContext';
 
 export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'type'> {
   /** The label. Clicking it toggles the box. Without it, pass `aria-label`. */
@@ -53,10 +54,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           {...rest}
         />
         <span className={s.checkboxFrame}>
-          <svg className={s.mark} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path className={s.check} d="M5 12.5 10 17.5 19 7.5" />
-            <path className={s.dash} d="M6 12h12" />
-          </svg>
+          <CheckboxMark />
         </span>
       </span>
       {children != null && <span className={s.text[scale]}>{children}</span>}

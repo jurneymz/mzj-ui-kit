@@ -1,7 +1,7 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { cx } from '../theme/cx';
 import { control, textarea } from './control.css';
-import { useFieldControl } from './Field';
+import { useFieldControl } from './useFieldControl';
 
 export interface TextareaProps extends Omit<ComponentPropsWithoutRef<'textarea'>, 'placeholder'> {
   /** Error styling without a `FormField`. Inside one, the field decides. */

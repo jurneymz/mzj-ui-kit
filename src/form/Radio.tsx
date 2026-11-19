@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { cx } from '../theme/cx';
 import * as s from './choice.css';
-import { useChoiceGroup, type ChoiceSize } from './Fieldset';
+import { useChoiceGroup, type ChoiceSize } from './ChoiceGroupContext';
 
 export interface RadioProps extends Omit<
   ComponentPropsWithoutRef<'input'>,

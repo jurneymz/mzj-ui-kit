@@ -11,7 +11,12 @@ import { Input } from '../form/Input';
 import { Radio } from '../form/Radio';
 import { Select } from '../form/Select';
 import { Textarea } from '../form/Textarea';
-import { Form, RhfCheckbox, RhfField, RhfFieldset, RhfFileUpload, RhfRadioGroup } from './index';
+import { Form } from './Form';
+import { RhfCheckbox } from './RhfCheckbox';
+import { RhfField } from './RhfField';
+import { RhfFieldset } from './RhfFieldset';
+import { RhfFileUpload } from './RhfFileUpload';
+import { RhfRadioGroup } from './RhfRadioGroup';
 
 // The rules and the type of the values come from one place.
 const schema = z.object({

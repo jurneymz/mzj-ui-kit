@@ -200,6 +200,8 @@ Written so the next person can follow a value from where it is decided to where 
   never write `?.`. The "am I inside a Field?" question is answered in one place.
 - `?.()` is kept for one thing: calling an optional callback prop (`onChange?.(event)`).
 - Shared plumbing lives in `theme/refs.ts`: `mergeRefs`, `joinIds`.
+- One component per file, named after it (`FieldLabel.tsx`, `CheckboxMark.tsx`). Context and hooks sit in
+  their own files next to it (`FieldContext.ts`, `useFieldControl.ts`). `pnpm lint` enforces this.
 - Event handlers are named functions above the `return` (`handleClick`, `handleDrop`), not logic written
   inside the JSX. An inline arrow is only for handing an argument to one: `onClick={() => choose(email)}`.
 - `pnpm lint` runs the React team's own rules (Rules of Hooks, effect dependencies, the React Compiler

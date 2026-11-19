@@ -15,7 +15,7 @@ export default defineConfig({
         index: 'src/index.ts',
         icons: 'src/icons/index.ts',
         // Optional adapter. Only projects that import it need react-hook-form installed.
-        'react-hook-form': 'src/react-hook-form/index.tsx',
+        'react-hook-form': 'src/react-hook-form/index.ts',
         // Optional adapter for projects that already upload with Uppy. Imports nothing from Uppy.
         uppy: 'src/uppy/index.ts',
       },

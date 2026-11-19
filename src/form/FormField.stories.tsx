@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, FieldDescription, FieldError, FieldLabel, FormField, RequiredMark } from './Field';
+import { Field } from './Field';
+import { FieldDescription } from './FieldDescription';
+import { FieldError } from './FieldError';
+import { FieldLabel } from './FieldLabel';
+import { FormField } from './FormField';
+import { RequiredMark } from './RequiredMark';
 import { EmailInput } from './EmailInput';
 import { Input } from './Input';
 import { Select } from './Select';

@@ -1,9 +1,8 @@
-import { Button } from '../button/Button';
 import { defaultStages } from './defaultStages';
 import { seconds } from './format';
-import { PlayArrowIcon, UpdateIcon } from '../icons';
 import { LogView } from './LogView';
-import { Panel, PipelineCard } from './PipelineCard';
+import { Panel } from './Panel';
+import { PipelineCard } from './PipelineCard';
 import { PipelineFooter } from './PipelineFooter';
 import { PipelineHeader } from './PipelineHeader';
 import { ProgressBar } from './ProgressBar';
@@ -14,9 +13,10 @@ import { StageRow } from './StageRow';
 import { StatusIndicator } from './StatusIndicator';
 import { Step } from './Step';
 import { Stepper } from './Stepper';
-import type { RunStatus, Stage } from './types';
+import type { Stage } from './types';
 import { usePipelineRun } from './usePipelineRun';
 import * as s from './DeployPipeline.css';
+import { RunButton } from './RunButton';
 
 export interface DeployPipelineProps {
   className?: string;
@@ -26,37 +26,6 @@ export interface DeployPipelineProps {
   /** Defaults to `defaultStages`. */
   stages?: Stage[];
   onComplete?: () => void;
-}
-
-/** The footer button: busy while running, "Deploy" before the first run, "Re-deploy" after it. */
-function RunButton({
-  status,
-  currentLabel,
-  onStart,
-}: {
-  status: RunStatus;
-  currentLabel: string;
-  onStart: () => void;
-}) {
-  if (status === 'running') {
-    return (
-      <Button size="sm" busy>
-        {currentLabel}...
-      </Button>
-    );
-  }
-  if (status === 'idle') {
-    return (
-      <Button size="sm" icon={<PlayArrowIcon size={16} />} onClick={onStart}>
-        Deploy
-      </Button>
-    );
-  }
-  return (
-    <Button size="sm" icon={<UpdateIcon size={16} />} onClick={onStart}>
-      Re-deploy
-    </Button>
-  );
 }
 
 /** The assembled widget. Every part below is exported, so copy this file to build your own arrangement. */

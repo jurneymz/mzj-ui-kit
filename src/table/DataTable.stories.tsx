@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../button/Button';
-import { CellText, DataTable } from './DataTable';
+import { CellText } from './CellText';
+import { DataTable } from './DataTable';
 
 interface Row {
   id: string;

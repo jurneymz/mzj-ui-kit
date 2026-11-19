@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Button } from '../button/Button';
-import { ApartmentIcon, MeIcon } from '../icons';
-import { CellText, DataTable, type Column } from '../table/DataTable';
+import { CellText } from '../table/CellText';
+import { DataTable, type Column } from '../table/DataTable';
 import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
 import * as s from './RecipientsTable.css';
+import { KindIcon } from './RecipientKindIcon';
 
 export interface Recipient {
   id: string;
@@ -36,9 +37,6 @@ export const sampleRecipients: Recipient[] = [
   accountType,
   link: 'https://pay.example.com/l/6329103',
 }));
-
-const KindIcon = ({ kind }: { kind: Recipient['kind'] }) =>
-  kind === 'company' ? <ApartmentIcon size={16} /> : <MeIcon size={16} />;
 
 /** Recipients table whose "Share link" button opens the share dialog for that row. */
 export function RecipientsTable({ recipients = sampleRecipients }: { recipients?: Recipient[] }) {

@@ -2,7 +2,7 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { ArrowDownIcon } from '../icons';
 import { cx } from '../theme/cx';
 import { control, select, selectArrow, selectWrap } from './control.css';
-import { useFieldControl } from './Field';
+import { useFieldControl } from './useFieldControl';
 import type { ControlSize } from './Input';
 
 export interface SelectProps extends Omit<ComponentPropsWithoutRef<'select'>, 'size' | 'multiple'> {

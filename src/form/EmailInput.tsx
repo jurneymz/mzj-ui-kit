@@ -14,6 +14,8 @@ import { mergeRefs } from '../theme/refs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import * as s from './EmailInput.css';
 import { Input, type InputProps } from './Input';
+import { Suggestion } from './EmailSuggestion';
+import { suggestEmails, typeInto } from './emailSuggestions';
 
 export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'role'> {
   /**
@@ -29,72 +31,6 @@ export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'rol
   countMessage?: (count: number) => string;
   /** Class for the wrapper that positions the list. `className` goes to the input itself. */
   wrapperClassName?: string;
-}
-
-/** "hana@g" with ['gmail.com', 'example.com'] gives ['hana@gmail.com']. Nothing before the "@". */
-export function suggestEmails(value: string, domains: readonly string[], max = Infinity): string[] {
-  const at = value.indexOf('@');
-  if (at < 1) return []; // nothing before the "@" yet
-  const local = value.slice(0, at);
-  const typed = value.slice(at + 1).toLowerCase();
-
-  const unique = [...new Set(domains)]; // a domain listed twice is offered once
-  const matching = unique.filter((domain) => {
-    const lower = domain.toLowerCase();
-    if (lower === typed) return false; // already typed in full
-    return lower.startsWith(typed);
-  });
-  return matching.slice(0, max).map((domain) => `${local}@${domain}`);
-}
-
-// Changes the value the way typing does, so `onChange` fires for controlled and uncontrolled use alike.
-function typeInto(input: HTMLInputElement, value: string) {
-  const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-  if (!descriptor || !descriptor.set) return;
-  descriptor.set.call(input, value);
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-}
-
-interface SuggestionProps {
-  id: string;
-  email: string;
-  /** How much of `email` the user has typed; shown lighter than the part being offered. */
-  typedLength: number;
-  active: boolean;
-  /** The pointer is over this row: make it the active one, so there is never a second highlight. */
-  onPoint: () => void;
-  onChoose: () => void;
-  onMouseDown: (event: MouseEvent) => void;
-}
-
-/** One row of the list. Keyboard users reach it through the input (Down / Up / Enter), not by focus. */
-function Suggestion({
-  id,
-  email,
-  typedLength,
-  active,
-  onPoint,
-  onChoose,
-  onMouseDown,
-}: SuggestionProps) {
-  return (
-    // The keyboard path is the input's Enter key (aria-activedescendant), so the row itself has no key handler.
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-    <li
-      id={id}
-      className={s.option}
-      role="option"
-      aria-selected={active}
-      onMouseDown={onMouseDown}
-      onMouseMove={onPoint}
-      onClick={onChoose}
-    >
-      <span>
-        <span className={s.typed}>{email.slice(0, typedLength)}</span>
-        {email.slice(typedLength)}
-      </span>
-    </li>
-  );
 }
 
 /**

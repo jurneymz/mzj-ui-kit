@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from './Checkbox';
-import { Fieldset, RadioGroup } from './Fieldset';
+import { Fieldset } from './Fieldset';
+import { RadioGroup } from './RadioGroup';
 import { Radio } from './Radio';
 
 const meta = {

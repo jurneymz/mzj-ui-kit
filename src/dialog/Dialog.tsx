@@ -1,6 +1,4 @@
 import {
-  createContext,
-  useContext,
   useEffect,
   useId,
   useRef,
@@ -8,22 +6,9 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { IconButton } from '../button/IconButton';
-import { CloseIcon } from '../icons';
 import { cx } from '../theme/cx';
 import * as s from './Dialog.css';
-
-interface DialogContextValue {
-  titleId: string;
-  descriptionId: string;
-  close: () => void;
-}
-const DialogContext = createContext<DialogContextValue | null>(null);
-const useDialog = (part: string) => {
-  const ctx = useContext(DialogContext);
-  if (!ctx) throw new Error(`<${part}> must be used inside <Dialog>`);
-  return ctx;
-};
+import { DialogContext } from './DialogContext';
 
 export interface DialogProps extends Omit<ComponentPropsWithoutRef<'dialog'>, 'open' | 'onClose'> {
   open: boolean;
@@ -69,24 +54,4 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
       </DialogContext.Provider>
     </dialog>
   );
-}
-
-export function DialogTitle({ className, children, ...rest }: ComponentPropsWithoutRef<'h2'>) {
-  const { titleId } = useDialog('DialogTitle');
-  return (
-    <h2 id={titleId} className={cx(s.title, className)} {...rest}>
-      {children}
-    </h2>
-  );
-}
-
-export function DialogDescription({ className, ...rest }: ComponentPropsWithoutRef<'p'>) {
-  const { descriptionId } = useDialog('DialogDescription');
-  return <p id={descriptionId} className={cx(s.description, className)} {...rest} />;
-}
-
-/** Round close button pinned to the top-right corner. */
-export function DialogClose({ label = 'Close' }: { label?: string }) {
-  const { close } = useDialog('DialogClose');
-  return <IconButton className={s.close} aria-label={label} onClick={close} icon={<CloseIcon />} />;
 }

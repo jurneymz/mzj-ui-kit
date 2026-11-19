@@ -1,5 +1,6 @@
 import babelParser from '@babel/eslint-parser';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
+import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 /**
@@ -8,6 +9,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
  *   (no reading or writing refs during render, no setState straight inside an effect, components stay pure).
  * - jsx-a11y "recommended": accessibility mistakes that can be seen in the markup. The axe audit
  *   (`pnpm audit:a11y`) covers what only shows up in a rendered page.
+ * - react/no-multi-comp: the one house rule. A file holds one component.
  * Formatting is Prettier's job and types are tsc's, so neither is repeated here.
  * Parsing goes through Babel because typescript-eslint does not support TypeScript 7 yet.
  */
@@ -32,10 +34,13 @@ export default [
         },
       },
     },
-    plugins: { 'react-hooks': reactHooks, 'jsx-a11y': jsxA11y },
+    plugins: { react, 'react-hooks': reactHooks, 'jsx-a11y': jsxA11y },
+    settings: { react: { version: 'detect' } },
     rules: {
       ...reactHooks.configs.recommended.rules,
       ...jsxA11y.configs.recommended.rules,
+      // One component per file: the file name tells you what is inside, and nothing hides below the fold.
+      'react/no-multi-comp': 'error',
     },
   },
 ];

@@ -9,7 +9,10 @@ export { Button } from './button/Button';
 export type { ButtonProps, ButtonVariants } from './button/Button';
 export { IconButton } from './button/IconButton';
 export type { IconButtonProps } from './button/IconButton';
-export { Dialog, DialogTitle, DialogDescription, DialogClose } from './dialog/Dialog';
+export { Dialog } from './dialog/Dialog';
+export { DialogTitle } from './dialog/DialogTitle';
+export { DialogDescription } from './dialog/DialogDescription';
+export { DialogClose } from './dialog/DialogClose';
 export type { DialogProps } from './dialog/Dialog';
 export * from './form';
 export * from './file-upload';
@@ -18,7 +21,8 @@ export type { CopyFieldProps } from './copy-field/CopyField';
 export { ShareTargetList } from './share/ShareTargetList';
 export type { ShareTarget, ShareTargetListProps } from './share/ShareTargetList';
 export { AvatarOrbit } from './avatar-orbit/AvatarOrbit';
-export { DataTable, CellText } from './table/DataTable';
+export { DataTable } from './table/DataTable';
+export { CellText } from './table/CellText';
 export type { Column, DataTableProps } from './table/DataTable';
 
 // Icons live in their own entry point: import { AddIcon } from 'mzj-ui-kit/icons'.

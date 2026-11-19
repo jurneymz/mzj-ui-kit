@@ -1,12 +1,13 @@
-export { FileUpload, FileDropzone, FileList, FileItem, defaultFileListLabels } from './FileUpload';
-export type {
-  FileUploadProps,
-  FileDropzoneProps,
-  FileListProps,
-  FileItemProps,
-  FileListLabels,
-  FileUploadAnnouncements,
-} from './FileUpload';
+export { FileUpload } from './FileUpload';
+export { FileDropzone } from './FileDropzone';
+export { FileList } from './FileList';
+export { FileItem } from './FileItem';
+export { defaultFileListLabels } from './fileListLabels';
+export type { FileUploadProps, FileUploadAnnouncements } from './FileUpload';
+export type { FileDropzoneProps } from './FileDropzone';
+export type { FileListProps } from './FileList';
+export type { FileItemProps } from './FileItem';
+export type { FileListLabels } from './fileListLabels';
 export { useFileUpload, defaultFileUploadMessages } from './useFileUpload';
 export type {
   UseFileUploadOptions,

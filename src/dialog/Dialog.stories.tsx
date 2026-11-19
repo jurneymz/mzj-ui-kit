@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../button/Button';
-import { Dialog, DialogClose, DialogDescription, DialogTitle } from './Dialog';
+import { Dialog } from './Dialog';
+import { DialogClose } from './DialogClose';
+import { DialogDescription } from './DialogDescription';
+import { DialogTitle } from './DialogTitle';
 
 function Example({ startOpen = false }: { startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen);
