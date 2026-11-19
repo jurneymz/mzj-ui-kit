@@ -10,7 +10,8 @@ import { vars } from '../theme/tokens.css';
 
 const off = ':is(:disabled, [aria-disabled="true"])';
 const live = ':not(:disabled, [aria-disabled="true"])';
-const invalid = '[aria-invalid="true"]';
+// Checkbox carries aria-invalid. A radio may not (only its group can), so it uses data-invalid.
+const invalid = ':is([aria-invalid="true"], [data-invalid])';
 
 // The label is the click target: the box plus the text, with 8px above and below.
 const rootBase = style({

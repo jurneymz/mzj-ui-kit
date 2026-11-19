@@ -1,4 +1,14 @@
-import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import { cx } from '../theme/cx';
 import { mergeRefs } from '../theme/refs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
@@ -43,6 +53,48 @@ function typeInto(input: HTMLInputElement, value: string) {
   if (!descriptor || !descriptor.set) return;
   descriptor.set.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+interface SuggestionProps {
+  id: string;
+  email: string;
+  /** How much of `email` the user has typed; shown lighter than the part being offered. */
+  typedLength: number;
+  active: boolean;
+  /** The pointer is over this row: make it the active one, so there is never a second highlight. */
+  onPoint: () => void;
+  onChoose: () => void;
+  onMouseDown: (event: MouseEvent) => void;
+}
+
+/** One row of the list. Keyboard users reach it through the input (Down / Up / Enter), not by focus. */
+function Suggestion({
+  id,
+  email,
+  typedLength,
+  active,
+  onPoint,
+  onChoose,
+  onMouseDown,
+}: SuggestionProps) {
+  return (
+    // The keyboard path is the input's Enter key (aria-activedescendant), so the row itself has no key handler.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+    <li
+      id={id}
+      className={s.option}
+      role="option"
+      aria-selected={active}
+      onMouseDown={onMouseDown}
+      onMouseMove={onPoint}
+      onClick={onChoose}
+    >
+      <span>
+        <span className={s.typed}>{email.slice(0, typedLength)}</span>
+        {email.slice(typedLength)}
+      </span>
+    </li>
+  );
 }
 
 /**
@@ -118,7 +170,28 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
     });
   };
 
-  const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setInner(event.currentTarget.value);
+    setDismissed(false); // typing brings the list back after Esc
+    setActive(-1);
+    onChange?.(event);
+  };
+
+  const handleFocus = (event: FocusEvent<HTMLInputElement>) => {
+    setFocused(true);
+    onFocus?.(event);
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
+    setFocused(false);
+    setActive(-1);
+    onBlur?.(event);
+  };
+
+  // Keeps focus in the input, so the list does not close before the click on a row lands.
+  const keepFocus = (event: MouseEvent) => event.preventDefault();
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
     if (suggestions.length === 0) return;
@@ -162,43 +235,24 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
         aria-activedescendant={activeId}
         value={value}
         defaultValue={defaultValue}
-        onChange={(event) => {
-          setInner(event.currentTarget.value);
-          setDismissed(false);
-          setActive(-1);
-          onChange?.(event);
-        }}
-        onKeyDown={keyDown}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          setFocused(false);
-          setActive(-1);
-          onBlur?.(event);
-        }}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
       />
       {open && (
         <ul id={listId} className={s.list} role="listbox" aria-label={listLabel}>
           {suggestions.map((email, index) => (
-            <li
+            <Suggestion
               key={email}
               id={`${listId}-${index}`}
-              className={s.option}
-              role="option"
-              aria-selected={index === active}
-              // Keep focus in the input so the list does not close before the click lands.
-              onMouseDown={(event) => event.preventDefault()}
-              // Pointing at a row makes it the active one, so there is never a second highlight.
-              onMouseMove={() => setActive(index)}
-              onClick={() => choose(email)}
-            >
-              <span>
-                <span className={s.typed}>{email.slice(0, typedLength)}</span>
-                {email.slice(typedLength)}
-              </span>
-            </li>
+              email={email}
+              typedLength={typedLength}
+              active={index === active}
+              onPoint={() => setActive(index)}
+              onChoose={() => choose(email)}
+              onMouseDown={keepFocus}
+            />
           ))}
         </ul>
       )}

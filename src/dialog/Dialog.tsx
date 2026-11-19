@@ -5,6 +5,7 @@ import {
   useId,
   useRef,
   type ComponentPropsWithoutRef,
+  type MouseEvent,
   type ReactNode,
 } from 'react';
 import { IconButton } from '../button/IconButton';
@@ -46,16 +47,21 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
     if (!open && el.open) el.close();
   }, [open]);
 
+  // A click on the backdrop lands on the <dialog> element itself; a click inside lands on a child.
+  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (event.target === event.currentTarget) onClose();
+  };
+
   return (
+    // Closing by keyboard is the browser's own Esc handling (onClose), so no key handler is needed here.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={ref}
       className={cx(s.dialog, className)}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onClose={onClose}
-      onClick={(event) => {
-        if (event.target === ref.current) onClose(); // a click on the backdrop lands on the dialog itself
-      }}
+      onClick={handleBackdropClick}
       {...rest}
     >
       <DialogContext.Provider value={{ titleId, descriptionId, close: onClose }}>
@@ -65,9 +71,13 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
   );
 }
 
-export function DialogTitle({ className, ...rest }: ComponentPropsWithoutRef<'h2'>) {
+export function DialogTitle({ className, children, ...rest }: ComponentPropsWithoutRef<'h2'>) {
   const { titleId } = useDialog('DialogTitle');
-  return <h2 id={titleId} className={cx(s.title, className)} {...rest} />;
+  return (
+    <h2 id={titleId} className={cx(s.title, className)} {...rest}>
+      {children}
+    </h2>
+  );
 }
 
 export function DialogDescription({ className, ...rest }: ComponentPropsWithoutRef<'p'>) {

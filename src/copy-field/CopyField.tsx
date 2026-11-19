@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type FocusEvent } from 'react';
 import { CheckIcon, CopyIcon } from '../icons';
 import * as s from './CopyField.css';
 
@@ -34,12 +34,16 @@ export function CopyField({
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      input.current?.select(); // clipboard blocked: leave the text selected so Ctrl/Cmd+C works
+      // Clipboard blocked: leave the text selected so Ctrl/Cmd+C works.
+      if (input.current) input.current.select();
       return;
     }
     setCopied(true);
     onCopy?.(value);
   };
+
+  // Focusing the field selects the whole link, ready for Ctrl/Cmd+C.
+  const selectAll = (event: FocusEvent<HTMLInputElement>) => event.currentTarget.select();
 
   return (
     <div className={s.field}>
@@ -47,14 +51,7 @@ export function CopyField({
         {label}
       </label>
       <div className={s.control}>
-        <input
-          ref={input}
-          id={id}
-          className={s.input}
-          value={value}
-          readOnly
-          onFocus={(e) => e.currentTarget.select()}
-        />
+        <input ref={input} id={id} className={s.input} value={value} readOnly onFocus={selectAll} />
         <button type="button" className={s.copy} aria-label={copyLabel} onClick={copy}>
           {copied ? <CheckIcon /> : <CopyIcon />}
         </button>

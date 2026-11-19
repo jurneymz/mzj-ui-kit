@@ -46,6 +46,7 @@
     "icons": "node scripts/generate-icons.cjs",
     "build": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/after-build.cjs",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "audit:a11y": "node scripts/audit.cjs",
@@ -62,6 +63,10 @@
     "react-hook-form": "^7.50.0"
   },
   "devDependencies": {
+    "@babel/core": "^8.1.2",
+    "@babel/eslint-parser": "^8.1.2",
+    "@babel/preset-react": "^8.0.1",
+    "@babel/preset-typescript": "^8.0.7",
     "@canonical/storybook-addon-form-state": "^0.47.0",
     "@changesets/cli": "^3.0.3",
     "@digital-go-jp/design-tokens": "^2.1.0",
@@ -79,6 +84,9 @@
     "@vitejs/plugin-react": "^6.3.0",
     "axe-core": "^4.14.1",
     "chromatic": "^18.14.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "playwright": "^1.50.0",
     "prettier": "^3.10.1",
     "publint": "^0.3.25",

@@ -1,4 +1,10 @@
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import {
+  forwardRef,
+  type ChangeEvent,
+  type ComponentPropsWithoutRef,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { cx } from '../theme/cx';
 import * as s from './choice.css';
 import { useChoiceGroup, type ChoiceSize } from './Fieldset';
@@ -31,6 +37,17 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   let groupProps = {};
   if (radio) groupProps = { name: radio.name, checked: radio.value === value };
 
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (locked) return;
+    if (radio) radio.select(value);
+    onChange?.(event);
+  };
+
+  const handleClick = (event: MouseEvent<HTMLInputElement>) => {
+    if (locked) event.preventDefault();
+    onClick?.(event);
+  };
+
   return (
     <label className={cx(s.root[scale], labelClassName)}>
       <span className={s.box[scale]}>
@@ -39,17 +56,11 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
           type="radio"
           value={value}
           className={cx(s.radio, className)}
-          aria-invalid={isInvalid || undefined}
+          // A single radio cannot carry aria-invalid (the group does), so the error look uses a data attribute.
+          data-invalid={isInvalid || undefined}
           {...groupProps}
-          onChange={(event) => {
-            if (locked) return;
-            if (radio) radio.select(value);
-            onChange?.(event);
-          }}
-          onClick={(event) => {
-            if (locked) event.preventDefault();
-            onClick?.(event);
-          }}
+          onChange={handleChange}
+          onClick={handleClick}
           {...rest}
         />
         <span className={s.radioFrame}>

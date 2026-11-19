@@ -4,6 +4,7 @@ import {
   useRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
+  type MouseEvent,
 } from 'react';
 import { cx } from '../theme/cx';
 import { mergeRefs } from '../theme/refs';
@@ -34,6 +35,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     if (inner.current) inner.current.indeterminate = indeterminate;
   }, [indeterminate]);
 
+  // aria-disabled keeps the box focusable; it must not change.
+  const handleClick = (event: MouseEvent<HTMLInputElement>) => {
+    if (rest['aria-disabled']) event.preventDefault();
+    onClick?.(event);
+  };
+
   return (
     <label className={cx(s.root[scale], labelClassName)}>
       <span className={s.box[scale]}>
@@ -42,11 +49,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           type="checkbox"
           className={cx(s.checkbox, className)}
           aria-invalid={isInvalid || undefined}
-          // aria-disabled keeps the box focusable; it must not change.
-          onClick={(event) => {
-            if (rest['aria-disabled']) event.preventDefault();
-            onClick?.(event);
-          }}
+          onClick={handleClick}
           {...rest}
         />
         <span className={s.checkboxFrame}>

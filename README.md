@@ -200,6 +200,11 @@ Written so the next person can follow a value from where it is decided to where 
   never write `?.`. The "am I inside a Field?" question is answered in one place.
 - `?.()` is kept for one thing: calling an optional callback prop (`onChange?.(event)`).
 - Shared plumbing lives in `theme/refs.ts`: `mergeRefs`, `joinIds`.
+- Event handlers are named functions above the `return` (`handleClick`, `handleDrop`), not logic written
+  inside the JSX. An inline arrow is only for handing an argument to one: `onClick={() => choose(email)}`.
+- `pnpm lint` runs the React team's own rules (Rules of Hooks, effect dependencies, the React Compiler
+  checks such as "no refs during render" and "no setState straight inside an effect") and the JSX
+  accessibility rules. A rule is only switched off on a single line, with the reason written above it.
 
 ## Commands
 
@@ -214,6 +219,7 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 | `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                         |
 | `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                               |
 | `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                              |
+| `pnpm lint`            | React rules (hooks, compiler checks) and JSX accessibility rules. Must pass with no warnings                                                                                                        |
 | `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                  |
 | `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |
 | `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                              |

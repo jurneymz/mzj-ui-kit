@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type ChangeEvent,
   type ComponentPropsWithoutRef,
   type DragEvent,
   type ReactNode,
@@ -79,11 +80,28 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
     else onFiles([files[0]]);
   };
 
-  const drop = (event: DragEvent<HTMLDivElement>) => {
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault(); // without this the browser opens the file instead
+    if (!disabled) setDragging(true);
+  };
+
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+    // Moving onto a child also fires "leave"; only react when the pointer left the whole area.
+    const stillInside = event.currentTarget.contains(event.relatedTarget as Node | null);
+    if (!stillInside) setDragging(false);
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragging(false);
     if (disabled) return;
     take(Array.from(event.dataTransfer.files));
+  };
+
+  const handlePick = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = ''; // so picking the same file again still fires
+    take(files);
   };
 
   return (
@@ -93,14 +111,9 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
       data-dragging={dragging || undefined}
       data-invalid={invalid || undefined}
       data-disabled={disabled || undefined}
-      onDragOver={(event) => {
-        event.preventDefault(); // without this the browser opens the file instead
-        if (!disabled) setDragging(true);
-      }}
-      onDragLeave={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
-      }}
-      onDrop={drop}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
     >
       <Button
         ref={ref}
@@ -119,11 +132,7 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
         tabIndex={-1}
         accept={accept}
         multiple={multiple}
-        onChange={(event) => {
-          const files = Array.from(event.currentTarget.files ?? []);
-          event.currentTarget.value = ''; // so picking the same file again still fires
-          take(files);
-        }}
+        onChange={handlePick}
       />
     </div>
   );
@@ -186,6 +195,14 @@ function stateText(item: UploadItem, percent: number, text: FileListLabels): str
 export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R>) {
   const text = { ...defaultFileListLabels, ...labels };
   const percent = Math.round(item.progress * 100);
+
+  const handleRetry = () => {
+    if (onRetry) onRetry(item.id);
+  };
+  const handleRemove = () => {
+    if (onRemove) onRemove(item.id);
+  };
+
   return (
     <li className={s.item}>
       <div className={s.info}>
@@ -203,14 +220,14 @@ export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R
           <IconButton
             icon={<UpdateIcon />}
             aria-label={text.retry(item.name)}
-            onClick={() => onRetry(item.id)}
+            onClick={handleRetry}
           />
         )}
         {onRemove && (
           <IconButton
             icon={<CloseIcon />}
             aria-label={text.remove(item.name)}
-            onClick={() => onRemove(item.id)}
+            onClick={handleRemove}
           />
         )}
       </div>
@@ -335,41 +352,53 @@ export function FileUpload<R = unknown>({
     ...own,
   });
   const uploader = controller ?? builtIn;
-  const changed = useRef(onChange);
-  changed.current = onChange;
+
   // With a controller, report its items the same way the built-in queue reports its own.
   let external: UploadItem<R>[] | undefined;
   if (controller) external = controller.items;
   useEffect(() => {
-    if (external && changed.current) changed.current(external);
+    if (external && onChange) onChange(external);
+    // Runs when the items change, not when the parent passes a new `onChange` function.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [external]);
+
   const button = useRef<HTMLButtonElement | null>(null);
-  const [announcement, setAnnouncement] = useState('');
+
+  // The live region is written to directly: an announcement is a message to the screen reader,
+  // not something the component needs to render from state.
+  const live = useRef<HTMLSpanElement>(null);
+  const announce = (message: string) => {
+    if (live.current) live.current.textContent = message;
+  };
 
   // Tell screen readers when a file finishes or fails. Percentages are not read out: too noisy.
-  const seen = useRef(new Map<string, string>());
+  const seen = useRef(new Map<string, UploadStatus>());
   useEffect(() => {
     for (const item of uploader.items) {
-      const before = seen.current.get(item.id);
-      if (before !== item.status) {
-        if (item.status === 'done') setAnnouncement(say.done(item.name));
-        if (item.status === 'error') setAnnouncement(say.error(item.name));
-        seen.current.set(item.id, item.status);
-      }
+      if (seen.current.get(item.id) === item.status) continue;
+      seen.current.set(item.id, item.status);
+      if (item.status === 'done') announce(say.done(item.name));
+      if (item.status === 'error') announce(say.error(item.name));
     }
-    // `say` is rebuilt every render; only the items matter here.
+    // Runs when the items change. `say` is rebuilt on every render and would re-run it for nothing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploader.items]);
 
-  const remove = (id: string) => {
+  const handleRemove = (id: string) => {
     const item = uploader.items.find((entry) => entry.id === id);
     uploader.remove(id);
-    if (item) setAnnouncement(say.removed(item.name));
+    if (item) announce(say.removed(item.name));
     // The removed row's button is gone: move focus to the choose button instead of losing it.
     if (button.current) button.current.focus();
   };
 
+  const handleFiles = (files: File[]) => {
+    if (multiple) uploader.add(files);
+    else uploader.add(files.slice(0, 1), { replace: true }); // one file only: the new pick replaces the old
+  };
+
   // A disabled upload shows its files but offers no remove or retry buttons.
-  const actions = disabled ? {} : { remove, retry: uploader.retry };
+  const actions = disabled ? {} : { remove: handleRemove, retry: uploader.retry };
 
   return (
     <Fieldset
@@ -389,10 +418,7 @@ export function FileUpload<R = unknown>({
           invalid={Boolean(error)}
           buttonLabel={buttonLabel}
           hint={hint}
-          onFiles={(files) => {
-            if (multiple) uploader.add(files);
-            else uploader.add(files.slice(0, 1), { replace: true });
-          }}
+          onFiles={handleFiles}
         />
         {uploader.rejections.length > 0 && (
           <ul className={s.messages} role="alert">
@@ -409,7 +435,7 @@ export function FileUpload<R = unknown>({
           onRetry={actions.retry}
           labels={labels}
         />
-        <VisuallyHidden role="status">{announcement}</VisuallyHidden>
+        <VisuallyHidden ref={live} role="status" />
       </div>
     </Fieldset>
   );

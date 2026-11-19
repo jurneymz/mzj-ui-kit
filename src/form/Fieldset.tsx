@@ -133,6 +133,7 @@ export function RadioGroup({
     <FieldsetBase
       role="radiogroup"
       aria-required={required || undefined}
+      aria-invalid={Boolean(rest.error) || undefined}
       required={required}
       radio={radio}
       {...rest}

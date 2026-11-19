@@ -6,9 +6,11 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
+  type SubmitEvent,
 } from 'react';
 import {
   FormProvider,
@@ -81,31 +83,32 @@ export function Form<T extends FieldValues>({
   children,
   ...rest
 }: FormProps<T>) {
-  const guards = useRef(new Map<string, Guard>());
-  return (
-    <GuardContext.Provider value={guards.current}>
-      <FormProvider {...form}>
-        <form
-          noValidate
-          {...rest}
-          onSubmit={(event) => {
-            // Ask every guard first (e.g. "a file is still uploading").
-            const blocked: { name: Path<T>; message: string }[] = [];
-            for (const [name, guard] of guards.current) {
-              const message = guard();
-              if (message) blocked.push({ name: name as Path<T>, message });
-            }
+  // One map for the life of the form. State (not a ref) because it is handed to children while rendering.
+  const [guards] = useState(() => new Map<string, Guard>());
 
-            if (blocked.length === 0) {
-              void form.handleSubmit(onSubmit, onInvalid)(event);
-              return;
-            }
-            event.preventDefault();
-            for (const { name, message } of blocked)
-              form.setError(name, { type: 'guard', message });
-            form.setFocus(blocked[0].name);
-          }}
-        >
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    // Ask every guard first (e.g. "a file is still uploading").
+    const blocked: { name: Path<T>; message: string }[] = [];
+    for (const [name, guard] of guards) {
+      const message = guard();
+      if (message) blocked.push({ name: name as Path<T>, message });
+    }
+
+    if (blocked.length === 0) {
+      void form.handleSubmit(onSubmit, onInvalid)(event);
+      return;
+    }
+
+    // Something is not ready: show why on that field and move focus there instead of submitting.
+    event.preventDefault();
+    for (const { name, message } of blocked) form.setError(name, { type: 'guard', message });
+    form.setFocus(blocked[0].name);
+  };
+
+  return (
+    <GuardContext.Provider value={guards}>
+      <FormProvider {...form}>
+        <form noValidate {...rest} onSubmit={handleSubmit}>
           {children}
         </form>
       </FormProvider>
@@ -275,23 +278,25 @@ export function RhfFileUpload<T extends FieldValues = FieldValues, R = unknown>(
     return () => void guards.delete(name);
   }, [guards, name, blocked]);
 
+  const handleChange = (items: UploadItem<R>[]) => {
+    state.current = items;
+    // Drop the "still uploading" message once it is no longer true.
+    const guardShown = fieldState.error !== undefined && fieldState.error.type === 'guard';
+    if (guardShown && !blocked()) clearErrors(name);
+
+    // The form value is the results of the finished files. Only report it when it really changed.
+    const done = items.filter((item) => item.status === 'done').map((item) => item.result as R);
+    const previous = field.value ?? [];
+    if (JSON.stringify(done) !== JSON.stringify(previous)) field.onChange(done);
+    onChange?.(items);
+  };
+
   return (
     <FileUpload<R>
       {...rest}
       buttonRef={field.ref}
       error={messageOf(fieldState.error)}
-      onChange={(items) => {
-        state.current = items;
-        // Drop the "still uploading" message once it is no longer true.
-        const guardShown = fieldState.error !== undefined && fieldState.error.type === 'guard';
-        if (guardShown && !blocked()) clearErrors(name);
-
-        // The form value is the results of the finished files. Only report it when it really changed.
-        const done = items.filter((item) => item.status === 'done').map((item) => item.result as R);
-        const previous = field.value ?? [];
-        if (JSON.stringify(done) !== JSON.stringify(previous)) field.onChange(done);
-        onChange?.(items);
-      }}
+      onChange={handleChange}
     />
   );
 }

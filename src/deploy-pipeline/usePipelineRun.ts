@@ -24,11 +24,14 @@ export function usePipelineRun(stages: Stage[], onComplete?: () => void): Pipeli
   const [status, setStatus] = useState<RunStatus>('idle');
   const [elapsed, setElapsed] = useState(0);
   const frame = useRef(0);
+  // The newest `onComplete`, for the animation callback that runs long after the render that started it.
   const done = useRef(onComplete);
-  done.current = onComplete;
+  useEffect(() => {
+    done.current = onComplete;
+  });
 
-  const stop = () => cancelAnimationFrame(frame.current);
-  useEffect(() => stop, []);
+  const stop = useCallback(() => cancelAnimationFrame(frame.current), []);
+  useEffect(() => stop, [stop]);
 
   const start = useCallback(() => {
     stop();
@@ -41,23 +44,23 @@ export function usePipelineRun(stages: Stage[], onComplete?: () => void): Pipeli
       if (t < total) frame.current = requestAnimationFrame(tick);
       else {
         setStatus('done');
-        done.current?.();
+        if (done.current) done.current();
       }
     };
     frame.current = requestAnimationFrame(tick);
-  }, [total]);
+  }, [total, stop]);
 
   const reset = useCallback(() => {
     stop();
     setElapsed(0);
     setStatus('idle');
-  }, []);
+  }, [stop]);
 
   const states = useMemo<StageState[]>(() => {
-    let begin = 0;
-    return stages.map((stage) => {
+    return stages.map((stage, index) => {
+      // When this stage starts: the durations of the stages before it, added up.
+      const begin = stages.slice(0, index).reduce((sum, earlier) => sum + earlier.duration, 0);
       const local = elapsed - begin;
-      begin += stage.duration;
       if (status === 'idle') return { stage, status: 'pending', elapsed: 0 };
       if (status === 'done' || local >= stage.duration)
         return { stage, status: 'done', elapsed: stage.duration };

@@ -43,6 +43,10 @@ const KindIcon = ({ kind }: { kind: Recipient['kind'] }) =>
 /** Recipients table whose "Share link" button opens the share dialog for that row. */
 export function RecipientsTable({ recipients = sampleRecipients }: { recipients?: Recipient[] }) {
   const [sharing, setSharing] = useState<Recipient | null>(null);
+  const closeDialog = () => setSharing(null);
+  // The dialog stays mounted while closed, so it needs a link even when nobody is selected.
+  let link = '';
+  if (sharing) link = sharing.link;
 
   const columns: Column<Recipient>[] = [
     {
@@ -93,11 +97,7 @@ export function RecipientsTable({ recipients = sampleRecipients }: { recipients?
         rows={recipients}
         rowKey={(r) => r.id}
       />
-      <SharePaymentLinkDialog
-        open={sharing !== null}
-        onClose={() => setSharing(null)}
-        link={sharing?.link ?? ''}
-      />
+      <SharePaymentLinkDialog open={sharing !== null} onClose={closeDialog} link={link} />
     </>
   );
 }

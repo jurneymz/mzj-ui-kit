@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fileExtension, formatBytes, normalizeFileName } from './fileName';
 import type { RejectReason, Rejection, UploadItem, Uploader } from './types';
 
@@ -91,9 +91,14 @@ export function useFileUpload<R = unknown>({
   const [items, setItems] = useState<UploadItem<R>[]>([]);
   const [rejections, setRejections] = useState<Rejection[]>([]);
   const controllers = useRef(new Map<string, AbortController>());
-  const latest = useRef({ upload, onChange, items });
-  latest.current = { upload, onChange, items };
-  const text = { ...defaultFileUploadMessages, ...messages };
+  const text = useMemo(() => ({ ...defaultFileUploadMessages, ...messages }), [messages]);
+
+  // The newest props and items, for callbacks that outlive a render (an upload can take minutes).
+  // Kept in a ref and refreshed after every render, so those callbacks never see stale values.
+  const latest = useRef({ upload, onChange, items, text });
+  useEffect(() => {
+    latest.current = { upload, onChange, items, text };
+  });
 
   const patch = useCallback((id: string, change: Partial<UploadItem<R>>) => {
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...change } : item)));
@@ -115,13 +120,13 @@ export function useFileUpload<R = unknown>({
           (result) => patch(item.id, { status: 'done', progress: 1, result }),
           (error: unknown) => {
             if (controller.signal.aborted) return; // removed by the user
-            const message = error instanceof Error && error.message ? error.message : text.failed;
+            let message = latest.current.text.failed;
+            if (error instanceof Error && error.message) message = error.message;
             patch(item.id, { status: 'error', error: message });
           },
         )
         .finally(() => controllers.current.delete(item.id));
     },
-    // `text.failed` is read at call time; the callback itself never needs to change.
     [patch],
   );
 
@@ -175,7 +180,7 @@ export function useFileUpload<R = unknown>({
         setItems(accepted);
       } else if (accepted.length) setItems((prev) => [...prev, ...accepted]);
     },
-    [accept, maxSize, maxFiles],
+    [accept, maxSize, maxFiles, text],
   );
 
   /** Take a file off the list. Cancels it if it is still uploading. */
