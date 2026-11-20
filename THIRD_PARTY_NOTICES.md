@@ -29,7 +29,7 @@ npm package (https://github.com/marella/material-symbols).
 Licence: Apache License, Version 2.0. A copy is in `icons-src/material-symbols/LICENSE`.
 
 Icons used: apartment, arrow_right_alt, build, campaign, chat_bubble, check, close, cloud, forum, hub, link,
-play_arrow, science, visibility.
+play_arrow, remove, science, visibility.
 
 Changes: the SVG files in `icons-src/material-symbols/` are unmodified. The generated components wrap the
 same path data as React components that take the surrounding text colour.

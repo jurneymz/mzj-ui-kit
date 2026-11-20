@@ -120,23 +120,23 @@ export const radioFrame = style([
   frameStates(radio, false),
 ]);
 
-/* Checkbox marks: a tick, or a dash for "some selected". */
+/* Checkbox marks: the Check icon, or the Remove icon (a dash) for "some selected". */
 
-export const mark = style({
+// Both icons fill the box and overlap; only the one matching the input's state is visible.
+const markBase: StyleRule = {
+  gridArea: '1 / 1',
   width: '100%',
   height: '100%',
   color: vars.color.textOnFill,
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 3,
-  '@media': { [forcedColors]: { color: 'HighlightText' } },
-});
-export const check = style({
   opacity: 0,
+  '@media': { [forcedColors]: { color: 'HighlightText' } },
+};
+export const check = style({
+  ...markBase,
   selectors: { [`${checkbox}:checked:not(:indeterminate) + ${checkboxFrame} &`]: { opacity: 1 } },
 });
 export const dash = style({
-  opacity: 0,
+  ...markBase,
   selectors: { [`${checkbox}:indeterminate + ${checkboxFrame} &`]: { opacity: 1 } },
 });
 

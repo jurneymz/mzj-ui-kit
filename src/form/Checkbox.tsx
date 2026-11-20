@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { cx } from '../theme/cx';
 import { mergeRefs } from '../theme/refs';
-import { CheckboxMark } from './CheckboxMark';
+import { CheckIcon, RemoveIcon } from '../icons';
 import * as s from './choice.css';
 import { useChoiceGroup, type ChoiceSize } from './ChoiceGroupContext';
 
@@ -54,7 +54,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           {...rest}
         />
         <span className={s.checkboxFrame}>
-          <CheckboxMark />
+          {/* Both icons sit in the box; CSS shows the one that matches the state of the input. */}
+          <CheckIcon className={s.check} />
+          <RemoveIcon className={s.dash} />
         </span>
       </span>
       {children != null && <span className={s.text[scale]}>{children}</span>}

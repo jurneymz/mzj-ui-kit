@@ -135,6 +135,7 @@ export const catalog = [
   { name: 'HubIcon', group: 'Material Symbols', style: 'line', Icon: icons.HubIcon },
   { name: 'LinkIcon', group: 'Material Symbols', style: 'line', Icon: icons.LinkIcon },
   { name: 'PlayArrowIcon', group: 'Material Symbols', style: 'line', Icon: icons.PlayArrowIcon },
+  { name: 'RemoveIcon', group: 'Material Symbols', style: 'line', Icon: icons.RemoveIcon },
   { name: 'ScienceIcon', group: 'Material Symbols', style: 'line', Icon: icons.ScienceIcon },
   { name: 'VisibilityIcon', group: 'Material Symbols', style: 'line', Icon: icons.VisibilityIcon },
 ] as const;

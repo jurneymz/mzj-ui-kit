@@ -177,7 +177,7 @@ import { AddIcon, CompleteFillIcon } from 'mzj-ui-kit/icons';
 <AddIcon label="Add item" />      // meaningful on its own: read out by screen readers
 ```
 
-134 icons: every DADS icon in line and fill, plus 14 Material Symbols (weight 300, sharp) for what DADS
+135 icons: every DADS icon in line and fill, plus 15 Material Symbols (weight 300, sharp) for what DADS
 does not cover. Browse them in Storybook under Theme / Icons. Rules, from the DADS icon guideline:
 
 - Use line icons. Use fill only to mark an active state, together with bold text.
