@@ -1,4 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
+// The same font stylesheet the package ships, so Storybook and Chromatic never call Google Fonts.
+import '../src/theme/fonts.css';
 
 const preview: Preview = {
   tags: ['autodocs'],

@@ -17,6 +17,24 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## Fonts
+
+```tsx
+import 'mzj-ui-kit/styles.css';
+import 'mzj-ui-kit/fonts.css'; // Noto Sans JP 400/700 and Noto Sans Mono 400, self-hosted
+```
+
+The theme asks for the DADS typefaces. `fonts.css` provides them from the `@fontsource` packages that
+install with this library: no request to Google Fonts, and the browser fetches only the character
+ranges a page uses. Without it the components fall back to the device's `sans-serif`.
+
+- Using `next/font` or your own font files instead? Skip `fonts.css` and load a family named
+  `Noto Sans JP` yourself.
+- Korean text: Noto Sans JP has no hangul, so it falls back to the device font. For a Korean screen add
+  `@fontsource/noto-sans-kr` and put `'Noto Sans KR'` after `'Noto Sans JP'` in your page's font stack.
+- Cost: the font packages add about 85 MB to `node_modules` (every weight is in there). What reaches the
+  browser is far smaller: a few 30 to 100 KB pieces per page.
+
 ## Forms
 
 ```tsx

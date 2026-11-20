@@ -1,0 +1,11 @@
+/*
+ * The DADS typefaces, self-hosted. Import once in the app:  import 'mzj-ui-kit/fonts.css';
+ *
+ * Noto Sans JP (400, 700) for text and Noto Sans Mono (400) for code, the families and weights the theme uses.
+ * Files come from the @fontsource packages installed with this library, so nothing is requested from
+ * Google Fonts or any other third party at run time. Each weight is cut into small pieces by character
+ * range; the browser downloads only the pieces a page actually needs.
+ */
+@import '@fontsource/noto-sans-jp/400.css';
+@import '@fontsource/noto-sans-jp/700.css';
+@import '@fontsource/noto-sans-mono/400.css';

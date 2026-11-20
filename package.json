@@ -32,6 +32,10 @@
       "types": "./dist/styles.css.d.ts",
       "default": "./dist/styles.css"
     },
+    "./fonts.css": {
+      "types": "./dist/fonts.css.d.ts",
+      "default": "./dist/fonts.css"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -108,5 +112,9 @@
     "react-hook-form": {
       "optional": true
     }
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-jp": "^5.3.1",
+    "@fontsource/noto-sans-mono": "^5.3.0"
   }
 }

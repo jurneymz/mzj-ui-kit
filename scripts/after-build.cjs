@@ -3,6 +3,13 @@ const fs = require('fs');
 const path = require('path');
 const dist = path.join(__dirname, '..', 'dist');
 
+// The font stylesheet is shipped as written: it only points at the @fontsource packages.
+fs.copyFileSync(
+  path.join(__dirname, '..', 'src', 'theme', 'fonts.css'),
+  path.join(dist, 'fonts.css'),
+);
+fs.writeFileSync(path.join(dist, 'fonts.css.d.ts'), 'export {};\n');
+
 // Lets `import 'mzj-ui-kit/styles.css'` type-check in projects that have no CSS module declarations.
 fs.writeFileSync(path.join(dist, 'styles.css.d.ts'), 'export {};\n');
 

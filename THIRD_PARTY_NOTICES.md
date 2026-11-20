@@ -1,6 +1,7 @@
 # Third-party notices
 
-This package includes icon artwork from two sources. Both are redistributed here in edited form.
+This package includes icon artwork from two sources, redistributed here in edited form, and depends on
+two font packages that are installed alongside it.
 
 ## DADS illustration and icon materials
 
@@ -33,3 +34,12 @@ play_arrow, remove, science, visibility.
 
 Changes: the SVG files in `icons-src/material-symbols/` are unmodified. The generated components wrap the
 same path data as React components that take the surrounding text colour.
+
+## Noto Sans JP and Noto Sans Mono
+
+`mzj-ui-kit/fonts.css` loads these typefaces from the `@fontsource/noto-sans-jp` and
+`@fontsource/noto-sans-mono` npm packages, which are dependencies of this package. The font files are
+not copied into this package; they stay in those packages, unmodified.
+
+Licence: SIL Open Font License 1.1. Each package carries its own `LICENSE` file.
+Copyright: The Noto Project Authors (https://github.com/notofonts).
