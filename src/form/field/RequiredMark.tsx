@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '../../theme/cx';
 import * as s from './Field.css';
 
 export interface RequiredMarkProps extends ComponentPropsWithoutRef<'span'> {

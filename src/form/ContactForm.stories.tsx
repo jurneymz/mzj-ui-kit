@@ -1,14 +1,14 @@
 import { useRef, useState, type SubmitEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../button/Button';
-import { Checkbox } from './Checkbox';
-import { FormField } from './FormField';
-import { Fieldset } from './Fieldset';
-import { RadioGroup } from './RadioGroup';
-import { Input } from './Input';
-import { Radio } from './Radio';
-import { Select } from './Select';
-import { Textarea } from './Textarea';
+import { Checkbox } from './checkbox/Checkbox';
+import { FormField } from './field/FormField';
+import { Fieldset } from './fieldset/Fieldset';
+import { RadioGroup } from './radio/RadioGroup';
+import { Input } from './input/Input';
+import { Radio } from './radio/Radio';
+import { Select } from './select/Select';
+import { Textarea } from './textarea/Textarea';
 
 type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', string>>;
 

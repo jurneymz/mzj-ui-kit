@@ -5,9 +5,9 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { cx } from '../theme/cx';
-import * as s from './choice.css';
-import { useChoiceGroup, type ChoiceSize } from './ChoiceGroupContext';
+import { cx } from '../../theme/cx';
+import * as s from '../choice.css';
+import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';
 
 export interface RadioProps extends Omit<
   ComponentPropsWithoutRef<'input'>,

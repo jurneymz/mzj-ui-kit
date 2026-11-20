@@ -6,11 +6,11 @@ import {
   type ReactNode,
   type MouseEvent,
 } from 'react';
-import { cx } from '../theme/cx';
-import { mergeRefs } from '../theme/refs';
-import { CheckIcon, RemoveIcon } from '../icons';
-import * as s from './choice.css';
-import { useChoiceGroup, type ChoiceSize } from './ChoiceGroupContext';
+import { cx } from '../../theme/cx';
+import { mergeRefs } from '../../theme/refs';
+import { CheckIcon, RemoveIcon } from '../../icons';
+import * as s from '../choice.css';
+import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';
 
 export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'type'> {
   /** The label. Clicking it toggles the box. Without it, pass `aria-label`. */

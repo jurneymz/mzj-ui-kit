@@ -1,6 +1,6 @@
 import { useContext, useEffect, type ComponentPropsWithoutRef } from 'react';
-import { AttentionFillIcon } from '../icons';
-import { cx } from '../theme/cx';
+import { AttentionFillIcon } from '../../icons';
+import { cx } from '../../theme/cx';
 import * as s from './Field.css';
 import { FieldContext } from './FieldContext';
 

@@ -1,9 +1,9 @@
 import { useId, useMemo, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
-import { joinIds } from '../theme/refs';
-import { FieldDescription } from './FieldDescription';
-import { FieldError } from './FieldError';
-import { RequiredMark } from './RequiredMark';
+import { cx } from '../../theme/cx';
+import { joinIds } from '../../theme/refs';
+import { FieldDescription } from '../field/FieldDescription';
+import { FieldError } from '../field/FieldError';
+import { RequiredMark } from '../field/RequiredMark';
 import * as s from './Fieldset.css';
 import { ChoiceSize, GroupContext, GroupContextValue } from './ChoiceGroupContext';
 

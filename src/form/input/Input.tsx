@@ -1,7 +1,7 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
-import { control } from './control.css';
-import { useFieldControl } from './useFieldControl';
+import { cx } from '../../theme/cx';
+import { control } from '../control.css';
+import { useFieldControl } from '../field/useFieldControl';
 
 export type ControlSize = 'lg' | 'md' | 'sm';
 

@@ -6,7 +6,7 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { RadioGroup, type RadioGroupProps } from '../form/RadioGroup';
+import { RadioGroup, type RadioGroupProps } from '../form/radio/RadioGroup';
 import { messageOf } from './useFieldError';
 
 export interface RhfRadioGroupProps<T extends FieldValues> extends Omit<

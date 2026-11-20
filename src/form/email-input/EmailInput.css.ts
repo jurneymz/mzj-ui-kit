@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { forcedColors } from '../../theme/focus.css';
+import { vars } from '../../theme/tokens.css';
 
 export const wrap = style({ position: 'relative', minWidth: 0 });
 

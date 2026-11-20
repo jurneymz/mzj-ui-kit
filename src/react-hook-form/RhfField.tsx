@@ -6,7 +6,7 @@ import {
   type RegisterOptions,
   type UseFormRegisterReturn,
 } from 'react-hook-form';
-import { FormField, type FormFieldProps } from '../form/FormField';
+import { FormField, type FormFieldProps } from '../form/field/FormField';
 import { useFieldError } from './useFieldError';
 
 export interface RhfFieldProps<T extends FieldValues> extends Omit<

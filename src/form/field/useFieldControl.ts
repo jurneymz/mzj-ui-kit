@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { joinIds } from '../theme/refs';
+import { joinIds } from '../../theme/refs';
 import { FieldContext } from './FieldContext';
 
 interface ControlAria {

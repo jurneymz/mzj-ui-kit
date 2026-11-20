@@ -4,7 +4,7 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { Checkbox, type CheckboxProps } from '../form/Checkbox';
+import { Checkbox, type CheckboxProps } from '../form/checkbox/Checkbox';
 
 export interface RhfCheckboxProps<T extends FieldValues> extends Omit<CheckboxProps, 'name'> {
   name: FieldPath<T>;

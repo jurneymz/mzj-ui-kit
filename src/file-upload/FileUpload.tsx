@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { FieldError } from '../form/FieldError';
-import { Fieldset } from '../form/Fieldset';
-import { type FieldsetProps } from '../form/FieldsetBase';
+import { FieldError } from '../form/field/FieldError';
+import { Fieldset } from '../form/fieldset/Fieldset';
+import { type FieldsetProps } from '../form/fieldset/FieldsetBase';
 import { mergeRefs } from '../theme/refs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import * as s from './FileUpload.css';

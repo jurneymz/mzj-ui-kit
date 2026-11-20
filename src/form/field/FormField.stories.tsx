@@ -5,10 +5,10 @@ import { FieldError } from './FieldError';
 import { FieldLabel } from './FieldLabel';
 import { FormField } from './FormField';
 import { RequiredMark } from './RequiredMark';
-import { EmailInput } from './EmailInput';
-import { Input } from './Input';
-import { Select } from './Select';
-import { Textarea } from './Textarea';
+import { EmailInput } from '../email-input/EmailInput';
+import { Input } from '../input/Input';
+import { Select } from '../select/Select';
+import { Textarea } from '../textarea/Textarea';
 
 const meta = {
   title: 'Parts/Form/FormField',

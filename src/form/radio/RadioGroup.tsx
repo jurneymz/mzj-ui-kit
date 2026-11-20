@@ -1,5 +1,5 @@
 import { useCallback, useId, useMemo, useState } from 'react';
-import { FieldsetBase, FieldsetProps } from './FieldsetBase';
+import { FieldsetBase, FieldsetProps } from '../fieldset/FieldsetBase';
 
 export interface RadioGroupProps extends Omit<FieldsetProps, 'onChange' | 'defaultValue'> {
   /** Shared `name` of the radios. Generated when omitted. */

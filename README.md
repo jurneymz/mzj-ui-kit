@@ -262,7 +262,11 @@ src/
   button/           Button, IconButton
   dialog/           Dialog, DialogTitle, DialogDescription, DialogClose
   copy-field/       CopyField
-  form/             FormField and its parts, Input, Textarea, Select, Checkbox, Radio, Fieldset, RadioGroup
+  form/             One folder per part:
+    field/          Field, FieldLabel, FieldDescription, FieldError, RequiredMark, FormField, useFieldControl
+    input/  textarea/  select/  email-input/
+    checkbox/  radio/  fieldset/
+    control.css.ts  choice.css.ts   (looks shared by the text controls / by checkbox and radio)
   file-upload/      FileUpload and its parts, useFileUpload, createS3Uploader, file-name helpers
   uppy/             Optional adapter: useUppyUpload drives FileUpload from an Uppy instance
   react-hook-form/  Optional adapter: Form, RhfField, RhfRadioGroup, RhfCheckbox, RhfFieldset, RhfFileUpload
