@@ -23,20 +23,27 @@ Blue, the DADS key colour, is built in. To use another colour, wrap the app (or 
 `KeyColorScope`. Only the key colour changes; text, borders, errors and the focus ring stay.
 
 ```tsx
-import { KeyColorScope, keyColors } from 'mzj-ui-kit';
+import { KeyColorScope, keyColors, createKeyColor } from 'mzj-ui-kit';
 
 <KeyColorScope color={keyColors.green}>
   <App />
 </KeyColorScope>
 
-// your own brand colour
+// your own brand colour: give the fill, the other five are made from it
+<KeyColorScope color={createKeyColor('#0f766e')}>
+
+// or write all six yourself
 <KeyColorScope color={{ fill: '#333333', fillHover: '#1a1a1a', fillActive: '#000000',
                         text: '#333333', subtle: '#f2f2f2', subtleActive: '#e6e6e6' }}>
 ```
 
 - Presets: `blue`, `lightBlue`, `green`, `purple`, `magenta`, `orange`, `ink`. See them side by side in
   Storybook under Theme / Key colours, or try one on any story with the Key colour switch in the toolbar.
-- Your own colours must keep 4.5:1 contrast: white on `fill`, and `text` on white, `subtle` and `subtleActive`.
+- `createKeyColor(fill)` makes hover and active one and two steps darker and the pale backgrounds from the
+  same hue. A colour too light for white text is darkened just enough to reach 4.5:1, so the result is
+  always readable. In Storybook, the colour picker in the toolbar does this for any story; Theme / Key
+  colour maker shows the six values it made.
+- Colours you write by hand must keep 4.5:1 contrast: white on `fill`, and `text` on white, `subtle` and `subtleActive`.
 - The theme is plain CSS variables with stable names (`--mzj-color-key`, `--mzj-text-body-size`, ...), so
   any of them can also be overridden in your own stylesheet.
 

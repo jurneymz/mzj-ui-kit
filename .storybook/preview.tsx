@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { StoryLocaleFrame } from '../src/storybook/StoryLocaleFrame';
+import { createKeyColor, isHexColor } from '../src/theme/createKeyColor';
 import { KeyColorScope } from '../src/theme/KeyColorScope';
 import { keyColors, type KeyColorName } from '../src/theme/keyColors';
 import { translateArgs, type StoryLocale } from '../src/storybook/storyLocale';
@@ -7,7 +8,7 @@ import { translateArgs, type StoryLocale } from '../src/storybook/storyLocale';
 import '../src/theme/fonts.css';
 
 /**
- * Two switches in the toolbar: Language and Key colour.
+ * In the toolbar: Language, Key colour (presets) and a colour picker for any other key colour.
  * The language switch changes two things at once:
  * the text the components write themselves (through LocaleProvider), and the sample text of the stories
  * (through src/storybook/storyDictionary.ts).
@@ -21,13 +22,18 @@ const withLocale: Decorator = (Story, context) => {
   );
 };
 
-/** Key colour switch in the toolbar: wraps the story in a `KeyColorScope` with the chosen preset. */
+/**
+ * Key colour in the toolbar: a preset from the list, or any colour from the picker next to it
+ * (.storybook/manager.tsx). A picked colour is turned into the six key colours by `createKeyColor`.
+ */
 const withKeyColor: Decorator = (Story, context) => {
-  const name = (context.globals.keyColor ?? 'blue') as KeyColorName;
+  const chosen = String(context.globals.keyColor ?? 'blue');
   // "blue" is what the stylesheet already has. A page that shows every colour itself opts out.
-  if (name === 'blue' || context.parameters.keyColor === 'fixed') return <Story />;
+  if (chosen === 'blue' || context.parameters.keyColor === 'fixed') return <Story />;
+
+  const color = isHexColor(chosen) ? createKeyColor(chosen) : keyColors[chosen as KeyColorName];
   return (
-    <KeyColorScope color={keyColors[name]}>
+    <KeyColorScope color={color}>
       <Story />
     </KeyColorScope>
   );

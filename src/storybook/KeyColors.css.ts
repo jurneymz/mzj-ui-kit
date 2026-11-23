@@ -33,3 +33,12 @@ export const chip = style({
 export const swatchName = style({ fontFamily: vars.font.mono, fontSize: vars.text.caption.size });
 
 export const controls = style({ ...row(vars.space[16]), flexWrap: 'wrap' });
+export const output = style({
+  margin: 0,
+  padding: vars.space[16],
+  borderRadius: vars.radius[8],
+  background: vars.color.surfaceSubtle,
+  fontFamily: vars.font.mono,
+  fontSize: vars.text.caption.size,
+  whiteSpace: 'pre-wrap',
+});

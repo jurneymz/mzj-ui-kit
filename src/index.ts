@@ -6,6 +6,7 @@ export { VisuallyHidden } from './theme/VisuallyHidden';
 export { KeyColorScope } from './theme/KeyColorScope';
 export type { KeyColorScopeProps } from './theme/KeyColorScope';
 export { keyColors } from './theme/keyColors';
+export { createKeyColor } from './theme/createKeyColor';
 export type { KeyColor, KeyColorName } from './theme/keyColors';
 
 // language of the built-in text
