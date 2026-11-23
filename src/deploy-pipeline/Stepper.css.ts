@@ -118,8 +118,8 @@ export const badge = style({
 const labelBase = style({
   '@container': { [narrow]: { marginTop: 0, whiteSpace: 'normal' } },
   marginTop: 8,
-  fontSize: vars.fontSize[14],
-  fontWeight: vars.fontWeight.bold,
+  fontSize: vars.text.labelSmall.size,
+  fontWeight: vars.text.labelSmall.weight,
   lineHeight: '20px',
   whiteSpace: 'nowrap',
   transition: `color ${vars.motion.fade}`,
@@ -134,7 +134,7 @@ const timeBase = style({
   '@container': { [narrow]: { marginTop: 0, marginLeft: 'auto' } },
   marginTop: 4,
   fontFamily: vars.font.mono,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   lineHeight: '20px',
   fontVariantNumeric: 'tabular-nums',
 });

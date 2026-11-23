@@ -5,8 +5,8 @@ import { vars } from '../theme/tokens.css';
 export const group = style({ display: 'grid', gap: vars.space[8], fontFamily: vars.font.sans });
 export const heading = style({
   margin: 0,
-  fontSize: vars.fontSize[16],
-  fontWeight: vars.fontWeight.bold,
+  fontSize: vars.text.label.size,
+  fontWeight: vars.text.label.weight,
   color: vars.color.text,
 });
 export const list = style({
@@ -24,7 +24,7 @@ export const target = style({
   padding: `${vars.space[8]} ${vars.space[4]}`,
   borderRadius: vars.radius[8],
   color: vars.color.text,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   lineHeight: vars.lineHeight.tight,
   textAlign: 'center',
   textDecoration: 'none',

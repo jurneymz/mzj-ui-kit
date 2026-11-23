@@ -28,8 +28,22 @@ The theme asks for the DADS typefaces. `fonts.css` provides them from the `@font
 install with this library: no request to Google Fonts, and the browser fetches only the character
 ranges a page uses. Without it the components fall back to the device's `sans-serif`.
 
-The typefaces, size steps (14 to 64), weights and line heights are all in `src/theme/typography.ts`.
-Edit that file to change them; Storybook shows the result under Theme / Typography.
+Typography is set by purpose in `src/theme/typography.ts`:
+
+```ts
+const text = {
+  body: style(16, 'normal', 'base'), // running text, input values, table cells
+  caption: style(14, 'normal', 'base'), // hints, timestamps, "Required"
+  label: style(16, 'bold', 'base'), // button text, field labels, legends
+  labelSmall: style(14, 'bold', 'base'), // table headers, status badges
+  title: style(20, 'bold', 'tight'), // dialog and section titles
+  // bodyLarge, labelLarge, headingMedium, headingLarge
+};
+```
+
+Components use these (`vars.text.label.size`), never a raw size, so one edit changes every place with
+that purpose. The same file holds the typefaces and the size steps (14 to 64) the styles are built from.
+Storybook shows all of it under Theme / Typography.
 
 - Using `next/font` or your own font files instead? Skip `fonts.css` and load a family named
   `Noto Sans JP` yourself.
@@ -265,6 +279,7 @@ For public npm set `"access": "public"` in `.changeset/config.json`.
 ## Rules for new components
 
 - Colours, fonts, radii and shadows come from `src/theme/tokens.css.ts`. Never write a raw colour in a component.
+- Text uses a purpose-named style (`vars.text.body`, `vars.text.label`, ...), not a size step.
 - A project may only replace the key colour, in `src/theme/key-color.ts`.
 - Every interactive element spreads `focusRing` from `src/theme/focus.css.ts`.
 - Text is 14px or larger. Click targets are 44px or larger where layout allows.

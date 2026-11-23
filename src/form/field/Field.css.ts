@@ -14,26 +14,26 @@ const labelBase = style({
   flexWrap: 'wrap',
   alignItems: 'baseline',
   columnGap: vars.space[8],
-  fontWeight: vars.fontWeight.bold,
-  lineHeight: vars.lineHeight.base,
+  fontWeight: vars.text.label.weight,
+  lineHeight: vars.text.label.lineHeight,
   color: vars.color.text,
 });
 export const label = styleVariants({
-  lg: [labelBase, { fontSize: vars.fontSize[18] }],
-  md: [labelBase, { fontSize: vars.fontSize[16] }],
-  sm: [labelBase, { fontSize: vars.fontSize[14] }],
+  lg: [labelBase, { fontSize: vars.text.labelLarge.size }],
+  md: [labelBase, { fontSize: vars.text.label.size }],
+  sm: [labelBase, { fontSize: vars.text.labelSmall.size }],
 });
 
 export const required = style({
-  fontSize: vars.fontSize[14],
-  fontWeight: vars.fontWeight.normal,
+  fontSize: vars.text.caption.size,
+  fontWeight: vars.text.caption.weight,
   color: vars.color.errorText,
 });
 
 export const description = style({
   margin: 0,
-  fontSize: vars.fontSize[16],
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.body.size,
+  lineHeight: vars.text.body.lineHeight,
   color: vars.color.textSecondary,
 });
 
@@ -42,8 +42,8 @@ export const error = style({
   alignItems: 'flex-start',
   gap: vars.space[4],
   margin: 0,
-  fontSize: vars.fontSize[16],
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.body.size,
+  lineHeight: vars.text.body.lineHeight,
   color: vars.color.errorText,
 });
 // Lines the 16px icon up with the first line of text (16px x 1.5 line height = 24px).

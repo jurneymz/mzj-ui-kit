@@ -23,14 +23,14 @@ export const tile = style({
 });
 export const title = style({
   margin: 0,
-  fontSize: vars.fontSize[16],
-  fontWeight: vars.fontWeight.bold,
+  fontSize: vars.text.label.size,
+  fontWeight: vars.text.label.weight,
   lineHeight: '24px',
   color: vars.color.textBody,
 });
 export const description = style({
   margin: 0,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   lineHeight: '21px',
   color: vars.color.textMuted,
 });

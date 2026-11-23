@@ -59,6 +59,8 @@ export const vars = createGlobalTheme(':root', {
   fontSize: typography.size,
   fontWeight: typography.weight,
   lineHeight: typography.lineHeight,
+  // Text styles by purpose: vars.text.label.size, vars.text.label.weight, vars.text.label.lineHeight.
+  text: typography.text,
   radius: {
     4: hex(dads.BorderRadius[4]),
     6: hex(dads.BorderRadius[6]),

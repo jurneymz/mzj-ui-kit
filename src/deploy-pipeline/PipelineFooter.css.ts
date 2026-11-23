@@ -13,7 +13,7 @@ export const footer = style({
 });
 const base = style({
   fontFamily: vars.font.mono,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   fontVariantNumeric: 'tabular-nums',
   whiteSpace: 'pre-wrap',
 });

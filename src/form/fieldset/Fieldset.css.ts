@@ -20,9 +20,9 @@ export const legend = style({
   padding: 0,
   // A legend ignores the grid gap of its fieldset in some browsers, so it carries its own.
   marginBottom: vars.space[8],
-  fontSize: vars.fontSize[16],
-  fontWeight: vars.fontWeight.bold,
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.label.size,
+  fontWeight: vars.text.label.weight,
+  lineHeight: vars.text.label.lineHeight,
 });
 
 export const items = styleVariants({

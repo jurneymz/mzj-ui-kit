@@ -13,7 +13,7 @@ export const card = style({
   boxShadow: theme.elevation[1],
   fontFamily: vars.font.sans,
   color: vars.color.text,
-  lineHeight: theme.lineHeight.base,
+  lineHeight: theme.text.body.lineHeight,
 });
 
 export const panel = style({

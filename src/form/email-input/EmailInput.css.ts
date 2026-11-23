@@ -23,8 +23,8 @@ export const list = style({
   background: vars.color.surface,
   boxShadow: vars.elevation[4],
   fontFamily: vars.font.sans,
-  fontSize: vars.fontSize[16],
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.body.size,
+  lineHeight: vars.text.body.lineHeight,
   color: vars.color.text,
 });
 

@@ -12,7 +12,7 @@ export const chip = style({
   borderRadius: vars.radius.pill,
   background: vars.color.chip,
   fontFamily: vars.font.mono,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   color: vars.color.textMuted,
   whiteSpace: 'nowrap',
 });

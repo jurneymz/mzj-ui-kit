@@ -21,7 +21,7 @@ const rootBase = style({
   maxWidth: '100%',
   padding: `${vars.space[8]} 0`,
   fontFamily: vars.font.sans,
-  lineHeight: vars.lineHeight.base,
+  lineHeight: vars.text.body.lineHeight,
   color: vars.color.text,
   cursor: 'pointer',
   selectors: {
@@ -29,9 +29,9 @@ const rootBase = style({
   },
 });
 export const root = styleVariants({
-  sm: [rootBase, { gap: vars.space[4], fontSize: vars.fontSize[16] }],
-  md: [rootBase, { gap: vars.space[8], fontSize: vars.fontSize[16] }],
-  lg: [rootBase, { gap: vars.space[8], fontSize: vars.fontSize[18] }],
+  sm: [rootBase, { gap: vars.space[4], fontSize: vars.text.body.size }],
+  md: [rootBase, { gap: vars.space[8], fontSize: vars.text.body.size }],
+  lg: [rootBase, { gap: vars.space[8], fontSize: vars.text.bodyLarge.size }],
 });
 
 const boxBase = style({ position: 'relative', flex: 'none' });

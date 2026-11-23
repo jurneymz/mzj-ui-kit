@@ -6,8 +6,8 @@ const base = style({
   display: 'inline-flex',
   alignItems: 'center',
   gap: 8,
-  fontSize: vars.fontSize[14],
-  fontWeight: vars.fontWeight.bold,
+  fontSize: vars.text.labelSmall.size,
+  fontWeight: vars.text.labelSmall.weight,
   whiteSpace: 'nowrap',
   transition: `color ${vars.motion.fade}`,
 });

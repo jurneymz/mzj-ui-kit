@@ -20,8 +20,8 @@ export const control = recipe({
     background: vars.color.surface,
     color: vars.color.text,
     fontFamily: vars.font.sans,
-    fontSize: vars.fontSize[16],
-    lineHeight: vars.lineHeight.base,
+    fontSize: vars.text.body.size,
+    lineHeight: vars.text.body.lineHeight,
     ...focusRing,
     selectors: {
       [`&:hover${live}`]: { borderColor: vars.color.focusOutline },

@@ -12,8 +12,8 @@ export const header = style({
 });
 export const title = style({
   margin: 0,
-  fontSize: vars.fontSize[18],
-  fontWeight: vars.fontWeight.bold,
+  fontSize: vars.text.labelLarge.size,
+  fontWeight: vars.text.labelLarge.weight,
   lineHeight: '24px',
 });
 export const spacer = style({ flex: 1 });

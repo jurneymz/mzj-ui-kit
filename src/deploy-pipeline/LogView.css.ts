@@ -17,7 +17,7 @@ export const log = style({
   padding: '16px',
   overflow: 'hidden',
   fontFamily: vars.font.mono,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   lineHeight: '22px',
 });
 

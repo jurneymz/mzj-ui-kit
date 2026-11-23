@@ -35,8 +35,8 @@ export const dropzone = style({
 });
 export const hint = style({
   margin: 0,
-  fontSize: vars.fontSize[16],
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.body.size,
+  lineHeight: vars.text.body.lineHeight,
   color: vars.color.textSecondary,
 });
 
@@ -66,15 +66,15 @@ export const item = style({
   border: `1px solid ${vars.color.borderSubtle}`,
   borderRadius: vars.radius[8],
   fontFamily: vars.font.sans,
-  fontSize: vars.fontSize[16],
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.body.size,
+  lineHeight: vars.text.body.lineHeight,
   color: vars.color.text,
   '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
 });
 export const info = style({ minWidth: 0 });
 export const name = style({
   margin: 0,
-  fontWeight: vars.fontWeight.bold,
+  fontWeight: vars.text.label.weight,
   overflowWrap: 'anywhere',
 });
 export const meta = style({
@@ -83,7 +83,7 @@ export const meta = style({
   alignItems: 'center',
   columnGap: vars.space[8],
   margin: 0,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   color: vars.color.textSecondary,
 });
 

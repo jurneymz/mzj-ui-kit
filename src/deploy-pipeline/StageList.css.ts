@@ -21,8 +21,8 @@ const rowBase = style({
   minHeight: ROW_HEIGHT,
   padding: '0 8.5px 0 8px',
   borderRadius: vars.radius.row,
-  fontSize: vars.fontSize[16],
-  fontWeight: vars.fontWeight.normal,
+  fontSize: vars.text.body.size,
+  fontWeight: vars.text.body.weight,
   transition: `background-color ${vars.motion.fade}, color ${vars.motion.fade}`,
 });
 export const row = styleVariants({
@@ -32,7 +32,7 @@ export const row = styleVariants({
     {
       color: vars.color.text,
       background: vars.color.runningRow,
-      fontWeight: vars.fontWeight.bold,
+      fontWeight: vars.text.label.weight,
       '@media': { [forcedColors]: { outline: '1px solid Highlight', outlineOffset: -1 } },
     },
   ],
@@ -41,7 +41,7 @@ export const row = styleVariants({
 export const rowLabel = style({ flex: 1 });
 export const rowMeta = style({
   fontFamily: vars.font.mono,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   color: vars.color.textMuted,
   fontVariantNumeric: 'tabular-nums',
 });

@@ -37,6 +37,7 @@ export const vars = {
   font: theme.font,
   fontSize: theme.fontSize,
   fontWeight: theme.fontWeight,
+  text: theme.text,
   radius: {
     card: theme.radius[24],
     panel: theme.radius[16],

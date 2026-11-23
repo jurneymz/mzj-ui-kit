@@ -4,8 +4,8 @@ import { vars } from '../theme/tokens.css';
 
 export const field = style({ display: 'grid', gap: vars.space[8], fontFamily: vars.font.sans });
 export const label = style({
-  fontSize: vars.fontSize[16],
-  fontWeight: vars.fontWeight.bold,
+  fontSize: vars.text.label.size,
+  fontWeight: vars.text.label.weight,
   color: vars.color.text,
 });
 export const control = style({ position: 'relative' });
@@ -19,7 +19,7 @@ export const input = style({
   background: vars.color.surface,
   color: vars.color.text,
   font: 'inherit',
-  fontSize: vars.fontSize[16],
+  fontSize: vars.text.body.size,
   textOverflow: 'ellipsis',
   ...focusRing,
 });
@@ -43,6 +43,6 @@ export const copy = style({
 export const status = style({
   minHeight: 21,
   margin: 0,
-  fontSize: vars.fontSize[14],
+  fontSize: vars.text.caption.size,
   color: vars.color.successText,
 });

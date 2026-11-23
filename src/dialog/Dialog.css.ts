@@ -20,8 +20,8 @@ export const dialog = style({
   color: vars.color.text,
   boxShadow: vars.elevation[8],
   fontFamily: vars.font.sans,
-  fontSize: vars.fontSize[16],
-  lineHeight: vars.lineHeight.base,
+  fontSize: vars.text.body.size,
+  lineHeight: vars.text.body.lineHeight,
   overflow: 'auto',
   selectors: {
     '&[open]': { animation: `${panelIn} 180ms ease-out both`, ...reduceMotion },
@@ -41,14 +41,14 @@ export const close = style({
 });
 export const title = style({
   margin: 0,
-  fontSize: vars.fontSize[20],
-  fontWeight: vars.fontWeight.bold,
-  lineHeight: vars.lineHeight.tight,
+  fontSize: vars.text.title.size,
+  fontWeight: vars.text.title.weight,
+  lineHeight: vars.text.title.lineHeight,
   color: vars.color.textStrong,
 });
 export const description = style({
   margin: `${vars.space[4]} 0 0`,
-  fontSize: vars.fontSize[16],
+  fontSize: vars.text.body.size,
   lineHeight: vars.lineHeight.loose,
   color: vars.color.textSecondary,
 });
