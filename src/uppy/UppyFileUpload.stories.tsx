@@ -3,6 +3,7 @@ import Uppy from '@uppy/core';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileUpload } from '../file-upload/FileUpload';
 import { uppyAccept, useUppyUpload } from './index';
+import { T } from '../storybook/T';
 
 /**
  * A real Uppy instance. In an app you would add your upload plugin here, e.g.
@@ -56,8 +57,10 @@ function UppyDemo() {
   return (
     <div style={{ maxWidth: 520 }}>
       <FileUpload
-        label="Attachments"
-        description="PDF or images, up to 10 MB each, 5 files at most. Limits come from Uppy."
+        label={<T>Attachments</T>}
+        description={
+          <T>PDF or images, up to 10 MB each, 5 files at most. Limits come from Uppy.</T>
+        }
         controller={controller}
         accept={uppyAccept(uppy)}
       />

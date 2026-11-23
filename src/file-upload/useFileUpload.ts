@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fileExtension, formatBytes, normalizeFileName } from './fileName';
 import type { RejectReason, Rejection, UploadItem, Uploader } from './types';
+import { en } from '../locale/en';
+import { useMessages } from '../locale/LocaleContext';
+import type { Messages } from '../locale/messages';
 
 export interface FileUploadMessages {
   type: (name: string) => string;
@@ -11,13 +14,19 @@ export interface FileUploadMessages {
   failed: string;
 }
 
-export const defaultFileUploadMessages: FileUploadMessages = {
-  type: (name) => `${name} is not an accepted file type.`,
-  size: (name, maxSize) => `${name} is larger than ${formatBytes(maxSize)}.`,
-  count: (maxFiles) => `You can add up to ${maxFiles} ${maxFiles === 1 ? 'file' : 'files'}.`,
-  duplicate: (name) => `${name} is already in the list.`,
-  failed: 'Upload failed. Try again.',
-};
+/** The rejection and failure messages in the given locale. */
+export function fileUploadMessagesOf({ fileUpload }: Messages): FileUploadMessages {
+  return {
+    type: fileUpload.rejectType,
+    size: (name, maxSize) => fileUpload.rejectSize(name, formatBytes(maxSize)),
+    count: fileUpload.rejectCount,
+    duplicate: fileUpload.rejectDuplicate,
+    failed: fileUpload.failed,
+  };
+}
+
+/** English messages. The hook uses the current locale; this is for code that runs outside React. */
+export const defaultFileUploadMessages = fileUploadMessagesOf(en);
 
 export interface UseFileUploadOptions<R> {
   /** Sends one file. Use `createS3Uploader` for S3, or write your own. */
@@ -91,7 +100,11 @@ export function useFileUpload<R = unknown>({
   const [items, setItems] = useState<UploadItem<R>[]>([]);
   const [rejections, setRejections] = useState<Rejection[]>([]);
   const controllers = useRef(new Map<string, AbortController>());
-  const text = useMemo(() => ({ ...defaultFileUploadMessages, ...messages }), [messages]);
+  const locale = useMessages();
+  const text = useMemo(
+    () => ({ ...fileUploadMessagesOf(locale), ...messages }),
+    [locale, messages],
+  );
 
   // The newest props and items, for callbacks that outlive a render (an upload can take minutes).
   // Kept in a ref and refreshed after every render, so those callbacks never see stale values.

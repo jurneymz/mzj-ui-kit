@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from './Input';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
+import { T } from '../../storybook/T';
 
 const meta = {
   title: 'Parts/Form/Input',
@@ -42,11 +43,17 @@ export const SelectAndTextarea: Story = {
   render: () => (
     <>
       <Select aria-label="Currency" defaultValue="JPY">
-        <option value="JPY">JPY Japanese yen</option>
-        <option value="USD">USD US dollar</option>
+        <option value="JPY">
+          <T>JPY Japanese yen</T>
+        </option>
+        <option value="USD">
+          <T>USD US dollar</T>
+        </option>
       </Select>
       <Select aria-label="Currency, disabled" disabled defaultValue="JPY">
-        <option value="JPY">JPY Japanese yen</option>
+        <option value="JPY">
+          <T>JPY Japanese yen</T>
+        </option>
       </Select>
       <Textarea
         aria-label="Notes"

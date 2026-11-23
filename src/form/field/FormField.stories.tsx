@@ -9,6 +9,7 @@ import { EmailInput } from '../email-input/EmailInput';
 import { Input } from '../input/Input';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
+import { T } from '../../storybook/T';
 
 const meta = {
   title: 'Parts/Form/FormField',
@@ -66,7 +67,7 @@ export const EmailWithDomains: Story = {
       <div style={{ minHeight: 360 }}>
         <Story />
         <p style={{ marginTop: 24 }}>
-          Content under the field is covered by the list, not pushed down.
+          <T>Content under the field is covered by the list, not pushed down.</T>
         </p>
       </div>
     ),
@@ -77,10 +78,18 @@ export const WithSelect: Story = {
     label: 'Topic',
     children: (
       <Select defaultValue="">
-        <option value="">Select a topic</option>
-        <option value="billing">Billing</option>
-        <option value="account">Account</option>
-        <option value="other">Something else</option>
+        <option value="">
+          <T>Select a topic</T>
+        </option>
+        <option value="billing">
+          <T>Billing</T>
+        </option>
+        <option value="account">
+          <T>Account</T>
+        </option>
+        <option value="other">
+          <T>Something else</T>
+        </option>
       </Select>
     ),
   },
@@ -98,11 +107,15 @@ export const FromParts: Story = {
   render: () => (
     <Field required>
       <FieldLabel size="lg">
-        Postal code <RequiredMark />
+        <T>Postal code</T> <RequiredMark />
       </FieldLabel>
       <Input inputMode="numeric" autoComplete="postal-code" style={{ maxWidth: 160 }} />
-      <FieldDescription>7 digits, no hyphen. Example: 1000001</FieldDescription>
-      <FieldError>Enter 7 digits.</FieldError>
+      <FieldDescription>
+        <T>7 digits, no hyphen. Example: 1000001</T>
+      </FieldDescription>
+      <FieldError>
+        <T>Enter 7 digits.</T>
+      </FieldError>
     </Field>
   ),
 };

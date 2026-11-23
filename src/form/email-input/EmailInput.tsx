@@ -6,6 +6,7 @@ import * as s from './EmailInput.css';
 import { Suggestion } from './EmailSuggestion';
 import { Input, type InputProps } from '../input/Input';
 import { useEmailCombobox } from './useEmailCombobox';
+import { useMessages } from '../../locale/LocaleContext';
 
 export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'role'> {
   /**
@@ -41,8 +42,8 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
   {
     domains,
     maxSuggestions,
-    listLabel = 'Suggested addresses',
-    countMessage = (count) => (count === 1 ? '1 suggestion' : `${count} suggestions`),
+    listLabel,
+    countMessage,
     wrapperClassName,
     value,
     defaultValue,
@@ -66,6 +67,11 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
   });
   const { open, listId, suggestions } = combobox;
 
+  // Built-in wording comes from the locale; a prop replaces it.
+  const messages = useMessages();
+  const listName = listLabel ?? messages.email.listLabel;
+  const count = countMessage ?? messages.email.count;
+
   return (
     <div className={cx(s.wrap, wrapperClassName)}>
       {/* Later spreads win: defaults first, then the caller's props, then what the list needs. */}
@@ -76,7 +82,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
         {...combobox.inputProps}
       />
       {open && (
-        <ul id={listId} className={s.list} role="listbox" aria-label={listLabel}>
+        <ul id={listId} className={s.list} role="listbox" aria-label={listName}>
           {suggestions.map((email, index) => (
             <Suggestion
               key={email}
@@ -91,7 +97,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
           ))}
         </ul>
       )}
-      <VisuallyHidden role="status">{open && countMessage(suggestions.length)}</VisuallyHidden>
+      <VisuallyHidden role="status">{open && count(suggestions.length)}</VisuallyHidden>
     </div>
   );
 });

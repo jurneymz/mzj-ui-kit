@@ -17,18 +17,22 @@ import { RhfField } from './RhfField';
 import { RhfFieldset } from './RhfFieldset';
 import { RhfFileUpload } from './RhfFileUpload';
 import { RhfRadioGroup } from './RhfRadioGroup';
+import { useStoryText } from '../storybook/storyLocale';
+import { T } from '../storybook/T';
 
 // The rules and the type of the values come from one place.
-const schema = z.object({
-  name: z.string().trim().min(1, 'Enter your name.'),
-  email: z.email('Enter an email address that includes @.'),
-  topic: z.string().min(1, 'Select a topic.'),
-  message: z.string().max(500, 'Use 500 characters or fewer.'),
-  reply: z.enum(['email', 'phone'], 'Choose how we should reply.'),
-  files: z.array(z.object({ key: z.string() })).max(3, 'Add up to 3 files.'),
-  agree: z.boolean().refine((value) => value, 'Agree to the terms to continue.'),
-});
-type Values = z.infer<typeof schema>;
+// `t` translates the messages, so the same schema serves the English and the Japanese story.
+const makeSchema = (t: (text: string) => string) =>
+  z.object({
+    name: z.string().trim().min(1, t('Enter your name.')),
+    email: z.email(t('Enter an email address that includes @.')),
+    topic: z.string().min(1, t('Select a topic.')),
+    message: z.string().max(500, t('Use 500 characters or fewer.')),
+    reply: z.enum(['email', 'phone'], t('Choose how we should reply.')),
+    files: z.array(z.object({ key: z.string() })).max(3, t('Add up to 3 files.')),
+    agree: z.boolean().refine((value) => value, t('Agree to the terms to continue.')),
+  });
+type Values = z.infer<ReturnType<typeof makeSchema>>;
 
 // Binding the values type once makes `name` autocomplete and catches typos.
 const Field = RhfField<Values>;
@@ -58,8 +62,9 @@ const demoUpload: Uploader<{ key: string }> = (file, { name, signal, onProgress 
  */
 function ContactFormRhf() {
   const [sent, setSent] = useState<Values | null>(null);
+  const t = useStoryText();
   const form = useForm<Values>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(makeSchema(t)),
     defaultValues: { name: '', email: '', topic: '', message: '', files: [], agree: false },
   });
 
@@ -73,39 +78,64 @@ function ContactFormRhf() {
       onInvalid={() => setSent(null)}
       style={{ display: 'grid', gap: 24, maxWidth: 480 }}
     >
-      <Field name="name" label="Name" required>
+      <Field name="name" label={<T>Name</T>} required>
         <Input autoComplete="name" />
       </Field>
-      <Field name="email" label="Email address" required description='Type "@" to choose a domain.'>
+      <Field
+        name="email"
+        label={<T>Email address</T>}
+        required
+        description={<T>Type "@" to choose a domain.</T>}
+      >
         <EmailInput domains={['example.co.jp', 'example.com', 'gmail.com']} />
       </Field>
-      <Field name="topic" label="Topic" required>
+      <Field name="topic" label={<T>Topic</T>} required>
         <Select>
-          <option value="">Select a topic</option>
-          <option value="billing">Billing</option>
-          <option value="account">Account</option>
-          <option value="other">Something else</option>
+          <option value="">
+            <T>Select a topic</T>
+          </option>
+          <option value="billing">
+            <T>Billing</T>
+          </option>
+          <option value="account">
+            <T>Account</T>
+          </option>
+          <option value="other">
+            <T>Something else</T>
+          </option>
         </Select>
       </Field>
-      <Field name="message" label="Message" description="Optional. Up to 500 characters.">
+      <Field
+        name="message"
+        label={<T>Message</T>}
+        description={<T>Optional. Up to 500 characters.</T>}
+      >
         <Textarea />
       </Field>
-      <RhfRadioGroup<Values> name="reply" legend="How should we reply?" required>
-        <Radio value="email">Email</Radio>
-        <Radio value="phone">Phone</Radio>
+      <RhfRadioGroup<Values> name="reply" legend={<T>How should we reply?</T>} required>
+        <Radio value="email">
+          <T>Email</T>
+        </Radio>
+        <Radio value="phone">
+          <T>Phone</T>
+        </Radio>
       </RhfRadioGroup>
       <RhfFileUpload<Values, { key: string }>
         name="files"
-        label="Attachments"
-        description="Optional. Up to 3 files, 10 MB each."
+        label={<T>Attachments</T>}
+        description={<T>Optional. Up to 3 files, 10 MB each.</T>}
         upload={demoUpload}
         maxSize={10 * 1024 * 1024}
       />
-      <RhfFieldset<Values> name="agree" legend="Terms" required>
-        <RhfCheckbox<Values> name="agree">I agree to the terms of use</RhfCheckbox>
+      <RhfFieldset<Values> name="agree" legend={<T>Terms</T>} required>
+        <RhfCheckbox<Values> name="agree">
+          <T>I agree to the terms of use</T>
+        </RhfCheckbox>
       </RhfFieldset>
       <div style={{ display: 'flex', gap: 12 }}>
-        <Button type="submit">Send</Button>
+        <Button type="submit">
+          <T>Send</T>
+        </Button>
         <Button
           variant="outline"
           onClick={() => {
@@ -113,11 +143,11 @@ function ContactFormRhf() {
             setSent(null);
           }}
         >
-          Reset
+          <T>Reset</T>
         </Button>
       </div>
       <p role="status" style={{ margin: 0, minHeight: 24 }}>
-        {sent ? 'Sent. We will reply within 3 business days.' : ''}
+        {sent && <T>Sent. We will reply within 3 business days.</T>}
       </p>
       {sent && (
         <pre data-testid="values" style={{ margin: 0, fontSize: 14, whiteSpace: 'pre-wrap' }}>

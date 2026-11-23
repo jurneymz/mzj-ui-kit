@@ -1,3 +1,6 @@
+import { en } from '../locale/en';
+import type { Messages } from '../locale/messages';
+
 export interface FileListLabels {
   queued: string;
   uploading: (percent: number) => string;
@@ -9,12 +12,18 @@ export interface FileListLabels {
   progress: (name: string) => string;
 }
 
-export const defaultFileListLabels: FileListLabels = {
-  queued: 'Waiting',
-  uploading: (percent) => `Uploading ${percent}%`,
-  done: 'Uploaded',
-  error: 'Failed',
-  remove: (name) => `Remove ${name}`,
-  retry: (name) => `Try ${name} again`,
-  progress: (name) => `Upload progress of ${name}`,
-};
+/** The labels of a file row in the given locale. */
+export function fileListLabelsOf({ fileUpload }: Messages): FileListLabels {
+  return {
+    queued: fileUpload.queued,
+    uploading: fileUpload.uploading,
+    done: fileUpload.done,
+    error: fileUpload.error,
+    remove: fileUpload.remove,
+    retry: fileUpload.retry,
+    progress: fileUpload.progress,
+  };
+}
+
+/** English labels. Components use the current locale; this is for code that runs outside React. */
+export const defaultFileListLabels = fileListLabelsOf(en);

@@ -4,6 +4,7 @@ import { Checkbox } from './Checkbox';
 import { Fieldset } from '../fieldset/Fieldset';
 import { RadioGroup } from '../radio/RadioGroup';
 import { Radio } from '../radio/Radio';
+import { T } from '../../storybook/T';
 
 const meta = {
   title: 'Parts/Form/Checkbox and Radio',
@@ -19,30 +20,45 @@ export const SingleCheckbox: Story = {};
 export const CheckboxStates: Story = {
   render: () => (
     <div style={{ display: 'grid', justifyItems: 'start' }}>
-      <Checkbox defaultChecked>Checked</Checkbox>
-      <Checkbox indeterminate>Some selected</Checkbox>
-      <Checkbox invalid>Invalid</Checkbox>
-      <Checkbox disabled>Disabled</Checkbox>
-      <Checkbox disabled defaultChecked>
-        Disabled, checked
+      <Checkbox defaultChecked>
+        <T>Checked</T>
       </Checkbox>
-      <Checkbox size="sm">Small</Checkbox>
-      <Checkbox size="lg">Large, for touch screens</Checkbox>
+      <Checkbox indeterminate>
+        <T>Some selected</T>
+      </Checkbox>
+      <Checkbox invalid>
+        <T>Invalid</T>
+      </Checkbox>
+      <Checkbox disabled>
+        <T>Disabled</T>
+      </Checkbox>
+      <Checkbox disabled defaultChecked>
+        <T>Disabled, checked</T>
+      </Checkbox>
+      <Checkbox size="sm">
+        <T>Small</T>
+      </Checkbox>
+      <Checkbox size="lg">
+        <T>Large, for touch screens</T>
+      </Checkbox>
     </div>
   ),
 };
 
 export const CheckboxGroup: Story = {
   render: () => (
-    <Fieldset legend="How should we contact you?" description="Choose every option that works.">
+    <Fieldset
+      legend={<T>How should we contact you?</T>}
+      description={<T>Choose every option that works.</T>}
+    >
       <Checkbox name="contact" value="email" defaultChecked>
-        Email
+        <T>Email</T>
       </Checkbox>
       <Checkbox name="contact" value="phone">
-        Phone
+        <T>Phone</T>
       </Checkbox>
       <Checkbox name="contact" value="post">
-        Post
+        <T>Post</T>
       </Checkbox>
     </Fieldset>
   ),
@@ -52,12 +68,18 @@ export const Radios: Story = {
   render: function Radios() {
     const [plan, setPlan] = useState('standard');
     return (
-      <RadioGroup legend="Plan" required value={plan} onChange={setPlan}>
-        <Radio value="light">Light</Radio>
-        <Radio value="standard">Standard</Radio>
-        <Radio value="pro">Pro</Radio>
+      <RadioGroup legend={<T>Plan</T>} required value={plan} onChange={setPlan}>
+        <Radio value="light">
+          <T>Light</T>
+        </Radio>
+        <Radio value="standard">
+          <T>Standard</T>
+        </Radio>
+        <Radio value="pro">
+          <T>Pro</T>
+        </Radio>
         <Radio value="legacy" disabled>
-          Legacy (no longer offered)
+          <T>Legacy (no longer offered)</T>
         </Radio>
       </RadioGroup>
     );
@@ -67,13 +89,17 @@ export const Radios: Story = {
 export const RadiosWithError: Story = {
   render: () => (
     <RadioGroup
-      legend="Delivery"
+      legend={<T>Delivery</T>}
       required
       orientation="horizontal"
-      error="Choose a delivery method."
+      error={<T>Choose a delivery method.</T>}
     >
-      <Radio value="post">Post</Radio>
-      <Radio value="pickup">Pick up</Radio>
+      <Radio value="post">
+        <T>Post</T>
+      </Radio>
+      <Radio value="pickup">
+        <T>Pick up</T>
+      </Radio>
     </RadioGroup>
   ),
 };

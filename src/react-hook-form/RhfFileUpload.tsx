@@ -10,6 +10,7 @@ import { FileUpload, type FileUploadProps } from '../file-upload/FileUpload';
 import type { UploadItem } from '../file-upload/types';
 import { GuardContext } from './guards';
 import { messageOf } from './useFieldError';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface RhfFileUploadProps<T extends FieldValues, R> extends Omit<
   FileUploadProps<R>,
@@ -34,22 +35,25 @@ export interface RhfFileUploadProps<T extends FieldValues, R> extends Omit<
 export function RhfFileUpload<T extends FieldValues = FieldValues, R = unknown>({
   name,
   rules,
-  uploadingMessage = 'Wait until every file has finished uploading.',
-  failedMessage = 'Remove the files that failed, or try them again.',
+  uploadingMessage,
+  failedMessage,
   onChange,
   ...rest
 }: RhfFileUploadProps<T, R>) {
   const { control, clearErrors } = useFormContext<T>();
+  const messages = useMessages();
+  const stillUploading = uploadingMessage ?? messages.fileUpload.stillUploading;
+  const hasFailed = failedMessage ?? messages.fileUpload.hasFailed;
   const guards = useContext(GuardContext);
   const state = useRef<UploadItem<R>[]>([]);
   const { field, fieldState } = useController({ control, name, rules });
 
   const blocked = useCallback(() => {
     if (state.current.some((item) => item.status === 'queued' || item.status === 'uploading'))
-      return uploadingMessage;
-    if (state.current.some((item) => item.status === 'error')) return failedMessage;
+      return stillUploading;
+    if (state.current.some((item) => item.status === 'error')) return hasFailed;
     return undefined;
-  }, [uploadingMessage, failedMessage]);
+  }, [stillUploading, hasFailed]);
 
   useEffect(() => {
     if (!guards) return; // used outside `Form`: nothing to register with
@@ -74,7 +78,7 @@ export function RhfFileUpload<T extends FieldValues = FieldValues, R = unknown>(
     <FileUpload<R>
       {...rest}
       buttonRef={field.ref}
-      error={messageOf(fieldState.error)}
+      error={messageOf(fieldState.error, messages.field.invalid)}
       onChange={handleChange}
     />
   );

@@ -53,7 +53,7 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "audit:a11y": "node scripts/audit.cjs",
+    "audit:a11y": "node scripts/audit.cjs en && node scripts/audit.cjs ja",
     "lint:package": "publint",
     "chromatic": "chromatic --exit-zero-on-changes",
     "changeset": "changeset",

@@ -14,6 +14,7 @@ import {
 import { FileDropzone } from './FileDropzone';
 import { FileList } from './FileList';
 import { FileListLabels } from './fileListLabels';
+import { useMessages } from '../locale/LocaleContext';
 
 const missingUpload: Uploader<never> = () =>
   Promise.reject(new Error('FileUpload needs an `upload` function or a `controller`.'));
@@ -23,12 +24,6 @@ export interface FileUploadAnnouncements {
   error: (name: string) => string;
   removed: (name: string) => string;
 }
-
-const defaultAnnouncements: FileUploadAnnouncements = {
-  done: (name) => `${name} uploaded.`,
-  error: (name) => `${name} failed to upload.`,
-  removed: (name) => `${name} removed.`,
-};
 
 export interface FileUploadProps<R = unknown>
   extends
@@ -79,7 +74,13 @@ export function FileUpload<R = unknown>({
   maxFiles,
   ...options
 }: FileUploadProps<R>) {
-  const say = { ...defaultAnnouncements, ...announcements };
+  const { fileUpload } = useMessages();
+  const say: FileUploadAnnouncements = {
+    done: fileUpload.announceDone,
+    error: fileUpload.announceError,
+    removed: fileUpload.announceRemoved,
+    ...announcements,
+  };
   // The built-in queue always exists (hooks cannot be conditional) but stays empty when a controller is given.
   const { onChange, ...own } = options;
   const builtIn = useFileUpload<R>({

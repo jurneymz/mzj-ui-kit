@@ -9,6 +9,7 @@ import { Input } from './input/Input';
 import { Radio } from './radio/Radio';
 import { Select } from './select/Select';
 import { Textarea } from './textarea/Textarea';
+import { T } from '../storybook/T';
 
 type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', string>>;
 
@@ -41,40 +42,61 @@ function ContactForm() {
       onSubmit={submit}
       style={{ display: 'grid', gap: 24, maxWidth: 480 }}
     >
-      <FormField label="Name" required error={errors.name}>
+      <FormField label={<T>Name</T>} required error={errors.name && <T>{errors.name}</T>}>
         <Input name="name" autoComplete="name" />
       </FormField>
       <FormField
-        label="Email address"
+        label={<T>Email address</T>}
         required
-        description="Example: name@example.com"
-        error={errors.email}
+        description={<T>Example: name@example.com</T>}
+        error={errors.email && <T>{errors.email}</T>}
       >
         <Input name="email" type="email" autoComplete="email" />
       </FormField>
-      <FormField label="Topic" required error={errors.topic}>
+      <FormField label={<T>Topic</T>} required error={errors.topic && <T>{errors.topic}</T>}>
         <Select name="topic" defaultValue="">
-          <option value="">Select a topic</option>
-          <option value="billing">Billing</option>
-          <option value="account">Account</option>
-          <option value="other">Something else</option>
+          <option value="">
+            <T>Select a topic</T>
+          </option>
+          <option value="billing">
+            <T>Billing</T>
+          </option>
+          <option value="account">
+            <T>Account</T>
+          </option>
+          <option value="other">
+            <T>Something else</T>
+          </option>
         </Select>
       </FormField>
-      <FormField label="Message" description="Optional. Up to 500 characters.">
+      <FormField label={<T>Message</T>} description={<T>Optional. Up to 500 characters.</T>}>
         <Textarea name="message" maxLength={500} />
       </FormField>
-      <RadioGroup legend="How should we reply?" name="reply" required error={errors.reply}>
-        <Radio value="email">Email</Radio>
-        <Radio value="phone">Phone</Radio>
+      <RadioGroup
+        legend={<T>How should we reply?</T>}
+        name="reply"
+        required
+        error={errors.reply && <T>{errors.reply}</T>}
+      >
+        <Radio value="email">
+          <T>Email</T>
+        </Radio>
+        <Radio value="phone">
+          <T>Phone</T>
+        </Radio>
       </RadioGroup>
-      <Fieldset legend="Terms" required error={errors.agree}>
-        <Checkbox name="agree">I agree to the terms of use</Checkbox>
+      <Fieldset legend={<T>Terms</T>} required error={errors.agree && <T>{errors.agree}</T>}>
+        <Checkbox name="agree">
+          <T>I agree to the terms of use</T>
+        </Checkbox>
       </Fieldset>
       <div>
-        <Button type="submit">Send</Button>
+        <Button type="submit">
+          <T>Send</T>
+        </Button>
       </div>
       <p role="status" style={{ margin: 0, minHeight: 24 }}>
-        {sent ? 'Sent. We will reply within 3 business days.' : ''}
+        {sent && <T>Sent. We will reply within 3 business days.</T>}
       </p>
     </form>
   );

@@ -7,6 +7,8 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const dir = path.join(__dirname, '..', 'storybook-static');
+// Language of the stories: `node scripts/audit.cjs ja`. English when omitted.
+const LOCALE = process.argv[2] || 'en';
 const PORT = 6107;
 const types = {
   '.html': 'text/html',
@@ -219,7 +221,9 @@ const inPage = () => {
     p.on('pageerror', (e) => cons.push('pageerror ' + e.message.slice(0, 140)));
     for (const s of stories) {
       cons.length = 0;
-      await p.goto(`http://localhost:${PORT}/iframe.html?id=${s.id}&viewMode=story`);
+      await p.goto(
+        `http://localhost:${PORT}/iframe.html?id=${s.id}&viewMode=story&globals=locale:${LOCALE}`,
+      );
       await p.waitForTimeout(450);
       if (mode.css) await p.addStyleTag({ content: mode.css });
       if (mode.name === 'zoom200')
@@ -281,7 +285,7 @@ const inPage = () => {
   const keys = Object.keys(seen).sort();
   for (const k of keys) console.log(k, '  x' + seen[k].length, 'e.g.', seen[k][0]);
   const failing = keys.filter((k) => !k.startsWith('[info]'));
-  console.log(`\n${stories.length} stories x 6 settings. Findings: ${failing.length}`);
+  console.log(`\n[${LOCALE}] ${stories.length} stories x 6 settings. Findings: ${failing.length}`);
   await b.close();
   server.close();
   process.exit(failing.length ? 1 : 0);

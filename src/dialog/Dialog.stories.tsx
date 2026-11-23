@@ -5,25 +5,28 @@ import { Dialog } from './Dialog';
 import { DialogClose } from './DialogClose';
 import { DialogDescription } from './DialogDescription';
 import { DialogTitle } from './DialogTitle';
+import { T } from '../storybook/T';
 
 function Example({ startOpen = false }: { startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen);
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Open dialog
+        <T>Open dialog</T>
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogClose />
         <div style={{ padding: '16px 56px 8px 16px' }}>
-          <DialogTitle>Save your changes?</DialogTitle>
+          <DialogTitle>
+            <T>Save your changes?</T>
+          </DialogTitle>
           <DialogDescription>
-            If you close without saving, what you entered is lost.
+            <T>If you close without saving, what you entered is lost.</T>
           </DialogDescription>
         </div>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', padding: 16 }}>
           <Button variant="text" onClick={() => setOpen(false)}>
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button onClick={() => setOpen(false)}>Save</Button>
         </div>

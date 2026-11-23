@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent } from 'react';
 import { CheckIcon, CopyIcon } from '../icons';
 import * as s from './CopyField.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface CopyFieldProps {
   label: string;
@@ -13,14 +14,11 @@ export interface CopyFieldProps {
 }
 
 /** Read-only value with a copy button. The result of copying is shown as text, not colour alone. */
-export function CopyField({
-  label,
-  value,
-  copyLabel = 'Copy link',
-  copiedMessage = 'Copied',
-  onCopy,
-}: CopyFieldProps) {
+export function CopyField({ label, value, copyLabel, copiedMessage, onCopy }: CopyFieldProps) {
   const id = useId();
+  const messages = useMessages();
+  const copyName = copyLabel ?? messages.copy.button;
+  const copiedText = copiedMessage ?? messages.copy.copied;
   const input = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -52,12 +50,12 @@ export function CopyField({
       </label>
       <div className={s.control}>
         <input ref={input} id={id} className={s.input} value={value} readOnly onFocus={selectAll} />
-        <button type="button" className={s.copy} aria-label={copyLabel} onClick={copy}>
+        <button type="button" className={s.copy} aria-label={copyName} onClick={copy}>
           {copied ? <CheckIcon /> : <CopyIcon />}
         </button>
       </div>
       <p className={s.status} role="status">
-        {copied ? copiedMessage : ''}
+        {copied ? copiedText : ''}
       </p>
     </div>
   );

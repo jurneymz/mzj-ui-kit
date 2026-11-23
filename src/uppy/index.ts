@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { normalizeFileName } from '../file-upload/fileName';
 import type { Rejection, UploadItem, UploadStatus } from '../file-upload/types';
 import type { FileUploadController } from '../file-upload/useFileUpload';
+import { useMessages } from '../locale/LocaleContext';
 
 /**
  * Uppy adapter. Import from 'mzj-ui-kit/uppy'.
@@ -165,8 +166,10 @@ function sameItems(a: UploadItem<UppyUploadResult>[], b: UploadItem<UppyUploadRe
  */
 export function useUppyUpload(
   uppy: UppyLike,
-  { autoStart = true, failedMessage = 'Upload failed. Try again.' }: UseUppyUploadOptions = {},
+  { autoStart = true, failedMessage: customFailed }: UseUppyUploadOptions = {},
 ): FileUploadController<UppyUploadResult> {
+  const messages = useMessages();
+  const failedMessage = customFailed ?? messages.fileUpload.failed;
   const read = useCallback(
     () => uppy.getFiles().map((file) => toItem(file, failedMessage)),
     [uppy, failedMessage],

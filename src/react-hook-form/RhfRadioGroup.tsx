@@ -8,6 +8,7 @@ import {
 } from 'react-hook-form';
 import { RadioGroup, type RadioGroupProps } from '../form/radio/RadioGroup';
 import { messageOf } from './useFieldError';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface RhfRadioGroupProps<T extends FieldValues> extends Omit<
   RadioGroupProps,
@@ -28,6 +29,7 @@ export function RhfRadioGroup<T extends FieldValues = FieldValues>({
   const groupId = id ?? auto;
   const { control } = useFormContext<T>();
   const { field, fieldState } = useController({ control, name, rules });
+  const messages = useMessages();
   // On a failed submit React Hook Form focuses the field: send that to the selected (or first) radio.
   const { ref } = field;
   useEffect(() => {
@@ -51,7 +53,7 @@ export function RhfRadioGroup<T extends FieldValues = FieldValues>({
       value={String(field.value ?? '')}
       onChange={field.onChange}
       onBlur={field.onBlur}
-      error={messageOf(fieldState.error)}
+      error={messageOf(fieldState.error, messages.field.invalid)}
     />
   );
 }

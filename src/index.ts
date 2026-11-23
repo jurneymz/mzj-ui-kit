@@ -4,6 +4,9 @@
 export { vars } from './theme/tokens.css';
 export { VisuallyHidden } from './theme/VisuallyHidden';
 
+// language of the built-in text
+export * from './locale';
+
 // general-purpose parts
 export { Button } from './button/Button';
 export type { ButtonProps, ButtonVariants } from './button/Button';

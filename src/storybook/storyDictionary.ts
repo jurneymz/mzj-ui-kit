@@ -1,0 +1,109 @@
+/**
+ * Japanese for the sample text of the stories, keyed by the English that is written in the story.
+ * Only Storybook uses this. Text that has no entry here stays English.
+ * Wording follows the SmartHR guideline: polite, short, and an error says what to do.
+ */
+export const storyDictionary: Record<string, string> = {
+  // buttons
+  Save: '保存',
+  'Saving...': '保存中...',
+  Send: '送信',
+  Reset: 'リセット',
+  Cancel: 'キャンセル',
+  Download: 'ダウンロード',
+  View: '表示',
+  'Open dialog': 'ダイアログを開く',
+  Solid: '塗り',
+  Outline: 'アウトライン',
+  Text: 'テキスト',
+  Busy: '処理中',
+  Large: '大',
+  Medium: '中',
+  Small: '小',
+
+  // dialog
+  'Save your changes?': '変更を保存しますか？',
+  'If you close without saving, what you entered is lost.':
+    '保存せずに閉じると、入力した内容は失われます。',
+
+  // form fields
+  Name: '氏名',
+  'Email address': 'メールアドレス',
+  Topic: 'お問い合わせの種類',
+  Message: 'お問い合わせ内容',
+  Attachments: '添付ファイル',
+  Terms: '利用規約',
+  'Profile photo': 'プロフィール写真',
+  'Postal code': '郵便番号',
+  'Share your link': 'リンクを共有',
+  'Example: name@example.com': '例：name@example.com',
+  'We only use it to reply to you. Example: name@example.com':
+    '返信にのみ使用します。例：name@example.com',
+  'Type "@" to choose a domain.': '「@」を入力すると、ドメインを選択できます。',
+  'Up to 500 characters.': '500文字以内で入力してください。',
+  'Optional. Up to 500 characters.': '任意。500文字以内で入力してください。',
+  '7 digits, no hyphen. Example: 1000001': 'ハイフンなしの7桁。例：1000001',
+  'Content under the field is covered by the list, not pushed down.':
+    '候補の一覧は下の内容に重なって表示され、内容を押し下げません。',
+
+  // select options
+  'Select a topic': '種類を選択してください',
+  Billing: '請求について',
+  Account: 'アカウントについて',
+  'Something else': 'その他',
+  'JPY Japanese yen': 'JPY 日本円',
+  'USD US dollar': 'USD 米ドル',
+
+  // checkboxes and radios
+  'Send me a copy of my answers': '回答の控えをメールで受け取る',
+  'I agree to the terms of use': '利用規約に同意します',
+  'How should we contact you?': 'ご希望の連絡方法',
+  'Choose every option that works.': '利用できる方法をすべて選択してください。',
+  'How should we reply?': '返信方法',
+  Email: 'メール',
+  Phone: '電話',
+  Post: '郵送',
+  'Pick up': '窓口で受け取り',
+  Plan: 'プラン',
+  Light: 'ライト',
+  Standard: 'スタンダード',
+  Pro: 'プロ',
+  'Legacy (no longer offered)': '旧プラン（新規受付終了）',
+  Delivery: '受け取り方法',
+  Checked: '選択済み',
+  'Some selected': '一部選択',
+  Invalid: 'エラー',
+  Disabled: '無効',
+  'Disabled, checked': '無効（選択済み）',
+  'Large, for touch screens': '大（タッチ操作向け）',
+
+  // file upload
+  'PDF or images, up to 10 MB each, 5 files at most.':
+    'PDFまたは画像。1ファイル10MBまで、5個まで追加できます。',
+  'PDF or images, up to 10 MB each, 5 files at most. Limits come from Uppy.':
+    'PDFまたは画像。1ファイル10MBまで、5個まで追加できます。制限はUppyの設定によるものです。',
+  'One image, up to 2 MB. Choosing another replaces it.':
+    '画像1枚、2MBまで。別の画像を選ぶと置き換わります。',
+  'Optional. Up to 3 files, 10 MB each.': '任意。3個まで、1ファイル10MBまで追加できます。',
+
+  // errors
+  'Enter your name.': '氏名を入力してください。',
+  'Enter an email address that includes @.': '「@」を含むメールアドレスを入力してください。',
+  'Select a topic.': 'お問い合わせの種類を選択してください。',
+  'Choose how we should reply.': '返信方法を選択してください。',
+  'Agree to the terms to continue.': '続けるには、利用規約に同意してください。',
+  'Use 500 characters or fewer.': '500文字以内で入力してください。',
+  'Add up to 3 files.': 'ファイルは3個まで追加できます。',
+  'Add at least one file.': 'ファイルを1個以上追加してください。',
+  'Enter 7 digits.': '7桁の数字を入力してください。',
+  'Choose a delivery method.': '受け取り方法を選択してください。',
+
+  // results
+  'Sent. We will reply within 3 business days.': '送信しました。3営業日以内に返信します。',
+
+  // table and share list
+  Country: '国',
+  Action: '操作',
+  Network: 'ネットワーク',
+  Chat: 'チャット',
+};

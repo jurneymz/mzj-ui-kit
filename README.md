@@ -17,6 +17,28 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## Language
+
+The text the components write themselves ("Required", "Choose files", "Uploading 40%", error reasons)
+comes in English and Japanese. English is the default.
+
+```tsx
+import { LocaleProvider } from 'mzj-ui-kit';
+
+<LocaleProvider locale="ja">
+  <App />
+</LocaleProvider>;
+```
+
+- Your own labels and messages are yours to translate; the provider covers only what the library supplies.
+- A prop still wins: `<RequiredMark>必ず入力</RequiredMark>`, `labels` on `FileList`, and so on.
+- Another language: pass a complete `Messages` object instead of `"ja"`. `en` and `ja` are exported as a start.
+- Set `lang` on `<html>` too, so screen readers pronounce the page correctly.
+- Storybook has a Language switch in the toolbar. It changes the components and the sample text of the
+  form, file upload, dialog and button stories. `pnpm audit:a11y` checks both languages.
+- Not translated yet: the assembled examples (deploy pipeline, payment links, table) and the
+  reasons `createS3Uploader` gives for a failed upload.
+
 ## Fonts
 
 ```tsx
@@ -306,6 +328,7 @@ src/
   file-upload/      FileUpload and its parts, useFileUpload, createS3Uploader, file-name helpers
   uppy/             Optional adapter: useUppyUpload drives FileUpload from an Uppy instance
   react-hook-form/  Optional adapter: Form, RhfField, RhfRadioGroup, RhfCheckbox, RhfFieldset, RhfFileUpload
+  locale/           Built-in text in English and Japanese, LocaleProvider
   icons/            Icon components generated from icons-src/ (DADS + Material Symbols)
   share/            ShareTargetList
   avatar-orbit/     AvatarOrbit (decorative)

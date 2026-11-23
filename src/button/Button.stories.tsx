@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DownloadIcon, InboxIcon, NewWindowIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
 import { Button } from './Button';
+import { T } from '../storybook/T';
 
 const icon = iconArg('icon', {
   Inbox: <InboxIcon size={16} />,
@@ -34,16 +35,16 @@ export const Disabled: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
       <Button {...args} disabled>
-        Solid
+        <T>Solid</T>
       </Button>
       <Button {...args} variant="outline" disabled>
-        Outline
+        <T>Outline</T>
       </Button>
       <Button {...args} variant="text" disabled>
-        Text
+        <T>Text</T>
       </Button>
       <Button {...args} variant="outline" busy>
-        Busy
+        <T>Busy</T>
       </Button>
     </div>
   ),
@@ -52,13 +53,13 @@ export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button {...args} size="lg">
-        Large
+        <T>Large</T>
       </Button>
       <Button {...args} size="md">
-        Medium
+        <T>Medium</T>
       </Button>
       <Button {...args} size="sm">
-        Small
+        <T>Small</T>
       </Button>
     </div>
   ),

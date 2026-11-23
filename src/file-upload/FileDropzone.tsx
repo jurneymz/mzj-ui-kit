@@ -10,6 +10,7 @@ import {
 import { Button } from '../button/Button';
 import { cx } from '../theme/cx';
 import * as s from './FileUpload.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface FileDropzoneProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onDrop'> {
   /** Called with the files the user picked or dropped. */
@@ -46,10 +47,11 @@ export const FileDropzone = forwardRef<HTMLButtonElement, FileDropzoneProps>(fun
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
-  // Default wording depends on whether one file or several are allowed.
+  // Default wording comes from the locale and depends on whether one file or several are allowed.
+  const { fileUpload } = useMessages();
   const defaults = multiple
-    ? { button: 'Choose files', hint: 'or drop files here' }
-    : { button: 'Choose a file', hint: 'or drop a file here' };
+    ? { button: fileUpload.chooseMany, hint: fileUpload.dropMany }
+    : { button: fileUpload.chooseOne, hint: fileUpload.dropOne };
   const buttonText = buttonLabel ?? defaults.button;
   const hintText = hint ?? defaults.hint;
 

@@ -4,7 +4,8 @@ import { AttentionFillIcon, CloseIcon, CompleteFillIcon, UpdateIcon } from '../i
 import { formatBytes } from './fileName';
 import * as s from './FileUpload.css';
 import type { UploadItem, UploadStatus } from './types';
-import { FileListLabels, defaultFileListLabels } from './fileListLabels';
+import { fileListLabelsOf, type FileListLabels } from './fileListLabels';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface FileItemProps<R = unknown> {
   item: UploadItem<R>;
@@ -38,7 +39,8 @@ function stateText(item: UploadItem, percent: number, text: FileListLabels): str
 
 /** One file: name, size, state in words, progress, and remove / retry buttons. */
 export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R>) {
-  const text = { ...defaultFileListLabels, ...labels };
+  const messages = useMessages();
+  const text = { ...fileListLabelsOf(messages), ...labels };
   const percent = Math.round(item.progress * 100);
 
   const handleRetry = () => {
