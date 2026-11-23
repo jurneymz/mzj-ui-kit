@@ -36,6 +36,8 @@ import { LocaleProvider } from 'mzj-ui-kit';
 - Set `lang` on `<html>` too, so screen readers pronounce the page correctly.
 - Storybook has a Language switch in the toolbar. It changes the components and the sample text of the
   form, file upload, dialog and button stories. `pnpm audit:a11y` checks both languages.
+- Japanese wording rules (noun-form buttons, 「を」 on buttons and 「の」 in titles, how to write an error)
+  are in Storybook under Guides / Wording (Japanese).
 - Not translated yet: the assembled examples (deploy pipeline, payment links, table) and the
   reasons `createS3Uploader` gives for a failed upload.
 
