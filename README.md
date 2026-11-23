@@ -28,6 +28,9 @@ The theme asks for the DADS typefaces. `fonts.css` provides them from the `@font
 install with this library: no request to Google Fonts, and the browser fetches only the character
 ranges a page uses. Without it the components fall back to the device's `sans-serif`.
 
+The typefaces, size steps (14 to 64), weights and line heights are all in `src/theme/typography.ts`.
+Edit that file to change them; Storybook shows the result under Theme / Typography.
+
 - Using `next/font` or your own font files instead? Skip `fonts.css` and load a family named
   `Noto Sans JP` yourself.
 - Korean text: Noto Sans JP has no hangul, so it falls back to the device font. For a Korean screen add

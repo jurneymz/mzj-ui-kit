@@ -1,6 +1,7 @@
 import { createGlobalTheme } from '@vanilla-extract/css';
 import dads from '@digital-go-jp/design-tokens';
 import { keyColor } from './key-color';
+import { typography } from './typography';
 
 /**
  * Theme for every component in this library.
@@ -53,22 +54,11 @@ export const vars = createGlobalTheme(':root', {
     progressSubtle: hex(Primitive.Orange[50]),
     progressBorder: hex(Primitive.Orange[200]),
   },
-  font: {
-    sans: hex(dads.FontFamily.Sans),
-    mono: hex(dads.FontFamily.Mono),
-  },
-  fontSize: {
-    14: hex(dads.FontSize[14]),
-    16: hex(dads.FontSize[16]),
-    18: hex(dads.FontSize[18]),
-    20: hex(dads.FontSize[20]),
-  },
-  fontWeight: { normal: hex(dads.FontWeight[400]), bold: hex(dads.FontWeight[700]) },
-  lineHeight: {
-    tight: hex(dads.LineHeight[130]),
-    base: hex(dads.LineHeight[150]),
-    loose: hex(dads.LineHeight[170]),
-  },
+  // Typography is defined in typography.ts, the one file to edit to change it.
+  font: typography.family,
+  fontSize: typography.size,
+  fontWeight: typography.weight,
+  lineHeight: typography.lineHeight,
   radius: {
     4: hex(dads.BorderRadius[4]),
     6: hex(dads.BorderRadius[6]),
