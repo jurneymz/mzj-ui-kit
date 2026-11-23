@@ -10,6 +10,11 @@ export interface IconButtonProps extends Omit<
   icon: ReactNode;
   /** What the button does, for screen readers. Required because there is no visible text. */
   'aria-label': string;
+  /**
+   * `solid` (default): dark circle that stands out on its own, e.g. closing a dialog.
+   * `ghost`: no fill until hovered, for a button beside text, e.g. removing a row.
+   */
+  variant?: 'solid' | 'ghost';
 }
 
 /**
@@ -18,11 +23,11 @@ export interface IconButtonProps extends Omit<
  * and it reads the same way as `<Button icon={...}>`.
  */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { icon, className, type = 'button', ...rest },
+  { icon, variant = 'solid', className, type = 'button', ...rest },
   ref,
 ) {
   return (
-    <button ref={ref} type={type} className={cx(iconButton, className)} {...rest}>
+    <button ref={ref} type={type} className={cx(iconButton[variant], className)} {...rest}>
       {icon}
     </button>
   );

@@ -14,6 +14,7 @@ const meta = {
   component: IconButton,
   argTypes: {
     ...icon.argTypes,
+    variant: { control: 'inline-radio', options: ['solid', 'ghost'] },
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
   },
   decorators: [icon.decorator],
@@ -23,4 +24,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** For a button beside text, such as removing a row of a list. */
+export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Add: Story = { args: { 'aria-label': 'Add item', icon: 'Add' } };

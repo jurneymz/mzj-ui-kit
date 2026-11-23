@@ -65,6 +65,7 @@ export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R
       <div className={s.actions}>
         {item.status === 'error' && onRetry && (
           <IconButton
+            variant="ghost"
             icon={<UpdateIcon />}
             aria-label={text.retry(item.name)}
             onClick={handleRetry}
@@ -72,6 +73,7 @@ export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R
         )}
         {onRemove && (
           <IconButton
+            variant="ghost"
             icon={<CloseIcon />}
             aria-label={text.remove(item.name)}
             onClick={handleRemove}
