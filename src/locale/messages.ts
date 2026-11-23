@@ -26,6 +26,10 @@ export interface Messages {
     /** Accessible name of the close button. */
     close: string;
   };
+  confirmDialog: {
+    confirm: string;
+    cancel: string;
+  };
   pipeline: {
     title: string;
     idle: string;

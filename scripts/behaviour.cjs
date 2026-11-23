@@ -141,7 +141,34 @@ const tests = {
     await page.getByRole('checkbox', { name: /agree/ }).check();
     await page.getByRole('button', { name: 'Send' }).click();
     expect('no field is left invalid', await page.locator('[aria-invalid="true"]').count(), 0);
-    expect('the result is announced', await page.getByText('Sent. We will reply').count(), 1);
+    const dialog = page.getByRole('dialog');
+    expect('a dialog asks before sending', await dialog.getByText('Send this message?').count(), 1);
+    expect('and shows what was entered', await dialog.locator('dd').allTextContents(), [
+      'Hana Tanaka',
+      'hana@example.com',
+      'Billing',
+      'Email',
+    ]);
+    await dialog.getByRole('button', { name: 'Back' }).click();
+    expect(
+      'Back returns to the form with the values kept',
+      [await dialog.count(), await name.inputValue()],
+      [0, 'Hana Tanaka'],
+    );
+    await page.getByRole('button', { name: 'Send' }).click();
+    await dialog.getByRole('button', { name: 'Send' }).click();
+    expect('the form is replaced by the result', await page.locator('form').count(), 0);
+    expect(
+      'and focus moves to the result',
+      await page.evaluate(() => document.activeElement.textContent),
+      'Message sent',
+    );
+    await page.getByRole('button', { name: 'Send another message' }).click();
+    expect(
+      'a new form starts empty',
+      await page.getByRole('textbox', { name: /Name/ }).inputValue(),
+      '',
+    );
   },
 
   async 'React Hook Form: register, errors, upload guard, reset'(page) {
@@ -186,6 +213,7 @@ const tests = {
     );
     await page.getByText('Uploaded', { exact: true }).waitFor({ timeout: 8000 });
     await page.getByRole('button', { name: 'Send' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Send' }).click();
     const values = JSON.parse(await page.getByTestId('values').textContent());
     expect(
       'the submitted values',
@@ -200,13 +228,13 @@ const tests = {
         agree: true,
       },
     );
-    await page.getByRole('button', { name: 'Reset' }).click();
+    await page.getByRole('button', { name: 'Send another message' }).click();
     expect(
-      'reset empties the text fields',
+      'a new form starts empty',
       [await name.inputValue(), await email.inputValue()],
       ['', ''],
     );
-    expect('reset clears the radios', await page.getByRole('radio', { checked: true }).count(), 0);
+    expect('with no radio chosen', await page.getByRole('radio', { checked: true }).count(), 0);
   },
 
   async 'email suggestions: keyboard, pointer, scrolling'(page) {

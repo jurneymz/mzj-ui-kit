@@ -106,7 +106,17 @@ export const storyDictionary: Record<string, string> = {
   'Choose a delivery method.': '受け取り方法を選択してください。',
 
   // results
-  'Sent. We will reply within 3 business days.': '送信しました。3営業日以内に返信します。',
+  'Send this message?': 'この内容で送信しますか？',
+  'Check what you entered before sending.': '入力した内容を確認してください。',
+  Back: '戻る',
+  'Message sent': '送信しました',
+  'We will reply within 3 business days.': '3営業日以内に返信します。',
+  'Send another message': '別の問い合わせを送信',
+  'Delete this file?': 'このファイルを削除しますか？',
+  'A deleted file cannot be restored.': '削除したファイルは元に戻せません。',
+  Delete: '削除',
+  'Delete file': 'ファイルを削除',
+  'Back to home': 'ホームに戻る',
 
   // table and share list
   Country: '国',

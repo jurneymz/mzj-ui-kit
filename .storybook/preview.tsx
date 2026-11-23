@@ -1,8 +1,9 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { addons } from 'storybook/preview-api';
 import { StoryLocaleFrame } from '../src/storybook/StoryLocaleFrame';
-import { createKeyColor, isHexColor } from '../src/theme/createKeyColor';
-import { KeyColorScope } from '../src/theme/KeyColorScope';
-import { keyColors, type KeyColorName } from '../src/theme/keyColors';
+import { StoryKeyColor } from '../src/storybook/StoryKeyColor';
+import { KEY_COLOR_PREVIEW } from '../src/storybook/keyColorEvent';
+import { paintKeyColor } from '../src/storybook/storyKeyColor';
 import { translateArgs, type StoryLocale } from '../src/storybook/storyLocale';
 // The same font stylesheet the package ships, so Storybook and Chromatic never call Google Fonts.
 import '../src/theme/fonts.css';
@@ -24,20 +25,20 @@ const withLocale: Decorator = (Story, context) => {
 
 /**
  * Key colour in the toolbar: a preset from the list, or any colour from the picker next to it
- * (.storybook/manager.tsx). A picked colour is turned into the six key colours by `createKeyColor`.
+ * (.storybook/manager.tsx). A page that shows every colour itself opts out and stays blue.
  */
 const withKeyColor: Decorator = (Story, context) => {
-  const chosen = String(context.globals.keyColor ?? 'blue');
-  // "blue" is what the stylesheet already has. A page that shows every colour itself opts out.
-  if (chosen === 'blue' || context.parameters.keyColor === 'fixed') return <Story />;
-
-  const color = isHexColor(chosen) ? createKeyColor(chosen) : keyColors[chosen as KeyColorName];
+  const fixed = context.parameters.keyColor === 'fixed';
+  const chosen = fixed ? 'blue' : String(context.globals.keyColor ?? 'blue');
   return (
-    <KeyColorScope color={color}>
+    <StoryKeyColor chosen={chosen}>
       <Story />
-    </KeyColorScope>
+    </StoryKeyColor>
   );
 };
+
+// While a colour is dragged in the picker, only the CSS variables change. No story is rendered again.
+addons.getChannel().on(KEY_COLOR_PREVIEW, paintKeyColor);
 
 const preview: Preview = {
   tags: ['autodocs'],

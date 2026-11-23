@@ -16,6 +16,10 @@ export const en: Messages = {
   dialog: {
     close: 'Close',
   },
+  confirmDialog: {
+    confirm: 'OK',
+    cancel: 'Cancel',
+  },
   pipeline: {
     title: 'Deploy Pipeline',
     idle: 'Idle',

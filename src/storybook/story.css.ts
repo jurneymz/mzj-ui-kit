@@ -31,7 +31,6 @@ export const stageList = style({ minHeight: 360 });
 export const below = style({ marginTop: vars.space[24] });
 
 /* Results */
-export const status = style({ margin: 0, minHeight: 24 });
 export const values = style({
   margin: 0,
   fontSize: vars.text.caption.size,

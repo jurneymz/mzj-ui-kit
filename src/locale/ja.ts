@@ -20,6 +20,10 @@ export const ja: Messages = {
   dialog: {
     close: '閉じる',
   },
+  confirmDialog: {
+    confirm: 'OK',
+    cancel: 'キャンセル',
+  },
   pipeline: {
     title: 'デプロイパイプライン',
     idle: '待機中',
