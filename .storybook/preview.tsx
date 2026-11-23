@@ -3,10 +3,10 @@ import { addons } from 'storybook/preview-api';
 import { StoryLocaleFrame } from '../src/storybook/StoryLocaleFrame';
 import { StoryKeyColor } from '../src/storybook/StoryKeyColor';
 import { KEY_COLOR_PREVIEW } from '../src/storybook/keyColorEvent';
-import { paintKeyColor } from '../src/storybook/storyKeyColor';
+import { paintKeyColor } from '../src/storybook/paintKeyColor';
 import { translateArgs, type StoryLocale } from '../src/storybook/storyLocale';
 // The same font stylesheet the package ships, so Storybook and Chromatic never call Google Fonts.
-import '../src/theme/fonts.css';
+import '../src/theme/focus.css';
 
 /**
  * In the toolbar: Language, Key colour (presets) and a colour picker for any other key colour.

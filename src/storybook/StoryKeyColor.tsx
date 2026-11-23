@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { paintKeyColor } from './storyKeyColor';
+import { paintKeyColor } from './paintKeyColor';
 
 /** Paints the page in the key colour picked in the toolbar. Renders its children as they are. */
 export function StoryKeyColor({ chosen, children }: { chosen: string; children: ReactNode }) {
