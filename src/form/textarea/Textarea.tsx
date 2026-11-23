@@ -28,7 +28,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   { size = 'md', resizable = false, rows, invalid, className, readOnly, ...rest },
   ref,
 ) {
-  const { fieldRef, ...props } = useFieldControl<typeof rest, HTMLTextAreaElement>(rest, invalid);
+  const { fieldRef, ...props } = useFieldControl(rest, invalid);
   const mergedRef = useMergedRefs(ref, fieldRef);
   const resize = resizable ? textarea.resizable : textarea.fixed;
   return (

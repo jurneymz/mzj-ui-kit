@@ -23,7 +23,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   { size, invalid, className, wrapperClassName, children, ...rest },
   ref,
 ) {
-  const { fieldRef, ...props } = useFieldControl<typeof rest, HTMLSelectElement>(rest, invalid);
+  const { fieldRef, ...props } = useFieldControl(rest, invalid);
   const mergedRef = useMergedRefs(ref, fieldRef);
   return (
     <div className={cx(selectWrap, wrapperClassName)}>

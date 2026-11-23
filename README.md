@@ -250,6 +250,7 @@ Sources and licence terms are in `THIRD_PARTY_NOTICES.md`.
 
 ## Code style
 
+Readable comes first. If a shorter or cleverer version is harder to follow, the longer one wins.
 Written so the next person can follow a value from where it is decided to where it is used.
 
 - No nested ternaries. A ternary is for one plain either/or; anything more is `if` with early returns,

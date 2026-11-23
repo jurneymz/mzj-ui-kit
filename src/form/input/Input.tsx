@@ -26,7 +26,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { size, invalid, className, readOnly, ...rest },
   ref,
 ) {
-  const { fieldRef, ...props } = useFieldControl<typeof rest, HTMLInputElement>(rest, invalid);
+  const { fieldRef, ...props } = useFieldControl(rest, invalid);
   const mergedRef = useMergedRefs(ref, fieldRef);
   return (
     <input

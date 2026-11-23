@@ -1,5 +1,4 @@
 import type { StyleRule } from '@vanilla-extract/css';
-import { typography } from './typography';
 import { vars } from './tokens.css';
 
 /**
@@ -10,19 +9,25 @@ import { vars } from './tokens.css';
  * Like `focusRing`, these are for authoring .css.ts files in this repo and are not part of the published API.
  */
 
-type TextStyle = keyof typeof typography.text;
+/** The three properties of one text style from the theme. */
+const textStyle = (name: keyof typeof vars.text): StyleRule => ({
+  fontSize: vars.text[name].size,
+  fontWeight: vars.text[name].weight,
+  lineHeight: vars.text[name].lineHeight,
+});
 
 /** Size, weight and line height of a text style, in one spread: `...text.label`. */
-export const text = Object.fromEntries(
-  (Object.keys(typography.text) as TextStyle[]).map((name) => [
-    name,
-    {
-      fontSize: vars.text[name].size,
-      fontWeight: vars.text[name].weight,
-      lineHeight: vars.text[name].lineHeight,
-    },
-  ]),
-) as Record<TextStyle, StyleRule>;
+export const text = {
+  body: textStyle('body'),
+  bodyLarge: textStyle('bodyLarge'),
+  caption: textStyle('caption'),
+  label: textStyle('label'),
+  labelLarge: textStyle('labelLarge'),
+  labelSmall: textStyle('labelSmall'),
+  title: textStyle('title'),
+  headingMedium: textStyle('headingMedium'),
+  headingLarge: textStyle('headingLarge'),
+};
 
 /** A `<ul>` or `<ol>` used for structure only: no bullets, no indent. */
 export const listReset: StyleRule = { margin: 0, padding: 0, listStyle: 'none' };

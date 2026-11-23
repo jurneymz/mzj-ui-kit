@@ -1,13 +1,17 @@
-import { createContext, type Ref } from 'react';
+import { createContext } from 'react';
 
 export type Part = 'description' | 'error';
+
+/** A change or blur handler of any element. The event type differs per control, so it is left open here. */
+export type ControlHandler = (event: any) => unknown;
 
 /** What a form library needs on the control, e.g. the result of React Hook Form's `register(name)`. */
 export interface ControlProps {
   name?: string;
-  onChange?: (event: never) => unknown;
-  onBlur?: (event: never) => unknown;
-  ref?: Ref<never>;
+  onChange?: ControlHandler;
+  onBlur?: ControlHandler;
+  /** Receives the control's element, so the library can read its value and focus it. */
+  ref?: (element: HTMLElement | null) => void;
 }
 
 export interface FieldContextValue {
