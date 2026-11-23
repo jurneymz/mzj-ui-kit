@@ -1,5 +1,6 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
+import { text } from '../theme/common.css';
 
 // New lines slide in rather than fade, so their text is at full contrast from the first frame.
 const appear = keyframes({
@@ -17,7 +18,7 @@ export const log = style({
   padding: '16px',
   overflow: 'hidden',
   fontFamily: vars.font.mono,
-  fontSize: vars.text.caption.size,
+  ...text.caption,
   lineHeight: '22px',
 });
 

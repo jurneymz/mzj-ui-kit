@@ -55,10 +55,7 @@ export const SelectAndTextarea: Story = {
           <T>JPY Japanese yen</T>
         </option>
       </Select>
-      <Textarea
-        aria-label="Notes"
-        defaultValue="The user can drag the corner to make this taller."
-      />
+      <Textarea aria-label="Notes" defaultValue="Longer text scrolls inside the box." />
     </>
   ),
 };

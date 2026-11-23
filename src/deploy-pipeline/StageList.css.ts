@@ -41,7 +41,7 @@ export const row = styleVariants({
 export const rowLabel = style({ flex: 1 });
 export const rowMeta = style({
   fontFamily: vars.font.mono,
-  fontSize: vars.text.caption.size,
+  fontSize: vars.text.caption.size, // weight follows the row: bold while the stage runs
   color: vars.color.textMuted,
   fontVariantNumeric: 'tabular-nums',
 });

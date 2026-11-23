@@ -1,7 +1,8 @@
-import { style } from '@vanilla-extract/css';
+import { style, styleVariants } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
-import { focusRing, forcedColors } from '../theme/focus.css';
+import { focusRing, forcedColors, touch } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { text } from '../theme/common.css';
 
 const off = '&:is(:disabled, [aria-disabled="true"])';
 const live = ':not(:disabled, [aria-disabled="true"], [readonly])';
@@ -20,8 +21,7 @@ export const control = recipe({
     background: vars.color.surface,
     color: vars.color.text,
     fontFamily: vars.font.sans,
-    fontSize: vars.text.body.size,
-    lineHeight: vars.text.body.lineHeight,
+    ...text.body,
     ...focusRing,
     selectors: {
       [`&:hover${live}`]: { borderColor: vars.color.focusOutline },
@@ -47,16 +47,22 @@ export const control = recipe({
     size: {
       lg: { minHeight: 56 },
       md: { minHeight: 48 },
-      sm: { minHeight: 40 },
+      // Grows to the 44px touch minimum on a touch screen.
+      sm: { minHeight: 40, '@media': { [touch]: { minHeight: 44 } } },
     },
   },
   defaultVariants: { size: 'md' },
 });
 
-export const textarea = style({
+const textareaBase = style({
   paddingTop: vars.space[12],
   paddingBottom: vars.space[12],
-  resize: 'vertical',
+});
+export const textarea = styleVariants({
+  /** Fixed height: the size is chosen by the designer with `size` or `rows`. */
+  fixed: [textareaBase, { resize: 'none' }],
+  /** The user can drag the corner to make it taller. */
+  resizable: [textareaBase, { resize: 'vertical' }],
 });
 
 export const selectWrap = style({ position: 'relative', minWidth: 0 });

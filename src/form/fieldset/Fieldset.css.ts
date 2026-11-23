@@ -1,9 +1,9 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { vars } from '../../theme/tokens.css';
+import { stack, text } from '../../theme/common.css';
 
 export const fieldset = style({
-  display: 'grid',
-  gap: vars.space[8],
+  ...stack(vars.space[8]),
   minWidth: 0,
   margin: 0,
   padding: 0,
@@ -20,9 +20,7 @@ export const legend = style({
   padding: 0,
   // A legend ignores the grid gap of its fieldset in some browsers, so it carries its own.
   marginBottom: vars.space[8],
-  fontSize: vars.text.label.size,
-  fontWeight: vars.text.label.weight,
-  lineHeight: vars.text.label.lineHeight,
+  ...text.label,
 });
 
 export const items = styleVariants({

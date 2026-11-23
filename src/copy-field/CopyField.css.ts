@@ -1,11 +1,11 @@
 import { style } from '@vanilla-extract/css';
 import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { stack, text } from '../theme/common.css';
 
-export const field = style({ display: 'grid', gap: vars.space[8], fontFamily: vars.font.sans });
+export const field = style({ ...stack(vars.space[8]), fontFamily: vars.font.sans });
 export const label = style({
-  fontSize: vars.text.label.size,
-  fontWeight: vars.text.label.weight,
+  ...text.label,
   color: vars.color.text,
 });
 export const control = style({ position: 'relative' });
@@ -19,7 +19,7 @@ export const input = style({
   background: vars.color.surface,
   color: vars.color.text,
   font: 'inherit',
-  fontSize: vars.text.body.size,
+  ...text.body,
   textOverflow: 'ellipsis',
   ...focusRing,
 });
@@ -37,12 +37,15 @@ export const copy = style({
   background: 'transparent',
   color: vars.color.text,
   cursor: 'pointer',
-  ':hover': { background: vars.color.surfaceHover },
+  selectors: {
+    '&:hover': { background: vars.color.surfaceHover },
+    '&:active': { background: vars.color.track }, // pressed: the feedback a touch screen gives
+  },
   ...focusRing,
 });
 export const status = style({
   minHeight: 21,
   margin: 0,
-  fontSize: vars.text.caption.size,
+  ...text.caption,
   color: vars.color.successText,
 });

@@ -1,9 +1,9 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { vars } from '../../theme/tokens.css';
+import { stack, text } from '../../theme/common.css';
 
 export const field = style({
-  display: 'grid',
-  gap: vars.space[8],
+  ...stack(vars.space[8]),
   minWidth: 0,
   fontFamily: vars.font.sans,
   color: vars.color.text,
@@ -25,15 +25,13 @@ export const label = styleVariants({
 });
 
 export const required = style({
-  fontSize: vars.text.caption.size,
-  fontWeight: vars.text.caption.weight,
+  ...text.caption,
   color: vars.color.errorText,
 });
 
 export const description = style({
   margin: 0,
-  fontSize: vars.text.body.size,
-  lineHeight: vars.text.body.lineHeight,
+  ...text.body,
   color: vars.color.textSecondary,
 });
 
@@ -42,8 +40,7 @@ export const error = style({
   alignItems: 'flex-start',
   gap: vars.space[4],
   margin: 0,
-  fontSize: vars.text.body.size,
-  lineHeight: vars.text.body.lineHeight,
+  ...text.body,
   color: vars.color.errorText,
 });
 // Lines the 16px icon up with the first line of text (16px x 1.5 line height = 24px).

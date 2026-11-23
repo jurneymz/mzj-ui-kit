@@ -1,6 +1,7 @@
 import { recipe } from '@vanilla-extract/recipes';
-import { focusRing, forcedColors } from '../theme/focus.css';
+import { focusRing, forcedColors, touch } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { text } from '../theme/common.css';
 
 // Both ways of disabling a button look the same: the native `disabled` attribute and `aria-disabled`
 // (which `busy` sets, so the button stays focusable).
@@ -18,8 +19,7 @@ export const button = recipe({
     border: '1px solid transparent',
     borderRadius: vars.radius[8],
     fontFamily: vars.font.sans,
-    fontSize: vars.text.label.size,
-    fontWeight: vars.text.label.weight,
+    ...text.label,
     lineHeight: 1,
     whiteSpace: 'nowrap',
     textDecoration: 'none',
@@ -88,12 +88,13 @@ export const button = recipe({
     size: {
       lg: { minHeight: 56, minWidth: 136, padding: `0 ${vars.space[16]}` },
       md: { minHeight: 48, minWidth: 96, padding: `0 ${vars.space[16]}` },
-      // 36px is under the 44px DADS recommends for touch. Keep it for dense spots such as table rows.
+      // 36px for dense spots such as table rows. On a touch screen it grows to the 44px DADS recommends.
       sm: {
         minHeight: 36,
         minWidth: 80,
         padding: `0 ${vars.space[12]}`,
         borderRadius: vars.radius[6],
+        '@media': { [touch]: { minHeight: 44 } },
       },
     },
   },

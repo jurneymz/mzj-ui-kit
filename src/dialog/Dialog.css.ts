@@ -1,6 +1,7 @@
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { reduceMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { text } from '../theme/common.css';
 
 // Measured from a reference design: the panel fades in from a blur over about 5 frames at 30fps.
 const panelIn = keyframes({
@@ -20,8 +21,7 @@ export const dialog = style({
   color: vars.color.text,
   boxShadow: vars.elevation[8],
   fontFamily: vars.font.sans,
-  fontSize: vars.text.body.size,
-  lineHeight: vars.text.body.lineHeight,
+  ...text.body,
   overflow: 'auto',
   selectors: {
     '&[open]': { animation: `${panelIn} 180ms ease-out both`, ...reduceMotion },
@@ -41,14 +41,12 @@ export const close = style({
 });
 export const title = style({
   margin: 0,
-  fontSize: vars.text.title.size,
-  fontWeight: vars.text.title.weight,
-  lineHeight: vars.text.title.lineHeight,
+  ...text.title,
   color: vars.color.textStrong,
 });
 export const description = style({
   margin: `${vars.space[4]} 0 0`,
-  fontSize: vars.text.body.size,
+  ...text.body,
   lineHeight: vars.lineHeight.loose,
   color: vars.color.textSecondary,
 });

@@ -15,7 +15,7 @@ export { EmailInput } from './email-input/EmailInput';
 export { suggestEmails } from './email-input/emailSuggestions';
 export type { EmailInputProps } from './email-input/EmailInput';
 export { Textarea } from './textarea/Textarea';
-export type { TextareaProps } from './textarea/Textarea';
+export type { TextareaProps, TextareaSize } from './textarea/Textarea';
 export { Select } from './select/Select';
 export type { SelectProps } from './select/Select';
 export { Checkbox } from './checkbox/Checkbox';

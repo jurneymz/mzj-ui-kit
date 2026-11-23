@@ -1,8 +1,9 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { forcedColors, reduceMotion } from '../theme/focus.css';
+import { forcedColors, reducedMotion, touch } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { listReset, row, stack, text } from '../theme/common.css';
 
-export const body = style({ display: 'grid', gap: vars.space[12], width: '100%', minWidth: 0 });
+export const body = style({ ...stack(vars.space[12]), width: '100%', minWidth: 0 });
 
 export const dropzone = style({
   display: 'flex',
@@ -35,25 +36,20 @@ export const dropzone = style({
 });
 export const hint = style({
   margin: 0,
-  fontSize: vars.text.body.size,
-  lineHeight: vars.text.body.lineHeight,
+  ...text.body,
   color: vars.color.textSecondary,
+  // "or drop files here" means nothing on a phone: there is nothing to drag from.
+  '@media': { [touch]: { display: 'none' } },
 });
 
 export const messages = style({
-  display: 'grid',
-  gap: vars.space[4],
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
+  ...stack(vars.space[4]),
+  ...listReset,
 });
 
 export const list = style({
-  display: 'grid',
-  gap: vars.space[8],
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
+  ...stack(vars.space[8]),
+  ...listReset,
 });
 
 export const item = style({
@@ -66,8 +62,7 @@ export const item = style({
   border: `1px solid ${vars.color.borderSubtle}`,
   borderRadius: vars.radius[8],
   fontFamily: vars.font.sans,
-  fontSize: vars.text.body.size,
-  lineHeight: vars.text.body.lineHeight,
+  ...text.body,
   color: vars.color.text,
   '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
 });
@@ -83,7 +78,7 @@ export const meta = style({
   alignItems: 'center',
   columnGap: vars.space[8],
   margin: 0,
-  fontSize: vars.text.caption.size,
+  ...text.caption,
   color: vars.color.textSecondary,
 });
 
@@ -95,7 +90,7 @@ export const state = styleVariants({
   error: [stateBase, { color: vars.color.errorText }],
 });
 
-export const actions = style({ display: 'flex', alignItems: 'center', gap: vars.space[4] });
+export const actions = style({ ...row(vars.space[4]) });
 
 export const track = style({
   gridColumn: '1 / -1',
@@ -111,9 +106,8 @@ export const fill = style({
   background: vars.color.key,
   transformOrigin: 'left',
   transition: `transform ${vars.motion.base}`,
-  ...reduceMotion,
   '@media': {
-    ...reduceMotion['@media'],
+    [reducedMotion]: { transition: 'none' },
     [forcedColors]: { background: 'Highlight' },
   },
 });

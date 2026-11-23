@@ -1,5 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
+import { text } from '../theme/common.css';
 
 export const header = style({
   display: 'flex',
@@ -12,8 +13,7 @@ export const header = style({
 });
 export const title = style({
   margin: 0,
-  fontSize: vars.text.labelLarge.size,
-  fontWeight: vars.text.labelLarge.weight,
+  ...text.labelLarge,
   lineHeight: '24px',
 });
 export const spacer = style({ flex: 1 });

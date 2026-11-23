@@ -1,6 +1,7 @@
 import { style } from '@vanilla-extract/css';
 import { forcedColors } from '../../theme/focus.css';
 import { vars } from '../../theme/tokens.css';
+import { text } from '../../theme/common.css';
 
 export const wrap = style({ position: 'relative', minWidth: 0 });
 
@@ -23,8 +24,7 @@ export const list = style({
   background: vars.color.surface,
   boxShadow: vars.elevation[4],
   fontFamily: vars.font.sans,
-  fontSize: vars.text.body.size,
-  lineHeight: vars.text.body.lineHeight,
+  ...text.body,
   color: vars.color.text,
 });
 

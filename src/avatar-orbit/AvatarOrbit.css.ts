@@ -1,6 +1,7 @@
 import { keyframes, style } from '@vanilla-extract/css';
 import { reduceMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { text } from '../theme/common.css';
 
 // One lap takes 60s: in the reference design the avatars cover about 4% of the path in 2.6s.
 const travel = keyframes({ from: { offsetDistance: '0%' }, to: { offsetDistance: '100%' } });
@@ -24,8 +25,7 @@ export const item = style({
   color: vars.color.keyText,
   boxShadow: vars.elevation[1],
   fontFamily: vars.font.sans,
-  fontSize: vars.text.labelSmall.size,
-  fontWeight: vars.text.labelSmall.weight,
+  ...text.labelSmall,
   offsetRotate: '0deg',
   offsetAnchor: 'center',
   animation: `${travel} 60s linear infinite`,

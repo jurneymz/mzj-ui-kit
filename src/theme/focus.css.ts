@@ -19,7 +19,16 @@ export const focusRing: StyleRule = {
  */
 export const forcedColors = '(forced-colors: active)';
 
+/**
+ * Media query for touch screens (a finger, not a mouse). Use it to enlarge a target that is under 44px.
+ * Hover needs nothing: every `:hover` rule is limited to devices that can hover by the build.
+ */
+export const touch = '(pointer: coarse)';
+
+/** Media query for people who ask for reduced motion. Use it when a style already has an `@media` block. */
+export const reducedMotion = '(prefers-reduced-motion: reduce)';
+
 /** Stops animation for people who ask for reduced motion. Spread next to `animation`. */
 export const reduceMotion: StyleRule = {
-  '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none', transition: 'none' } },
+  '@media': { [reducedMotion]: { animation: 'none', transition: 'none' } },
 };

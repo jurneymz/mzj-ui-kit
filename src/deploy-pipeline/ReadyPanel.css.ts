@@ -1,5 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
+import { text } from '../theme/common.css';
 
 export const ready = style({
   display: 'flex',
@@ -23,14 +24,13 @@ export const tile = style({
 });
 export const title = style({
   margin: 0,
-  fontSize: vars.text.label.size,
-  fontWeight: vars.text.label.weight,
+  ...text.label,
   lineHeight: '24px',
   color: vars.color.textBody,
 });
 export const description = style({
   margin: 0,
-  fontSize: vars.text.caption.size,
+  ...text.caption,
   lineHeight: '21px',
   color: vars.color.textMuted,
 });

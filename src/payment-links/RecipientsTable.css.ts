@@ -1,7 +1,8 @@
 import { style } from '@vanilla-extract/css';
 import { vars } from '../theme/tokens.css';
+import { row } from '../theme/common.css';
 
-export const name = style({ display: 'flex', alignItems: 'center', gap: vars.space[12] });
+export const name = style({ ...row(vars.space[12]) });
 export const avatar = style({
   width: 32,
   height: 32,

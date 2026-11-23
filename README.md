@@ -261,6 +261,12 @@ Written so the next person can follow a value from where it is decided to where 
 - Shared plumbing lives in `theme/refs.ts`: `mergeRefs`, `joinIds`.
 - One component per file, named after it (`FieldLabel.tsx`, `CheckboxMark.tsx`). Context and hooks sit in
   their own files next to it (`FieldContext.ts`, `useFieldControl.ts`). `pnpm lint` enforces this.
+- Write `:hover` as usual. The build wraps every hover rule in `@media (hover: hover)`, so it never sticks
+  after a tap on a phone. Give anything pressable an `:active` style too: that is what touch users see.
+  A target under 44px grows on touch screens with the `touch` query from `theme/focus.css.ts`.
+- Repeated style fragments come from `theme/common.css.ts`: `...text.caption` (size, weight and line
+  height of a text style), `...listReset`, `...row(gap)`, `...stack(gap)`. Set a single property by hand
+  only when the element must inherit the rest, and say so in a comment.
 - Event handlers are named functions above the `return` (`handleClick`, `handleDrop`), not logic written
   inside the JSX. An inline arrow is only for handing an argument to one: `onClick={() => choose(email)}`.
 - `pnpm lint` runs the React team's own rules (Rules of Hooks, effect dependencies, the React Compiler

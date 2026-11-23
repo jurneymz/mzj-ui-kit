@@ -1,6 +1,7 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { forcedColors } from '../theme/focus.css';
 import { vars } from './tokens.css';
+import { text } from '../theme/common.css';
 
 const ping = keyframes({
   '0%': { transform: 'translate(0, -50%)', opacity: 0 },
@@ -118,8 +119,7 @@ export const badge = style({
 const labelBase = style({
   '@container': { [narrow]: { marginTop: 0, whiteSpace: 'normal' } },
   marginTop: 8,
-  fontSize: vars.text.labelSmall.size,
-  fontWeight: vars.text.labelSmall.weight,
+  ...text.labelSmall,
   lineHeight: '20px',
   whiteSpace: 'nowrap',
   transition: `color ${vars.motion.fade}`,
@@ -134,7 +134,7 @@ const timeBase = style({
   '@container': { [narrow]: { marginTop: 0, marginLeft: 'auto' } },
   marginTop: 4,
   fontFamily: vars.font.mono,
-  fontSize: vars.text.caption.size,
+  ...text.caption,
   lineHeight: '20px',
   fontVariantNumeric: 'tabular-nums',
 });

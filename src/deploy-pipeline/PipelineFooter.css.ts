@@ -1,5 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
+import { text } from '../theme/common.css';
 
 export const footer = style({
   display: 'flex',
@@ -13,7 +14,7 @@ export const footer = style({
 });
 const base = style({
   fontFamily: vars.font.mono,
-  fontSize: vars.text.caption.size,
+  ...text.caption,
   fontVariantNumeric: 'tabular-nums',
   whiteSpace: 'pre-wrap',
 });

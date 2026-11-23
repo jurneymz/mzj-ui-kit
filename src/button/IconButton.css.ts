@@ -23,7 +23,11 @@ export const iconButton = styleVariants({
     {
       background: vars.color.text,
       color: vars.color.textOnFill,
-      ':hover': { background: vars.color.textStrong },
+      selectors: {
+        '&:hover': { background: vars.color.textStrong },
+        // Pressed: the only feedback a touch screen gives.
+        '&:active': { background: vars.color.focusOutline },
+      },
     },
   ],
   /** No fill until hovered. Sits beside text without competing with it: rows of a list, toolbars. */

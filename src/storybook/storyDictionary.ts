@@ -46,6 +46,13 @@ export const storyDictionary: Record<string, string> = {
   'Content under the field is covered by the list, not pushed down.':
     '候補の一覧は下の内容に重なって表示され、内容を押し下げません。',
 
+  'Small: 2 lines': '小：2行',
+  'Medium: 4 lines': '中：4行',
+  'Large: 8 lines': '大：8行',
+  'A short note.': '短いメモ。',
+  'A message.': 'メッセージ。',
+  'A longer explanation.': '詳しい説明。',
+
   // select options
   'Select a topic': '種類を選択してください',
   Billing: '請求について',
