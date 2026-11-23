@@ -5,6 +5,7 @@ import { DataTable, type Column } from '../table/DataTable';
 import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
 import * as s from './RecipientsTable.css';
 import { KindIcon } from './RecipientKindIcon';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface Recipient {
   id: string;
@@ -41,6 +42,7 @@ export const sampleRecipients: Recipient[] = [
 /** Recipients table whose "Share link" button opens the share dialog for that row. */
 export function RecipientsTable({ recipients = sampleRecipients }: { recipients?: Recipient[] }) {
   const [sharing, setSharing] = useState<Recipient | null>(null);
+  const { paymentLinks: text } = useMessages();
   const closeDialog = () => setSharing(null);
   // The dialog stays mounted while closed, so it needs a link even when nobody is selected.
   let link = '';
@@ -49,7 +51,7 @@ export function RecipientsTable({ recipients = sampleRecipients }: { recipients?
   const columns: Column<Recipient>[] = [
     {
       id: 'name',
-      header: 'Preferred Name (optional)',
+      header: text.columns.name,
       rowHeader: true,
       cell: (r) => (
         <span className={s.name}>
@@ -62,26 +64,26 @@ export function RecipientsTable({ recipients = sampleRecipients }: { recipients?
     },
     {
       id: 'country',
-      header: 'Country',
+      header: text.columns.country,
       cell: (r) => <CellText primary={r.currency} secondary={`${r.currency} ${r.country}`} />,
     },
-    { id: 'method', header: 'Method', cell: (r) => r.method },
+    { id: 'method', header: text.columns.method, cell: (r) => r.method },
     {
       id: 'account',
-      header: 'Account Details',
+      header: text.columns.account,
       cell: (r) => <CellText primary={r.account} secondary={r.accountType} />,
     },
     {
       id: 'share',
-      header: 'Payment link',
+      header: text.columns.link,
       cell: (r) => (
         <Button
           variant="outline"
           size="sm"
           onClick={() => setSharing(r)}
-          aria-label={`Share link with ${r.name}`}
+          aria-label={text.shareLinkWith(r.name)}
         >
-          Share link
+          {text.shareLink}
         </Button>
       ),
     },
@@ -90,7 +92,7 @@ export function RecipientsTable({ recipients = sampleRecipients }: { recipients?
   return (
     <>
       <DataTable
-        caption={`Third parties you can send money to: ${recipients.length} recipients`}
+        caption={text.caption(recipients.length)}
         columns={columns}
         rows={recipients}
         rowKey={(r) => r.id}

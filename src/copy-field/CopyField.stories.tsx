@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CopyField } from './CopyField';
+import * as st from '../storybook/story.css';
 
 const meta = {
   title: 'Parts/CopyField',
@@ -7,7 +8,7 @@ const meta = {
   args: { label: 'Share your link', value: 'https://pay.example.com/l/6329103' },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 420 }}>
+      <div className={st.narrow}>
         <Story />
       </div>
     ),

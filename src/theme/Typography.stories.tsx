@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { vars } from './tokens.css';
 import { typography } from './typography';
+import * as s from './Typography.stories.css';
 
 const sample = 'デザインシステム Design System 0123456789';
 const paragraph =
@@ -32,63 +33,29 @@ const sizes = Object.keys(typography.size).map(Number) as (keyof typeof typograp
 // Steps that a text style used by a component points at.
 const usedByComponents = [14, 16, 18, 20];
 
-const section = { display: 'grid', gap: 12 } as const;
-const heading = {
-  margin: 0,
-  fontSize: vars.fontSize[20],
-  fontWeight: vars.fontWeight.bold,
-} as const;
-const note = { margin: 0, fontSize: vars.fontSize[14], color: vars.color.textSecondary } as const;
-const token = {
-  fontFamily: vars.font.mono,
-  fontSize: vars.fontSize[14],
-  overflowWrap: 'anywhere',
-} as const;
-// Token name on the left, sample on the right. On a narrow screen the sample drops under the name.
-const row = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
-  alignItems: 'baseline',
-  columnGap: 24,
-  rowGap: 4,
-  padding: '12px 0',
-  borderTop: `1px solid ${vars.color.borderSubtle}`,
-  overflowWrap: 'anywhere',
-} as const;
-const list = { margin: 0, padding: 0, listStyle: 'none' } as const;
-
 /**
  * The typography of the theme, as the components use it.
  * To change any of it, edit `src/theme/typography.ts`: that file is the only place these values live.
  */
 function Typography() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gap: 40,
-        maxWidth: 960,
-        fontFamily: vars.font.sans,
-        color: vars.color.text,
-        lineHeight: vars.lineHeight.base,
-      }}
-    >
-      <section style={section} aria-labelledby="type-styles">
-        <h2 id="type-styles" style={heading}>
+    <div className={s.page}>
+      <section className={s.section} aria-labelledby="type-styles">
+        <h2 id="type-styles" className={s.heading}>
           Text styles
         </h2>
-        <p style={note}>
+        <p className={s.note}>
           What components use. Each is a size, a weight and a line height chosen for one purpose.
-          Change a line in <code style={token}>typography.text</code> and every place with that
-          purpose follows.
+          Change a line in <code className={s.token}>typography.text</code> and every place with
+          that purpose follows.
         </p>
-        <ul style={list}>
+        <ul className={s.list}>
           {textStyles.map(([name, use]) => (
-            <li key={name} style={row}>
+            <li key={name} className={s.row}>
               <span>
-                <code style={token}>vars.text.{name}</code>
-                <span style={{ ...note, display: 'block' }}>{spec(name)}</span>
-                <span style={{ ...note, display: 'block' }}>{use}</span>
+                <code className={s.token}>vars.text.{name}</code>
+                <span className={s.noteBlock}>{spec(name)}</span>
+                <span className={s.noteBlock}>{use}</span>
               </span>
               <span
                 style={{
@@ -104,35 +71,27 @@ function Typography() {
         </ul>
       </section>
 
-      <section style={section} aria-labelledby="type-family">
-        <h2 id="type-family" style={heading}>
+      <section className={s.section} aria-labelledby="type-family">
+        <h2 id="type-family" className={s.heading}>
           Typefaces
         </h2>
-        <p style={note}>
-          Loaded by <code style={token}>mzj-ui-kit/fonts.css</code>. Noto Sans JP has no hangul:
-          Korean text falls back to the device font unless you add a Korean family.
+        <p className={s.note}>
+          Loaded by <code className={s.token}>mzj-ui-kit/fonts.css</code>. Noto Sans JP has no
+          hangul: Korean text falls back to the device font unless you add a Korean family.
         </p>
-        <ul style={list}>
-          <li style={row}>
-            <code style={token}>vars.font.sans</code>
+        <ul className={s.list}>
+          <li className={s.row}>
+            <code className={s.token}>vars.font.sans</code>
             <span>
-              <span style={{ display: 'block', fontSize: vars.fontSize[24] }}>{sample}</span>
-              <span style={note}>{typography.family.sans}. All text.</span>
+              <span className={s.familySample}>{sample}</span>
+              <span className={s.note}>{typography.family.sans}. All text.</span>
             </span>
           </li>
-          <li style={row}>
-            <code style={token}>vars.font.mono</code>
+          <li className={s.row}>
+            <code className={s.token}>vars.font.mono</code>
             <span>
-              <span
-                style={{
-                  display: 'block',
-                  fontSize: vars.fontSize[24],
-                  fontFamily: vars.font.mono,
-                }}
-              >
-                main · a3f7c1d 0123456789
-              </span>
-              <span style={note}>
+              <span className={s.monoSample}>main · a3f7c1d 0123456789</span>
+              <span className={s.note}>
                 {typography.family.mono}. Code, ids, and numbers that should line up.
               </span>
             </span>
@@ -140,21 +99,21 @@ function Typography() {
         </ul>
       </section>
 
-      <section style={section} aria-labelledby="type-size">
-        <h2 id="type-size" style={heading}>
+      <section className={s.section} aria-labelledby="type-size">
+        <h2 id="type-size" className={s.heading}>
           Size steps
         </h2>
-        <p style={note}>
+        <p className={s.note}>
           The scale the text styles are built from. Named by their size in px. Stored in rem, so
           they grow with the reader&apos;s browser setting. Nothing is smaller than 14; body text is
           16.
         </p>
-        <ul style={list}>
+        <ul className={s.list}>
           {sizes.map((size) => (
-            <li key={size} style={row}>
+            <li key={size} className={s.row}>
               <span>
-                <code style={token}>vars.fontSize[{size}]</code>
-                <span style={{ ...note, display: 'block' }}>
+                <code className={s.token}>vars.fontSize[{size}]</code>
+                <span className={s.noteBlock}>
                   {typography.size[size]}
                   {usedByComponents.includes(size) && ' · used by a component text style'}
                 </span>
@@ -173,36 +132,36 @@ function Typography() {
         </ul>
       </section>
 
-      <section style={section} aria-labelledby="type-weight">
-        <h2 id="type-weight" style={heading}>
+      <section className={s.section} aria-labelledby="type-weight">
+        <h2 id="type-weight" className={s.heading}>
           Weights
         </h2>
-        <ul style={list}>
-          <li style={row}>
-            <code style={token}>vars.fontWeight.normal</code>
-            <span style={{ fontSize: vars.fontSize[18], fontWeight: vars.fontWeight.normal }}>
+        <ul className={s.list}>
+          <li className={s.row}>
+            <code className={s.token}>vars.fontWeight.normal</code>
+            <span className={s.weightNormal}>
               {sample} ({typography.weight.normal}) Text.
             </span>
           </li>
-          <li style={row}>
-            <code style={token}>vars.fontWeight.bold</code>
-            <span style={{ fontSize: vars.fontSize[18], fontWeight: vars.fontWeight.bold }}>
+          <li className={s.row}>
+            <code className={s.token}>vars.fontWeight.bold</code>
+            <span className={s.weightBold}>
               {sample} ({typography.weight.bold}) Labels, headings, emphasis.
             </span>
           </li>
         </ul>
       </section>
 
-      <section style={section} aria-labelledby="type-leading">
-        <h2 id="type-leading" style={heading}>
+      <section className={s.section} aria-labelledby="type-leading">
+        <h2 id="type-leading" className={s.heading}>
           Line heights
         </h2>
-        <ul style={list}>
+        <ul className={s.list}>
           {(['tight', 'base', 'loose'] as const).map((name) => (
-            <li key={name} style={row}>
+            <li key={name} className={s.row}>
               <span>
-                <code style={token}>vars.lineHeight.{name}</code>
-                <span style={{ ...note, display: 'block' }}>{typography.lineHeight[name]}</span>
+                <code className={s.token}>vars.lineHeight.{name}</code>
+                <span className={s.noteBlock}>{typography.lineHeight[name]}</span>
               </span>
               <p
                 style={{

@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import { isoDuration } from './format';
 import { CompleteFillIcon } from '../icons';
-import { defaultStatusLabels, type StageStatus } from './types';
+import type { StageStatus } from './types';
 import * as s from './Stepper.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface StepProps {
   label: string;
@@ -24,8 +25,11 @@ export function Step({
   status,
   time,
   connector,
-  statusLabel = defaultStatusLabels[status],
+  statusLabel: statusLabelProp,
 }: StepProps) {
+  const { pipeline } = useMessages();
+  const statusLabel = statusLabelProp ?? pipeline.status[status];
+
   return (
     <li className={s.item} aria-current={status === 'active' ? 'step' : undefined}>
       {connector && (

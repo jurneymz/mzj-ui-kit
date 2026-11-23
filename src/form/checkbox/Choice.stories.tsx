@@ -5,6 +5,7 @@ import { Fieldset } from '../fieldset/Fieldset';
 import { RadioGroup } from '../radio/RadioGroup';
 import { Radio } from '../radio/Radio';
 import { T } from '../../storybook/T';
+import * as st from '../../storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/Checkbox and Radio',
@@ -19,7 +20,7 @@ export const SingleCheckbox: Story = {};
 
 export const CheckboxStates: Story = {
   render: () => (
-    <div style={{ display: 'grid', justifyItems: 'start' }}>
+    <div className={st.choices}>
       <Checkbox defaultChecked>
         <T>Checked</T>
       </Checkbox>

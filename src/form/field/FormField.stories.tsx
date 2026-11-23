@@ -10,6 +10,7 @@ import { Input } from '../input/Input';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
 import { T } from '../../storybook/T';
+import * as st from '../../storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/FormField',
@@ -18,7 +19,7 @@ const meta = {
   argTypes: { children: { control: false } },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 420 }}>
+      <div className={st.narrow}>
         <Story />
       </div>
     ),
@@ -64,9 +65,9 @@ export const EmailWithDomains: Story = {
   },
   decorators: [
     (Story) => (
-      <div style={{ minHeight: 360 }}>
+      <div className={st.stageList}>
         <Story />
-        <p style={{ marginTop: 24 }}>
+        <p className={st.below}>
           <T>Content under the field is covered by the list, not pushed down.</T>
         </p>
       </div>
@@ -109,7 +110,10 @@ export const FromParts: Story = {
       <FieldLabel size="lg">
         <T>Postal code</T> <RequiredMark />
       </FieldLabel>
-      <Input inputMode="numeric" autoComplete="postal-code" style={{ maxWidth: 160 }} />
+      {/* The width goes on a wrapper: the input fills whatever it is put in. */}
+      <div className={st.short}>
+        <Input inputMode="numeric" autoComplete="postal-code" />
+      </div>
       <FieldDescription>
         <T>7 digits, no hyphen. Example: 1000001</T>
       </FieldDescription>

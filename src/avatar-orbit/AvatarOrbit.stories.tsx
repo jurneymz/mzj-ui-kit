@@ -3,6 +3,7 @@ import { ChatBubbleIcon, InboxIcon, LinkIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
 import { vars } from '../theme/tokens.css';
 import { AvatarOrbit } from './AvatarOrbit';
+import * as st from '../storybook/story.css';
 
 const icon = iconArg('icon', {
   Link: <LinkIcon />,
@@ -18,14 +19,7 @@ const meta = {
   decorators: [
     icon.decorator,
     (Story) => (
-      <div
-        style={{
-          maxWidth: 404,
-          background: vars.color.surfaceSubtle,
-          borderRadius: 16,
-          overflow: 'hidden',
-        }}
-      >
+      <div className={st.panel}>
         <Story />
       </div>
     ),

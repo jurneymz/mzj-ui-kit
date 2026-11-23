@@ -3,6 +3,7 @@ import { VisuallyHidden } from '../theme/VisuallyHidden';
 import { seconds } from './format';
 import type { RunStatus } from './types';
 import * as s from './PipelineFooter.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface PipelineFooterProps {
   status: RunStatus;
@@ -20,15 +21,22 @@ export function PipelineFooter({
   elapsed,
   total,
   action,
-  labels = { idle: 'Idle', done: 'Deployed' },
+  labels: labelsProp,
 }: PipelineFooterProps) {
+  const { pipeline } = useMessages();
+  const labels = {
+    idle: pipeline.idle,
+    done: pipeline.deployed,
+    elapsed: pipeline.elapsed,
+    ...labelsProp,
+  };
   return (
     <footer className={s.footer}>
       <span className={s.summary[status]}>
         {status === 'idle' && labels.idle}
         {status === 'running' && (
           <>
-            <VisuallyHidden>{labels.elapsed ?? 'Elapsed'} </VisuallyHidden>
+            <VisuallyHidden>{labels.elapsed} </VisuallyHidden>
             {seconds(elapsed)} <span className={s.faint}>/</span> {seconds(total)}
           </>
         )}

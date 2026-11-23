@@ -19,6 +19,7 @@ import { RhfFileUpload } from './RhfFileUpload';
 import { RhfRadioGroup } from './RhfRadioGroup';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
+import * as st from '../storybook/story.css';
 
 // The rules and the type of the values come from one place.
 // `t` translates the messages, so the same schema serves the English and the Japanese story.
@@ -71,12 +72,17 @@ function ContactFormRhf() {
   // Shows this form's values and errors in the "Form State" panel of Storybook while you type.
   useFormStateEmitter(form as unknown as UseFormReturn);
 
+  const handleReset = () => {
+    form.reset();
+    setSent(null);
+  };
+
   return (
     <Form
       form={form}
       onSubmit={(values) => setSent(values)}
       onInvalid={() => setSent(null)}
-      style={{ display: 'grid', gap: 24, maxWidth: 480 }}
+      className={st.fieldsLoose}
     >
       <Field name="name" label={<T>Name</T>} required>
         <Input autoComplete="name" />
@@ -132,25 +138,19 @@ function ContactFormRhf() {
           <T>I agree to the terms of use</T>
         </RhfCheckbox>
       </RhfFieldset>
-      <div style={{ display: 'flex', gap: 12 }}>
+      <div className={st.actions}>
         <Button type="submit">
           <T>Send</T>
         </Button>
-        <Button
-          variant="outline"
-          onClick={() => {
-            form.reset();
-            setSent(null);
-          }}
-        >
+        <Button variant="outline" onClick={handleReset}>
           <T>Reset</T>
         </Button>
       </div>
-      <p role="status" style={{ margin: 0, minHeight: 24 }}>
+      <p role="status" className={st.status}>
         {sent && <T>Sent. We will reply within 3 business days.</T>}
       </p>
       {sent && (
-        <pre data-testid="values" style={{ margin: 0, fontSize: 14, whiteSpace: 'pre-wrap' }}>
+        <pre data-testid="values" className={st.values}>
           {JSON.stringify(sent, null, 2)}
         </pre>
       )}

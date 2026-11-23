@@ -36,12 +36,7 @@ export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProp
             <tr key={rowKey(row)} className={s.row}>
               {columns.map((c) =>
                 c.rowHeader ? (
-                  <th
-                    key={c.id}
-                    scope="row"
-                    className={s.cell}
-                    style={{ textAlign: 'left', fontWeight: 'inherit' }}
-                  >
+                  <th key={c.id} scope="row" className={s.rowHeader}>
                     {c.cell(row)}
                   </th>
                 ) : (

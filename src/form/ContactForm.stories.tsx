@@ -10,6 +10,7 @@ import { Radio } from './radio/Radio';
 import { Select } from './select/Select';
 import { Textarea } from './textarea/Textarea';
 import { T } from '../storybook/T';
+import * as st from '../storybook/story.css';
 
 type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', string>>;
 
@@ -36,12 +37,7 @@ function ContactForm() {
   };
 
   return (
-    <form
-      ref={form}
-      noValidate
-      onSubmit={submit}
-      style={{ display: 'grid', gap: 24, maxWidth: 480 }}
-    >
+    <form ref={form} noValidate onSubmit={submit} className={st.fieldsLoose}>
       <FormField label={<T>Name</T>} required error={errors.name && <T>{errors.name}</T>}>
         <Input name="name" autoComplete="name" />
       </FormField>
@@ -95,7 +91,7 @@ function ContactForm() {
           <T>Send</T>
         </Button>
       </div>
-      <p role="status" style={{ margin: 0, minHeight: 24 }}>
+      <p role="status" className={st.status}>
         {sent && <T>Sent. We will reply within 3 business days.</T>}
       </p>
     </form>

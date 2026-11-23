@@ -6,7 +6,7 @@ export const chip = style({
   alignItems: 'center',
   gap: vars.space[8],
   height: 28,
-  padding: '0 12px',
+  padding: `0 ${vars.space[12]}`,
   border: '1px solid transparent',
   boxSizing: 'border-box',
   borderRadius: vars.radius.pill,

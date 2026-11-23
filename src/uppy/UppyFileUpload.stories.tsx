@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileUpload } from '../file-upload/FileUpload';
 import { uppyAccept, useUppyUpload } from './index';
 import { T } from '../storybook/T';
+import * as st from '../storybook/story.css';
 
 /**
  * A real Uppy instance. In an app you would add your upload plugin here, e.g.
@@ -55,7 +56,7 @@ function UppyDemo() {
   const [uppy] = useState(createUppy);
   const controller = useUppyUpload(uppy);
   return (
-    <div style={{ maxWidth: 520 }}>
+    <div className={st.wide}>
       <FileUpload
         label={<T>Attachments</T>}
         description={

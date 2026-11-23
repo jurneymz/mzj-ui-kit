@@ -1,0 +1,69 @@
+import { style } from '@vanilla-extract/css';
+import { row, stack, text } from '../theme/common.css';
+import { vars } from '../theme/tokens.css';
+
+/**
+ * Layout around the samples in stories: how wide the sample is and how its parts are spaced.
+ * Storybook only. Stories use these instead of writing `style={{ ... }}`.
+ */
+
+/* Widths */
+export const narrow = style({ maxWidth: 420 });
+export const medium = style({ maxWidth: 480 });
+export const wide = style({ maxWidth: 520 });
+export const wider = style({ ...stack(vars.space[4]), maxWidth: 600 });
+export const short = style({ maxWidth: 160 });
+
+/* Stacks of fields */
+export const fields = style({ ...stack(vars.space[16]), maxWidth: 420 });
+export const fieldsLoose = style({ ...stack(vars.space[24]), maxWidth: 480 });
+export const choices = style({ display: 'grid', justifyItems: 'start' });
+
+/* Rows of buttons */
+export const buttons = style({ display: 'flex', flexWrap: 'wrap', gap: vars.space[16] });
+export const buttonsCentered = style({ ...row(vars.space[16]), flexWrap: 'wrap' });
+export const actions = style({ display: 'flex', gap: vars.space[12] });
+
+/* Room around something that opens over the page */
+export const stage = style({ minHeight: 420, padding: vars.space[16] });
+export const stageTall = style({ minHeight: 640, padding: vars.space[16] });
+export const stageList = style({ minHeight: 360 });
+export const below = style({ marginTop: vars.space[24] });
+
+/* Results */
+export const status = style({ margin: 0, minHeight: 24 });
+export const values = style({
+  margin: 0,
+  fontSize: vars.text.caption.size,
+  whiteSpace: 'pre-wrap',
+});
+
+/* Dialog example */
+export const dialogHeader = style({ padding: '16px 56px 8px 16px' });
+export const dialogActions = style({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  gap: vars.space[8],
+  padding: vars.space[16],
+});
+
+/* Pale rounded panel behind a sample */
+export const panel = style({
+  maxWidth: 404,
+  borderRadius: vars.radius[16],
+  background: vars.color.surfaceSubtle,
+  overflow: 'hidden',
+});
+
+/* A title inside a sample */
+export const sampleTitle = style({ margin: 0, ...text.label });
+
+/* Pipeline parts */
+export const partsRow = style({ ...row(vars.space[24]), flexWrap: 'wrap' });
+export const partFrame = style({
+  maxWidth: 576,
+  border: `1px solid ${vars.color.borderSubtle}`,
+  borderRadius: vars.radius[16],
+});
+// The stepper stacks its steps when its own container is narrow, so the frame has to be a container.
+export const partFrameContainer = style([partFrame, { containerType: 'inline-size' }]);

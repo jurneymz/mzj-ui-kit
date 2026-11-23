@@ -1,6 +1,7 @@
 import { Button } from '../button/Button';
 import { PlayArrowIcon, UpdateIcon } from '../icons';
 import type { RunStatus } from './types';
+import { useMessages } from '../locale/LocaleContext';
 
 /** The footer button: busy while running, "Deploy" before the first run, "Re-deploy" after it. */
 export function RunButton({
@@ -12,6 +13,7 @@ export function RunButton({
   currentLabel: string;
   onStart: () => void;
 }) {
+  const { pipeline } = useMessages();
   if (status === 'running') {
     return (
       <Button size="sm" busy>
@@ -22,13 +24,13 @@ export function RunButton({
   if (status === 'idle') {
     return (
       <Button size="sm" icon={<PlayArrowIcon size={16} />} onClick={onStart}>
-        Deploy
+        {pipeline.deploy}
       </Button>
     );
   }
   return (
     <Button size="sm" icon={<UpdateIcon size={16} />} onClick={onStart}>
-      Re-deploy
+      {pipeline.redeploy}
     </Button>
   );
 }

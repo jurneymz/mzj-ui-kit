@@ -3,6 +3,7 @@ import { DownloadIcon, InboxIcon, NewWindowIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
 import { Button } from './Button';
 import { T } from '../storybook/T';
+import * as st from '../storybook/story.css';
 
 const icon = iconArg('icon', {
   Inbox: <InboxIcon size={16} />,
@@ -33,7 +34,7 @@ export const Busy: Story = { args: { busy: true, children: 'Saving...' } };
 /** The native `disabled` attribute and `busy` look the same. Only `busy` stays reachable by keyboard. */
 export const Disabled: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+    <div className={st.buttons}>
       <Button {...args} disabled>
         <T>Solid</T>
       </Button>
@@ -51,7 +52,7 @@ export const Disabled: Story = {
 };
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+    <div className={st.buttonsCentered}>
       <Button {...args} size="lg">
         <T>Large</T>
       </Button>

@@ -26,6 +26,41 @@ export interface Messages {
     /** Accessible name of the close button. */
     close: string;
   };
+  pipeline: {
+    title: string;
+    idle: string;
+    deployed: string;
+    running: (stage: string) => string;
+    /** Accessible names of the stepper, the stage list, the progress bar and the log. */
+    stages: string;
+    stageStatus: string;
+    progress: string;
+    output: string;
+    readyTitle: string;
+    readyDescription: (stageCount: number, branch: string) => string;
+    deploy: string;
+    redeploy: string;
+    /** Read out before the running timer, the branch name and the commit id. */
+    elapsed: string;
+    branch: string;
+    commit: string;
+    /** What a screen reader says for each stage status. */
+    status: { pending: string; active: string; done: string };
+    /** Names of the four sample stages. */
+    stageNames: { build: string; test: string; preview: string; production: string };
+  };
+  paymentLinks: {
+    dialogTitle: string;
+    dialogDescription: string;
+    linkLabel: string;
+    shareTo: string;
+    email: string;
+    columns: { name: string; country: string; method: string; account: string; link: string };
+    shareLink: string;
+    /** Accessible name of the button of one row. Must contain `shareLink`. */
+    shareLinkWith: (name: string) => string;
+    caption: (count: number) => string;
+  };
   fileUpload: {
     chooseOne: string;
     chooseMany: string;

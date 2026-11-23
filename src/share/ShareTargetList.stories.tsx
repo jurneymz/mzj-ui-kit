@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CampaignIcon, ChatBubbleIcon, ForumIcon, HubIcon, InboxIcon } from '../icons';
 import { ShareTargetList } from './ShareTargetList';
+import * as st from '../storybook/story.css';
 
 const meta = {
   title: 'Parts/ShareTargetList',
@@ -19,7 +20,7 @@ const meta = {
   argTypes: { targets: { control: false } },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 420 }}>
+      <div className={st.narrow}>
         <Story />
       </div>
     ),

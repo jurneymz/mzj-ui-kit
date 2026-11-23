@@ -16,22 +16,16 @@ import { StatusIcon } from './StatusIcon';
 import { StatusIndicator } from './StatusIndicator';
 import { Step } from './Step';
 import { Stepper } from './Stepper';
+import * as st from '../storybook/story.css';
 
 const [build, test, preview] = defaultStages;
-const frame = {
-  maxWidth: 576,
-  border: `1px solid ${vars.color.borderSubtle}`,
-  borderRadius: 16,
-} as const;
-const row = { display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap' } as const;
-
 const meta = { title: 'Parts/Pipeline' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const StatusIndicators: Story = {
   render: () => (
-    <div style={row}>
+    <div className={st.partsRow}>
       <StatusIndicator status="idle" label="Idle" />
       <StatusIndicator status="running" label="Running · Test" />
       <StatusIndicator status="done" label="Deployed" />
@@ -41,7 +35,7 @@ export const StatusIndicators: Story = {
 export const Chip: Story = { render: () => <RefChip branch="main" sha="a3f7c1d" /> };
 export const ProgressBars: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 4, maxWidth: 600 }}>
+    <div className={st.wider}>
       <ProgressBar value={0} status="idle" />
       <ProgressBar value={0.45} status="running" />
       <ProgressBar value={1} status="done" />
@@ -50,7 +44,7 @@ export const ProgressBars: Story = {
 };
 export const StatusIcons: Story = {
   render: () => (
-    <div style={row}>
+    <div className={st.partsRow}>
       <StatusIcon status="pending" />
       <StatusIcon status="active" />
       <StatusIcon status="done" />
@@ -59,7 +53,7 @@ export const StatusIcons: Story = {
 };
 export const Steps: Story = {
   render: () => (
-    <div style={{ ...frame, containerType: 'inline-size' }}>
+    <div className={st.partFrameContainer}>
       <Stepper aria-label="Stages">
         <Step label={build.label} icon={build.icon} status="done" time="2.0s" />
         <Step label={test.label} icon={test.icon} status="active" time="1.2s" connector="active" />
@@ -70,7 +64,7 @@ export const Steps: Story = {
 };
 export const Stages: Story = {
   render: () => (
-    <div style={frame}>
+    <div className={st.partFrame}>
       <StageList aria-label="Stage status">
         <StageRow label="Build" status="done" duration="2.0s" />
         <StageRow label="Test" status="active" />
@@ -81,21 +75,21 @@ export const Stages: Story = {
 };
 export const Ready: Story = {
   render: () => (
-    <div style={frame}>
+    <div className={st.partFrame}>
       <ReadyPanel title="Ready to deploy" description="Run the four-stage pipeline against main" />
     </div>
   ),
 };
 export const Log: Story = {
   render: () => (
-    <div style={frame}>
+    <div className={st.partFrame}>
       <LogView entries={test.log} />
     </div>
   ),
 };
 export const LogEmpty: Story = {
   render: () => (
-    <div style={frame}>
+    <div className={st.partFrame}>
       <LogView entries={[]} />
     </div>
   ),

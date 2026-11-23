@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileUpload } from './FileUpload';
 import type { Uploader } from './types';
+import * as st from '../storybook/story.css';
 
 /**
  * Stand-in for a real upload so the stories need no server: progress over about two seconds.
@@ -41,7 +42,7 @@ const meta = {
   argTypes: { upload: { control: false } },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 520 }}>
+      <div className={st.wide}>
         <Story />
       </div>
     ),

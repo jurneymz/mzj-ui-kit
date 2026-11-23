@@ -7,7 +7,7 @@ export const ready = style({
   alignItems: 'center',
   gap: vars.space[12],
   minHeight: 96,
-  padding: '16px',
+  padding: vars.space[16],
   boxSizing: 'border-box',
 });
 export const tile = style({

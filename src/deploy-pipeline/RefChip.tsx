@@ -1,5 +1,6 @@
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import * as s from './RefChip.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface RefChipProps {
   branch: string;
@@ -9,11 +10,9 @@ export interface RefChipProps {
 }
 
 /** "main · a3f7c1d" pill. */
-export function RefChip({
-  branch,
-  sha,
-  labels = { branch: 'Branch', sha: 'commit' },
-}: RefChipProps) {
+export function RefChip({ branch, sha, labels: labelsProp }: RefChipProps) {
+  const { pipeline } = useMessages();
+  const labels = { branch: pipeline.branch, sha: pipeline.commit, ...labelsProp };
   return (
     <span className={s.chip}>
       <span>

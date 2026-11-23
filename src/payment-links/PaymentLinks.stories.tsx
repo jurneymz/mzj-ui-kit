@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RecipientsTable } from './RecipientsTable';
 import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
+import * as st from '../storybook/story.css';
 
 const meta = {
   title: 'Examples/Payment links',
@@ -8,7 +9,7 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   decorators: [
     (Story) => (
-      <div style={{ minHeight: 640, padding: 16 }}>
+      <div className={st.stageTall}>
         <Story />
       </div>
     ),

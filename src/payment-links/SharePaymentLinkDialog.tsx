@@ -7,6 +7,7 @@ import { DialogTitle } from '../dialog/DialogTitle';
 import { CampaignIcon, ChatBubbleIcon, ForumIcon, HubIcon, InboxIcon, LinkIcon } from '../icons';
 import { ShareTargetList, type ShareTarget } from '../share/ShareTargetList';
 import * as s from './SharePaymentLinkDialog.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface SharePaymentLinkDialogProps {
   open: boolean;
@@ -16,10 +17,10 @@ export interface SharePaymentLinkDialogProps {
   targets?: ShareTarget[];
 }
 
-const defaultTargets = (link: string): ShareTarget[] => {
+const defaultTargets = (link: string, emailLabel: string): ShareTarget[] => {
   const url = encodeURIComponent(link);
   return [
-    { id: 'email', label: 'Email', href: `mailto:?body=${url}`, icon: <InboxIcon /> },
+    { id: 'email', label: emailLabel, href: `mailto:?body=${url}`, icon: <InboxIcon /> },
     { id: 'imessage', label: 'iMessage', href: `sms:?&body=${url}`, icon: <ChatBubbleIcon /> },
     {
       id: 'linkedin',
@@ -37,23 +38,24 @@ export function SharePaymentLinkDialog({
   open,
   onClose,
   link,
-  targets = defaultTargets(link),
+  targets: targetsProp,
 }: SharePaymentLinkDialogProps) {
+  const { paymentLinks } = useMessages();
+  const targets = targetsProp ?? defaultTargets(link, paymentLinks.email);
+
   return (
     <Dialog open={open} onClose={onClose}>
       <DialogClose />
       <div className={s.hero}>
         <AvatarOrbit icon={<LinkIcon />} />
         <div className={s.heroText}>
-          <DialogTitle>Share payment link</DialogTitle>
-          <DialogDescription>
-            Send this link to your customer so they can complete their payment.
-          </DialogDescription>
+          <DialogTitle>{paymentLinks.dialogTitle}</DialogTitle>
+          <DialogDescription>{paymentLinks.dialogDescription}</DialogDescription>
         </div>
       </div>
       <div className={s.content}>
-        <CopyField label="Share your link" value={link} />
-        <ShareTargetList heading="Share to" targets={targets} />
+        <CopyField label={paymentLinks.linkLabel} value={link} />
+        <ShareTargetList heading={paymentLinks.shareTo} targets={targets} />
       </div>
     </Dialog>
   );

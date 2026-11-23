@@ -3,6 +3,7 @@ import { Input } from './Input';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
 import { T } from '../../storybook/T';
+import * as st from '../../storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/Input',
@@ -11,7 +12,7 @@ const meta = {
   argTypes: { size: { control: 'inline-radio', options: ['lg', 'md', 'sm'] } },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 420, display: 'grid', gap: 16 }}>
+      <div className={st.fields}>
         <Story />
       </div>
     ),

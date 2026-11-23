@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { vars } from './tokens.css';
+import * as s from './Theme.stories.css';
 
 const groups: Record<string, [string, string][]> = {
   Text: [
@@ -37,30 +38,16 @@ const groups: Record<string, [string, string][]> = {
 
 function Colors() {
   return (
-    <div style={{ display: 'grid', gap: 24, fontFamily: vars.font.sans, color: vars.color.text }}>
+    <div className={s.page}>
       {Object.entries(groups).map(([group, swatches]) => (
         <section key={group}>
-          <h2 style={{ fontSize: 16, margin: '0 0 8px' }}>{group}</h2>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
-              gap: 12,
-            }}
-          >
+          <h2 className={s.groupTitle}>{group}</h2>
+          <div className={s.grid}>
             {swatches.map(([name, value]) => (
-              <div
-                key={name}
-                style={{
-                  border: `1px solid ${vars.color.borderSubtle}`,
-                  borderRadius: 8,
-                  overflow: 'hidden',
-                }}
-              >
-                <div style={{ height: 48, background: value }} />
-                <div style={{ fontFamily: vars.font.mono, fontSize: 14, padding: '6px 8px' }}>
-                  {name}
-                </div>
+              <div key={name} className={s.swatch}>
+                {/* The colour itself is the one value that has to be set per swatch. */}
+                <div className={s.chip} style={{ background: value }} />
+                <div className={s.name}>{name}</div>
               </div>
             ))}
           </div>

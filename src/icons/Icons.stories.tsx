@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { vars } from '../theme/tokens.css';
 import { catalog } from './catalog';
-import { search } from './Icons.stories.css';
+import * as s from './Icons.stories.css';
 
 const groups = ['DADS system', 'DADS service', 'Material Symbols'] as const;
 const notes: Record<(typeof groups)[number], string> = {
@@ -28,17 +27,17 @@ function Gallery({ size, variant }: GalleryProps) {
       icon.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
-    <div style={{ fontFamily: vars.font.sans, color: vars.color.text, display: 'grid', gap: 24 }}>
-      <label style={{ display: 'grid', gap: 8, maxWidth: 320, fontSize: 16, fontWeight: 700 }}>
+    <div className={s.page}>
+      <label className={s.searchLabel}>
         Find an icon
         <input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className={search}
+          className={s.search}
         />
       </label>
-      <p role="status" style={{ margin: 0, fontSize: 14, color: vars.color.textSecondary }}>
+      <p role="status" className={s.count}>
         {visible.length} icons
       </p>
       {groups.map((group) => {
@@ -46,43 +45,13 @@ function Gallery({ size, variant }: GalleryProps) {
         if (!icons.length) return null;
         return (
           <section key={group} aria-label={group}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>{group}</h2>
-            <p style={{ margin: '4px 0 12px', fontSize: 14, color: vars.color.textSecondary }}>
-              {notes[group]}
-            </p>
-            <ul
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(176px, 1fr))',
-                gap: 8,
-                margin: 0,
-                padding: 0,
-                listStyle: 'none',
-              }}
-            >
+            <h2 className={s.groupTitle}>{group}</h2>
+            <p className={s.groupNote}>{notes[group]}</p>
+            <ul className={s.grid}>
               {icons.map(({ name, Icon }) => (
-                <li
-                  key={name}
-                  style={{
-                    display: 'grid',
-                    justifyItems: 'center',
-                    gap: 8,
-                    padding: '16px 4px 12px',
-                    border: `1px solid ${vars.color.borderSubtle}`,
-                    borderRadius: 8,
-                  }}
-                >
+                <li key={name} className={s.tile}>
                   <Icon size={size} />
-                  <code
-                    style={{
-                      fontFamily: vars.font.mono,
-                      fontSize: 14,
-                      overflowWrap: 'anywhere',
-                      textAlign: 'center',
-                    }}
-                  >
-                    {name}
-                  </code>
+                  <code className={s.name}>{name}</code>
                 </li>
               ))}
             </ul>

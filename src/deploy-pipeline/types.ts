@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export type RunStatus = 'idle' | 'running' | 'done';
 export type StageStatus = 'pending' | 'active' | 'done';
-/** What a screen reader says for each status. Pass your own to translate. */
+/** What a screen reader says for each status, in English. Components use the current locale. */
 export const defaultStatusLabels: Record<StageStatus, string> = {
   pending: 'Not started',
   active: 'In progress',

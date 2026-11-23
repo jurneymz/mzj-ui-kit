@@ -6,6 +6,7 @@ import { DialogClose } from './DialogClose';
 import { DialogDescription } from './DialogDescription';
 import { DialogTitle } from './DialogTitle';
 import { T } from '../storybook/T';
+import * as st from '../storybook/story.css';
 
 function Example({ startOpen = false }: { startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen);
@@ -16,7 +17,7 @@ function Example({ startOpen = false }: { startOpen?: boolean }) {
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogClose />
-        <div style={{ padding: '16px 56px 8px 16px' }}>
+        <div className={st.dialogHeader}>
           <DialogTitle>
             <T>Save your changes?</T>
           </DialogTitle>
@@ -24,7 +25,7 @@ function Example({ startOpen = false }: { startOpen?: boolean }) {
             <T>If you close without saving, what you entered is lost.</T>
           </DialogDescription>
         </div>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', padding: 16 }}>
+        <div className={st.dialogActions}>
           <Button variant="text" onClick={() => setOpen(false)}>
             <T>Cancel</T>
           </Button>
@@ -41,7 +42,7 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   decorators: [
     (Story) => (
-      <div style={{ minHeight: 420, padding: 16 }}>
+      <div className={st.stage}>
         <Story />
       </div>
     ),

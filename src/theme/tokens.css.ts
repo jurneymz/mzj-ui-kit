@@ -1,4 +1,4 @@
-import { createGlobalTheme } from '@vanilla-extract/css';
+import { createGlobalTheme, createGlobalThemeContract } from '@vanilla-extract/css';
 import dads from '@digital-go-jp/design-tokens';
 import { keyColor } from './key-color';
 import { typography } from './typography';
@@ -12,7 +12,7 @@ const hex = (token: { $value?: unknown }) => String(token.$value);
 const { Neutral, Primitive, Semantic } = dads.Color;
 const gray = Neutral.SolidGray;
 
-export const vars = createGlobalTheme(':root', {
+const values = {
   color: {
     text: hex(gray[800]), // 12.6:1 on white
     textStrong: hex(gray[900]),
@@ -78,4 +78,14 @@ export const vars = createGlobalTheme(':root', {
     base: '200ms ease',
     layout: '350ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
-});
+};
+
+/**
+ * The theme as CSS custom properties with stable, readable names: `--mzj-color-key`,
+ * `--mzj-text-body-size`, `--mzj-radius-8`, and so on (the path through the object, joined with "-").
+ * Because the names are stable, a project can override any of them in its own CSS, or for part of a
+ * page with `KeyColorScope`, without rebuilding the library.
+ */
+export const vars = createGlobalThemeContract(values, (_value, path) => `mzj-${path.join('-')}`);
+
+createGlobalTheme(':root', vars, values);

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { T } from '../../storybook/T';
 import { FormField } from '../field/FormField';
 import { Textarea } from './Textarea';
+import * as st from '../../storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/Textarea',
@@ -13,7 +14,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 480, display: 'grid', gap: 24 }}>
+      <div className={st.fieldsLoose}>
         <Story />
       </div>
     ),

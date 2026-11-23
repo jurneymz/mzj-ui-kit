@@ -18,7 +18,7 @@ export const stepper = style({
   display: 'flex',
   alignItems: 'flex-start',
   margin: 0,
-  padding: '24px 8px',
+  padding: `${vars.space[24]} ${vars.space[8]}`,
   listStyle: 'none',
   boxSizing: 'border-box',
   '@container': {
@@ -26,7 +26,7 @@ export const stepper = style({
       flexDirection: 'column',
       alignItems: 'stretch',
       gap: vars.space[8],
-      padding: '12px 16px',
+      padding: `${vars.space[12]} ${vars.space[16]}`,
     },
   },
 });
@@ -121,7 +121,7 @@ export const badge = style({
 
 const labelBase = style({
   '@container': { [narrow]: { marginTop: 0, whiteSpace: 'normal' } },
-  marginTop: 8,
+  marginTop: vars.space[8],
   ...text.labelSmall,
   lineHeight: '20px',
   whiteSpace: 'nowrap',
@@ -135,7 +135,7 @@ export const label = styleVariants({
 
 const timeBase = style({
   '@container': { [narrow]: { marginTop: 0, marginLeft: 'auto' } },
-  marginTop: 4,
+  marginTop: vars.space[4],
   fontFamily: vars.font.mono,
   ...text.caption,
   lineHeight: '20px',

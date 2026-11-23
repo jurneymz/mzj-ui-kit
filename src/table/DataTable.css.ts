@@ -33,6 +33,8 @@ export const cell = style({
   borderBottom: `1px solid ${vars.color.borderSubtle}`,
   verticalAlign: 'middle',
 });
+/** A row's header cell: a `th`, but it reads like the other cells. */
+export const rowHeader = style([cell, { textAlign: 'left', fontWeight: 'inherit' }]);
 export const secondary = style({
   display: 'block',
   ...text.caption,

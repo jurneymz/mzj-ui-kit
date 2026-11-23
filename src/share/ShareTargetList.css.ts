@@ -10,15 +10,13 @@ export const heading = style({
   color: vars.color.text,
 });
 export const list = style({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))',
-  gap: vars.space[4],
   ...listReset,
+  ...stack(vars.space[4]),
+  gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))',
 });
 export const target = style({
-  display: 'grid',
+  ...stack(vars.space[4]),
   justifyItems: 'center',
-  gap: vars.space[4],
   padding: `${vars.space[8]} ${vars.space[4]}`,
   borderRadius: vars.radius[8],
   color: vars.color.text,
@@ -26,7 +24,10 @@ export const target = style({
   lineHeight: vars.lineHeight.tight,
   textAlign: 'center',
   textDecoration: 'none',
-  ':hover': { background: vars.color.surfaceHover, textDecoration: 'underline' },
+  selectors: {
+    '&:hover': { background: vars.color.surfaceHover, textDecoration: 'underline' },
+    '&:active': { background: vars.color.track }, // pressed: the feedback a touch screen gives
+  },
   ...focusRing,
 });
 export const tile = style({

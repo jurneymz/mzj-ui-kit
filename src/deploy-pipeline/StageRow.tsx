@@ -1,8 +1,9 @@
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import { isoDuration } from './format';
 import { StatusIcon } from './StatusIcon';
-import { defaultStatusLabels, type StageStatus } from './types';
+import type { StageStatus } from './types';
 import * as s from './StageList.css';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface StageRowProps {
   label: string;
@@ -14,12 +15,10 @@ export interface StageRowProps {
 }
 
 /** One line of the stage list. */
-export function StageRow({
-  label,
-  status,
-  duration,
-  statusLabel = defaultStatusLabels[status],
-}: StageRowProps) {
+export function StageRow({ label, status, duration, statusLabel: statusLabelProp }: StageRowProps) {
+  const { pipeline } = useMessages();
+  const statusLabel = statusLabelProp ?? pipeline.status[status];
+
   return (
     <li className={s.row[status]}>
       <StatusIcon status={status} />

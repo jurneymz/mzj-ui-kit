@@ -3,6 +3,10 @@
 // they need vanilla-extract, so they are not part of the published API.)
 export { vars } from './theme/tokens.css';
 export { VisuallyHidden } from './theme/VisuallyHidden';
+export { KeyColorScope } from './theme/KeyColorScope';
+export type { KeyColorScopeProps } from './theme/KeyColorScope';
+export { keyColors } from './theme/keyColors';
+export type { KeyColor, KeyColorName } from './theme/keyColors';
 
 // language of the built-in text
 export * from './locale';

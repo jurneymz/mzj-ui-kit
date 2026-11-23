@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { defaultStages } from './defaultStages';
 import { seconds } from './format';
 import { LogView } from './LogView';
@@ -17,6 +18,7 @@ import type { Stage } from './types';
 import { usePipelineRun } from './usePipelineRun';
 import * as s from './DeployPipeline.css';
 import { RunButton } from './RunButton';
+import { useMessages } from '../locale/LocaleContext';
 
 export interface DeployPipelineProps {
   className?: string;
@@ -31,21 +33,31 @@ export interface DeployPipelineProps {
 /** The assembled widget. Every part below is exported, so copy this file to build your own arrangement. */
 export default function DeployPipeline({
   className,
-  title = 'Deploy Pipeline',
+  title: titleProp,
   branch = 'main',
   sha = 'a3f7c1d',
   stages: stagesProp,
   onComplete,
 }: DeployPipelineProps) {
-  const stages = stagesProp ?? defaultStages;
+  const { pipeline } = useMessages();
+  const title = titleProp ?? pipeline.title;
+
+  // The sample stages take their names from the locale; stages passed in keep their own labels.
+  const stages = useMemo(() => {
+    if (stagesProp) return stagesProp;
+    return defaultStages.map((stage) => ({
+      ...stage,
+      label: pipeline.stageNames[stage.id as keyof typeof pipeline.stageNames] ?? stage.label,
+    }));
+  }, [stagesProp, pipeline]);
   const run = usePipelineRun(stages, onComplete);
   const idle = run.status === 'idle';
   let currentLabel = '';
   if (run.current) currentLabel = run.current.stage.label;
 
-  let statusLabel = `Running · ${currentLabel}`;
-  if (run.status === 'idle') statusLabel = 'Idle';
-  if (run.status === 'done') statusLabel = 'Deployed';
+  let statusLabel = pipeline.running(currentLabel);
+  if (run.status === 'idle') statusLabel = pipeline.idle;
+  if (run.status === 'done') statusLabel = pipeline.deployed;
 
   return (
     <PipelineCard className={className} aria-label={title}>
@@ -57,7 +69,7 @@ export default function DeployPipeline({
       <ProgressBar value={run.elapsed / run.total} status={run.status} />
 
       <Panel>
-        <Stepper aria-label="Stages">
+        <Stepper aria-label={pipeline.stages}>
           {run.stages.map(({ stage, status, elapsed }, i) => (
             <Step
               key={stage.id}
@@ -75,11 +87,11 @@ export default function DeployPipeline({
         <div key={idle ? 'ready' : 'stages'} className={s.fadeIn}>
           {idle ? (
             <ReadyPanel
-              title="Ready to deploy"
-              description={`Run the ${stages.length === 4 ? 'four' : stages.length}-stage pipeline against ${branch}`}
+              title={pipeline.readyTitle}
+              description={pipeline.readyDescription(stages.length, branch)}
             />
           ) : (
-            <StageList aria-label="Stage status">
+            <StageList aria-label={pipeline.stageStatus}>
               {run.stages.map(({ stage, status }) => (
                 <StageRow
                   key={stage.id}

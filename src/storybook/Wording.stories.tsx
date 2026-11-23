@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { vars } from '../theme/tokens.css';
-import { link } from './Wording.stories.css';
+import * as s from './Wording.stories.css';
 
 interface Rule {
   title: string;
@@ -55,63 +54,31 @@ const rules: Rule[] = [
   },
 ];
 
-const list = { margin: 0, paddingLeft: 20, display: 'grid', gap: 4 } as const;
-const label = {
-  margin: '0 0 4px',
-  fontSize: vars.text.labelSmall.size,
-  fontWeight: vars.text.labelSmall.weight,
-} as const;
-
 /**
  * How Japanese text is written in this library and in screens built with it.
  * The built-in Japanese (`src/locale/ja.ts`) and the sample text of the stories follow these rules.
  */
 function Wording() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gap: 32,
-        maxWidth: 760,
-        fontFamily: vars.font.sans,
-        fontSize: vars.text.body.size,
-        lineHeight: vars.text.body.lineHeight,
-        color: vars.color.text,
-      }}
-    >
-      <p style={{ margin: 0 }}>
+    <div className={s.page}>
+      <p className={s.paragraph}>
         Wording follows the{' '}
-        <a href="https://smarthr.design/products/contents/app-writing/" className={link}>
+        <a href="https://smarthr.design/products/contents/app-writing/" className={s.link}>
           SmartHR application writing guideline
         </a>
         . These are the rules that come up most when building a form. Read the guideline itself for
         the rest.
       </p>
       {rules.map((rule) => (
-        <section key={rule.title} style={{ display: 'grid', gap: 8 }}>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: vars.text.title.size,
-              fontWeight: vars.text.title.weight,
-              lineHeight: vars.text.title.lineHeight,
-            }}
-          >
-            {rule.title}
-          </h2>
-          <p style={{ margin: 0 }}>{rule.body}</p>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-              gap: 16,
-            }}
-          >
+        <section key={rule.title} className={s.rule}>
+          <h2 className={s.title}>{rule.title}</h2>
+          <p className={s.paragraph}>{rule.body}</p>
+          <div className={s.examples}>
             <div lang="ja">
-              <p style={{ ...label, color: vars.color.successText }} lang="en">
+              <p className={s.label.good} lang="en">
                 Write
               </p>
-              <ul style={list}>
+              <ul className={s.list}>
                 {rule.good.map((text) => (
                   <li key={text}>{text}</li>
                 ))}
@@ -119,10 +86,10 @@ function Wording() {
             </div>
             {rule.bad && (
               <div lang="ja">
-                <p style={{ ...label, color: vars.color.errorText }} lang="en">
+                <p className={s.label.bad} lang="en">
                   Avoid
                 </p>
-                <ul style={list}>
+                <ul className={s.list}>
                   {rule.bad.map((text) => (
                     <li key={text}>{text}</li>
                   ))}

@@ -17,6 +17,29 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## Key colour
+
+Blue, the DADS key colour, is built in. To use another colour, wrap the app (or one section) in
+`KeyColorScope`. Only the key colour changes; text, borders, errors and the focus ring stay.
+
+```tsx
+import { KeyColorScope, keyColors } from 'mzj-ui-kit';
+
+<KeyColorScope color={keyColors.green}>
+  <App />
+</KeyColorScope>
+
+// your own brand colour
+<KeyColorScope color={{ fill: '#333333', fillHover: '#1a1a1a', fillActive: '#000000',
+                        text: '#333333', subtle: '#f2f2f2', subtleActive: '#e6e6e6' }}>
+```
+
+- Presets: `blue`, `lightBlue`, `green`, `purple`, `magenta`, `orange`, `ink`. See them side by side in
+  Storybook under Theme / Key colours, or try one on any story with the Key colour switch in the toolbar.
+- Your own colours must keep 4.5:1 contrast: white on `fill`, and `text` on white, `subtle` and `subtleActive`.
+- The theme is plain CSS variables with stable names (`--mzj-color-key`, `--mzj-text-body-size`, ...), so
+  any of them can also be overridden in your own stylesheet.
+
 ## Language
 
 The text the components write themselves ("Required", "Choose files", "Uploading 40%", error reasons)
@@ -38,8 +61,8 @@ import { LocaleProvider } from 'mzj-ui-kit';
   form, file upload, dialog and button stories. `pnpm audit:a11y` checks both languages.
 - Japanese wording rules (noun-form buttons, 「を」 on buttons and 「の」 in titles, how to write an error)
   are in Storybook under Guides / Wording (Japanese).
-- Not translated yet: the assembled examples (deploy pipeline, payment links, table) and the
-  reasons `createS3Uploader` gives for a failed upload.
+- Not translated: the reasons `createS3Uploader` gives for a failed upload, and sample data
+  (recipient names, log lines).
 
 ## Fonts
 
@@ -261,7 +284,7 @@ Written so the next person can follow a value from where it is decided to where 
 - `?.()` is kept for one thing: calling an optional callback prop (`onChange?.(event)`).
 - Shared plumbing lives in `theme/`: `useMergedRefs` (a component's own ref plus the caller's),
   `useControllableState` (a value the parent may or may not own), `joinIds`.
-- One component per file, named after it (`FieldLabel.tsx`, `CheckboxMark.tsx`). Context and hooks sit in
+- One component per file, named after it (`FieldLabel.tsx`, `EmailSuggestion.tsx`). Context and hooks sit in
   their own files next to it (`FieldContext.ts`, `useFieldControl.ts`). `pnpm lint` enforces this.
 - Write `:hover` as usual. The build wraps every hover rule in `@media (hover: hover)`, so it never sticks
   after a tap on a phone. Give anything pressable an `:active` style too: that is what touch users see.
@@ -270,6 +293,9 @@ Written so the next person can follow a value from where it is decided to where 
   height of a text style), `...listReset`, `...row(gap)`, `...stack(gap)`, `...centered`, and the selector
   pieces `disabled` / `enabled` for "cannot be used right now". Set a single property by hand
   only when the element must inherit the rest, and say so in a comment.
+- No `style={{ ... }}` for looks, in components or in stories. Styles go in a `.css.ts` file
+  (stories share `storybook/story.css.ts`). Inline style is only for a value computed at run time or one
+  that is the data itself, such as a progress amount or the colour of a swatch.
 - Event handlers are named functions above the `return` (`handleClick`, `handleDrop`), not logic written
   inside the JSX. An inline arrow is only for handing an argument to one: `onClick={() => choose(email)}`.
 - `pnpm lint` runs the React team's own rules (Rules of Hooks, effect dependencies, the React Compiler
