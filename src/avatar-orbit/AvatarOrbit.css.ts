@@ -1,7 +1,7 @@
 import { keyframes, style } from '@vanilla-extract/css';
 import { reduceMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
-import { text } from '../theme/common.css';
+import { centered, text } from '../theme/common.css';
 
 // One lap takes 60s: in the reference design the avatars cover about 4% of the path in 2.6s.
 const travel = keyframes({ from: { offsetDistance: '0%' }, to: { offsetDistance: '100%' } });
@@ -17,8 +17,7 @@ export const item = style({
   width: 44,
   height: 44,
   boxSizing: 'border-box',
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   border: `3px solid ${vars.color.surface}`,
   borderRadius: vars.radius.full,
   background: vars.color.keySubtle,
@@ -38,8 +37,7 @@ export const center = style({
   right: '24%',
   width: 44,
   height: 44,
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   borderRadius: vars.radius.full,
   background: vars.color.surface,
   color: vars.color.text,

@@ -7,7 +7,7 @@ export const footer = style({
   alignItems: 'center',
   justifyContent: 'space-between',
   flexWrap: 'wrap',
-  gap: 8,
+  gap: vars.space[8],
   minHeight: 76,
   padding: `12px ${vars.space.headerInset} 16px`,
   boxSizing: 'border-box',

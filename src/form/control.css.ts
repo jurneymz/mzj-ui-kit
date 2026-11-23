@@ -2,10 +2,11 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
 import { focusRing, forcedColors, touch } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
-import { text } from '../theme/common.css';
+import { disabled, enabled, text } from '../theme/common.css';
 
-const off = '&:is(:disabled, [aria-disabled="true"])';
-const live = ':not(:disabled, [aria-disabled="true"], [readonly])';
+const off = `&${disabled}`;
+// A read-only field does not react to hover either.
+const live = `${enabled}:not([readonly])`;
 
 /** Shared look of Input, Textarea and Select. */
 export const control = recipe({

@@ -17,7 +17,7 @@ export const list = style({
 const rowBase = style({
   display: 'flex',
   alignItems: 'center',
-  gap: 12,
+  gap: vars.space[12],
   minHeight: ROW_HEIGHT,
   padding: '0 8.5px 0 8px',
   borderRadius: vars.radius.row,

@@ -258,14 +258,16 @@ Written so the next person can follow a value from where it is decided to where 
 - A context that may be missing has a complete default value (`noField`, `noGroup`), so readers of it
   never write `?.`. The "am I inside a Field?" question is answered in one place.
 - `?.()` is kept for one thing: calling an optional callback prop (`onChange?.(event)`).
-- Shared plumbing lives in `theme/refs.ts`: `mergeRefs`, `joinIds`.
+- Shared plumbing lives in `theme/`: `useMergedRefs` (a component's own ref plus the caller's),
+  `useControllableState` (a value the parent may or may not own), `joinIds`.
 - One component per file, named after it (`FieldLabel.tsx`, `CheckboxMark.tsx`). Context and hooks sit in
   their own files next to it (`FieldContext.ts`, `useFieldControl.ts`). `pnpm lint` enforces this.
 - Write `:hover` as usual. The build wraps every hover rule in `@media (hover: hover)`, so it never sticks
   after a tap on a phone. Give anything pressable an `:active` style too: that is what touch users see.
   A target under 44px grows on touch screens with the `touch` query from `theme/focus.css.ts`.
 - Repeated style fragments come from `theme/common.css.ts`: `...text.caption` (size, weight and line
-  height of a text style), `...listReset`, `...row(gap)`, `...stack(gap)`. Set a single property by hand
+  height of a text style), `...listReset`, `...row(gap)`, `...stack(gap)`, `...centered`, and the selector
+  pieces `disabled` / `enabled` for "cannot be used right now". Set a single property by hand
   only when the element must inherit the rest, and say so in a comment.
 - Event handlers are named functions above the `return` (`handleClick`, `handleDrop`), not logic written
   inside the JSX. An inline arrow is only for handing an argument to one: `onClick={() => choose(email)}`.
@@ -286,6 +288,8 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 | `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                         |
 | `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                               |
 | `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                              |
+| `pnpm test`            | Everything a change must pass: builds Storybook, then the accessibility audit and the behaviour tests                                                                                               |
+| `pnpm test:behaviour`  | Uses the components in a real browser: forms, email suggestions, uploads (with a stand-in S3), Uppy, Japanese, touch, dialog. `node scripts/behaviour.cjs "dialog"` runs one                        |
 | `pnpm lint`            | React rules (hooks, compiler checks) and JSX accessibility rules. Must pass with no warnings                                                                                                        |
 | `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                  |
 | `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |

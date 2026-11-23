@@ -1,6 +1,7 @@
 import { style, styleVariants, type StyleRule } from '@vanilla-extract/css';
 import { focusRing, forcedColors } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { centered, disabled, enabled } from '../theme/common.css';
 
 /**
  * Shared look of Checkbox and Radio.
@@ -8,8 +9,8 @@ import { vars } from '../theme/tokens.css';
  * (24 / 32 / 44px). What you see is the `frame` after it, drawn at 75% of the box.
  */
 
-const off = ':is(:disabled, [aria-disabled="true"])';
-const live = ':not(:disabled, [aria-disabled="true"])';
+const off = disabled;
+const live = enabled;
 // Checkbox carries aria-invalid. A radio may not (only its group can), so it uses data-invalid.
 const invalid = ':is([aria-invalid="true"], [data-invalid])';
 
@@ -67,8 +68,7 @@ const frameBase: StyleRule = {
   position: 'absolute',
   inset: '12.5%',
   boxSizing: 'border-box',
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   border: `2px solid ${vars.color.border}`,
   background: vars.color.surface,
   pointerEvents: 'none',

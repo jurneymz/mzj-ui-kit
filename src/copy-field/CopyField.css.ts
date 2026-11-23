@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
 import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
-import { stack, text } from '../theme/common.css';
+import { centered, stack, text } from '../theme/common.css';
 
 export const field = style({ ...stack(vars.space[8]), fontFamily: vars.font.sans });
 export const label = style({
@@ -29,8 +29,7 @@ export const copy = style({
   right: 2,
   width: 44,
   height: 44,
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   padding: 0,
   border: 0,
   borderRadius: '6px',

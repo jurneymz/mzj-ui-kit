@@ -1,0 +1,479 @@
+// Behaviour tests: what the components do when a person uses them, checked in a real browser against
+// the built Storybook. The accessibility audit (audit.cjs) looks at every story as it stands; this file
+// clicks, types and uploads. Run `pnpm build-storybook` first, then `pnpm test:behaviour`.
+const { chromium, devices } = require('playwright');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const dir = path.join(__dirname, '..', 'storybook-static');
+const PORT = 6108;
+const S3_PORT = 6131;
+const types = {
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.html': 'text/html',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+};
+
+const failures = [];
+let checks = 0;
+/** Records one expectation. The run goes on after a failure, so one run shows everything that broke. */
+function expect(name, actual, expected) {
+  checks += 1;
+  const same = JSON.stringify(actual) === JSON.stringify(expected);
+  if (!same)
+    failures.push(
+      `${name}\n      expected ${JSON.stringify(expected)}\n      got      ${JSON.stringify(actual)}`,
+    );
+}
+const sha = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
+const story = (id, locale = 'en') =>
+  `http://localhost:${PORT}/iframe.html?id=${id}&viewMode=story&globals=locale:${locale}`;
+
+function serveStorybook() {
+  return new Promise((resolve) => {
+    const server = http
+      .createServer((req, res) => {
+        const file = path.join(dir, decodeURIComponent(req.url.split('?')[0]));
+        fs.readFile(file, (error, data) => {
+          if (error) {
+            res.writeHead(404);
+            res.end();
+            return;
+          }
+          res.writeHead(200, {
+            'content-type': types[path.extname(file)] || 'application/octet-stream',
+          });
+          res.end(data);
+        });
+      })
+      .listen(PORT, () => resolve(server));
+  });
+}
+
+/** Stand-in for "your server" (/presign) and for S3. S3 checks the Content-Type the way a signature would. */
+function serveS3(state) {
+  const cors = {
+    'access-control-allow-origin': '*',
+    'access-control-allow-headers': '*',
+    'access-control-allow-methods': 'PUT,POST,OPTIONS',
+    'access-control-expose-headers': 'ETag',
+  };
+  return new Promise((resolve) => {
+    const server = http
+      .createServer((req, res) => {
+        if (req.method === 'OPTIONS') {
+          res.writeHead(204, cors);
+          res.end();
+          return;
+        }
+        const chunks = [];
+        req.on('data', (chunk) => chunks.push(chunk));
+        req.on('end', () => {
+          const body = Buffer.concat(chunks);
+          if (req.url === '/presign') {
+            const file = JSON.parse(body.toString());
+            state.presigned.push(file);
+            const key = `uploads/${crypto.randomUUID()}`;
+            const signedType = state.mode === 'mismatch' ? 'text/plain' : file.contentType;
+            res.writeHead(200, { ...cors, 'content-type': 'application/json' });
+            res.end(
+              JSON.stringify({
+                url: `http://localhost:${S3_PORT}/bucket/${key}?ct=${encodeURIComponent(signedType)}`,
+                key,
+              }),
+            );
+            return;
+          }
+          if (state.mode === 'flaky' && state.failsLeft > 0) {
+            state.failsLeft -= 1;
+            res.writeHead(503, cors);
+            res.end();
+            return;
+          }
+          if (state.mode === 'hang') return; // never answers: used to test cancelling
+          const signed = new URL(req.url, 'http://x').searchParams.get('ct');
+          if (signed !== req.headers['content-type']) {
+            res.writeHead(403, cors);
+            res.end('<Error><Code>SignatureDoesNotMatch</Code></Error>');
+            return;
+          }
+          state.stored.push({
+            bytes: body.length,
+            sha: sha(body),
+            type: req.headers['content-type'],
+          });
+          res.writeHead(200, { ...cors, etag: '"abc123"' });
+          res.end();
+        });
+      })
+      .listen(S3_PORT, () => resolve(server));
+  });
+}
+
+const tests = {
+  async 'plain form: errors, focus, submit'(page) {
+    await page.goto(story('examples-contact-form--default'));
+    await page.getByRole('button', { name: 'Send' }).click();
+    const name = page.getByRole('textbox', { name: /Name/ });
+    expect(
+      'focus moves to the first field with an error',
+      await name.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    expect('the field is marked invalid', await name.getAttribute('aria-invalid'), 'true');
+    expect(
+      'the error is linked to the field',
+      await name.evaluate(
+        (el) => document.getElementById(el.getAttribute('aria-describedby')).textContent,
+      ),
+      'Enter your name.',
+    );
+    await name.fill('Hana Tanaka');
+    await page.getByRole('textbox', { name: /Email/ }).fill('hana@example.com');
+    await page.getByRole('combobox', { name: /Topic/ }).selectOption('billing');
+    await page.getByRole('radio', { name: 'Email' }).check();
+    await page.getByRole('checkbox', { name: /agree/ }).check();
+    await page.getByRole('button', { name: 'Send' }).click();
+    expect('no field is left invalid', await page.locator('[aria-invalid="true"]').count(), 0);
+    expect('the result is announced', await page.getByText('Sent. We will reply').count(), 1);
+  },
+
+  async 'React Hook Form: register, errors, upload guard, reset'(page) {
+    await page.goto(story('examples-contact-form-react-hook-form--default'));
+    await page.getByRole('button', { name: 'Send' }).click();
+    const name = page.getByRole('textbox', { name: /Name/ });
+    expect(
+      'focus moves to the first field with an error',
+      await name.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    expect('five errors are shown', await page.locator('p:has(svg)').count(), 5);
+    await name.fill('Hana Tanaka');
+    const email = page.getByRole('combobox', { name: /Email/ });
+    await email.click();
+    await page.keyboard.type('hana@g');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(
+      'a suggestion chosen with the keyboard reaches the form',
+      await email.inputValue(),
+      'hana@gmail.com',
+    );
+    await page.getByRole('combobox', { name: /Topic/ }).selectOption('billing');
+    await page.getByRole('radio', { name: 'Phone' }).check();
+    await page.getByRole('checkbox', { name: /agree/ }).check();
+    await page
+      .locator('input[type=file]')
+      .setInputFiles([
+        { name: 'report.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(2000) },
+      ]);
+    await page.getByRole('button', { name: 'Send' }).click();
+    expect(
+      'submitting while a file uploads is blocked',
+      await page.getByTestId('values').count(),
+      0,
+    );
+    expect(
+      'and says why',
+      await page.getByText('Wait until every file has finished uploading.').count(),
+      1,
+    );
+    await page.getByText('Uploaded', { exact: true }).waitFor({ timeout: 8000 });
+    await page.getByRole('button', { name: 'Send' }).click();
+    const values = JSON.parse(await page.getByTestId('values').textContent());
+    expect(
+      'the submitted values',
+      { ...values, files: values.files.length },
+      {
+        name: 'Hana Tanaka',
+        email: 'hana@gmail.com',
+        topic: 'billing',
+        message: '',
+        reply: 'phone',
+        files: 1,
+        agree: true,
+      },
+    );
+    await page.getByRole('button', { name: 'Reset' }).click();
+    expect(
+      'reset empties the text fields',
+      [await name.inputValue(), await email.inputValue()],
+      ['', ''],
+    );
+    expect('reset clears the radios', await page.getByRole('radio', { checked: true }).count(), 0);
+  },
+
+  async 'email suggestions: keyboard, pointer, scrolling'(page) {
+    await page.goto(story('parts-form-formfield--email-with-domains'));
+    const box = page.getByRole('combobox', { name: 'Email address' });
+    const active = () =>
+      box.evaluate(
+        (el) =>
+          document.getElementById(el.getAttribute('aria-activedescendant') || '')?.textContent ??
+          null,
+      );
+    await box.click();
+    await page.keyboard.type('hana');
+    expect('nothing is offered before "@"', await box.getAttribute('aria-expanded'), 'false');
+    await page.keyboard.type('@');
+    expect('the list opens after "@"', await box.getAttribute('aria-expanded'), 'true');
+    const total = await page.getByRole('option').count();
+    await page.keyboard.press('ArrowUp');
+    expect(
+      'Up from the top wraps to the last row',
+      await active(),
+      await page
+        .getByRole('option')
+        .nth(total - 1)
+        .textContent(),
+    );
+    expect(
+      'the active row is scrolled into view',
+      await page.evaluate(() => {
+        const list = document.querySelector('[role=listbox]').getBoundingClientRect();
+        const row = document.querySelector('[aria-selected=true]').getBoundingClientRect();
+        return row.top >= list.top - 1 && row.bottom <= list.bottom + 1;
+      }),
+      true,
+    );
+    expect(
+      'the list shows five rows at most',
+      await page.getByRole('listbox').evaluate((el) => el.getBoundingClientRect().height <= 230),
+      true,
+    );
+    await page.keyboard.press('Escape');
+    expect('Esc closes the list', await box.getAttribute('aria-expanded'), 'false');
+    expect('and keeps what was typed', await box.inputValue(), 'hana@');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect('Enter takes the active suggestion', await box.inputValue(), 'hana@example.co.jp');
+    await box.fill('hana@g');
+    await page.getByRole('option', { name: 'hana@gmail.com' }).click();
+    expect('a click takes a suggestion', await box.inputValue(), 'hana@gmail.com');
+    expect(
+      'focus stays in the input',
+      await box.evaluate((el) => el === document.activeElement),
+      true,
+    );
+  },
+
+  async 'file upload: rejection, failure, retry, remove'(page) {
+    await page.goto(story('parts-fileupload--multiple'));
+    const nfd = '보고서.pdf'.normalize('NFD'); // how macOS sends Korean file names
+    await page.locator('input[type=file]').setInputFiles([
+      { name: nfd, mimeType: 'application/pdf', buffer: Buffer.alloc(1000) },
+      { name: 'will-fail.png', mimeType: 'image/png', buffer: Buffer.alloc(1000) },
+      { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.alloc(10) },
+    ]);
+    expect(
+      'a file of the wrong type is refused with a reason',
+      await page.getByRole('alert').textContent(),
+      'notes.txt is not an accepted file type.',
+    );
+    await page.getByText('Uploaded', { exact: true }).waitFor({ timeout: 8000 });
+    expect(
+      'the file name is shown in composed form (NFC)',
+      await page.getByText(nfd.normalize('NFC'), { exact: true }).count(),
+      1,
+    );
+    await page.getByText('Failed: The server refused this file.').waitFor({ timeout: 8000 });
+    expect(
+      'a failed file offers a retry',
+      await page.getByRole('button', { name: 'Try will-fail.png again' }).count(),
+      1,
+    );
+    await page.getByRole('button', { name: 'Remove will-fail.png' }).click();
+    expect(
+      'removing takes the row away',
+      await page.getByRole('listitem').filter({ hasText: 'will-fail.png' }).count(),
+      0,
+    );
+    expect(
+      'and moves focus to the choose button',
+      await page.evaluate(() => document.activeElement.textContent),
+      'Choose files',
+    );
+  },
+
+  async 'S3 uploader: bytes, names, signature, retry, cancel'(page, { s3 }) {
+    await page.goto(story('parts-fileupload-with-s3--default'));
+    const pick = (files) => page.locator('input[type=file]').setInputFiles(files);
+    const binary = crypto.randomBytes(200 * 1024);
+    binary[0] = 0xff; // not valid UTF-8 on purpose
+    const nfd = '見積書 견적서.pdf'.normalize('NFD');
+
+    await pick([
+      { name: nfd, mimeType: 'application/pdf', buffer: binary },
+      { name: 'data.hwp', mimeType: '', buffer: Buffer.from('한글') },
+    ]);
+    await page.getByText('Uploaded', { exact: true }).nth(1).waitFor({ timeout: 8000 });
+    const pdf = s3.stored.find((file) => file.bytes === binary.length);
+    expect('the bytes arrive unchanged', pdf && pdf.sha, sha(binary));
+    expect('the Content-Type is the one that was signed', pdf && pdf.type, 'application/pdf');
+    expect(
+      'the name given to the server is NFC',
+      s3.presigned.some((file) => file.name === nfd.normalize('NFC')),
+      true,
+    );
+    expect(
+      'a file with no type is sent as octet-stream',
+      s3.stored.some((file) => file.type === 'application/octet-stream'),
+      true,
+    );
+
+    s3.mode = 'mismatch';
+    await pick([
+      { name: 'mismatch.json', mimeType: 'application/json', buffer: Buffer.from('{}') },
+    ]);
+    await page.getByText(/does not match what was signed/).waitFor({ timeout: 8000 });
+    expect(
+      'a signature mismatch is explained',
+      await page.getByText(/does not match what was signed/).count(),
+      1,
+    );
+
+    s3.mode = 'flaky';
+    s3.failsLeft = 2;
+    const before = s3.presigned.length;
+    await pick([
+      { name: 'flaky.bin', mimeType: 'application/octet-stream', buffer: crypto.randomBytes(1000) },
+    ]);
+    await page
+      .locator('li', { hasText: 'flaky.bin' })
+      .getByText('Uploaded')
+      .waitFor({ timeout: 15000 });
+    expect('a 503 is retried with a fresh signature each time', s3.presigned.length - before, 3);
+
+    s3.mode = 'hang';
+    await pick([
+      { name: 'slow.bin', mimeType: 'application/octet-stream', buffer: crypto.randomBytes(1000) },
+    ]);
+    await page
+      .locator('li', { hasText: 'slow.bin' })
+      .getByText(/Uploading/)
+      .waitFor({ timeout: 8000 });
+    await page.getByRole('button', { name: 'Remove slow.bin' }).click();
+    expect(
+      'an upload in flight can be cancelled',
+      await page.getByRole('listitem').filter({ hasText: 'slow.bin' }).count(),
+      0,
+    );
+    s3.mode = 'ok';
+  },
+
+  async 'Uppy adapter: restrictions and progress come from Uppy'(page) {
+    await page.goto(story('parts-fileupload-with-uppy--default'));
+    await page.locator('input[type=file]').setInputFiles([
+      { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.alloc(3000) },
+      { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.alloc(10) },
+    ]);
+    expect(
+      'Uppy refuses the wrong type in its own words',
+      await page.getByRole('alert').textContent(),
+      'You can only upload: .pdf, image/*',
+    );
+    await page.getByText('Uploaded', { exact: true }).waitFor({ timeout: 8000 });
+    expect(
+      'the accepted file finishes',
+      await page.locator('li', { hasText: 'photo.png' }).count(),
+      1,
+    );
+  },
+
+  async 'Japanese: built-in text and sample text switch together'(page) {
+    await page.goto(story('examples-contact-form-react-hook-form--default', 'ja'));
+    await page.getByRole('button', { name: '送信' }).click();
+    expect(
+      'the page language is set',
+      await page.evaluate(() => document.documentElement.lang),
+      'ja',
+    );
+    expect(
+      'errors are Japanese',
+      await page.locator('p:has(svg)').first().textContent(),
+      '氏名を入力してください。',
+    );
+    expect('"Required" is Japanese', await page.getByText('必須').first().isVisible(), true);
+    expect(
+      'the upload button is Japanese',
+      await page.getByRole('button', { name: 'ファイルを選択' }).count(),
+      1,
+    );
+  },
+
+  async 'touch screens: no sticky hover, larger targets'(page, { browser }) {
+    const context = await browser.newContext({ ...devices['iPhone 13'] });
+    const phone = await context.newPage();
+    await phone.goto(story('parts-button--outline'));
+    const button = phone.getByRole('button').first();
+    const before = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await button.tap();
+    expect(
+      'a tap leaves no hover style behind',
+      await button.evaluate((el) => getComputedStyle(el).backgroundColor),
+      before,
+    );
+    await phone.goto(story('parts-button--sizes'));
+    expect(
+      'the small button grows to 44px',
+      await phone
+        .getByRole('button', { name: 'Small' })
+        .evaluate((el) => el.getBoundingClientRect().height),
+      44,
+    );
+    await phone.goto(story('parts-fileupload--multiple'));
+    expect(
+      'the drop hint is hidden',
+      await phone.getByText('or drop files here').isVisible(),
+      false,
+    );
+    await context.close();
+  },
+
+  async 'dialog: opens, closes with Esc, returns focus'(page) {
+    await page.goto(story('parts-dialog--closed'));
+    const opener = page.getByRole('button', { name: 'Open dialog' });
+    await opener.click();
+    expect('the dialog is open', await page.getByRole('dialog').isVisible(), true);
+    await page.keyboard.press('Escape');
+    expect('Esc closes it', await page.getByRole('dialog').count(), 0);
+    expect(
+      'focus returns to the button that opened it',
+      await opener.evaluate((el) => el === document.activeElement),
+      true,
+    );
+  },
+};
+
+(async () => {
+  const s3 = { mode: 'ok', failsLeft: 0, presigned: [], stored: [] };
+  const [storybook, bucket] = await Promise.all([serveStorybook(), serveS3(s3)]);
+  const browser = await chromium.launch();
+  const only = process.argv[2]; // run one test: node scripts/behaviour.cjs "dialog"
+
+  for (const [name, run] of Object.entries(tests)) {
+    if (only && !name.includes(only)) continue;
+    const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
+    const before = failures.length;
+    try {
+      await run(page, { s3, browser });
+    } catch (error) {
+      failures.push(`${name}\n      stopped: ${String(error.message).split('\n')[0]}`);
+    }
+    console.log(`${failures.length === before ? 'ok  ' : 'FAIL'} ${name}`);
+    await page.close();
+  }
+
+  console.log(`\n${checks} checks, ${failures.length} failed`);
+  for (const failure of failures) console.log(`\n  - ${failure}`);
+  await browser.close();
+  storybook.close();
+  bucket.close();
+  process.exit(failures.length ? 1 : 0);
+})();

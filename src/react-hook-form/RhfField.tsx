@@ -1,4 +1,4 @@
-import { cloneElement, type ReactElement, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import {
   useFormContext,
   type FieldPath,
@@ -18,10 +18,10 @@ export interface RhfFieldProps<T extends FieldValues> extends Omit<
   /** Validation rules, as in `register(name, rules)`. Not needed when the form uses a resolver (zod etc.). */
   rules?: RegisterOptions<T, FieldPath<T>>;
   /**
-   * One control (`Input`, `Textarea`, `Select`, `EmailInput`): it is registered for you.
-   * Or a function, when you need the register props yourself.
+   * A control (`Input`, `Textarea`, `Select`, `EmailInput`), which is registered for you even when it
+   * is wrapped in other elements. Or a function, when you need the register props yourself.
    */
-  children: ReactElement | ((field: UseFormRegisterReturn) => ReactNode);
+  children: ReactNode | ((field: UseFormRegisterReturn) => ReactNode);
 }
 
 /** `FormField` that registers its control and shows that field's error. */
@@ -35,14 +35,19 @@ export function RhfField<T extends FieldValues = FieldValues>({
   const error = useFieldError<T>(name);
   const field = register(name, rules);
 
-  // A function child gets the register props to place itself; an element child gets them added.
-  let control: ReactNode;
-  if (typeof children === 'function') control = children(field);
-  else control = cloneElement(children, field);
+  // A function child gets the register props to place itself.
+  if (typeof children === 'function') {
+    return (
+      <FormField error={error} {...rest}>
+        {children(field)}
+      </FormField>
+    );
+  }
 
+  // Otherwise the field hands them to the control inside, however deep it is nested.
   return (
-    <FormField error={error} {...rest}>
-      {control}
+    <FormField error={error} controlProps={field} {...rest}>
+      {children}
     </FormField>
   );
 }

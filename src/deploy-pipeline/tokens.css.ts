@@ -45,7 +45,12 @@ export const vars = {
     row: theme.radius[8],
     pill: theme.radius.full,
   },
-  space: { cardInset: theme.space[12], headerInset: theme.space[12], panelGap: theme.space[12] },
+  space: {
+    ...theme.space,
+    cardInset: theme.space[12],
+    headerInset: theme.space[12],
+    panelGap: theme.space[12],
+  },
   motion: {
     layout: theme.motion.layout,
     progressLag: '300ms linear', // measured: the bar trails the timer by about 0.3s

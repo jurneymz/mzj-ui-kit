@@ -4,6 +4,7 @@ import { cx } from '../../theme/cx';
 import { control, select, selectArrow, selectWrap } from '../control.css';
 import { useFieldControl } from '../field/useFieldControl';
 import type { ControlSize } from '../input/Input';
+import { useMergedRefs } from '../../theme/useMergedRefs';
 
 export interface SelectProps extends Omit<ComponentPropsWithoutRef<'select'>, 'size' | 'multiple'> {
   /** Height: lg 56px, md 48px, sm 40px. */
@@ -22,10 +23,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   { size, invalid, className, wrapperClassName, children, ...rest },
   ref,
 ) {
-  const props = useFieldControl(rest, invalid);
+  const { fieldRef, ...props } = useFieldControl<typeof rest, HTMLSelectElement>(rest, invalid);
+  const mergedRef = useMergedRefs(ref, fieldRef);
   return (
     <div className={cx(selectWrap, wrapperClassName)}>
-      <select ref={ref} className={cx(control({ size }), select, className)} {...props}>
+      <select ref={mergedRef} className={cx(control({ size }), select, className)} {...props}>
         {children}
       </select>
       <ArrowDownIcon className={selectArrow} />

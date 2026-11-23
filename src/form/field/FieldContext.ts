@@ -1,6 +1,14 @@
-import { createContext } from 'react';
+import { createContext, type Ref } from 'react';
 
 export type Part = 'description' | 'error';
+
+/** What a form library needs on the control, e.g. the result of React Hook Form's `register(name)`. */
+export interface ControlProps {
+  name?: string;
+  onChange?: (event: never) => unknown;
+  onBlur?: (event: never) => unknown;
+  ref?: Ref<never>;
+}
 
 export interface FieldContextValue {
   /** Undefined outside a `Field`. */
@@ -10,6 +18,8 @@ export interface FieldContextValue {
   has: Record<Part, boolean>;
   invalid: boolean;
   required: boolean;
+  /** Handed to the control by `useFieldControl`. Undefined when no form library is involved. */
+  controlProps: ControlProps | undefined;
   register: (part: Part) => () => void;
 }
 
@@ -24,6 +34,7 @@ const noField: FieldContextValue = {
   has: { description: false, error: false },
   invalid: false,
   required: false,
+  controlProps: undefined,
   register: () => () => undefined,
 };
 

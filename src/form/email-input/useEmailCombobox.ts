@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { suggestEmails, typeInto } from './emailSuggestions';
 import type { InputProps } from '../input/Input';
+import { useControllableState } from '../../theme/useControllableState';
 
 export interface EmailComboboxOptions extends Pick<
   InputProps,
@@ -36,13 +37,15 @@ export function useEmailCombobox({
 }: EmailComboboxOptions) {
   const listId = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const [inner, setInner] = useState(String(defaultValue ?? ''));
+  // What is typed: owned by the parent when `value` is passed, kept here otherwise.
+  const [current, setCurrent] = useControllableState(
+    value === undefined ? undefined : String(value),
+    String(defaultValue ?? ''),
+  );
   const [focused, setFocused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(-1);
 
-  // Controlled when `value` is passed, otherwise the hook tracks what was typed.
-  const current = String(value ?? inner);
   const suggestions = suggestEmails(current, domains, maxSuggestions);
   const open = focused && !dismissed && suggestions.length > 0;
 
@@ -86,7 +89,7 @@ export function useEmailCombobox({
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setInner(event.currentTarget.value);
+    setCurrent(event.currentTarget.value);
     setDismissed(false); // typing brings the list back after Esc
     setActive(-1);
     onChange?.(event);

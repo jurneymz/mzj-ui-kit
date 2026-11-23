@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cx } from '../../theme/cx';
-import { mergeRefs } from '../../theme/refs';
+import { useMergedRefs } from '../../theme/useMergedRefs';
 import { VisuallyHidden } from '../../theme/VisuallyHidden';
 import * as s from './EmailInput.css';
 import { Suggestion } from './EmailSuggestion';
@@ -66,6 +66,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
     onBlur,
   });
   const { open, listId, suggestions } = combobox;
+  const inputRef = useMergedRefs(combobox.inputRef, ref);
 
   // Built-in wording comes from the locale; a prop replaces it.
   const messages = useMessages();
@@ -75,12 +76,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
   return (
     <div className={cx(s.wrap, wrapperClassName)}>
       {/* Later spreads win: defaults first, then the caller's props, then what the list needs. */}
-      <Input
-        ref={mergeRefs(combobox.inputRef, ref)}
-        {...emailAttributes}
-        {...rest}
-        {...combobox.inputProps}
-      />
+      <Input ref={inputRef} {...emailAttributes} {...rest} {...combobox.inputProps} />
       {open && (
         <ul id={listId} className={s.list} role="listbox" aria-label={listName}>
           {suggestions.map((email, index) => (

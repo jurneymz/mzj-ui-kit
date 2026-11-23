@@ -2,6 +2,7 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { cx } from '../../theme/cx';
 import { control } from '../control.css';
 import { useFieldControl } from '../field/useFieldControl';
+import { useMergedRefs } from '../../theme/useMergedRefs';
 
 export type ControlSize = 'lg' | 'md' | 'sm';
 
@@ -25,10 +26,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { size, invalid, className, readOnly, ...rest },
   ref,
 ) {
-  const props = useFieldControl(rest, invalid);
+  const { fieldRef, ...props } = useFieldControl<typeof rest, HTMLInputElement>(rest, invalid);
+  const mergedRef = useMergedRefs(ref, fieldRef);
   return (
     <input
-      ref={ref}
+      ref={mergedRef}
       className={cx(control({ size }), className)}
       // aria-disabled keeps the input focusable and readable; it must not be editable.
       readOnly={props['aria-disabled'] ? true : readOnly}

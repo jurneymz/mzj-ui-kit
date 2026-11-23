@@ -4,7 +4,7 @@ import { vars } from './tokens.css';
 export const chip = style({
   display: 'inline-flex',
   alignItems: 'center',
-  gap: 8,
+  gap: vars.space[8],
   height: 28,
   padding: '0 12px',
   border: '1px solid transparent',

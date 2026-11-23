@@ -7,7 +7,7 @@ import {
   type MouseEvent,
 } from 'react';
 import { cx } from '../../theme/cx';
-import { mergeRefs } from '../../theme/refs';
+import { useMergedRefs } from '../../theme/useMergedRefs';
 import { CheckIcon, RemoveIcon } from '../../icons';
 import * as s from '../choice.css';
 import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';
@@ -32,6 +32,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
 ) {
   const { size: scale, invalid: isInvalid } = useChoiceGroup({ size, invalid });
   const inner = useRef<HTMLInputElement | null>(null);
+  const inputRef = useMergedRefs(inner, ref);
   useEffect(() => {
     if (inner.current) inner.current.indeterminate = indeterminate;
   }, [indeterminate]);
@@ -46,7 +47,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     <label className={cx(s.root[scale], labelClassName)}>
       <span className={s.box[scale]}>
         <input
-          ref={mergeRefs(inner, ref)}
+          ref={inputRef}
           type="checkbox"
           className={cx(s.checkbox, className)}
           aria-invalid={isInvalid || undefined}

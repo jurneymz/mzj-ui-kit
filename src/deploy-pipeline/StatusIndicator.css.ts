@@ -5,7 +5,7 @@ import { vars } from './tokens.css';
 const base = style({
   display: 'inline-flex',
   alignItems: 'center',
-  gap: 8,
+  gap: vars.space[8],
   fontSize: vars.text.labelSmall.size,
   fontWeight: vars.text.labelSmall.weight,
   whiteSpace: 'nowrap',

@@ -1,13 +1,13 @@
 import { recipe } from '@vanilla-extract/recipes';
 import { focusRing, forcedColors, touch } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
-import { text } from '../theme/common.css';
+import { disabled, enabled, text } from '../theme/common.css';
 
 // Both ways of disabling a button look the same: the native `disabled` attribute and `aria-disabled`
 // (which `busy` sets, so the button stays focusable).
-const off = '&:is(:disabled, [aria-disabled="true"])';
-const hover = '&:hover:not(:disabled, [aria-disabled="true"])';
-const active = '&:active:not(:disabled, [aria-disabled="true"])';
+const off = `&${disabled}`;
+const hover = `&:hover${enabled}`;
+const active = `&:active${enabled}`;
 
 export const button = recipe({
   base: {

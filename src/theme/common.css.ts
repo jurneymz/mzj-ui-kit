@@ -32,3 +32,14 @@ export const row = (gap: string): StyleRule => ({ display: 'flex', alignItems: '
 
 /** Children stacked, with a gap. */
 export const stack = (gap: string): StyleRule => ({ display: 'grid', gap });
+
+/** One child, centred both ways: an icon in a square button, a mark in a box. */
+export const centered: StyleRule = { display: 'grid', placeItems: 'center' };
+
+/**
+ * Selector pieces for "cannot be used right now". Both ways of disabling look the same:
+ * the native `disabled` attribute and `aria-disabled` (which keeps the element focusable).
+ * Append to a selector: `&${disabled}`, `&:hover${enabled}`, `${input}${disabled} + &`.
+ */
+export const disabled = ':is(:disabled, [aria-disabled="true"])';
+export const enabled = ':not(:disabled, [aria-disabled="true"])';

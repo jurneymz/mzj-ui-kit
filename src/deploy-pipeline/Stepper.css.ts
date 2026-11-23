@@ -1,7 +1,7 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { forcedColors } from '../theme/focus.css';
 import { vars } from './tokens.css';
-import { text } from '../theme/common.css';
+import { centered, text } from '../theme/common.css';
 
 const ping = keyframes({
   '0%': { transform: 'translate(0, -50%)', opacity: 0 },
@@ -22,7 +22,12 @@ export const stepper = style({
   listStyle: 'none',
   boxSizing: 'border-box',
   '@container': {
-    [narrow]: { flexDirection: 'column', alignItems: 'stretch', gap: 8, padding: '12px 16px' },
+    [narrow]: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: vars.space[8],
+      padding: '12px 16px',
+    },
   },
 });
 
@@ -42,7 +47,7 @@ export const step = style({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  '@container': { [narrow]: { width: '100%', flexDirection: 'row', gap: 12 } },
+  '@container': { [narrow]: { width: '100%', flexDirection: 'row', gap: vars.space[12] } },
 });
 
 const tileBase = style({
@@ -50,8 +55,7 @@ const tileBase = style({
   width: 38,
   height: 38,
   boxSizing: 'border-box',
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   borderRadius: vars.radius.tile,
   border: '1px solid transparent',
   transition: `background-color ${vars.motion.fade}, color ${vars.motion.fade}, border-color ${vars.motion.fade}`,
@@ -107,8 +111,7 @@ export const badge = style({
   bottom: -5,
   width: 16,
   height: 16,
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   borderRadius: '50%',
   background: vars.color.panel, // shows through the check mark cut out of the filled icon
   color: vars.color.doneBadge,

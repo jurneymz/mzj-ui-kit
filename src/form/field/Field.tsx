@@ -1,7 +1,7 @@
 import { useCallback, useId, useMemo, useState, type ComponentPropsWithoutRef } from 'react';
 import { cx } from '../../theme/cx';
 import * as s from './Field.css';
-import { FieldContext, FieldContextValue, Part } from './FieldContext';
+import { FieldContext, type ControlProps, type FieldContextValue, type Part } from './FieldContext';
 
 export interface FieldProps extends ComponentPropsWithoutRef<'div'> {
   /** Marks the control as invalid. Defaults to true whenever a `FieldError` is rendered inside. */
@@ -10,6 +10,11 @@ export interface FieldProps extends ComponentPropsWithoutRef<'div'> {
   required?: boolean;
   /** Id for the control. Generated when omitted. */
   controlId?: string;
+  /**
+   * Props for the control inside, wherever it sits in the children: name, onChange, onBlur and ref.
+   * This is how a form library registers the control (`controlProps={register('email')}`).
+   */
+  controlProps?: ControlProps;
 }
 
 /** Groups one control with its label, description and error, and wires their ids together. */
@@ -17,6 +22,7 @@ export function Field({
   invalid,
   required = false,
   controlId,
+  controlProps,
   className,
   children,
   ...rest
@@ -36,9 +42,10 @@ export function Field({
       has,
       invalid: invalid ?? has.error,
       required,
+      controlProps,
       register,
     }),
-    [auto, controlId, has, invalid, required, register],
+    [auto, controlId, controlProps, has, invalid, required, register],
   );
   return (
     <FieldContext.Provider value={value}>

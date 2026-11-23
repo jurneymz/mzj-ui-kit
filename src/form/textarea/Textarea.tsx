@@ -2,6 +2,7 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { cx } from '../../theme/cx';
 import { control, textarea } from '../control.css';
 import { useFieldControl } from '../field/useFieldControl';
+import { useMergedRefs } from '../../theme/useMergedRefs';
 
 export type TextareaSize = 'lg' | 'md' | 'sm';
 
@@ -27,11 +28,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   { size = 'md', resizable = false, rows, invalid, className, readOnly, ...rest },
   ref,
 ) {
-  const props = useFieldControl(rest, invalid);
+  const { fieldRef, ...props } = useFieldControl<typeof rest, HTMLTextAreaElement>(rest, invalid);
+  const mergedRef = useMergedRefs(ref, fieldRef);
   const resize = resizable ? textarea.resizable : textarea.fixed;
   return (
     <textarea
-      ref={ref}
+      ref={mergedRef}
       rows={rows ?? rowsBySize[size]}
       className={cx(control(), resize, className)}
       readOnly={props['aria-disabled'] ? true : readOnly}

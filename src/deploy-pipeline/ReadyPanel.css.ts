@@ -1,11 +1,11 @@
 import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
-import { text } from '../theme/common.css';
+import { centered, text } from '../theme/common.css';
 
 export const ready = style({
   display: 'flex',
   alignItems: 'center',
-  gap: 12,
+  gap: vars.space[12],
   minHeight: 96,
   padding: '16px',
   boxSizing: 'border-box',
@@ -14,8 +14,7 @@ export const tile = style({
   width: 40,
   height: 40,
   flex: 'none',
-  display: 'grid',
-  placeItems: 'center',
+  ...centered,
   borderRadius: vars.radius.tile,
   background: vars.color.tile,
   border: `1px solid ${vars.color.tileBorder}`,

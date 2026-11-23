@@ -1,5 +1,6 @@
-import { useCallback, useId, useMemo, useState } from 'react';
+import { useId, useMemo } from 'react';
 import { FieldsetBase, FieldsetProps } from '../fieldset/FieldsetBase';
+import { useControllableState } from '../../theme/useControllableState';
 
 export interface RadioGroupProps extends Omit<FieldsetProps, 'onChange' | 'defaultValue'> {
   /** Shared `name` of the radios. Generated when omitted. */
@@ -21,15 +22,8 @@ export function RadioGroup({
   ...rest
 }: RadioGroupProps) {
   const auto = useId();
-  const [inner, setInner] = useState(defaultValue);
-  const current = value ?? inner;
-  const select = useCallback(
-    (next: string) => {
-      setInner(next);
-      onChange?.(next);
-    },
-    [onChange],
-  );
+  // No radio is selected until one is chosen, which the group stores as ''.
+  const [current, select] = useControllableState(value, defaultValue ?? '', onChange);
   const radio = useMemo(
     () => ({ name: name ?? auto, value: current, select }),
     [name, auto, current, select],

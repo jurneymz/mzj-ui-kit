@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { FieldError } from '../form/field/FieldError';
 import { Fieldset } from '../form/fieldset/Fieldset';
 import { type FieldsetProps } from '../form/fieldset/FieldsetBase';
-import { mergeRefs } from '../theme/refs';
+import { useMergedRefs } from '../theme/useMergedRefs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import * as s from './FileUpload.css';
 import type { UploadItem, UploadStatus, Uploader } from './types';
@@ -101,6 +101,7 @@ export function FileUpload<R = unknown>({
   }, [external]);
 
   const button = useRef<HTMLButtonElement | null>(null);
+  const chooseButtonRef = useMergedRefs(button, buttonRef);
 
   // The live region is written to directly: an announcement is a message to the screen reader,
   // not something the component needs to render from state.
@@ -149,7 +150,7 @@ export function FileUpload<R = unknown>({
     >
       <div className={s.body}>
         <FileDropzone
-          ref={mergeRefs(button, buttonRef)}
+          ref={chooseButtonRef}
           accept={options.accept}
           multiple={multiple}
           disabled={disabled}
