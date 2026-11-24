@@ -16,6 +16,7 @@ import { Select } from '../form/select/Select';
 import { Textarea } from '../form/textarea/Textarea';
 import { Form } from './Form';
 import { RhfCheckbox } from './RhfCheckbox';
+import { RhfErrorSummary } from './RhfErrorSummary';
 import { RhfField } from './RhfField';
 import { RhfFieldset } from './RhfFieldset';
 import { RhfFileUpload } from './RhfFileUpload';
@@ -109,6 +110,9 @@ function ContactFormRhf() {
 
   return (
     <Form form={form} onSubmit={setChecking} className={st.fieldsLoose}>
+      <RhfErrorSummary<Values>
+        names={['name', 'email', 'topic', 'message', 'reply', 'files', 'agree']}
+      />
       <Field name="name" label={<T>Name</T>} required>
         <Input autoComplete="name" />
       </Field>

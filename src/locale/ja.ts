@@ -13,6 +13,12 @@ export const ja: Messages = {
     listLabel: 'メールアドレスの候補',
     count: (count) => `候補が${count}件あります`,
   },
+  combobox: {
+    listLabel: '選択肢',
+    count: (count) => `選択肢が${count}件あります`,
+    empty: '該当する項目がありません',
+  },
+  dateInput: { year: '年', month: '月', day: '日' },
   copy: {
     button: 'リンクをコピー',
     copied: 'コピーしました',

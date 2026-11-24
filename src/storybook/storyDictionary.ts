@@ -145,6 +145,27 @@ export const storyDictionary = {
   Number: '受付番号',
   State: '状態',
 
+  // switch, date input, combobox
+  'Email notifications': 'メール通知',
+  'Date of birth': '生年月日',
+  'Example: 1990 4 15': '例：1990 4 15',
+  'Enter a date that exists.': '存在する日付を入力してください。',
+  Prefecture: '都道府県',
+  'Type to narrow the list down.': '入力すると候補を絞り込めます。',
+  Hokkaido: '北海道',
+  Aomori: '青森県',
+  Iwate: '岩手県',
+  Miyagi: '宮城県',
+  Akita: '秋田県',
+  Yamagata: '山形県',
+  Fukushima: '福島県',
+  Tokyo: '東京都',
+  Kanagawa: '神奈川県',
+  Osaka: '大阪府',
+  Kyoto: '京都府',
+  Fukuoka: '福岡県',
+  Okinawa: '沖縄県',
+
   // term
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',

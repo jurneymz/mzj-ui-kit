@@ -9,6 +9,12 @@ export const en: Messages = {
     listLabel: 'Suggested addresses',
     count: (count) => (count === 1 ? '1 suggestion' : `${count} suggestions`),
   },
+  combobox: {
+    listLabel: 'Choices',
+    count: (count) => (count === 1 ? '1 choice' : `${count} choices`),
+    empty: 'Nothing matches',
+  },
+  dateInput: { year: 'Year', month: 'Month', day: 'Day' },
   copy: {
     button: 'Copy link',
     copied: 'Copied',

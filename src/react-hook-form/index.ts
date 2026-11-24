@@ -18,4 +18,6 @@ export { RhfRadioGroup } from './RhfRadioGroup';
 export type { RhfRadioGroupProps } from './RhfRadioGroup';
 export { RhfFileUpload } from './RhfFileUpload';
 export type { RhfFileUploadProps } from './RhfFileUpload';
+export { RhfErrorSummary } from './RhfErrorSummary';
+export type { RhfErrorSummaryProps } from './RhfErrorSummary';
 export { useFieldError } from './useFieldError';

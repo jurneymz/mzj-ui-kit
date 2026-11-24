@@ -1,0 +1,30 @@
+/** What is typed into the three boxes of a `DateInput`, as text. */
+export interface DateParts {
+  year: string;
+  month: string;
+  day: string;
+}
+
+export const emptyDate: DateParts = { year: '', month: '', day: '' };
+
+/**
+ * The date as "YYYY-MM-DD", or "" while it is incomplete or not a real date (31 February).
+ * Use it to validate and to send the value.
+ */
+export function toIsoDate({ year, month, day }: DateParts): string {
+  const y = Number(year);
+  const m = Number(month);
+  const d = Number(day);
+  if (!year || !month || !day) return '';
+  if (![y, m, d].every(Number.isInteger)) return '';
+
+  // A real date survives the round trip: 31 February comes back as March, so it does not match.
+  const date = new Date(Date.UTC(y, m - 1, d));
+  date.setUTCFullYear(y); // years 0 to 99 would otherwise be read as 1900 to 1999
+  const real =
+    date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+  if (!real) return '';
+
+  const pad = (value: number, length: number) => String(value).padStart(length, '0');
+  return `${pad(y, 4)}-${pad(m, 2)}-${pad(d, 2)}`;
+}

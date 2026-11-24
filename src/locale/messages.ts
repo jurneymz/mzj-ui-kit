@@ -16,6 +16,16 @@ export interface Messages {
     /** Read out when the number of suggestions changes. */
     count: (count: number) => string;
   };
+  combobox: {
+    /** Accessible name of the list of choices. */
+    listLabel: string;
+    /** Read out when the number of matches changes. */
+    count: (count: number) => string;
+    /** Shown when nothing matches what was typed. */
+    empty: string;
+  };
+  /** The small labels on the three boxes of a `DateInput`. */
+  dateInput: { year: string; month: string; day: string };
   copy: {
     /** Accessible name of the copy button. */
     button: string;

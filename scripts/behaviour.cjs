@@ -181,6 +181,17 @@ const tests = {
       true,
     );
     expect('five errors are shown', await page.locator('p:has(svg)').count(), 5);
+    expect(
+      'and listed at the top in the order of the fields',
+      await page.getByRole('alert').first().locator('li').allTextContents(),
+      [
+        'Enter your name.',
+        'Enter an email address that includes @.',
+        'Select a topic.',
+        'Choose how we should reply.',
+        'Agree to the terms to continue.',
+      ],
+    );
     await name.fill('Hana Tanaka');
     const email = page.getByRole('combobox', { name: /Email/ });
     await email.click();
@@ -207,9 +218,9 @@ const tests = {
       0,
     );
     expect(
-      'and says why',
+      'and says why, at the field and in the summary',
       await page.getByText('Wait until every file has finished uploading.').count(),
-      1,
+      2,
     );
     await page.getByText('Uploaded', { exact: true }).waitFor({ timeout: 8000 });
     await page.getByRole('button', { name: 'Send' }).click();
@@ -279,6 +290,66 @@ const tests = {
     await drawer.getByRole('link', { name: 'Documents' }).click();
     expect('choosing a link closes it', await drawer.isVisible(), false);
     await page.setViewportSize({ width: 1280, height: 800 });
+  },
+
+  async 'combobox: filter, choose, leave'(page) {
+    await page.goto(story('parts-form-combobox--empty'));
+    const box = page.getByRole('combobox', { name: 'Prefecture' });
+    const sent = () => page.locator('input[name="prefecture"]').inputValue();
+    await box.click();
+    expect('clicking opens the whole list', await page.getByRole('option').count(), 13);
+    await page.keyboard.type('ka');
+    expect('typing narrows it down', await page.getByRole('option').allTextContents(), [
+      'Hokkaido',
+      'Kanagawa',
+      'Osaka',
+      'Fukuoka',
+    ]);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter chooses the active row',
+      [await box.inputValue(), await sent()],
+      ['Kanagawa', 'kanagawa'],
+    );
+    await box.fill('zzz');
+    expect('no match says so', await page.getByText('Nothing matches').first().isVisible(), true);
+    await page.keyboard.press('Tab');
+    expect(
+      'leaving with text that matches nothing keeps the last choice',
+      [await box.inputValue(), await sent()],
+      ['Kanagawa', 'kanagawa'],
+    );
+    await box.fill('');
+    await page.keyboard.press('Tab');
+    expect('emptying the input clears the choice', await sent(), '');
+  },
+
+  async 'switch and date input'(page) {
+    await page.goto(story('parts-form-switch--off'));
+    const toggle = page.getByRole('switch', { name: 'Email notifications' });
+    expect('the switch starts off', await toggle.getAttribute('aria-checked'), 'false');
+    await page.getByText('Email notifications').click();
+    expect('pressing the label turns it on', await toggle.getAttribute('aria-checked'), 'true');
+    await toggle.press('Space');
+    expect('Space turns it off', await toggle.getAttribute('aria-checked'), 'false');
+
+    await page.goto(story('parts-form-dateinput--with-error'));
+    const day = page.getByRole('textbox', { name: 'Day' });
+    expect(
+      'each box is marked invalid by the fieldset',
+      await day.getAttribute('aria-invalid'),
+      'true',
+    );
+    expect(
+      'the three boxes belong to the question',
+      await page
+        .getByRole('group', { name: /Date of birth/ })
+        .getByRole('textbox')
+        .count(),
+      3,
+    );
   },
 
   async 'email suggestions: keyboard, pointer, scrolling'(page) {
