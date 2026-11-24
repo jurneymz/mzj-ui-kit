@@ -28,8 +28,8 @@ export const ja: Messages = {
   appShell: {
     skipToContent: '本文へ移動',
     navigation: 'メインメニュー',
-    openMenu: 'メニューを開く',
-    closeMenu: 'メニューを閉じる',
+    openMenu: 'メニュー',
+    closeMenu: '閉じる',
   },
   confirmDialog: {
     confirm: 'OK',

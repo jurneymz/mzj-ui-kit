@@ -36,7 +36,9 @@ export interface Messages {
     skipToContent: string;
     /** Accessible name of the navigation. */
     navigation: string;
+    /** Visible label of the menu button on a narrow screen. */
     openMenu: string;
+    /** Visible label of the button that closes the drawer. */
     closeMenu: string;
   };
   confirmDialog: {

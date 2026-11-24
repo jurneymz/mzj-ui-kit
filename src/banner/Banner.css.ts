@@ -7,7 +7,7 @@ const base = style({
   alignItems: 'flex-start',
   gap: vars.space[12],
   padding: vars.space[16],
-  border: '2px solid',
+  border: '3px solid', // the DADS notification banner
   borderRadius: vars.radius[12],
   background: vars.color.surface,
   fontFamily: vars.font.sans,

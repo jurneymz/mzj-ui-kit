@@ -3,7 +3,7 @@ import { row, text } from '../theme/common.css';
 import { focusRing, narrowScreen, reduceMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
-const HEADER_HEIGHT = '64px';
+const HEADER_HEIGHT = '56px';
 const SIDEBAR_WIDTH = '240px';
 
 export const root = style({
@@ -31,6 +31,13 @@ export const skip = style({
   selectors: { '&:focus': { transform: 'none' } },
 });
 
+/**
+ * A band in the key colour with white text, so the screen has one clear top edge instead of a
+ * thin line. DADS leaves the header background open; the layout inside it is the DADS slim pattern.
+ *
+ * Inside the band the theme is repainted for a dark background, so a `variant="text"` Button, a
+ * ghost IconButton and the menu button come out white without any extra props.
+ */
 export const header = style({
   position: 'sticky',
   top: 0,
@@ -39,14 +46,26 @@ export const header = style({
   boxSizing: 'border-box',
   minHeight: HEADER_HEIGHT,
   padding: `0 ${vars.space[24]}`,
-  borderBottom: `1px solid ${vars.color.borderSubtle}`,
-  background: vars.color.surface,
-  '@media': { [narrowScreen]: { padding: `0 ${vars.space[8]}` } },
+  borderBottom: '1px solid transparent', // becomes a visible edge in forced-colour modes
+  background: vars.color.key,
+  color: vars.color.textOnFill,
+  vars: {
+    [vars.color.text]: vars.color.textOnFill,
+    [vars.color.textStrong]: vars.color.textOnFill,
+    [vars.color.keyText]: vars.color.textOnFill,
+    [vars.color.border]: vars.color.textOnFill,
+    // Hover and pressed fills: one and two steps darker than the band.
+    [vars.color.keySubtle]: vars.color.keyHover,
+    [vars.color.keySubtleActive]: vars.color.keyActive,
+    [vars.color.surfaceHover]: vars.color.keyHover,
+    [vars.color.track]: vars.color.keyActive,
+  },
+  '@media': { [narrowScreen]: { padding: `0 ${vars.space[8]} 0 ${vars.space[16]}` } },
 });
 /** Only on a narrow screen, where the sidebar is hidden. */
-export const menuButton = style({
+export const menuSlot = style({
   display: 'none',
-  '@media': { [narrowScreen]: { display: 'inline-flex' } },
+  '@media': { [narrowScreen]: { display: 'flex' } },
 });
 export const title = style({
   flex: 1,
@@ -76,34 +95,36 @@ export const sidebar = style({
   alignSelf: 'start',
   boxSizing: 'border-box',
   height: `calc(100dvh - ${HEADER_HEIGHT})`,
-  padding: `${vars.space[16]} ${vars.space[8]}`,
-  borderRight: `1px solid ${vars.color.borderSubtle}`,
+  padding: `${vars.space[16]} 0`,
+  // A grey panel, not a line, separates the navigation from the page.
+  background: vars.color.surfaceSubtle,
   overflowY: 'auto',
   '@media': { [narrowScreen]: { display: 'none' } },
 });
 
 export const main = style({
   minWidth: 0,
-  padding: vars.space[24],
+  padding: `${vars.space[32]} ${vars.space[40]} ${vars.space[40]}`,
   // Focused by the skip link only, to move reading here. It is not a control, so no ring.
   outline: 'none',
-  '@media': { [narrowScreen]: { padding: vars.space[16] } },
+  '@media': { [narrowScreen]: { padding: `${vars.space[24]} ${vars.space[16]}` } },
 });
 
-const slideIn = keyframes({ from: { transform: 'translateX(-100%)' }, to: { transform: 'none' } });
+const slideIn = keyframes({ from: { transform: 'translateX(100%)' }, to: { transform: 'none' } });
 const fadeIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
 
+/** The DADS right drawer: 288px wide, white, over a dimmed page. */
 export const drawer = style({
   position: 'fixed',
-  inset: '0 auto 0 0',
+  inset: '0 0 0 auto',
   boxSizing: 'border-box',
-  width: 'min(320px, 85vw)',
+  width: 'min(288px, 100vw)',
   height: '100dvh',
   maxHeight: 'none',
   margin: 0,
   padding: 0,
   border: 'none',
-  borderRight: '1px solid transparent', // becomes a visible edge in forced-colour modes
+  borderLeft: '1px solid transparent', // becomes a visible edge in forced-colour modes
   background: vars.color.surface,
   color: vars.color.text,
   boxShadow: vars.elevation[8],
@@ -113,5 +134,8 @@ export const drawer = style({
     '&::backdrop': { background: vars.color.overlay, animation: `${fadeIn} 200ms ease-out both` },
   },
 });
-export const drawerBody = style({ padding: vars.space[8] });
-export const drawerClose = style({ marginBottom: vars.space[8] });
+export const drawerTop = style({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  padding: vars.space[16],
+});

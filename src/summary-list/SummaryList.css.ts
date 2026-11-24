@@ -6,7 +6,7 @@ export const root = style({ margin: 0, fontFamily: vars.font.sans, color: vars.c
 export const item = style({
   ...stack(vars.space[4]),
   padding: `${vars.space[12]} 0`,
-  borderBottom: `1px solid ${vars.color.borderSubtle}`,
+  borderBottom: `1px solid ${vars.color.divider}`,
   selectors: { '&:last-child': { borderBottom: 'none' } },
 });
 export const label = style({ ...text.caption, color: vars.color.textSecondary });

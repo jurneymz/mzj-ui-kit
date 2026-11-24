@@ -8,7 +8,7 @@ export const root = style({
   alignItems: 'flex-start',
   gap: vars.space[12],
   padding: vars.space[16],
-  border: `2px solid ${vars.color.error}`,
+  border: `3px solid ${vars.color.error}`, // the same frame as an error Banner
   borderRadius: vars.radius[12],
   fontFamily: vars.font.sans,
   color: vars.color.text,

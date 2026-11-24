@@ -27,7 +27,7 @@ export const toast = style({
   boxSizing: 'border-box',
   width: 'min(100%, 420px)',
   padding: vars.space[16],
-  border: `1px solid ${vars.color.borderSubtle}`,
+  border: `1px solid ${vars.color.divider}`,
   borderRadius: vars.radius[12],
   background: vars.color.surface,
   boxShadow: vars.elevation[8],

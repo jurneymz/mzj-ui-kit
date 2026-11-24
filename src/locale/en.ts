@@ -24,8 +24,8 @@ export const en: Messages = {
   appShell: {
     skipToContent: 'Skip to main content',
     navigation: 'Main menu',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
+    openMenu: 'Menu',
+    closeMenu: 'Close',
   },
   confirmDialog: {
     confirm: 'OK',

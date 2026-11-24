@@ -260,7 +260,7 @@ const tests = {
     );
 
     await page.setViewportSize({ width: 390, height: 700 });
-    const menu = page.getByRole('button', { name: 'Open menu' });
+    const menu = page.getByRole('button', { name: 'Menu' });
     const drawer = page.getByRole('dialog');
     expect(
       'the sidebar is hidden on a narrow screen',

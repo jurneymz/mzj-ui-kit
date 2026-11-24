@@ -1,15 +1,19 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { IconButton } from '../button/IconButton';
 import { MenuIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
 import * as s from './AppShell.css';
+import { MenuButton } from './MenuButton';
 import { NavDrawer } from './NavDrawer';
 
 export interface AppShellProps {
   /** Name of the product, at the left of the header. A link to the start page works well. */
   title: ReactNode;
-  /** Right side of the header: the account, sign out, help. */
+  /**
+   * Right side of the header: the account, sign out, help.
+   * The header is a band in the key colour, so use `<Button variant="text">` and ghost `IconButton`s
+   * here: they turn white on it by themselves. Solid and outline buttons do not fit on the band.
+   */
   actions?: ReactNode;
   /** The navigation, usually a `NavList`. Left out, there is no sidebar and no menu button. */
   nav?: ReactNode;
@@ -19,9 +23,12 @@ export interface AppShellProps {
 }
 
 /**
- * The frame of an app screen: header on top, navigation at the side, the page in <main>.
+ * The frame of an app screen: a header band in the key colour laid out like the DADS header
+ * container ("slim" pattern: product name left, items right), navigation on a grey panel at the
+ * side, the page in <main>.
  *
- * - On a narrow screen the navigation moves into a drawer, opened by a menu button in the header.
+ * - On a narrow screen the navigation moves into a drawer, opened by the "Menu" button at the right
+ *   end of the header (the DADS compact pattern).
  * - The first Tab stop is a "Skip to main content" link, for keyboard and screen reader users.
  */
 export function AppShell({ title, actions, nav, children, className }: AppShellProps) {
@@ -42,17 +49,15 @@ export function AppShell({ title, actions, nav, children, className }: AppShellP
         {messages.appShell.skipToContent}
       </a>
       <header className={s.header}>
-        {nav && (
-          <IconButton
-            variant="ghost"
-            className={s.menuButton}
-            aria-label={messages.appShell.openMenu}
-            icon={<MenuIcon />}
-            onClick={handleOpenMenu}
-          />
-        )}
         <div className={s.title}>{title}</div>
         {actions && <div className={s.actions}>{actions}</div>}
+        {nav && (
+          <div className={s.menuSlot}>
+            <MenuButton icon={<MenuIcon />} onClick={handleOpenMenu}>
+              {messages.appShell.openMenu}
+            </MenuButton>
+          </div>
+        )}
       </header>
       <div className={nav ? s.body.withNav : s.body.plain}>
         {nav && (

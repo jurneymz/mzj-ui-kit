@@ -1,19 +1,16 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { text } from '../theme/common.css';
-import { forcedColors } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 const base = style({
   display: 'inline-flex',
   alignItems: 'center',
   padding: `2px ${vars.space[8]}`,
-  border: '1px solid transparent',
+  border: '1px solid currentColor', // the DADS chip label: an outline in the colour of its text
   borderRadius: vars.radius[4],
   fontFamily: vars.font.sans,
   ...text.labelSmall,
   whiteSpace: 'nowrap',
-  // The fill disappears in forced-colour modes; the border keeps the shape.
-  '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
 });
 
 export const root = styleVariants({

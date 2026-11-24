@@ -18,10 +18,12 @@ export const caption = style({
   color: vars.color.textSecondary,
 });
 export const headCell = style({
+  // The DADS table header: a grey band with a black line under it.
   padding: `${vars.space[12]} ${vars.space[16]}`,
-  borderBottom: `1px solid ${vars.color.border}`,
+  borderBottom: `1px solid ${vars.color.focusOutline}`,
+  background: vars.color.track,
   textAlign: 'left',
-  ...text.labelSmall,
+  ...text.label,
   color: vars.color.text,
   whiteSpace: 'nowrap',
 });
@@ -31,7 +33,7 @@ export const row = style({
 });
 export const cell = style({
   padding: `${vars.space[12]} ${vars.space[16]}`,
-  borderBottom: `1px solid ${vars.color.borderSubtle}`,
+  borderBottom: `1px solid ${vars.color.divider}`,
   verticalAlign: 'middle',
 });
 /** A row's header cell: a `th`, but it reads like the other cells. */

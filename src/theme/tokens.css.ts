@@ -26,6 +26,7 @@ const values = {
     surfaceHover: hex(gray[50]),
     border: hex(gray[600]),
     borderSubtle: hex(gray[200]),
+    divider: hex(gray[420]), // the DADS line between regions: under a header, between table rows
     track: hex(gray[100]),
     overlay: 'rgba(0, 0, 0, 0.5)',
     disabledFill: hex(gray[300]),
@@ -42,7 +43,7 @@ const values = {
     focusOutline: hex(Neutral.Black),
     focusRing: hex(Primitive.Yellow[300]),
 
-    info: hex(Primitive.Blue[800]),
+    info: hex(Primitive.Blue[900]), // the DADS information banner
     infoText: hex(Primitive.Blue[900]),
     infoSubtle: hex(Primitive.Blue[50]),
     warning: hex(Semantic.Warning.Yellow[2]), // 4.3:1 on white, enough for a border or an icon

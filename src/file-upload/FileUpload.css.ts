@@ -59,7 +59,7 @@ export const item = style({
   columnGap: vars.space[8],
   rowGap: vars.space[4],
   padding: `${vars.space[8]} ${vars.space[8]} ${vars.space[8]} ${vars.space[16]}`,
-  border: `1px solid ${vars.color.borderSubtle}`,
+  border: `1px solid ${vars.color.divider}`,
   borderRadius: vars.radius[8],
   fontFamily: vars.font.sans,
   ...text.body,

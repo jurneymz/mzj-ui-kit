@@ -1,8 +1,8 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
-import { IconButton } from '../button/IconButton';
 import { CloseIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
 import * as s from './AppShell.css';
+import { MenuButton } from './MenuButton';
 
 export interface NavDrawerProps {
   open: boolean;
@@ -11,7 +11,8 @@ export interface NavDrawerProps {
 }
 
 /**
- * The navigation of `AppShell` on a narrow screen: a panel that slides over the page from the left.
+ * The navigation of `AppShell` on a narrow screen: a panel that slides over the page from the right,
+ * the side of the menu button (the DADS drawer).
  * It is a native <dialog>, so the browser keeps focus inside, closes it with Esc and returns focus
  * to the menu button. Choosing a link closes it.
  */
@@ -43,16 +44,12 @@ export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
       onClose={onClose}
       onClick={handleClick}
     >
-      <div className={s.drawerBody}>
-        <IconButton
-          variant="ghost"
-          className={s.drawerClose}
-          aria-label={messages.appShell.closeMenu}
-          icon={<CloseIcon />}
-          onClick={onClose}
-        />
-        <nav aria-label={messages.appShell.navigation}>{children}</nav>
+      <div className={s.drawerTop}>
+        <MenuButton icon={<CloseIcon />} onClick={onClose}>
+          {messages.appShell.closeMenu}
+        </MenuButton>
       </div>
+      <nav aria-label={messages.appShell.navigation}>{children}</nav>
     </dialog>
   );
 }
