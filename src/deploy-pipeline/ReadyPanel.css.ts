@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
 import { centered, text } from '../theme/common.css';
 
-export const ready = style({
+export const root = style({
   display: 'flex',
   alignItems: 'center',
   gap: vars.space[12],

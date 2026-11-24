@@ -14,7 +14,7 @@ const ping = keyframes({
 const narrow = '(max-width: 27.5rem)';
 const still = { '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } } };
 
-export const stepper = style({
+export const root = style({
   display: 'flex',
   alignItems: 'flex-start',
   margin: 0,

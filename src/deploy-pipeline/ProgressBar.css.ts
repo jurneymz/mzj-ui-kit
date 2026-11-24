@@ -2,7 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { forcedColors } from '../theme/focus.css';
 import { vars } from './tokens.css';
 
-export const track = style({
+export const root = style({
   height: 4,
   margin: `0 ${vars.space.headerInset} 12px`,
   borderRadius: vars.radius.pill,

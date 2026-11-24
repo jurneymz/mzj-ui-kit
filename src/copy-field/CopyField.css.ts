@@ -3,7 +3,7 @@ import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 import { centered, stack, text } from '../theme/common.css';
 
-export const field = style({ ...stack(vars.space[8]), fontFamily: vars.font.sans });
+export const root = style({ ...stack(vars.space[8]), fontFamily: vars.font.sans });
 export const label = style({
   ...text.label,
   color: vars.color.text,
@@ -12,7 +12,7 @@ export const control = style({ position: 'relative' });
 export const input = style({
   boxSizing: 'border-box',
   width: '100%',
-  height: 48,
+  height: vars.size.control.md,
   padding: `0 52px 0 ${vars.space[16]}`,
   border: `1px solid ${vars.color.border}`,
   borderRadius: vars.radius[8],
@@ -27,8 +27,8 @@ export const copy = style({
   position: 'absolute',
   top: 2,
   right: 2,
-  width: 44,
-  height: 44,
+  width: vars.size.target,
+  height: vars.size.target,
   ...centered,
   padding: 0,
   border: 0,

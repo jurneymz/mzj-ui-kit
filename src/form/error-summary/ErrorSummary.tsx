@@ -35,7 +35,7 @@ export function ErrorSummary({ errors, title, className, ...rest }: ErrorSummary
   if (errors.length === 0) return null;
 
   return (
-    <div role="alert" aria-labelledby={titleId} className={cx(s.summary, className)} {...rest}>
+    <div role="alert" aria-labelledby={titleId} className={cx(s.root, className)} {...rest}>
       <ToneIcon tone="error" />
       <div className={s.text}>
         <h2 id={titleId} className={s.title}>

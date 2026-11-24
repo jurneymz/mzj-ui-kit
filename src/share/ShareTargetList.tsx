@@ -30,7 +30,7 @@ export function ShareTargetList({
   const headingId = useId();
   const Heading = `h${headingLevel}` as const;
   return (
-    <section className={s.group} aria-labelledby={headingId}>
+    <section className={s.root} aria-labelledby={headingId}>
       <Heading id={headingId} className={s.heading}>
         {heading}
       </Heading>

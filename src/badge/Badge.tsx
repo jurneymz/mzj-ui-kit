@@ -10,5 +10,5 @@ export interface BadgeProps extends ComponentPropsWithoutRef<'span'> {
 
 /** A short state label beside something: "Draft", "In progress", "Done", "Failed". */
 export function Badge({ tone = 'neutral', className, ...rest }: BadgeProps) {
-  return <span className={cx(s.badge[tone], className)} {...rest} />;
+  return <span className={cx(s.root[tone], className)} {...rest} />;
 }

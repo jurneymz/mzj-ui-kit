@@ -76,6 +76,15 @@ const values = {
     24: hex(dads.BorderRadius[24]),
     full: hex(dads.BorderRadius.Full),
   },
+  // Sizes that repeat across components. A width or height used in one place stays in that place.
+  size: {
+    /** The smallest thing a finger can press (DADS). */
+    target: '44px',
+    /** Heights of inputs. Buttons share `md` and `lg`. */
+    control: { sm: '40px', md: '48px', lg: '56px' },
+    /** DADS icon sizes. */
+    icon: { sm: '16px', md: '24px', lg: '32px', xl: '40px' },
+  },
   elevation: { 1: hex(dads.Elevation[1]), 4: hex(dads.Elevation[4]), 8: hex(dads.Elevation[8]) },
   // DADS publishes spacing as a rule (multiples of 8, with 4 for dense spots), not as tokens.
   space: { 4: '4px', 8: '8px', 12: '12px', 16: '16px', 24: '24px', 32: '32px', 40: '40px' },

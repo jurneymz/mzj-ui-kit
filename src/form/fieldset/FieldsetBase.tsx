@@ -44,7 +44,7 @@ export function FieldsetBase({
     invalid && `${id}-error`,
   );
   return (
-    <fieldset {...rest} className={cx(s.fieldset, className)} aria-describedby={describedBy}>
+    <fieldset {...rest} className={cx(s.root, className)} aria-describedby={describedBy}>
       <legend className={s.legend}>
         {legend}
         {required && <RequiredMark>{requiredLabel}</RequiredMark>}

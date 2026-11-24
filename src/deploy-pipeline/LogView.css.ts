@@ -11,7 +11,7 @@ const blink = keyframes({ '0%, 55%': { opacity: 1 }, '56%, 100%': { opacity: 0 }
 const still = { '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } } };
 
 // Tall enough for six lines so the card does not jump as lines arrive; grows if lines wrap.
-export const log = style({
+export const root = style({
   minHeight: 164,
   boxSizing: 'border-box',
   margin: 0,

@@ -21,5 +21,5 @@ export interface ToneIconProps {
 export function ToneIcon({ tone, size = 24, className }: ToneIconProps) {
   const messages = useMessages();
   const Icon = icons[tone];
-  return <Icon size={size} label={messages.tone[tone]} className={cx(s.icon[tone], className)} />;
+  return <Icon size={size} label={messages.tone[tone]} className={cx(s.root[tone], className)} />;
 }

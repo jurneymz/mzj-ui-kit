@@ -74,7 +74,7 @@ export const EmailInput = forwardRef<HTMLInputElement, EmailInputProps>(function
   const count = countMessage ?? messages.email.count;
 
   return (
-    <div className={cx(s.wrap, wrapperClassName)}>
+    <div className={cx(s.root, wrapperClassName)}>
       {/* Later spreads win: defaults first, then the caller's props, then what the list needs. */}
       <Input ref={inputRef} {...emailAttributes} {...rest} {...combobox.inputProps} />
       {open && (

@@ -6,7 +6,7 @@ export const ROW_HEIGHT = 44; // DADS minimum target height
 export const ROW_GAP = 2;
 export const LIST_PADDING = 8;
 
-export const list = style({
+export const root = style({
   display: 'grid',
   gap: ROW_GAP,
   margin: 0,

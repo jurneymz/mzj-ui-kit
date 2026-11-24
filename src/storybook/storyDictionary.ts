@@ -1,9 +1,9 @@
 /**
  * Japanese for the sample text of the stories, keyed by the English that is written in the story.
- * Only Storybook uses this. Text that has no entry here stays English.
+ * Only Storybook uses this. Story text must have an entry here: see `StoryText` at the bottom.
  * Wording follows the SmartHR guideline: polite, short, and an error says what to do.
  */
-export const storyDictionary: Record<string, string> = {
+export const storyDictionary = {
   // buttons
   Save: '保存',
   'Saving...': '保存中...',
@@ -139,4 +139,11 @@ export const storyDictionary: Record<string, string> = {
   Action: '操作',
   Network: 'ネットワーク',
   Chat: 'チャット',
-};
+} satisfies Record<string, string>;
+
+/**
+ * English text that has a Japanese entry above. `useStoryText()` accepts only these, so a typo or a
+ * sentence nobody translated is a type error instead of English showing up in the Japanese story.
+ * The same is checked for `<T>` by `pnpm lint` (JSX text has no literal type, so a script reads it).
+ */
+export type StoryText = keyof typeof storyDictionary;

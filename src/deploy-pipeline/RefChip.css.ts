@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
 
-export const chip = style({
+export const root = style({
   display: 'inline-flex',
   alignItems: 'center',
   gap: vars.space[8],

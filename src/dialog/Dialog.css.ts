@@ -10,7 +10,7 @@ const panelIn = keyframes({
 });
 const backdropIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
 
-export const dialog = style({
+export const root = style({
   boxSizing: 'border-box',
   width: 'min(100vw - 32px, 420px)',
   maxHeight: 'calc(100dvh - 32px)',

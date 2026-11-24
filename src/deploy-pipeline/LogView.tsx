@@ -14,7 +14,7 @@ const PREFIX: Record<LogKind, ReactNode> = {
 export function LogView({ entries, label }: { entries: LogEntry[]; label?: string }) {
   const { pipeline } = useMessages();
   return (
-    <div className={s.log} role="log" aria-label={label ?? pipeline.output}>
+    <div className={s.root} role="log" aria-label={label ?? pipeline.output}>
       {entries.length === 0 ? (
         <div className={s.line.command}>
           <span className={s.prefix}>$</span>

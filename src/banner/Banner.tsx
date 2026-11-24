@@ -41,7 +41,7 @@ export function Banner({
 
   return (
     <section
-      className={cx(s.banner[tone], className)}
+      className={cx(s.root[tone], className)}
       aria-labelledby={titleId}
       role={role}
       {...rest}

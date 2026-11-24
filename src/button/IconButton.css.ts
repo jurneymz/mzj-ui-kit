@@ -5,8 +5,8 @@ import { vars } from '../theme/tokens.css';
 const base = style({
   display: 'inline-grid',
   placeItems: 'center',
-  width: 44, // DADS minimum target size
-  height: 44,
+  width: vars.size.target,
+  height: vars.size.target,
   flex: 'none',
   padding: 0,
   border: '1px solid transparent', // becomes a visible edge in forced-colour modes
@@ -16,7 +16,7 @@ const base = style({
   ...focusRing,
 });
 
-export const iconButton = styleVariants({
+export const root = styleVariants({
   /** Dark circle. Stands out on its own: the close button of a dialog, a button over an image. */
   solid: [
     base,

@@ -13,7 +13,7 @@ export function ReadyPanel({
   icon?: ReactNode;
 }) {
   return (
-    <div className={s.ready}>
+    <div className={s.root}>
       <span className={s.tile} aria-hidden="true">
         {icon}
       </span>

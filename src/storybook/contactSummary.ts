@@ -1,4 +1,6 @@
 import type { SummaryItem } from '../summary-list/SummaryList';
+import type { StoryText } from './storyDictionary';
+import type { TranslateStoryText } from './storyLocale';
 
 /** The answers of the contact form examples that are worth checking before sending. */
 export interface ContactAnswers {
@@ -8,18 +10,15 @@ export interface ContactAnswers {
   reply: string;
 }
 
-const topics: Record<string, string> = {
+const topics: Record<string, StoryText> = {
   billing: 'Billing',
   account: 'Account',
   other: 'Something else',
 };
-const replies: Record<string, string> = { email: 'Email', phone: 'Phone' };
+const replies: Record<string, StoryText> = { email: 'Email', phone: 'Phone' };
 
 /** The answers as rows for `SummaryList`, in the language of the story (`t` is `useStoryText()`). */
-export function contactSummary(
-  answers: ContactAnswers,
-  t: (text: string) => string,
-): SummaryItem[] {
+export function contactSummary(answers: ContactAnswers, t: TranslateStoryText): SummaryItem[] {
   return [
     { label: t('Name'), value: answers.name },
     { label: t('Email address'), value: answers.email },

@@ -14,7 +14,7 @@ export function RefChip({ branch, sha, labels: labelsProp }: RefChipProps) {
   const { pipeline } = useMessages();
   const labels = { branch: pipeline.branch, sha: pipeline.commit, ...labelsProp };
   return (
-    <span className={s.chip}>
+    <span className={s.root}>
       <span>
         <VisuallyHidden>{labels.branch} </VisuallyHidden>
         {branch}

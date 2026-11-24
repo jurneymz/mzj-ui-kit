@@ -44,7 +44,7 @@ export function CopyField({ label, value, copyLabel, copiedMessage, onCopy }: Co
   const selectAll = (event: FocusEvent<HTMLInputElement>) => event.currentTarget.select();
 
   return (
-    <div className={s.field}>
+    <div className={s.root}>
       <label className={s.label} htmlFor={id}>
         {label}
       </label>

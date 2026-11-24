@@ -14,7 +14,7 @@ const base = style({
   color: vars.color.text,
 });
 
-export const banner = styleVariants({
+export const root = styleVariants({
   info: [base, { borderColor: vars.color.info }],
   success: [base, { borderColor: vars.color.success }],
   warning: [base, { borderColor: vars.color.warning }],

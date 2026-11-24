@@ -3,7 +3,7 @@ import { forcedColors } from '../../theme/focus.css';
 import { vars } from '../../theme/tokens.css';
 import { text } from '../../theme/common.css';
 
-export const wrap = style({ position: 'relative', minWidth: 0 });
+export const root = style({ position: 'relative', minWidth: 0 });
 
 // Same width as the input, 8px under it: clear of the 4px focus outline and its 2px gap.
 export const list = style({
@@ -31,7 +31,7 @@ export const list = style({
 export const option = style({
   display: 'flex',
   alignItems: 'center',
-  minHeight: 44,
+  minHeight: vars.size.target,
   padding: `0 ${vars.space[16]}`,
   overflowWrap: 'anywhere',
   cursor: 'pointer',

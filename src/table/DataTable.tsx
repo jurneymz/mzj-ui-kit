@@ -19,7 +19,7 @@ export interface DataTableProps<Row> {
 /** Plain semantic table. Put buttons in a cell instead of making the whole row clickable. */
 export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProps<Row>) {
   return (
-    <div className={s.scroll}>
+    <div className={s.root}>
       <table className={s.table}>
         <caption className={s.caption}>{caption}</caption>
         <thead>

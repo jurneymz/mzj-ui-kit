@@ -1,5 +1,6 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { reduceMotion } from '../theme/focus.css';
+import { vars } from '../theme/tokens.css';
 
 const turn = keyframes({ to: { transform: 'rotate(360deg)' } });
 
@@ -16,7 +17,7 @@ const base = style({
 });
 
 export const ring = styleVariants({
-  sm: [base, { width: 16, height: 16 }],
-  md: [base, { width: 24, height: 24 }],
-  lg: [base, { width: 40, height: 40, borderWidth: 3 }],
+  sm: [base, { width: vars.size.icon.sm, height: vars.size.icon.sm }],
+  md: [base, { width: vars.size.icon.md, height: vars.size.icon.md }],
+  lg: [base, { width: vars.size.icon.xl, height: vars.size.icon.xl, borderWidth: 3 }],
 });

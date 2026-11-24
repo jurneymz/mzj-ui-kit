@@ -42,7 +42,7 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={ref}
-      className={cx(s.dialog, className)}
+      className={cx(s.root, className)}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onClose={onClose}

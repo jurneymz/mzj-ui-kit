@@ -148,7 +148,7 @@ export function FileUpload<R = unknown>({
       requiredLabel={requiredLabel}
       className={className}
     >
-      <div className={s.body}>
+      <div className={s.root}>
         <FileDropzone
           ref={chooseButtonRef}
           accept={options.accept}

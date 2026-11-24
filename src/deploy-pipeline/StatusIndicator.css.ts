@@ -11,7 +11,7 @@ const base = style({
   whiteSpace: 'nowrap',
   transition: `color ${vars.motion.fade}`,
 });
-export const indicator = styleVariants({
+export const root = styleVariants({
   idle: [base, { color: vars.color.textMuted }],
   running: [base, { color: vars.color.runningText }],
   done: [base, { color: vars.color.doneText }],

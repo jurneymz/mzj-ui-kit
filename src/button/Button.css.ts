@@ -9,7 +9,7 @@ const off = `&${disabled}`;
 const hover = `&:hover${enabled}`;
 const active = `&:active${enabled}`;
 
-export const button = recipe({
+export const root = recipe({
   base: {
     display: 'inline-flex',
     alignItems: 'center',
@@ -86,15 +86,15 @@ export const button = recipe({
       },
     },
     size: {
-      lg: { minHeight: 56, minWidth: 136, padding: `0 ${vars.space[16]}` },
-      md: { minHeight: 48, minWidth: 96, padding: `0 ${vars.space[16]}` },
+      lg: { minHeight: vars.size.control.lg, minWidth: 136, padding: `0 ${vars.space[16]}` },
+      md: { minHeight: vars.size.control.md, minWidth: 96, padding: `0 ${vars.space[16]}` },
       // 36px for dense spots such as table rows. On a touch screen it grows to the 44px DADS recommends.
       sm: {
         minHeight: 36,
         minWidth: 80,
         padding: `0 ${vars.space[12]}`,
         borderRadius: vars.radius[6],
-        '@media': { [touch]: { minHeight: 44 } },
+        '@media': { [touch]: { minHeight: vars.size.target } },
       },
     },
   },

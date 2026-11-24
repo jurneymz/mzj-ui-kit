@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 import { vars as theme } from '../theme/tokens.css';
 import { vars } from './tokens.css';
 
-export const card = style({
+export const root = style({
   boxSizing: 'border-box',
   width: '100%',
   maxWidth: 600,

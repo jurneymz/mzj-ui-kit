@@ -1,24 +1,32 @@
 import { createContext, useContext } from 'react';
-import { storyDictionary } from './storyDictionary';
+import { storyDictionary, type StoryText } from './storyDictionary';
 
 export type StoryLocale = 'en' | 'ja';
 
 /** Set by the decorator in .storybook/preview.tsx from the toolbar. */
 export const StoryLocaleContext = createContext<StoryLocale>('en');
 
+const dictionary: Record<string, string> = storyDictionary;
+
 /** English in, the story language out. Text with no entry in the dictionary stays English. */
 export function translate(text: string, locale: StoryLocale): string {
   if (locale === 'en') return text;
-  return storyDictionary[text] ?? text;
+  return dictionary[text] ?? text;
 }
+
+/** Translates story text. It only takes text that is in the dictionary. */
+export type TranslateStoryText = (text: StoryText) => string;
 
 /** For story components: const t = useStoryText(); then t('Save'). */
-export function useStoryText() {
+export function useStoryText(): TranslateStoryText {
   const locale = useContext(StoryLocaleContext);
-  return (text: string) => translate(text, locale);
+  return (text) => translate(text, locale);
 }
 
-/** Translates the string args of a story (label, children, description...), leaving everything else alone. */
+/**
+ * Translates the string args of a story (label, children, description...), leaving everything else alone.
+ * Args are not type-checked against the dictionary: one with no entry stays English.
+ */
 export function translateArgs<A extends Record<string, unknown>>(args: A, locale: StoryLocale): A {
   if (locale === 'en') return args;
   const entries = Object.entries(args).map(([key, value]) => [

@@ -14,7 +14,7 @@ export interface SummaryListProps extends ComponentPropsWithoutRef<'dl'> {
 /** Label and value pairs, read-only: what was entered, shown back before sending or after. */
 export function SummaryList({ items, className, ...rest }: SummaryListProps) {
   return (
-    <dl className={cx(s.list, className)} {...rest}>
+    <dl className={cx(s.root, className)} {...rest}>
       {items.map((item, index) => (
         // The list is fixed for one screen, so the position is a safe key.
         <div key={index} className={s.item}>

@@ -39,7 +39,7 @@ const boxBase = style({ position: 'relative', flex: 'none' });
 export const box = styleVariants({
   sm: [boxBase, { width: 24, height: 24 }],
   md: [boxBase, { width: 32, height: 32 }],
-  lg: [boxBase, { width: 44, height: 44 }],
+  lg: [boxBase, { width: vars.size.target, height: vars.size.target }],
 });
 
 // Pushes the first line of text down so it centres on the box.

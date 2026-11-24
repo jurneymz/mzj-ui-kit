@@ -6,7 +6,7 @@ import { centered, text } from '../theme/common.css';
 // One lap takes 60s: in the reference design the avatars cover about 4% of the path in 2.6s.
 const travel = keyframes({ from: { offsetDistance: '0%' }, to: { offsetDistance: '100%' } });
 
-export const orbit = style({ position: 'relative', height: 150, overflow: 'hidden' });
+export const root = style({ position: 'relative', height: 150, overflow: 'hidden' });
 export const ring = style({ position: 'absolute', inset: 0, width: '100%', height: '100%' });
 export const ringPath = style({ fill: 'none', stroke: vars.color.borderSubtle, strokeWidth: 1.5 });
 

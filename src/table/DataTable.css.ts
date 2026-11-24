@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 import { vars } from '../theme/tokens.css';
 import { text } from '../theme/common.css';
 
-export const scroll = style({ overflowX: 'auto' });
+export const root = style({ overflowX: 'auto' });
 export const table = style({
   width: '100%',
   borderCollapse: 'collapse',

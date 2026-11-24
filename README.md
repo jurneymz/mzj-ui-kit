@@ -300,6 +300,13 @@ Written so the next person can follow a value from where it is decided to where 
   height of a text style), `...listReset`, `...row(gap)`, `...stack(gap)`, `...centered`, and the selector
   pieces `disabled` / `enabled` for "cannot be used right now". Set a single property by hand
   only when the element must inherit the rest, and say so in a comment.
+- Style names: the outermost element of a component is always `root` (`s.root`). The other parts are
+  named after what they are (`title`, `list`, `close`), not after how they look.
+- Sizes that repeat are tokens: `vars.size.target` (44px, the smallest thing a finger can press),
+  `vars.size.control.sm/md/lg` (heights of inputs and buttons) and `vars.size.icon.sm/md/lg/xl`.
+  A width or height used in one place stays a number in that place.
+- Story text goes through `<T>` or `useStoryText()` and must have a Japanese entry in
+  `storybook/storyDictionary.ts`. `pnpm lint` and `pnpm typecheck` fail when one is missing.
 - No `style={{ ... }}` for looks, in components or in stories. Styles go in a `.css.ts` file
   (stories share `storybook/story.css.ts`). Inline style is only for a value computed at run time or one
   that is the data itself, such as a progress amount or the colour of a swatch.

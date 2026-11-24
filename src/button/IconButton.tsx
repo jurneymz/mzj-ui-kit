@@ -1,6 +1,6 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
-import { iconButton } from './IconButton.css';
+import * as s from './IconButton.css';
 
 export interface IconButtonProps extends Omit<
   ComponentPropsWithoutRef<'button'>,
@@ -27,7 +27,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   ref,
 ) {
   return (
-    <button ref={ref} type={type} className={cx(iconButton[variant], className)} {...rest}>
+    <button ref={ref} type={type} className={cx(s.root[variant], className)} {...rest}>
       {icon}
     </button>
   );

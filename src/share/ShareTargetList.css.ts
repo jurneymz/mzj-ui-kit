@@ -3,7 +3,7 @@ import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 import { centered, listReset, stack, text } from '../theme/common.css';
 
-export const group = style({ ...stack(vars.space[8]), fontFamily: vars.font.sans });
+export const root = style({ ...stack(vars.space[8]), fontFamily: vars.font.sans });
 export const heading = style({
   margin: 0,
   ...text.label,

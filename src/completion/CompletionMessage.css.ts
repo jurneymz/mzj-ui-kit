@@ -9,7 +9,11 @@ export const root = style({
   color: vars.color.text,
 });
 /** The DADS "complete" icon, in the success colour. */
-export const mark = style({ width: 48, height: 48, color: vars.color.success });
+export const mark = style({
+  width: vars.size.icon.xl,
+  height: vars.size.icon.xl,
+  color: vars.color.success,
+});
 export const title = style({
   margin: 0,
   ...text.headingMedium,

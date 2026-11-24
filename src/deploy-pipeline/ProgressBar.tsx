@@ -16,7 +16,7 @@ export function ProgressBar({
   const clamped = Math.min(Math.max(value, 0), 1);
   return (
     <div
-      className={s.track}
+      className={s.root}
       role="progressbar"
       aria-label={label ?? pipeline.progress}
       aria-valuemin={0}

@@ -10,6 +10,7 @@ const meta = {
   args: { children: 'Draft' },
 } satisfies Meta<typeof Badge>;
 export default meta;
+
 type Story = StoryObj<typeof meta>;
 
 export const Neutral: Story = {};

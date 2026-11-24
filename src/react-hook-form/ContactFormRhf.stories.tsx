@@ -21,13 +21,13 @@ import { RhfFieldset } from './RhfFieldset';
 import { RhfFileUpload } from './RhfFileUpload';
 import { RhfRadioGroup } from './RhfRadioGroup';
 import { contactSummary } from '../storybook/contactSummary';
-import { useStoryText } from '../storybook/storyLocale';
+import { useStoryText, type TranslateStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 
 // The rules and the type of the values come from one place.
 // `t` translates the messages, so the same schema serves the English and the Japanese story.
-const makeSchema = (t: (text: string) => string) =>
+const makeSchema = (t: TranslateStoryText) =>
   z.object({
     name: z.string().trim().min(1, t('Enter your name.')),
     email: z.email(t('Enter an email address that includes @.')),

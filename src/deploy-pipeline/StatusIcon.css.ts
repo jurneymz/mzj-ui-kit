@@ -13,7 +13,7 @@ const base = style({
   ...centered,
 });
 
-export const icon = styleVariants({
+export const root = styleVariants({
   pending: [base, { width: 12, height: 12, margin: 2, border: `1.5px solid ${vars.color.ring}` }],
   active: [
     base,

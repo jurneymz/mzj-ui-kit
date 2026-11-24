@@ -1,6 +1,6 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
-import { button } from './Button.css';
+import * as s from './Button.css';
 
 // Written out by hand (not derived from the recipe) so the published types do not depend on vanilla-extract.
 export interface ButtonVariants {
@@ -30,7 +30,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       type={type}
-      className={cx(button({ variant, size }), className)}
+      className={cx(s.root({ variant, size }), className)}
       aria-disabled={busy || undefined}
       onClick={busy ? undefined : onClick}
       {...rest}

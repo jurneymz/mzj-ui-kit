@@ -2,7 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { vars } from '../../theme/tokens.css';
 import { stack, text } from '../../theme/common.css';
 
-export const field = style({
+export const root = style({
   ...stack(vars.space[8]),
   minWidth: 0,
   fontFamily: vars.font.sans,

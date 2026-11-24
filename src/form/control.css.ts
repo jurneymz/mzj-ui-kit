@@ -46,10 +46,13 @@ export const control = recipe({
   },
   variants: {
     size: {
-      lg: { minHeight: 56 },
-      md: { minHeight: 48 },
+      lg: { minHeight: vars.size.control.lg },
+      md: { minHeight: vars.size.control.md },
       // Grows to the 44px touch minimum on a touch screen.
-      sm: { minHeight: 40, '@media': { [touch]: { minHeight: 44 } } },
+      sm: {
+        minHeight: vars.size.control.sm,
+        '@media': { [touch]: { minHeight: vars.size.target } },
+      },
     },
   },
   defaultVariants: { size: 'md' },

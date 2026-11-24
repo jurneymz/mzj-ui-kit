@@ -3,7 +3,7 @@ import { listReset, stack, text as textStyle } from '../../theme/common.css';
 import { focusRing } from '../../theme/focus.css';
 import { vars } from '../../theme/tokens.css';
 
-export const summary = style({
+export const root = style({
   display: 'flex',
   alignItems: 'flex-start',
   gap: vars.space[12],

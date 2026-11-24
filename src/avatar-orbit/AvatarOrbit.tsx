@@ -15,7 +15,7 @@ export interface AvatarOrbitProps {
 /** Decorative header art: circles drifting slowly along a ring. Hidden from assistive technology. */
 export function AvatarOrbit({ avatars = ['AR', 'MK', 'JS', 'TN'], icon }: AvatarOrbitProps) {
   return (
-    <div className={s.orbit} aria-hidden="true">
+    <div className={s.root} aria-hidden="true">
       <svg className={s.ring} viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
         <path className={s.ringPath} d={PATH} />
       </svg>

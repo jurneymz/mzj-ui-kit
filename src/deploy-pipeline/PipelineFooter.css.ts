@@ -2,7 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
 import { text } from '../theme/common.css';
 
-export const footer = style({
+export const root = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',

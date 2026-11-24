@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
 import { text } from '../theme/common.css';
 
-export const header = style({
+export const root = style({
   display: 'flex',
   alignItems: 'center',
   flexWrap: 'wrap',

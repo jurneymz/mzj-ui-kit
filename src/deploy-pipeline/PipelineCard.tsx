@@ -4,5 +4,5 @@ import * as s from './PipelineCard.css';
 
 /** Grey outer shell. Put a header, panels and a footer inside. */
 export function PipelineCard({ className, ...rest }: ComponentPropsWithoutRef<'section'>) {
-  return <section className={cx(s.card, className)} {...rest} />;
+  return <section className={cx(s.root, className)} {...rest} />;
 }

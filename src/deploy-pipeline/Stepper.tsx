@@ -3,5 +3,5 @@ import * as s from './Stepper.css';
 
 /** Ordered list of <Step>. Give it an `aria-label` that says what the steps are. */
 export function Stepper({ className, ...rest }: ComponentPropsWithoutRef<'ol'>) {
-  return <ol className={[s.stepper, className].filter(Boolean).join(' ')} {...rest} />;
+  return <ol className={[s.root, className].filter(Boolean).join(' ')} {...rest} />;
 }

@@ -14,11 +14,12 @@ import { Radio } from './radio/Radio';
 import { Select } from './select/Select';
 import { Textarea } from './textarea/Textarea';
 import { contactSummary, type ContactAnswers } from '../storybook/contactSummary';
+import type { StoryText } from '../storybook/storyDictionary';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 
-type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', string>>;
+type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', StoryText>>;
 
 /**
  * A whole form, in three steps:

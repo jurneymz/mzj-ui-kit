@@ -16,7 +16,7 @@ const base = style({
   '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
 });
 
-export const badge = styleVariants({
+export const root = styleVariants({
   neutral: [base, { background: vars.color.track, color: vars.color.text }],
   info: [base, { background: vars.color.infoSubtle, color: vars.color.infoText }],
   success: [base, { background: vars.color.successSubtle, color: vars.color.successText }],

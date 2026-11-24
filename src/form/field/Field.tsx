@@ -49,7 +49,7 @@ export function Field({
   );
   return (
     <FieldContext.Provider value={value}>
-      <div className={cx(s.field, className)} {...rest}>
+      <div className={cx(s.root, className)} {...rest}>
         {children}
       </div>
     </FieldContext.Provider>

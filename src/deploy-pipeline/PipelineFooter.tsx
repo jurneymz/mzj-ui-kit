@@ -31,7 +31,7 @@ export function PipelineFooter({
     ...labelsProp,
   };
   return (
-    <footer className={s.footer}>
+    <footer className={s.root}>
       <span className={s.summary[status]}>
         {status === 'idle' && labels.idle}
         {status === 'running' && (

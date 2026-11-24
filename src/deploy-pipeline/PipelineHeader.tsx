@@ -15,7 +15,7 @@ export interface PipelineHeaderProps {
 export function PipelineHeader({ title, headingLevel = 2, meta, status }: PipelineHeaderProps) {
   const Heading = `h${headingLevel}` as const;
   return (
-    <header className={s.header}>
+    <header className={s.root}>
       <Heading className={s.title}>{title}</Heading>
       {meta}
       <span className={s.spacer} />

@@ -3,5 +3,5 @@ import * as s from './StageList.css';
 
 /** Vertical list of <StageRow>. */
 export function StageList({ className, ...rest }: ComponentPropsWithoutRef<'ol'>) {
-  return <ol className={[s.list, className].filter(Boolean).join(' ')} {...rest} />;
+  return <ol className={[s.root, className].filter(Boolean).join(' ')} {...rest} />;
 }
