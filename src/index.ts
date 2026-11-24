@@ -58,3 +58,5 @@ export type { BadgeProps } from './badge/Badge';
 export { Spinner } from './spinner/Spinner';
 export type { SpinnerProps } from './spinner/Spinner';
 export type { Tone } from './tone/tone';
+export { Term } from './term/Term';
+export type { TermProps } from './term/Term';

@@ -29,6 +29,8 @@ export const stage = style({ minHeight: 420, padding: vars.space[16] });
 export const stageTall = style({ minHeight: 640, padding: vars.space[16] });
 export const stageList = style({ minHeight: 360 });
 export const below = style({ marginTop: vars.space[24] });
+/* Room for something that opens upward, such as a tooltip */
+export const roomAbove = style({ margin: '96px 0 0' });
 
 /* Results */
 export const values = style({
