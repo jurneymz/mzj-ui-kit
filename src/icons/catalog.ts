@@ -126,6 +126,7 @@ export const catalog = [
   { name: 'ApartmentIcon', group: 'Material Symbols', style: 'line', Icon: icons.ApartmentIcon },
   { name: 'ArrowRightAltIcon', group: 'Material Symbols', style: 'line', Icon: icons.ArrowRightAltIcon },
   { name: 'BuildIcon', group: 'Material Symbols', style: 'line', Icon: icons.BuildIcon },
+  { name: 'CalendarMonthIcon', group: 'Material Symbols', style: 'line', Icon: icons.CalendarMonthIcon },
   { name: 'CampaignIcon', group: 'Material Symbols', style: 'line', Icon: icons.CampaignIcon },
   { name: 'ChatBubbleIcon', group: 'Material Symbols', style: 'line', Icon: icons.ChatBubbleIcon },
   { name: 'CheckIcon', group: 'Material Symbols', style: 'line', Icon: icons.CheckIcon },

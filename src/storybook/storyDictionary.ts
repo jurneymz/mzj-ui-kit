@@ -166,6 +166,12 @@ export const storyDictionary = {
   Fukuoka: '福岡県',
   Okinawa: '沖縄県',
 
+  // date pickers
+  'Preferred date': '希望日',
+  'Enter an end date on or after the start date.': '終了日は開始日以降の日付を入力してください。',
+  'Period of stay': '宿泊期間',
+  'Type it or choose from the calendar.': '入力するか、カレンダーから選択してください。',
+
   // term
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',

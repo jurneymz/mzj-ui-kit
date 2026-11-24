@@ -4,6 +4,8 @@
  * A prop on a component (for example `labels` on `FileList`) still wins over the locale.
  */
 export interface Messages {
+  /** Language tag of this text, e.g. "ja". Dates and weekday names are written in it. */
+  lang: string;
   field: {
     /** Written next to the label of a field that must be filled in. */
     required: string;
@@ -23,6 +25,24 @@ export interface Messages {
     count: (count: number) => string;
     /** Shown when nothing matches what was typed. */
     empty: string;
+  };
+  calendar: {
+    /** Accessible name of the year select. */
+    year: string;
+    previousMonth: string;
+    nextMonth: string;
+    /** Removes the chosen date. */
+    clear: string;
+    today: string;
+    /** Accessible name of the button that opens the calendar. */
+    open: string;
+    /** Accessible name of the calendar that opened. */
+    dialog: string;
+    /** Spoken for today's date: "Today, Wednesday 19 February 2025". */
+    isToday: (date: string) => string;
+    /** The two ends of a `DateRangePicker`. */
+    start: string;
+    end: string;
   };
   /** The small labels on the three boxes of a `DateInput`. */
   dateInput: { year: string; month: string; day: string };

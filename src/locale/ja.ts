@@ -5,6 +5,7 @@ import type { Messages } from './messages';
  * following the SmartHR writing guideline the team uses for wording.
  */
 export const ja: Messages = {
+  lang: 'ja',
   field: {
     required: '必須',
     invalid: '入力内容を確認してください。',
@@ -17,6 +18,18 @@ export const ja: Messages = {
     listLabel: '選択肢',
     count: (count) => `選択肢が${count}件あります`,
     empty: '該当する項目がありません',
+  },
+  calendar: {
+    year: '年',
+    previousMonth: '前の月',
+    nextMonth: '次の月',
+    clear: '削除',
+    today: '今日',
+    open: 'カレンダーから選択',
+    dialog: 'カレンダー',
+    isToday: (date) => `本日、${date}`,
+    start: '開始日',
+    end: '終了日',
   },
   dateInput: { year: '年', month: '月', day: '日' },
   copy: {

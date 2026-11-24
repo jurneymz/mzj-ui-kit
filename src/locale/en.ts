@@ -1,6 +1,7 @@
 import type { Messages } from './messages';
 
 export const en: Messages = {
+  lang: 'en',
   field: {
     required: 'Required',
     invalid: 'Invalid value',
@@ -13,6 +14,18 @@ export const en: Messages = {
     listLabel: 'Choices',
     count: (count) => (count === 1 ? '1 choice' : `${count} choices`),
     empty: 'Nothing matches',
+  },
+  calendar: {
+    year: 'Year',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    clear: 'Clear',
+    today: 'Today',
+    open: 'Choose from the calendar',
+    dialog: 'Calendar',
+    isToday: (date) => `Today, ${date}`,
+    start: 'Start',
+    end: 'End',
   },
   dateInput: { year: 'Year', month: 'Month', day: 'Day' },
   copy: {

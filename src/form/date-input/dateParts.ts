@@ -28,3 +28,10 @@ export function toIsoDate({ year, month, day }: DateParts): string {
   const pad = (value: number, length: number) => String(value).padStart(length, '0');
   return `${pad(y, 4)}-${pad(m, 2)}-${pad(d, 2)}`;
 }
+
+/** "1990-04-15" as what the three boxes show: 1990, 4, 15. "" gives three empty boxes. */
+export function toDateParts(iso: string): DateParts {
+  if (!iso) return emptyDate;
+  const [year, month, day] = iso.split('-').map(Number);
+  return { year: String(year), month: String(month), day: String(day) };
+}
