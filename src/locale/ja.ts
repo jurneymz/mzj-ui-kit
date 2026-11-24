@@ -25,6 +25,12 @@ export const ja: Messages = {
   toast: { close: '閉じる' },
   spinner: { label: '読み込み中' },
   errorSummary: { title: '入力内容を確認してください' },
+  appShell: {
+    skipToContent: '本文へ移動',
+    navigation: 'メインメニュー',
+    openMenu: 'メニューを開く',
+    closeMenu: 'メニューを閉じる',
+  },
   confirmDialog: {
     confirm: 'OK',
     cancel: 'キャンセル',

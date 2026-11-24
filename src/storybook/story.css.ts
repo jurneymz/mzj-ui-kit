@@ -68,3 +68,7 @@ export const partFrame = style({
 });
 // The stepper stacks its steps when its own container is narrow, so the frame has to be a container.
 export const partFrameContainer = style([partFrame, { containerType: 'inline-size' }]);
+
+/* A page inside the app shell */
+export const page = style({ display: 'grid', gap: vars.space[24], maxWidth: 960 });
+export const pageTitle = style({ margin: 0, ...text.headingMedium, color: vars.color.textStrong });

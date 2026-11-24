@@ -21,6 +21,12 @@ export const en: Messages = {
   toast: { close: 'Close' },
   spinner: { label: 'Loading' },
   errorSummary: { title: 'There is a problem' },
+  appShell: {
+    skipToContent: 'Skip to main content',
+    navigation: 'Main menu',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
   confirmDialog: {
     confirm: 'OK',
     cancel: 'Cancel',

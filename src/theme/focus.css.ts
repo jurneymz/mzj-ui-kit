@@ -25,6 +25,12 @@ export const forcedColors = '(forced-colors: active)';
  */
 export const touch = '(pointer: coarse)';
 
+/**
+ * Media query for a screen too narrow for a sidebar next to the content (a phone, a split window).
+ * `AppShell` moves its navigation into a drawer here.
+ */
+export const narrowScreen = '(max-width: 768px)';
+
 /** Media query for people who ask for reduced motion. Use it when a style already has an `@media` block. */
 export const reducedMotion = '(prefers-reduced-motion: reduce)';
 

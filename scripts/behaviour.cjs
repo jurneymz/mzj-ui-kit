@@ -237,6 +237,50 @@ const tests = {
     expect('with no radio chosen', await page.getByRole('radio', { checked: true }).count(), 0);
   },
 
+  async 'app shell: skip link, drawer on a narrow screen'(page) {
+    await page.goto(story('examples-app-shell--default'));
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.waitForTimeout(500); // Storybook renders the story once more after it first appears
+    await page.keyboard.press('Tab');
+    expect(
+      'the first Tab stop is the skip link',
+      await page.evaluate(() => document.activeElement.textContent),
+      'Skip to main content',
+    );
+    await page.keyboard.press('Enter');
+    expect(
+      'it moves focus to the page',
+      await page.evaluate(() => document.activeElement.tagName),
+      'MAIN',
+    );
+    expect(
+      'the current page is marked for screen readers',
+      await page.locator('[aria-current="page"]').first().textContent(),
+      'Applications',
+    );
+
+    await page.setViewportSize({ width: 390, height: 700 });
+    const menu = page.getByRole('button', { name: 'Open menu' });
+    const drawer = page.getByRole('dialog');
+    expect(
+      'the sidebar is hidden on a narrow screen',
+      await page.locator('nav').first().isHidden(),
+      true,
+    );
+    await menu.click();
+    expect('the menu button opens the drawer', await drawer.isVisible(), true);
+    await page.keyboard.press('Escape');
+    expect(
+      'Esc closes it and focus returns to the menu button',
+      [await drawer.isVisible(), await menu.evaluate((el) => el === document.activeElement)],
+      [false, true],
+    );
+    await menu.click();
+    await drawer.getByRole('link', { name: 'Documents' }).click();
+    expect('choosing a link closes it', await drawer.isVisible(), false);
+    await page.setViewportSize({ width: 1280, height: 800 });
+  },
+
   async 'email suggestions: keyboard, pointer, scrolling'(page) {
     await page.goto(story('parts-form-formfield--email-with-domains'));
     const box = page.getByRole('combobox', { name: 'Email address' });

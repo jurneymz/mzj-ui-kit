@@ -1,8 +1,9 @@
 import { style } from '@vanilla-extract/css';
+import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 import { text } from '../theme/common.css';
 
-export const root = style({ overflowX: 'auto' });
+export const root = style({ overflowX: 'auto', borderRadius: vars.radius[4], ...focusRing });
 export const table = style({
   width: '100%',
   borderCollapse: 'collapse',

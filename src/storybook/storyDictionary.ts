@@ -134,6 +134,17 @@ export const storyDictionary = {
   'Due soon': '期限間近',
   Failed: '失敗',
 
+  // app shell
+  'Application Desk': '申請デスク',
+  Home: 'ホーム',
+  Applications: '申請一覧',
+  Documents: '書類',
+  'My account': 'アカウント',
+  'Sign out': 'ログアウト',
+  'Applications received this week': '今週受け付けた申請',
+  Number: '受付番号',
+  State: '状態',
+
   // term
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',

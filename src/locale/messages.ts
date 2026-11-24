@@ -32,6 +32,13 @@ export interface Messages {
   toast: { close: string };
   spinner: { label: string };
   errorSummary: { title: string };
+  appShell: {
+    skipToContent: string;
+    /** Accessible name of the navigation. */
+    navigation: string;
+    openMenu: string;
+    closeMenu: string;
+  };
   confirmDialog: {
     confirm: string;
     cancel: string;

@@ -60,3 +60,8 @@ export type { SpinnerProps } from './spinner/Spinner';
 export type { Tone } from './tone/tone';
 export { Term } from './term/Term';
 export type { TermProps } from './term/Term';
+export { AppShell } from './app-shell/AppShell';
+export type { AppShellProps } from './app-shell/AppShell';
+export { NavList } from './app-shell/NavList';
+export { NavItem } from './app-shell/NavItem';
+export type { NavItemProps } from './app-shell/NavItem';
