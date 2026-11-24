@@ -33,11 +33,11 @@ export interface ComboboxProps extends Omit<
  * For a list short enough to scan (up to about ten), use `Select`.
  */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
-  { options, value, defaultValue, onChange, name, listLabel, wrapperClassName, ...rest },
+  { options, value, defaultValue, onChange, onBlur, name, listLabel, wrapperClassName, ...rest },
   ref,
 ) {
   const messages = useMessages();
-  const combobox = useCombobox({ options, value, defaultValue, onChange });
+  const combobox = useCombobox({ options, value, defaultValue, onChange, onBlur });
   const { open, listId, matches } = combobox;
 
   return (

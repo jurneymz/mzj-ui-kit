@@ -168,6 +168,8 @@ export const storyDictionary = {
 
   // date pickers
   'Preferred date': '希望日',
+  'Enter both dates.': '開始日と終了日を入力してください。',
+  'Choose a prefecture.': '都道府県を選択してください。',
   'Enter an end date on or after the start date.': '終了日は開始日以降の日付を入力してください。',
   'Period of stay': '宿泊期間',
   'Type it or choose from the calendar.': '入力するか、カレンダーから選択してください。',

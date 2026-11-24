@@ -3,6 +3,7 @@ import {
   useId,
   useState,
   type ChangeEvent,
+  type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
@@ -20,6 +21,8 @@ export interface ComboboxOptions {
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
+  /** Also called when the input is left, after the hook has tidied up. */
+  onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
 }
 
 const labelOf = (options: readonly ComboboxOption[], value: string) => {
@@ -34,7 +37,13 @@ const labelOf = (options: readonly ComboboxOption[], value: string) => {
  * Two things are kept apart: `chosen` is one of the option values (or ""), `typed` is the text in the
  * input. Leaving the input puts the label of `chosen` back, so the two never disagree on screen.
  */
-export function useCombobox({ options, value, defaultValue = '', onChange }: ComboboxOptions) {
+export function useCombobox({
+  options,
+  value,
+  defaultValue = '',
+  onChange,
+  onBlur,
+}: ComboboxOptions) {
   const listId = useId();
   const [chosen, setChosen] = useControllableState(value, defaultValue, onChange);
   // `null` means "not typing": the input shows the label of the chosen option.
@@ -94,11 +103,12 @@ export function useCombobox({ options, value, defaultValue = '', onChange }: Com
 
   const handleOpen = () => setOpen(true);
 
-  const handleBlur = () => {
+  const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
     // What was typed is the exact label of an option: take it. Anything else is dropped.
     const exact = options.find((option) => option.label.toLowerCase() === needle);
     if (typed !== null && exact) setChosen(exact.value);
     close();
+    onBlur?.(event);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

@@ -116,6 +116,9 @@ function serveS3(state) {
   });
 }
 
+/** { year, month, day } -> "2025-2-18", as typed. */
+const toIso = (date) => `${date.year}-${date.month}-${date.day}`;
+
 const tests = {
   async 'plain form: errors, focus, submit'(page) {
     await page.goto(story('examples-contact-form--default'));
@@ -481,6 +484,62 @@ const tests = {
       'an error marks all six boxes',
       await page.locator('input[aria-invalid="true"]').count(),
       6,
+    );
+  },
+
+  async 'React Hook Form: combobox, date range and switch'(page) {
+    await page.goto(story('examples-booking-form-react-hook-form--default'));
+    const send = page.getByRole('button', { name: 'Send' });
+    await send.waitFor();
+    await send.click();
+    expect(
+      'both problems are listed',
+      await page.getByRole('alert').first().locator('li').allTextContents(),
+      ['Choose a prefecture.', 'Enter both dates.'],
+    );
+    const prefecture = page.getByRole('combobox', { name: /Prefecture/ });
+    expect(
+      'focus moves to the combobox',
+      await prefecture.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await prefecture.fill('kyo');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+
+    const boxes = page.getByRole('textbox');
+    const type = async (index, text) => boxes.nth(index).fill(text);
+    // start 2025-02-18, end 2025-02-12: the wrong way round
+    for (const [index, text] of [
+      [0, '2025'],
+      [1, '2'],
+      [2, '18'],
+      [3, '2025'],
+      [4, '2'],
+      [5, '12'],
+    ]) {
+      await type(index, text);
+    }
+    await send.click();
+    expect(
+      'a range that ends before it starts is refused',
+      await page.getByRole('alert').first().locator('li').allTextContents(),
+      ['Enter an end date on or after the start date.'],
+    );
+    expect(
+      'and focus moves to the first date box',
+      await boxes.nth(0).evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await type(5, '21');
+    await page.getByRole('switch').click();
+    await send.click();
+    const values = JSON.parse(await page.getByTestId('values').textContent());
+    expect(
+      'the form receives the option value, the two dates and the switch',
+      [values.prefecture, toIso(values.period.start), toIso(values.period.end), values.notify],
+      ['kyoto', '2025-2-18', '2025-2-21', false],
     );
   },
 

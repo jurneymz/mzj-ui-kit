@@ -289,8 +289,10 @@ const Field = RhfField<Values>; // typed `name`
 Add `<RhfErrorSummary<Values> names={['email', 'reply']} />` at the top of the form to list every
 problem there too, in the order of the fields.
 
-`Switch`, `Combobox` and the date components have no adapter of their own yet: connect them with
-React Hook Form's `Controller` (`value` and `onChange`).
+The parts whose value is not one text input have their own adapters: `RhfSwitch` (a boolean),
+`RhfCombobox` (the option value; it brings its own label and error), and `RhfDateInput`,
+`RhfDatePicker`, `RhfDateRangePicker` (put them in an `RhfFieldset` with the same `name`, which shows
+the error). Check a date with `toIsoDate` in a rule or a resolver. See Examples / Booking form.
 
 On a failed submit, focus moves to the first field with an error. Without the adapter the components
 still work with plain `register`: `<FormField label="Name" error={errors.name?.message}><Input {...register('name')} /></FormField>`.
