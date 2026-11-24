@@ -17,6 +17,129 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## Components
+
+Every component has a page in Storybook with its states and its props. This is the map.
+
+| Group       | Components                                                                |
+| ----------- | ------------------------------------------------------------------------- |
+| Actions     | `Button`, `IconButton`                                                    |
+| Text fields | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`      |
+| Choices     | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                  |
+| Dates       | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar` |
+| Files       | `FileUpload`, `createS3Uploader`, `useUppyUpload`                         |
+| Form flow   | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`       |
+| Messages    | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Term`        |
+| Overlays    | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)            |
+| Screen      | `AppShell`, `NavList`, `NavItem`, `DataTable`, `CopyField`                |
+| Theme       | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`          |
+
+Sizes, colours and states follow the DADS React examples
+(github.com/digital-go-jp/design-system-example-components-react) wherever DADS has the component.
+`Combobox`, `ConfirmDialog`, `CompletionMessage`, `Term`, the range band of `RangeCalendar` and the
+key-colour band of `AppShell` are this library's own, built from the same tokens.
+
+### A screen
+
+```tsx
+<AppShell
+  title="Application Desk"
+  actions={
+    <Button variant="text" size="sm">
+      Sign out
+    </Button>
+  }
+  nav={
+    <NavList>
+      <NavItem href="/" icon={<HouseIcon />}>
+        Home
+      </NavItem>
+      <NavItem href="/applications" icon={<ApplicationIcon />} current>
+        Applications
+      </NavItem>
+    </NavList>
+  }
+>
+  <h1>Applications</h1>
+</AppShell>
+```
+
+The header is a band in the key colour; put `variant="text"` buttons and ghost icon buttons in
+`actions`. Under 768px the navigation moves into a drawer behind a "Menu" button. The first Tab stop is
+a "Skip to main content" link. With a router, pass its link: `<NavItem as={Link} href="/">`.
+
+### A form from start to finish
+
+Check, confirm, then replace the form with the result (see Examples / Contact form):
+
+```tsx
+<form noValidate onSubmit={check}>
+  <ErrorSummary errors={[{ name: 'email', message: 'Enter an email address that includes @.' }]} />
+  ...fields...
+  <ConfirmDialog
+    open={checking}
+    title="Send this message?"
+    confirmLabel="Send"
+    cancelLabel="Back"
+    onConfirm={send}
+    onCancel={back}
+  >
+    <SummaryList items={[{ label: 'Name', value: name }]} />
+  </ConfirmDialog>
+</form>
+
+// once sent, in place of the form
+<CompletionMessage title="Message sent">We will reply within 3 business days.</CompletionMessage>
+```
+
+### Dates
+
+```tsx
+<Fieldset legend="Date of birth" error={error}>
+  <DateInput birthday value={date} onChange={setDate} />   {/* three boxes to type into */}
+</Fieldset>
+
+<Fieldset legend="Period of stay" error={error}>
+  <DateRangePicker value={period} onChange={setPeriod} min="2025-01-01" />
+</Fieldset>
+```
+
+- The value is what is typed: `{ year, month, day }` as text. `toIsoDate(value)` gives "YYYY-MM-DD", or
+  "" while the date is incomplete or not real (31 February). Validate with it.
+- `DatePicker` and `DateRangePicker` add a calendar button; typing and the calendar fill the same value.
+- The error comes from the `Fieldset` around it. The components do not decide what is wrong: compare
+  the two dates of a range yourself and pass the message.
+- Weeks start on Sunday. In Japanese the year list shows the era: 2025年(令和7年).
+
+### Messages
+
+```tsx
+<Banner tone="warning" title="Your session ends in 5 minutes" onClose={hide}>Save your work.</Banner>
+
+// once, around the app
+<ToastProvider><App /></ToastProvider>
+// anywhere inside
+const toast = useToast();
+toast({ message: 'Saved.' });
+```
+
+- `Banner` stays until closed; set `announce` when it appears after something the person did.
+- A toast is for a short result that needs no answer. It closes itself after 6 seconds.
+- `Badge` is a state label; the text says the state, the colour only helps to scan.
+- `Term` puts the meaning of a word in a tooltip: `<Term description="Monday to Friday.">business days</Term>`.
+
+### Choosing from a list
+
+`Select` for a list short enough to scan. `Combobox` for a long one: type to narrow it down.
+
+```tsx
+<FormField label="Prefecture">
+  <Combobox options={[{ value: 'tokyo', label: 'Tokyo' }]} value={value} onChange={setValue} />
+</FormField>
+```
+
+Only an option can be chosen. The value, not the label, is what `onChange` and the form receive.
+
 ## Key colour
 
 Blue, the DADS key colour, is built in. To use another colour, wrap the app (or one section) in
@@ -162,6 +285,12 @@ const Field = RhfField<Values>; // typed `name`
   <Button type="submit">Send</Button>
 </Form>;
 ```
+
+Add `<RhfErrorSummary<Values> names={['email', 'reply']} />` at the top of the form to list every
+problem there too, in the order of the fields.
+
+`Switch`, `Combobox` and the date components have no adapter of their own yet: connect them with
+React Hook Form's `Controller` (`value` and `onChange`).
 
 On a failed submit, focus moves to the first field with an error. Without the adapter the components
 still work with plain `register`: `<FormField label="Name" error={errors.name?.message}><Input {...register('name')} /></FormField>`.
@@ -321,7 +450,7 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 
 | Command                | What it does                                                                                                                                                                                        |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`         | Install dependencies                                                                                                                                                                                |
+| `pnpm install`         | Install dependencies. Once per computer, also `pnpm exec playwright install chromium` for the tests                                                                                                 |
 | `pnpm storybook`       | Open Storybook at http://localhost:6006                                                                                                                                                             |
 | `pnpm build-storybook` | Build the static Storybook into `storybook-static/`                                                                                                                                                 |
 | `pnpm icons`           | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/`                                                                                                                             |
