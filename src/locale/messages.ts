@@ -26,6 +26,12 @@ export interface Messages {
     /** Accessible name of the close button. */
     close: string;
   };
+  /** What the icon of a banner or toast means, for screen readers. */
+  tone: { info: string; success: string; warning: string; error: string };
+  banner: { close: string };
+  toast: { close: string };
+  spinner: { label: string };
+  errorSummary: { title: string };
   confirmDialog: {
     confirm: string;
     cancel: string;

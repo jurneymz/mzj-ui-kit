@@ -16,6 +16,11 @@ export const en: Messages = {
   dialog: {
     close: 'Close',
   },
+  tone: { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error' },
+  banner: { close: 'Close' },
+  toast: { close: 'Close' },
+  spinner: { label: 'Loading' },
+  errorSummary: { title: 'There is a problem' },
   confirmDialog: {
     confirm: 'OK',
     cancel: 'Cancel',

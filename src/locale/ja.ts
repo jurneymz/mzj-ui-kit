@@ -20,6 +20,11 @@ export const ja: Messages = {
   dialog: {
     close: '閉じる',
   },
+  tone: { info: 'お知らせ', success: '完了', warning: '注意', error: 'エラー' },
+  banner: { close: '閉じる' },
+  toast: { close: '閉じる' },
+  spinner: { label: '読み込み中' },
+  errorSummary: { title: '入力内容を確認してください' },
   confirmDialog: {
     confirm: 'OK',
     cancel: 'キャンセル',

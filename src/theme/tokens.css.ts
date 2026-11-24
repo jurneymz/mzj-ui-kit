@@ -42,6 +42,12 @@ const values = {
     focusOutline: hex(Neutral.Black),
     focusRing: hex(Primitive.Yellow[300]),
 
+    info: hex(Primitive.Blue[800]),
+    infoText: hex(Primitive.Blue[900]),
+    infoSubtle: hex(Primitive.Blue[50]),
+    warning: hex(Semantic.Warning.Yellow[2]), // 4.3:1 on white, enough for a border or an icon
+    warningText: hex(Primitive.Yellow[1100]),
+    warningSubtle: hex(Primitive.Yellow[50]),
     success: hex(Semantic.Success[1]),
     successText: hex(Semantic.Success[2]),
     successSubtle: hex(Primitive.Green[50]),

@@ -118,6 +118,22 @@ export const storyDictionary: Record<string, string> = {
   'Delete file': 'ファイルを削除',
   'Back to home': 'ホームに戻る',
 
+  // banner, toast, badge
+  'Maintenance on 12 March': '3月12日にメンテナンスを行います',
+  'The service is unavailable from 1:00 to 5:00.': '1時から5時まではサービスを利用できません。',
+  'Your application was received': '申請を受け付けました',
+  'Your session ends in 5 minutes': 'あと5分でログアウトします',
+  'Save your work to keep it.': '入力中の内容を保存してください。',
+  'The file could not be saved': 'ファイルを保存できませんでした',
+  'Check your connection and try again.': '通信環境を確認して、もう一度お試しください。',
+  'Saved.': '保存しました。',
+  'Fail to save': '保存に失敗',
+  Draft: '下書き',
+  'In review': '確認中',
+  Done: '完了',
+  'Due soon': '期限間近',
+  Failed: '失敗',
+
   // table and share list
   Country: '国',
   Action: '操作',

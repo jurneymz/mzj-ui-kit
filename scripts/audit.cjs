@@ -34,7 +34,9 @@ const server = http
   })
   .listen(PORT);
 const idx = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-const stories = Object.values(idx.entries).filter((e) => e.type === 'story');
+// Optional third argument: only stories whose id matches, e.g. `node scripts/audit.cjs en banner`.
+const ONLY = new RegExp(process.argv[3] || '.');
+const stories = Object.values(idx.entries).filter((e) => e.type === 'story' && ONLY.test(e.id));
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const inPage = () => {
   const root = document.querySelector('dialog[open]') || document.getElementById('storybook-root');

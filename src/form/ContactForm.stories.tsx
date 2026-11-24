@@ -5,6 +5,7 @@ import { CompletionMessage } from '../completion/CompletionMessage';
 import { ConfirmDialog } from '../dialog/ConfirmDialog';
 import { SummaryList } from '../summary-list/SummaryList';
 import { Checkbox } from './checkbox/Checkbox';
+import { ErrorSummary } from './error-summary/ErrorSummary';
 import { FormField } from './field/FormField';
 import { Fieldset } from './fieldset/Fieldset';
 import { RadioGroup } from './radio/RadioGroup';
@@ -21,7 +22,7 @@ type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', str
 
 /**
  * A whole form, in three steps:
- * 1. Checked on submit: errors next to each field, focus moved to the first problem.
+ * 1. Checked on submit: every problem listed at the top and next to its field, focus moved to the first.
  * 2. A dialog shows what was entered and asks before sending.
  * 3. Once sent, the form is replaced by the result, so it cannot be sent twice.
  */
@@ -64,6 +65,8 @@ function ContactForm() {
   };
   const handleAgain = () => setSent(false);
 
+  const summary = Object.entries(errors).map(([name, message]) => ({ name, message: t(message) }));
+
   if (sent) {
     return (
       <CompletionMessage
@@ -81,6 +84,7 @@ function ContactForm() {
 
   return (
     <form ref={form} noValidate onSubmit={submit} className={st.fieldsLoose}>
+      <ErrorSummary errors={summary} />
       <FormField label={<T>Name</T>} required error={errors.name && <T>{errors.name}</T>}>
         <Input name="name" autoComplete="name" />
       </FormField>
