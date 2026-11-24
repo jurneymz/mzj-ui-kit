@@ -5,7 +5,7 @@ import { vars } from '../theme/tokens.css';
 /**
  * The DADS menu list, "box" type: flat rows as wide as their container.
  * Sizes and colours follow the DADS React example (MenuList.tsx):
- * 44px rows, 16px text at 1.3 line height, the current row in key 100 with key 1000 bold text.
+ * 44px rows, 16px text (14px in a narrow panel) at 1.3 line height, the current row in key 100 with key 1000 bold text.
  */
 export const root = style({ ...listReset, fontFamily: vars.font.sans });
 
@@ -14,7 +14,9 @@ const base = style({
   boxSizing: 'border-box',
   minHeight: vars.size.target,
   padding: `10px ${vars.space[16]}`,
-  fontSize: vars.fontSize[16],
+  // Fluid text: 16px in a full-width panel, shrinking with the panel down to 14px, the smallest
+  // size DADS allows. `cqi` is 1% of the width of the panel. A label that still does not fit wraps.
+  fontSize: 'clamp(0.875em, 7.2cqi, 1em)',
   lineHeight: vars.lineHeight.tight,
   textDecoration: 'none',
   textUnderlineOffset: 3,

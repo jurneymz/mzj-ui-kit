@@ -4,7 +4,11 @@ import { focusRing, narrowScreen, reduceMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 const HEADER_HEIGHT = '56px';
-const SIDEBAR_WIDTH = '240px';
+/**
+ * Sidebar width: a share of the window, between a minimum and a maximum.
+ * The limits are in em, so they grow with the text when someone enlarges it.
+ */
+const SIDEBAR_WIDTH = 'clamp(12em, 22vw, 15em)';
 const HOVER_ON_BAND = 'rgba(0, 0, 0, 0.2)';
 const PRESSED_ON_BAND = 'rgba(0, 0, 0, 0.35)';
 
@@ -99,6 +103,8 @@ export const sidebar = style({
   top: HEADER_HEIGHT,
   alignSelf: 'start',
   boxSizing: 'border-box',
+  // The menu inside sizes its text from the width of this panel (see NavList.css.ts).
+  containerType: 'inline-size',
   height: `calc(100dvh - ${HEADER_HEIGHT})`,
   padding: `${vars.space[16]} 0`,
   // A grey panel, not a line, separates the navigation from the page.
