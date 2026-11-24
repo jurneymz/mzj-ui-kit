@@ -13,6 +13,8 @@ const swatches = [
   ['text', vars.color.keyText],
   ['subtle', vars.color.keySubtle],
   ['subtleActive', vars.color.keySubtleActive],
+  ['tint', vars.color.keyTint],
+  ['tintActive', vars.color.keyTintActive],
 ] as const;
 
 /** The parts that show the key colour, drawn with whatever key colour surrounds them. */

@@ -89,7 +89,7 @@ function contrast(first: string, second: string) {
 }
 
 /**
- * Makes the six colours of a key colour from one colour.
+ * Makes the eight colours of a key colour from one colour.
  *
  * ```ts
  * <KeyColorScope color={createKeyColor('#0f766e')}>
@@ -98,7 +98,8 @@ function contrast(first: string, second: string) {
  * - `fill` and `text` are your colour. If white text on it, or it on the pale backgrounds, would be
  *   under 4.5:1, it is darkened (same hue) just enough to reach 4.5:1.
  * - `fillHover` and `fillActive` are one and two steps darker.
- * - `subtle` and `subtleActive` are very light tints of the same hue.
+ * - `subtle`, `subtleActive`, `tint` and `tintActive` are four light tints of the same hue, each a
+ *   little stronger than the one before, like steps 50, 100, 200 and 300 of a DADS colour scale.
  *
  * @param fill "#rgb" or "#rrggbb".
  */
@@ -109,6 +110,8 @@ export function createKeyColor(fill: string): KeyColor {
   const base = toShade(fill);
   const subtle = toHex({ ...base, lightness: 0.96, chroma: Math.min(base.chroma, 0.025) });
   const subtleActive = toHex({ ...base, lightness: 0.92, chroma: Math.min(base.chroma, 0.05) });
+  const tint = toHex({ ...base, lightness: 0.88, chroma: Math.min(base.chroma, 0.07) });
+  const tintActive = toHex({ ...base, lightness: 0.8, chroma: Math.min(base.chroma, 0.1) });
 
   const readable = (color: string) =>
     contrast(color, WHITE) >= READABLE && contrast(color, subtleActive) >= READABLE;
@@ -127,5 +130,7 @@ export function createKeyColor(fill: string): KeyColor {
     text: main,
     subtle,
     subtleActive,
+    tint,
+    tintActive,
   };
 }

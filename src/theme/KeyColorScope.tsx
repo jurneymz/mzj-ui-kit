@@ -3,7 +3,7 @@ import type { KeyColor } from './keyColors';
 import { keyColorVariables } from './keyColorVariables';
 
 export interface KeyColorScopeProps extends Omit<ComponentPropsWithoutRef<'div'>, 'color'> {
-  /** The six colours to use inside. Start from a preset in `keyColors` or write your own. */
+  /** The eight colours to use inside. Start from a preset in `keyColors` or write your own. */
   color: KeyColor;
 }
 

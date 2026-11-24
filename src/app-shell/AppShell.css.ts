@@ -5,6 +5,8 @@ import { vars } from '../theme/tokens.css';
 
 const HEADER_HEIGHT = '56px';
 const SIDEBAR_WIDTH = '240px';
+const HOVER_ON_BAND = 'rgba(0, 0, 0, 0.2)';
+const PRESSED_ON_BAND = 'rgba(0, 0, 0, 0.35)';
 
 export const root = style({
   display: 'grid',
@@ -54,11 +56,14 @@ export const header = style({
     [vars.color.textStrong]: vars.color.textOnFill,
     [vars.color.keyText]: vars.color.textOnFill,
     [vars.color.border]: vars.color.textOnFill,
-    // Hover and pressed fills: one and two steps darker than the band.
-    [vars.color.keySubtle]: vars.color.keyHover,
-    [vars.color.keySubtleActive]: vars.color.keyActive,
-    [vars.color.surfaceHover]: vars.color.keyHover,
-    [vars.color.track]: vars.color.keyActive,
+    // Text stays white while hovered and pressed.
+    [vars.color.keyHover]: vars.color.textOnFill,
+    [vars.color.keyActive]: vars.color.textOnFill,
+    // Hover and pressed fills: the band darkened, which works for any key colour.
+    [vars.color.keySubtle]: HOVER_ON_BAND,
+    [vars.color.keySubtleActive]: PRESSED_ON_BAND,
+    [vars.color.surfaceHover]: HOVER_ON_BAND,
+    [vars.color.track]: PRESSED_ON_BAND,
   },
   '@media': { [narrowScreen]: { padding: `0 ${vars.space[8]} 0 ${vars.space[16]}` } },
 });

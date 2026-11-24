@@ -39,6 +39,8 @@ const values = {
     keyText: keyColor.text,
     keySubtle: keyColor.subtle,
     keySubtleActive: keyColor.subtleActive,
+    keyTint: keyColor.tint,
+    keyTintActive: keyColor.tintActive,
 
     focusOutline: hex(Neutral.Black),
     focusRing: hex(Primitive.Yellow[300]),

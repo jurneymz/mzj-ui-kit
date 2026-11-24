@@ -6,12 +6,12 @@ import * as s from './KeyColors.css';
 
 const notes: Record<KeyColorName, string> = {
   blue: 'The DADS key colour. This is the default.',
-  lightBlue: 'DADS Light Blue 800.',
-  green: 'DADS Green 900 (800 is too light on its pale background).',
-  purple: 'DADS Purple 800.',
-  magenta: 'DADS Magenta 800.',
-  orange: 'DADS Orange 900 (800 is too light on its pale background).',
-  ink: 'Neutral near-black, as in the keio-rinri-assist mock.',
+  lightBlue: 'DADS Light Blue.',
+  green: 'DADS Green.',
+  purple: 'DADS Purple.',
+  magenta: 'DADS Magenta.',
+  orange: 'DADS Orange.',
+  ink: 'Neutral near-black on the DADS grey scale.',
 };
 
 const names = Object.keys(keyColors) as KeyColorName[];

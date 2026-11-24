@@ -2,7 +2,7 @@ import { createKeyColor, isHexColor } from '../theme/createKeyColor';
 import { keyColors, type KeyColor, type KeyColorName } from '../theme/keyColors';
 import { keyColorVariables } from '../theme/keyColorVariables';
 
-/** The toolbar value, a preset name or a picked "#rrggbb", as the six key colours. */
+/** The toolbar value, a preset name or a picked "#rrggbb", as the eight key colours. */
 export function resolveKeyColor(chosen: string): KeyColor {
   if (isHexColor(chosen)) return createKeyColor(chosen);
   return keyColors[chosen as KeyColorName] ?? keyColors.blue;

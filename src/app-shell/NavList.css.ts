@@ -44,11 +44,11 @@ export const item = styleVariants({
     base,
     {
       background: vars.color.keySubtleActive, // key 100
-      color: vars.color.keyActive, // key 1000
+      color: vars.color.keyHover, // key 1000
       fontWeight: vars.fontWeight.bold,
       ':hover': {
         background: vars.color.keySubtle, // key 50
-        color: vars.color.keyHover, // key 900
+        color: vars.color.keyText, // key 900
         textDecoration: 'underline',
       },
     },

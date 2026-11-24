@@ -13,5 +13,7 @@ export function keyColorVariables(color: KeyColor): Record<string, string> {
     [nameOf(vars.color.keyText)]: color.text,
     [nameOf(vars.color.keySubtle)]: color.subtle,
     [nameOf(vars.color.keySubtleActive)]: color.subtleActive,
+    [nameOf(vars.color.keyTint)]: color.tint,
+    [nameOf(vars.color.keyTintActive)]: color.tintActive,
   };
 }

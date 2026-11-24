@@ -23,6 +23,7 @@ export const root = recipe({
     lineHeight: 1,
     whiteSpace: 'nowrap',
     textDecoration: 'none',
+    textUnderlineOffset: 3,
     cursor: 'pointer',
     transition: `background-color ${vars.motion.fast}, color ${vars.motion.fast}, border-color ${vars.motion.fast}`,
     ...focusRing, // cannot be switched off by a variant
@@ -65,22 +66,26 @@ export const root = recipe({
         borderColor: 'currentColor',
         selectors: {
           [hover]: {
-            background: vars.color.keySubtle,
+            background: vars.color.keyTint,
+            color: vars.color.keyHover,
             textDecoration: 'underline',
           },
-          [active]: { background: vars.color.keySubtleActive },
+          [active]: { background: vars.color.keyTintActive, color: vars.color.keyActive },
           [off]: { color: vars.color.disabledOnSurface },
         },
       },
+      // DADS: a text button is always underlined, so it reads as something to press without a box.
       text: {
         background: 'transparent',
         color: vars.color.keyText,
+        textDecoration: 'underline',
         selectors: {
           [hover]: {
             background: vars.color.keySubtle,
-            textDecoration: 'underline',
+            color: vars.color.keyHover,
+            textDecorationThickness: 3,
           },
-          [active]: { background: vars.color.keySubtleActive },
+          [active]: { background: vars.color.keySubtleActive, color: vars.color.keyActive },
           [off]: { color: vars.color.disabledOnSurface },
         },
       },
