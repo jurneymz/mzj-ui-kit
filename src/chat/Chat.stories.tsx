@@ -10,8 +10,8 @@ import { FileList } from '../file-upload/FileList';
 import { useFileUpload } from '../file-upload/useFileUpload';
 import { AddIcon } from '../icons';
 import { Spinner } from '../spinner/Spinner';
+import { ChatTurn } from '../storybook/ChatTurn';
 import { demoUpload } from '../storybook/demoUpload';
-import type { StoryText } from '../storybook/storyDictionary';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
@@ -74,16 +74,7 @@ function ChatExample() {
         </h1>
         <MessageList>
           {chat.messages.map((message) => (
-            <Message
-              key={message.id}
-              variant={message.mine ? 'own' : 'other'}
-              author={message.mine ? t('You') : 'Sora'}
-              avatar={message.mine ? undefined : <Avatar name="Sora" />}
-              time={message.time}
-              footer={message.files.length > 0 && message.files.join(', ')}
-            >
-              {message.canned ? t(message.text as StoryText) : message.text}
-            </Message>
+            <ChatTurn key={message.id} message={message} />
           ))}
           {chat.typing && (
             <Message author="Sora" avatar={<Avatar name="Sora" />}>

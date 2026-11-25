@@ -82,7 +82,19 @@ export function Composer({
     send();
   };
 
-  const showStop = busy && onStop !== undefined;
+  // The one button after the box: Send, or Stop while an answer is being written.
+  let action = (
+    <Button type="submit" aria-disabled={!canSend}>
+      {sendLabel ?? chat.send}
+    </Button>
+  );
+  if (busy && onStop) {
+    action = (
+      <Button variant="outline" onClick={onStop}>
+        {stopLabel ?? chat.stop}
+      </Button>
+    );
+  }
 
   return (
     <form className={cx(s.root, className)} onSubmit={handleSubmit}>
@@ -98,15 +110,7 @@ export function Composer({
           onChange={handleChange}
           onKeyDown={handleKeyDown}
         />
-        {showStop ? (
-          <Button variant="outline" onClick={onStop}>
-            {stopLabel ?? chat.stop}
-          </Button>
-        ) : (
-          <Button type="submit" aria-disabled={!canSend}>
-            {sendLabel ?? chat.send}
-          </Button>
-        )}
+        {action}
       </div>
     </form>
   );

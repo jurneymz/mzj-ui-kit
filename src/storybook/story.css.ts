@@ -97,3 +97,5 @@ export const assistantPage = style({
   margin: '0 auto',
   padding: vars.space[24],
 });
+/** A sentence of an answer. The answer itself spaces its pieces. */
+export const answerText = style({ margin: 0 });

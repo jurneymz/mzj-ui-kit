@@ -15,21 +15,20 @@ export function LogView({ entries, label }: { entries: LogEntry[]; label?: strin
   const { pipeline } = useMessages();
   return (
     <div className={s.root} role="log" aria-label={label ?? pipeline.output}>
-      {entries.length === 0 ? (
+      {entries.length === 0 && (
         <div className={s.line.command}>
           <span className={s.prefix}>$</span>
           <span className={s.cursor} aria-hidden="true" />
         </div>
-      ) : (
-        entries.map((entry) => (
-          <div key={`${entry.kind}:${entry.text}`} className={s.line[entry.kind]}>
-            <span className={s.prefix} aria-hidden="true">
-              {PREFIX[entry.kind]}
-            </span>
-            <span>{entry.text}</span>
-          </div>
-        ))
       )}
+      {entries.map((entry) => (
+        <div key={`${entry.kind}:${entry.text}`} className={s.line[entry.kind]}>
+          <span className={s.prefix} aria-hidden="true">
+            {PREFIX[entry.kind]}
+          </span>
+          <span>{entry.text}</span>
+        </div>
+      ))}
     </div>
   );
 }

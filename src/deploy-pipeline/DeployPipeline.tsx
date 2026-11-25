@@ -85,12 +85,13 @@ export default function DeployPipeline({
 
       <Panel animateHeight>
         <div key={idle ? 'ready' : 'stages'} className={s.fadeIn}>
-          {idle ? (
+          {idle && (
             <ReadyPanel
               title={pipeline.readyTitle}
               description={pipeline.readyDescription(stages.length, branch)}
             />
-          ) : (
+          )}
+          {!idle && (
             <StageList aria-label={pipeline.stageStatus}>
               {run.stages.map(({ stage, status }) => (
                 <StageRow

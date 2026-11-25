@@ -43,6 +43,10 @@ export function CopyField({ label, value, copyLabel, copiedMessage, onCopy }: Co
   // Focusing the field selects the whole link, ready for Ctrl/Cmd+C.
   const selectAll = (event: FocusEvent<HTMLInputElement>) => event.currentTarget.select();
 
+  // The icon turns into a tick for a moment after copying.
+  let icon = <CopyIcon />;
+  if (copied) icon = <CheckIcon />;
+
   return (
     <div className={s.root}>
       <label className={s.label} htmlFor={id}>
@@ -51,7 +55,7 @@ export function CopyField({ label, value, copyLabel, copiedMessage, onCopy }: Co
       <div className={s.control}>
         <input ref={input} id={id} className={s.input} value={value} readOnly onFocus={selectAll} />
         <button type="button" className={s.copy} aria-label={copyName} onClick={copy}>
-          {copied ? <CheckIcon /> : <CopyIcon />}
+          {icon}
         </button>
       </div>
       <p className={s.status} role="status">

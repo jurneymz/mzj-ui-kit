@@ -30,6 +30,20 @@ export function Step({
   const { pipeline } = useMessages();
   const statusLabel = statusLabelProp ?? pipeline.status[status];
 
+  // Under the label: the time so far, or a placeholder until the stage has started.
+  let elapsed = (
+    <span className={s.time[status]} aria-hidden="true">
+      --s
+    </span>
+  );
+  if (time) {
+    elapsed = (
+      <time className={s.time[status]} dateTime={isoDuration(time)}>
+        {time}
+      </time>
+    );
+  }
+
   return (
     <li className={s.item} aria-current={status === 'active' ? 'step' : undefined}>
       {connector && (
@@ -61,15 +75,7 @@ export function Step({
         </span>
         <span className={s.label[status]}>{label}</span>
         <VisuallyHidden>, {statusLabel}</VisuallyHidden>
-        {time ? (
-          <time className={s.time[status]} dateTime={isoDuration(time)}>
-            {time}
-          </time>
-        ) : (
-          <span className={s.time[status]} aria-hidden="true">
-            --s
-          </span>
-        )}
+        {elapsed}
       </div>
     </li>
   );

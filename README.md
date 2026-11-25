@@ -466,6 +466,9 @@ Written so the next person can follow a value from where it is decided to where 
 - No `style={{ ... }}` for looks, in components or in stories. Styles go in a `.css.ts` file
   (stories share `storybook/story.css.ts`). Inline style is only for a value computed at run time or one
   that is the data itself, such as a progress amount or the colour of a swatch.
+- No ternary that picks between two elements inside JSX (`{a ? <X /> : <Y />}`), least of all inside a
+  `.map()`. Move the choice into a small component of its own that returns early:
+  `if (part.kind === 'tool') return <ToolCall ... />; return <p>...</p>;`. `{condition && <X />}` is fine.
 - Event handlers are named functions above the `return` (`handleClick`, `handleDrop`), not logic written
   inside the JSX. An inline arrow is only for handing an argument to one: `onClick={() => choose(email)}`.
 - `pnpm lint` runs the React team's own rules (Rules of Hooks, effect dependencies, the React Compiler

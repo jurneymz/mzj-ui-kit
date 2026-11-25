@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge } from '../badge/Badge';
 import { Banner } from '../banner/Banner';
 import { Button } from '../button/Button';
 import { ApplicationIcon, DocumentsIcon, HouseIcon, MeIcon } from '../icons';
+import { StateBadge } from '../storybook/StateBadge';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
@@ -69,12 +69,7 @@ function Example() {
             {
               id: 'state',
               header: t('State'),
-              cell: (row) =>
-                row.state === 'done' ? (
-                  <Badge tone="success">{t('Done')}</Badge>
-                ) : (
-                  <Badge tone="info">{t('In review')}</Badge>
-                ),
+              cell: (row) => <StateBadge state={row.state} />,
             },
           ]}
         />

@@ -6,8 +6,9 @@ import { vars } from '../theme/tokens.css';
 /** A quiet outlined row inside an answer. Opening follows the DADS disclosure (native <details>). */
 export const root = style({
   boxSizing: 'border-box',
-  width: 'fit-content',
-  maxWidth: '100%',
+  // One fixed width, open or closed and whatever the name, so nothing around it moves when it opens.
+  // It only gets narrower when its place is narrower than this.
+  width: 'min(28em, 100%)',
   border: `1px solid ${vars.color.divider}`,
   borderRadius: vars.radius[8],
   background: vars.color.surface,
@@ -33,11 +34,12 @@ export const summary = style({
   ':hover': { textDecoration: 'underline' },
   selectors: { '&::-webkit-details-marker': { display: 'none' } },
 });
-export const name = style({ minWidth: 0, overflowWrap: 'anywhere' });
+export const name = style({ flex: 1, minWidth: 0, overflowWrap: 'anywhere' });
 
-/** Points down when closed, up when open. */
+/** At the right end. Points down when closed, up when open. */
 export const arrow = style({
   flex: 'none',
+  marginLeft: 'auto',
   selectors: { [`${root}[open] &`]: { transform: 'rotate(180deg)' } },
 });
 

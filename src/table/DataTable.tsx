@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { DataCell } from './DataCell';
 import * as s from './DataTable.css';
 
 export interface Column<Row> {
@@ -41,17 +42,9 @@ export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProp
         <tbody>
           {rows.map((row) => (
             <tr key={rowKey(row)} className={s.row}>
-              {columns.map((c) =>
-                c.rowHeader ? (
-                  <th key={c.id} scope="row" className={s.rowHeader}>
-                    {c.cell(row)}
-                  </th>
-                ) : (
-                  <td key={c.id} className={s.cell}>
-                    {c.cell(row)}
-                  </td>
-                ),
-              )}
+              {columns.map((column) => (
+                <DataCell key={column.id} column={column} row={row} />
+              ))}
             </tr>
           ))}
         </tbody>

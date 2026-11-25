@@ -19,6 +19,22 @@ export function StageRow({ label, status, duration, statusLabel: statusLabelProp
   const { pipeline } = useMessages();
   const statusLabel = statusLabelProp ?? pipeline.status[status];
 
+  // At the end of the row: how long the stage took, or dots while there is no time to show.
+  let dots = '·';
+  if (status === 'active') dots = '···';
+  let meta = (
+    <span className={`${s.rowMeta} ${s.rowMetaFaint}`} aria-hidden="true">
+      {dots}
+    </span>
+  );
+  if (status === 'done' && duration) {
+    meta = (
+      <time className={s.rowMeta} dateTime={isoDuration(duration)}>
+        {duration}
+      </time>
+    );
+  }
+
   return (
     <li className={s.row[status]}>
       <StatusIcon status={status} />
@@ -26,15 +42,7 @@ export function StageRow({ label, status, duration, statusLabel: statusLabelProp
         {label}
         <VisuallyHidden>, {statusLabel}</VisuallyHidden>
       </span>
-      {status === 'done' && duration ? (
-        <time className={s.rowMeta} dateTime={isoDuration(duration)}>
-          {duration}
-        </time>
-      ) : (
-        <span className={`${s.rowMeta} ${s.rowMetaFaint}`} aria-hidden="true">
-          {status === 'active' ? '···' : '·'}
-        </span>
-      )}
+      {meta}
     </li>
   );
 }

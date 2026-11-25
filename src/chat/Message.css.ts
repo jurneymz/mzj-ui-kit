@@ -28,7 +28,16 @@ export const message = styleVariants({
   plain: [messageBase],
 });
 
-export const content = style({ ...stack(vars.space[4]), minWidth: 0, maxWidth: 'min(40em, 85%)' });
+export const content = style({
+  ...stack(vars.space[4]),
+  minWidth: 0,
+  maxWidth: 'min(40em, 85%)',
+  selectors: {
+    // A plain answer takes its full width from the start, so nothing inside it (a tool call, the
+    // text as it arrives) changes the width while it is being written.
+    [`${message.plain} &`]: { flex: 1 },
+  },
+});
 export const meta = style({
   ...row(vars.space[8]),
   flexWrap: 'wrap',

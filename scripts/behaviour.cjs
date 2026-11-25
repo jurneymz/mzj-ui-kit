@@ -567,20 +567,41 @@ const tests = {
       .waitFor({ timeout: 4000 });
     expect('the reply is added to the log', await log.locator('li').count(), 4);
 
-    await page.goto(story('examples-assistant--empty'));
+    await page.goto(story('examples-assistant--with-tools'));
+    const answerLog = page.getByRole('log');
     await page.getByRole('button', { name: 'How do I apply?' }).click();
     const stop = page.getByRole('button', { name: 'Stop' });
     await stop.waitFor();
     expect(
-      'the tool call shows first, as running',
-      await page.getByRole('log').getByRole('status').first().innerText(),
-      'Running',
+      'a spinner shows while nothing has arrived yet',
+      await answerLog.getByRole('status').first().innerText(),
+      'Writing the answer',
     );
-    await page.getByRole('img', { name: 'Done' }).waitFor({ timeout: 3000 });
+    await answerLog.locator('summary').first().waitFor();
     expect(
-      'then as done, with its name',
-      await page.getByText('Searching the application guide').count(),
-      1,
+      'then the first tool call shows as running, and the waiting spinner is gone',
+      await answerLog.getByRole('status').allInnerTexts(),
+      ['Running'],
+    );
+    await page.getByText('Calculating the fee').waitFor({ timeout: 6000 });
+    expect(
+      'the steps appear in the order they happen',
+      await answerLog.locator('summary, p').allInnerTexts(),
+      [
+        'You',
+        'Assistant',
+        'Searching the application guide',
+        'I found the steps. I will check the fee as well.',
+        'Running\nCalculating the fee', // the spinner's word for screen readers, then the name
+      ],
+    );
+    expect(
+      'the finished tool call is marked done, the current one running',
+      [
+        await answerLog.getByRole('img', { name: 'Done' }).count(),
+        await answerLog.locator('summary').getByRole('status').count(),
+      ],
+      [1, 1],
     );
     await stop.click();
     expect(
@@ -588,8 +609,16 @@ const tests = {
       [await stop.count(), await page.getByRole('button', { name: 'Send' }).count()],
       [0, 1],
     );
-    const answer = await page.getByRole('log').locator('li').nth(1).innerText();
-    expect('the stopped answer is shorter than the whole one', answer.length < 120, true);
+    expect(
+      'a tool that was running when it stopped is marked failed',
+      await answerLog.getByRole('img', { name: 'Failed' }).count(),
+      1,
+    );
+
+    await page.goto(story('examples-assistant--without-tools'));
+    await page.getByRole('button', { name: 'How do I apply?' }).click();
+    await page.getByRole('button', { name: 'Copy the answer' }).waitFor({ timeout: 6000 });
+    expect('without tools there is no tool call', await page.locator('details').count(), 0);
     await page.getByRole('button', { name: 'Copy the answer' }).click();
     expect('copying says so', await page.getByText('Copied.').count(), 1);
   },
