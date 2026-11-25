@@ -5,6 +5,8 @@ export interface AssistantDemoMessage {
   id: number;
   role: 'user' | 'assistant';
   text: string;
+  /** The search the assistant runs before it answers. Only its answers have one. */
+  tool?: 'running' | 'done';
   /** The answer is complete (or was stopped). */
   done: boolean;
   failed: boolean;
@@ -18,8 +20,8 @@ export interface AssistantDemoOptions {
 }
 
 /**
- * A made-up assistant for the Assistant story. An answer arrives a few characters at a time, can be
- * stopped, and can be asked for again. No model is called: the answer is a canned text.
+ * A made-up assistant for the Assistant story. It "searches" for a moment (a tool call), then the
+ * answer arrives a few characters at a time. It can be stopped, and asked for again. No model is called: the answer is a canned text.
  */
 export function useAssistantDemo(
   t: TranslateStoryText,
@@ -33,50 +35,74 @@ export function useAssistantDemo(
         { id: 1, role: 'user', text: t('How do I apply?'), done: true, failed: false },
         // In the failing story the first answer has already broken off, so the error shows at once.
         failing
-          ? { id: 2, role: 'assistant', text: answer.slice(0, 12), done: true, failed: true }
-          : { id: 2, role: 'assistant', text: answer, done: true, failed: false },
+          ? {
+              id: 2,
+              role: 'assistant',
+              tool: 'done',
+              text: answer.slice(0, 12),
+              done: true,
+              failed: true,
+            }
+          : { id: 2, role: 'assistant', tool: 'done', text: answer, done: true, failed: false },
       ]
     : [];
 
   const [messages, setMessages] = useState(first);
   const [busy, setBusy] = useState(false);
+  const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
   const nextId = useRef(first.length);
 
-  useEffect(() => () => clearInterval(timer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(pause.current);
+      clearInterval(timer.current);
+    },
+    [],
+  );
 
   const finish = (id: number, failed: boolean) => {
+    clearTimeout(pause.current);
     clearInterval(timer.current);
     setBusy(false);
     setMessages((before) =>
-      before.map((message) => (message.id === id ? { ...message, done: true, failed } : message)),
+      before.map((message) =>
+        message.id === id ? { ...message, tool: 'done', done: true, failed } : message,
+      ),
     );
   };
 
-  /** Writes the canned answer into a new assistant message, a few characters every 40ms. */
+  const change = (id: number, changes: Partial<AssistantDemoMessage>) => {
+    setMessages((before) =>
+      before.map((message) => (message.id === id ? { ...message, ...changes } : message)),
+    );
+  };
+
+  /** A new assistant message: first the tool runs for a moment, then the answer is written. */
   const write = () => {
     nextId.current += 1;
     const id = nextId.current;
     setMessages((before) => [
       ...before,
-      { id, role: 'assistant', text: '', done: false, failed: false },
+      { id, role: 'assistant', tool: 'running', text: '', done: false, failed: false },
     ]);
     setBusy(true);
 
-    let written = 0;
-    timer.current = setInterval(() => {
-      written += 3;
-      if (failing && written > 12) {
-        finish(id, true);
-        return;
-      }
-      setMessages((before) =>
-        before.map((message) =>
-          message.id === id ? { ...message, text: answer.slice(0, written) } : message,
-        ),
-      );
-      if (written >= answer.length) finish(id, false);
-    }, 40);
+    clearTimeout(pause.current);
+    pause.current = setTimeout(() => {
+      change(id, { tool: 'done' });
+      let written = 0;
+      // A few characters every 40ms.
+      timer.current = setInterval(() => {
+        written += 3;
+        if (failing && written > 12) {
+          finish(id, true);
+          return;
+        }
+        change(id, { text: answer.slice(0, written) });
+        if (written >= answer.length) finish(id, false);
+      }, 40);
+    }, 900);
   };
 
   const ask = (text: string) => {

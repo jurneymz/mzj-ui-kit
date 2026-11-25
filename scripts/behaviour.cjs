@@ -571,6 +571,17 @@ const tests = {
     await page.getByRole('button', { name: 'How do I apply?' }).click();
     const stop = page.getByRole('button', { name: 'Stop' });
     await stop.waitFor();
+    expect(
+      'the tool call shows first, as running',
+      await page.getByRole('log').getByRole('status').first().innerText(),
+      'Running',
+    );
+    await page.getByRole('img', { name: 'Done' }).waitFor({ timeout: 3000 });
+    expect(
+      'then as done, with its name',
+      await page.getByText('Searching the application guide').count(),
+      1,
+    );
     await stop.click();
     expect(
       'Stop ends the answer and Send comes back',

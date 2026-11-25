@@ -51,7 +51,14 @@ export const body = styleVariants({
   other: [bubble, { background: vars.color.track }],
   own: [bubble, { background: vars.color.keySubtleActive }],
   // No bubble: an answer of several paragraphs reads better at full width.
-  plain: { ...text.body, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' },
+  // A tool call, the text and a spinner stack with a little room between them.
+  plain: {
+    ...stack(vars.space[8]),
+    justifyItems: 'start',
+    ...text.body,
+    overflowWrap: 'anywhere',
+    whiteSpace: 'pre-wrap',
+  },
 });
 export const footer = style({
   ...row(vars.space[4]),

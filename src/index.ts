@@ -92,3 +92,5 @@ export { Message } from './chat/Message';
 export type { MessageProps } from './chat/Message';
 export { Composer } from './chat/Composer';
 export type { ComposerProps } from './chat/Composer';
+export { ToolCall } from './chat/ToolCall';
+export type { ToolCallProps, ToolCallStatus } from './chat/ToolCall';

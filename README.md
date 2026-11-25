@@ -147,6 +147,10 @@ There is no chat-only screen component: a conversation is put together from part
 - `Composer`: Enter sends, Shift+Enter starts a new line, Enter that confirms Japanese input does not
   send. With `busy` and `onStop` the Send button becomes Stop. `tools` and `attachments` take a file
   button and a `FileList` (`useFileUpload`).
+- `ToolCall` shows a step the assistant took with a tool, inside its answer:
+  `<ToolCall name="Searching the application guide" status="running" />`. The states are `running`,
+  `done` and `failed`. Name it in the reader's words, not after the function. With children it opens
+  to show what went in and what came out.
 - Examples / Chat and Examples / Assistant show the two put together with `AppShell`, `Spinner`,
   `Banner`, `IconButton` and `useToast`.
 

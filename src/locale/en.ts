@@ -15,7 +15,15 @@ export const en: Messages = {
     count: (count) => (count === 1 ? '1 choice' : `${count} choices`),
     empty: 'Nothing matches',
   },
-  chat: { messages: 'Messages', message: 'Message', send: 'Send', stop: 'Stop' },
+  chat: {
+    messages: 'Messages',
+    message: 'Message',
+    send: 'Send',
+    stop: 'Stop',
+    toolRunning: 'Running',
+    toolDone: 'Done',
+    toolFailed: 'Failed',
+  },
   calendar: {
     year: 'Year',
     previousMonth: 'Previous month',

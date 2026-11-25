@@ -34,6 +34,10 @@ export interface Messages {
     send: string;
     /** Button that stops an answer that is still being written. */
     stop: string;
+    /** State of a tool call, read by screen readers after its name. */
+    toolRunning: string;
+    toolDone: string;
+    toolFailed: string;
   };
   calendar: {
     /** Accessible name of the year select. */

@@ -19,6 +19,7 @@ import { ToastProvider } from '../toast/ToastProvider';
 import { Composer } from './Composer';
 import { Message } from './Message';
 import { MessageList } from './MessageList';
+import { ToolCall } from './ToolCall';
 
 const suggestions: StoryText[] = [
   'How do I apply?',
@@ -29,7 +30,8 @@ const suggestions: StoryText[] = [
 /**
  * An assistant, put together from the same parts as the chat. What differs: answers use the `plain`
  * message (full width, no bubble), the Send button becomes Stop while an answer is being written,
- * and a finished answer can be copied or asked for again.
+ * a `ToolCall` shows what the assistant looked up before answering, and a finished answer can be
+ * copied or asked for again.
  */
 function AssistantExample(options: AssistantDemoOptions) {
   const t = useStoryText();
@@ -105,8 +107,15 @@ function AssistantExample(options: AssistantDemoOptions) {
               avatar={bot}
               footer={footerOf(message)}
             >
+              {message.tool && (
+                <ToolCall name={t('Searching the application guide')} status={message.tool}>
+                  {t('Query: how to apply. 3 pages found.')}
+                </ToolCall>
+              )}
               {message.text}
-              {!message.done && <Spinner size="sm" label={t('Writing the answer')} />}
+              {message.tool === 'done' && !message.done && (
+                <Spinner size="sm" label={t('Writing the answer')} />
+              )}
             </Message>
           ),
         )}

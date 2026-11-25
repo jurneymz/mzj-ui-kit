@@ -194,6 +194,12 @@ export const storyDictionary = {
   'You can apply online. Prepare an identity document and your bank account details, then fill in the form. It takes about 10 minutes.':
     'オンラインで申請できます。本人確認書類と口座情報を用意して、フォームに入力してください。所要時間は10分ほどです。',
   'Ask a question': '質問を入力',
+  'Searching the application guide': '申請ガイドを検索',
+  'Query: how to apply. 3 pages found.': '検索語：申請方法。3件のページが見つかりました。',
+  'Checking your application status': '申請状況を確認',
+  'Calculating the fee': '手数料を計算',
+  'The service did not answer. Try again later.':
+    'サービスから応答がありませんでした。しばらくしてからもう一度お試しください。',
   'Writing the answer': '回答を作成中',
   'Copy the answer': '回答をコピー',
   'Write the answer again': '回答を再生成',
