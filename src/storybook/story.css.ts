@@ -74,3 +74,26 @@ export const partFrameContainer = style([partFrame, { containerType: 'inline-siz
 /* A page inside the app shell */
 export const page = style({ display: 'grid', gap: vars.space[24], maxWidth: 960 });
 export const pageTitle = style({ margin: 0, ...text.headingMedium, color: vars.color.textStrong });
+
+/* Chat and assistant examples: the title, the messages (which scroll) and the composer */
+const chatColumn = style({
+  display: 'grid',
+  gridTemplateRows: 'auto minmax(0, 1fr) auto',
+  gap: vars.space[16],
+});
+/** Inside `AppShell`: the window minus the header band and the padding of <main>. */
+export const chatInShell = style([
+  chatColumn,
+  { height: 'calc(100dvh - 56px - 72px)', maxWidth: 760 },
+]);
+/** On its own: a centred column as tall as the window. The suggestions sit between title and list. */
+export const assistantPage = style({
+  display: 'grid',
+  gridTemplateRows: 'auto auto minmax(0, 1fr) auto',
+  gap: vars.space[16],
+  boxSizing: 'border-box',
+  height: '100dvh',
+  maxWidth: 760,
+  margin: '0 auto',
+  padding: vars.space[24],
+});

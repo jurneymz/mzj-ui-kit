@@ -26,6 +26,15 @@ export interface Messages {
     /** Shown when nothing matches what was typed. */
     empty: string;
   };
+  chat: {
+    /** Accessible name of the list of messages. */
+    messages: string;
+    /** Accessible name of the box a message is typed into. */
+    message: string;
+    send: string;
+    /** Button that stops an answer that is still being written. */
+    stop: string;
+  };
   calendar: {
     /** Accessible name of the year select. */
     year: string;

@@ -543,6 +543,46 @@ const tests = {
     );
   },
 
+  async 'chat and assistant: send, new line, stop, copy'(page) {
+    await page.goto(story('examples-chat--default'));
+    const log = page.getByRole('log', { name: 'Messages' });
+    const box = page.getByRole('textbox', { name: 'Message' });
+    await box.waitFor();
+    await box.press('Enter');
+    expect('Enter on an empty box sends nothing', await log.locator('li').count(), 2);
+    await box.fill('First line');
+    await box.press('Shift+Enter');
+    await box.pressSequentially('second line');
+    expect('Shift+Enter starts a new line', await box.inputValue(), 'First line\nsecond line');
+    await box.press('Enter');
+    expect(
+      'Enter sends and empties the box',
+      [await log.locator('li').nth(2).innerText(), await box.inputValue()],
+      ['You\n9:07\n\nFirst line\nsecond line', ''],
+    );
+    await log
+      .locator('li')
+      .nth(3)
+      .getByText(/I will/)
+      .waitFor({ timeout: 4000 });
+    expect('the reply is added to the log', await log.locator('li').count(), 4);
+
+    await page.goto(story('examples-assistant--empty'));
+    await page.getByRole('button', { name: 'How do I apply?' }).click();
+    const stop = page.getByRole('button', { name: 'Stop' });
+    await stop.waitFor();
+    await stop.click();
+    expect(
+      'Stop ends the answer and Send comes back',
+      [await stop.count(), await page.getByRole('button', { name: 'Send' }).count()],
+      [0, 1],
+    );
+    const answer = await page.getByRole('log').locator('li').nth(1).innerText();
+    expect('the stopped answer is shorter than the whole one', answer.length < 120, true);
+    await page.getByRole('button', { name: 'Copy the answer' }).click();
+    expect('copying says so', await page.getByText('Copied.').count(), 1);
+  },
+
   async 'email suggestions: keyboard, pointer, scrolling'(page) {
     await page.goto(story('parts-form-formfield--email-with-domains'));
     const box = page.getByRole('combobox', { name: 'Email address' });

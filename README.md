@@ -128,6 +128,28 @@ toast({ message: 'Saved.' });
 - `Badge` is a state label; the text says the state, the colour only helps to scan.
 - `Term` puts the meaning of a word in a tooltip: `<Term description="Monday to Friday.">business days</Term>`.
 
+### Chat and assistant
+
+There is no chat-only screen component: a conversation is put together from parts.
+
+```tsx
+<MessageList>
+  <Message variant="other" author="Sora" avatar={<Avatar name="Sora" />} time="9:02">Good morning.</Message>
+  <Message variant="own" author="You" time="9:05">Almost done.</Message>
+</MessageList>
+<Composer onSend={send} busy={writing} onStop={stop} />
+```
+
+- `Message` has three looks: `own` (right, pale key colour), `other` (left, grey) and `plain` (full
+  width, no bubble) for the long answers of an assistant. `footer` takes buttons or an error.
+- `MessageList` announces new messages to screen readers and follows the newest one, unless the person
+  has scrolled up. Give its place a height so it can scroll.
+- `Composer`: Enter sends, Shift+Enter starts a new line, Enter that confirms Japanese input does not
+  send. With `busy` and `onStop` the Send button becomes Stop. `tools` and `attachments` take a file
+  button and a `FileList` (`useFileUpload`).
+- Examples / Chat and Examples / Assistant show the two put together with `AppShell`, `Spinner`,
+  `Banner`, `IconButton` and `useToast`.
+
 ### Choosing from a list
 
 `Select` for a list short enough to scan. `Combobox` for a long one: type to narrow it down.

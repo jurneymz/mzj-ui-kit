@@ -174,6 +174,33 @@ export const storyDictionary = {
   'Period of stay': '宿泊期間',
   'Type it or choose from the calendar.': '入力するか、カレンダーから選択してください。',
 
+  // chat and assistant
+  'Team chat': 'チームチャット',
+  General: '全体',
+  Design: 'デザイン',
+  Support: 'サポート',
+  You: 'あなた',
+  'Good morning. Is the draft ready?': 'おはようございます。資料の下書きはできていますか。',
+  'Almost. I will send it in ten minutes.': 'もう少しです。10分後に送ります。',
+  'Thanks, I will take a look.': 'ありがとうございます。確認します。',
+  'Got it. I will reply by this afternoon.': '承知しました。午後までに返信します。',
+  'Sora is typing': 'Soraさんが入力中',
+  'Attach a file': 'ファイルを添付',
+  Assistant: 'アシスタント',
+  'Application guide': '申請ガイド',
+  'How do I apply?': '申請方法を教えてください',
+  'What documents do I need?': '必要な書類は何ですか',
+  'How long does it take?': 'どのくらい時間がかかりますか',
+  'You can apply online. Prepare an identity document and your bank account details, then fill in the form. It takes about 10 minutes.':
+    'オンラインで申請できます。本人確認書類と口座情報を用意して、フォームに入力してください。所要時間は10分ほどです。',
+  'Ask a question': '質問を入力',
+  'Writing the answer': '回答を作成中',
+  'Copy the answer': '回答をコピー',
+  'Write the answer again': '回答を再生成',
+  'Copied.': 'コピーしました。',
+  'The answer could not be written': '回答を作成できませんでした',
+  'Try again': 'もう一度試す',
+
   // term
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',

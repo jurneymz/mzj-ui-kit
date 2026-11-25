@@ -20,8 +20,9 @@ export const root = recipe({
     borderRadius: vars.radius[8],
     fontFamily: vars.font.sans,
     ...text.label,
-    lineHeight: 1,
-    whiteSpace: 'nowrap',
+    // A label too long for its place wraps (as in DADS) instead of pushing the page sideways.
+    lineHeight: vars.lineHeight.tight,
+    maxWidth: '100%',
     textDecoration: 'none',
     textUnderlineOffset: 3,
     cursor: 'pointer',

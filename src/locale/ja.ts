@@ -19,6 +19,7 @@ export const ja: Messages = {
     count: (count) => `選択肢が${count}件あります`,
     empty: '該当する項目がありません',
   },
+  chat: { messages: 'メッセージ', message: 'メッセージ', send: '送信', stop: '停止' },
   calendar: {
     year: '年',
     previousMonth: '前の月',

@@ -1,0 +1,57 @@
+import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
+import { useMessages } from '../locale/LocaleContext';
+import { cx } from '../theme/cx';
+import * as s from './Message.css';
+
+export interface MessageListProps extends ComponentPropsWithoutRef<'ol'> {
+  /** Accessible name of the list. Default: "Messages". */
+  label?: string;
+  /** Goes to the scrolling region around the list. */
+  className?: string;
+}
+
+/** How close to the bottom (px) still counts as "reading the newest message". */
+const NEAR_BOTTOM = 80;
+
+/**
+ * The messages of a conversation, oldest first. Put `Message` elements inside.
+ *
+ * - Screen readers announce a message when it is added (`role="log"`).
+ * - It scrolls to the newest message, unless the person has scrolled up to read older ones.
+ * - It can be focused, so the keyboard can scroll it.
+ */
+export function MessageList({ label, className, children, ...rest }: MessageListProps) {
+  const messages = useMessages();
+  const list = useRef<HTMLDivElement>(null);
+  // Kept up to date while scrolling: was the person at the bottom before the new content arrived?
+  const atBottom = useRef(true);
+
+  const handleScroll = () => {
+    const el = list.current;
+    if (!el) return;
+    atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM;
+  };
+
+  // After every render: new or longer messages have changed the height.
+  useEffect(() => {
+    const el = list.current;
+    if (el && atBottom.current) el.scrollTop = el.scrollHeight;
+  });
+
+  return (
+    <div
+      ref={list}
+      role="log"
+      aria-label={label ?? messages.chat.messages}
+      // A scrolling region must be reachable by keyboard, which is why it can be focused.
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+      tabIndex={0}
+      className={cx(s.log, className)}
+      onScroll={handleScroll}
+    >
+      <ol className={s.list} {...rest}>
+        {children}
+      </ol>
+    </div>
+  );
+}
