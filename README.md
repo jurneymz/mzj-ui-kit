@@ -154,6 +154,42 @@ There is no chat-only screen component: a conversation is put together from part
 - Examples / Chat and AI / Chat and Examples / Chat and AI / Assistant show the two put together with `AppShell`, `Spinner`,
   `Banner`, `IconButton` and `useToast`.
 
+### Agents: long answers, steps, approval
+
+```tsx
+<Message variant="plain" author="Assistant" footer={<AnswerRating onRate={save} />}>
+  <Disclosure summary="3 tools used">
+    <ToolCall name="Checking the application" status="done" />
+    <ToolCall name="Writing the email" status="done" />
+  </Disclosure>
+  <Prose>{htmlFromMarkdown}</Prose>
+  <CodeBlock language="SQL" code={query} />
+  <ApprovalRequest
+    title="Send this email?"
+    approveLabel="Send"
+    status={status}
+    onApprove={send}
+    onReject={skip}
+  >
+    <SummaryList items={[{ label: 'To', value: email }]} />
+  </ApprovalRequest>
+</Message>
+```
+
+- `Prose` styles ordinary HTML (headings, lists, links, tables, quotes, inline code) the DADS way. It
+  does not parse Markdown: turn it into HTML in the app (react-markdown, marked, the server) and put
+  the result inside.
+- `CodeBlock` is a block of code with a copy button. Long lines scroll sideways. No syntax colouring.
+- `Disclosure` is the DADS disclosure: a line that opens. Use it for reasoning, or to fold several
+  `ToolCall`s into one line.
+- `ApprovalRequest` asks before an action that cannot be taken back. It is `pending` until you set
+  `status` to `approved` or `rejected`; then the buttons give way to the outcome.
+- `AnswerRating` asks whether an answer helped, with words on the buttons. "Not helpful" opens a box
+  to say why.
+- `Skeleton` stands in for text that is on its way; `EmptyState` says why a list or a conversation is
+  empty and what to do next.
+- Examples / Chat and AI / Agent shows them together.
+
 ### Sources and corrections (RAG)
 
 General parts for showing what a search found and what it suggests. They go anywhere: inside a

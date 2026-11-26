@@ -239,6 +239,32 @@ export const storyDictionary = {
   'This application is for the subsidy for small businesses.': '小規模事業者向け補助金の申請です。',
   Deadline: '提出期限',
 
+  // prose, agent parts
+  'How to apply': '申請方法',
+  'You can apply online.': 'オンラインで申請できます。',
+  'It takes about 10 minutes.': '所要時間は10分ほどです。',
+  'Fill in the form.': 'フォームに入力してください。',
+  Fee: '手数料',
+  'Standard application': '通常申請',
+  '300 yen': '300円',
+  'How the fee is calculated': '手数料の計算方法',
+  'No applications yet': '申請はまだありません',
+  'Applications you receive are listed here.': '受け付けた申請がここに表示されます。',
+  'Create an application': '申請を作成',
+  'Send this email?': 'このメールを送信しますか？',
+  To: '宛先',
+  Subject: '件名',
+  'Tell the applicant that we received the application.':
+    '申請を受け付けたことを申請者に伝えてください。',
+  'How the answer was worked out': '回答の検討過程',
+  'The applicant is A-1024. The address is in the application. The text follows the guide.':
+    '申請者はA-1024です。宛先は申請書に記載されています。文面はガイドに沿っています。',
+  '3 tools used': '3件のツールを使用',
+  'Writing the email': 'メールを作成',
+  'I wrote the email. It says two things:': 'メールを作成しました。内容は次の2点です。',
+  'The application was received.': '申請を受け付けました。',
+  'Query used': '使用したクエリ',
+
   // term
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',

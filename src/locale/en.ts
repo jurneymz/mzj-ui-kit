@@ -24,6 +24,16 @@ export const en: Messages = {
     toolDone: 'Done',
     toolFailed: 'Failed',
   },
+  codeBlock: { copy: 'Copy code', copied: 'Copied.', code: 'Code' },
+  approval: { approve: 'Approve', reject: 'Reject', approved: 'Approved', rejected: 'Rejected' },
+  rating: {
+    question: 'Was this answer helpful?',
+    helpful: 'Helpful',
+    notHelpful: 'Not helpful',
+    reason: 'What was wrong? (optional)',
+    send: 'Send',
+    thanks: 'Thank you for your feedback.',
+  },
   sidePanel: { close: 'Close panel' },
   rag: {
     sources: 'Sources',

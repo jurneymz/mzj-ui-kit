@@ -39,6 +39,31 @@ export interface Messages {
     toolDone: string;
     toolFailed: string;
   };
+  codeBlock: {
+    /** Accessible name of the copy button. */
+    copy: string;
+    /** Read out after copying. */
+    copied: string;
+    /** Accessible name of the code when no language is given. */
+    code: string;
+  };
+  approval: {
+    approve: string;
+    reject: string;
+    /** Shown in place of the buttons once decided. */
+    approved: string;
+    rejected: string;
+  };
+  rating: {
+    question: string;
+    helpful: string;
+    notHelpful: string;
+    /** Label of the box that asks why, after "not helpful". */
+    reason: string;
+    send: string;
+    /** Read out and shown once the rating is in. */
+    thanks: string;
+  };
   sidePanel: {
     /** Accessible name of the button that closes the panel. */
     close: string;

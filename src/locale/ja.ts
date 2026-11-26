@@ -28,6 +28,16 @@ export const ja: Messages = {
     toolDone: '完了',
     toolFailed: '失敗',
   },
+  codeBlock: { copy: 'コードをコピー', copied: 'コピーしました。', code: 'コード' },
+  approval: { approve: '承認', reject: '却下', approved: '承認しました', rejected: '却下しました' },
+  rating: {
+    question: 'この回答は役に立ちましたか？',
+    helpful: '役に立った',
+    notHelpful: '役に立たなかった',
+    reason: '問題点を教えてください（任意）',
+    send: '送信',
+    thanks: 'ご協力ありがとうございます。',
+  },
   sidePanel: { close: 'パネルを閉じる' },
   rag: {
     sources: '参照元',

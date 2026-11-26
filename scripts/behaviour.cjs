@@ -675,6 +675,50 @@ const tests = {
     await page.setViewportSize({ width: 900, height: 900 });
   },
 
+  async 'agent: disclosure, approval, rating, copy code'(page) {
+    await page.goto(story('examples-chat-and-ai-agent--default'));
+    const tools = page.locator('details').filter({ hasText: '3 tools used' }).first();
+    await tools.waitFor();
+    expect(
+      'several tool calls are folded into one line',
+      await tools.evaluate((el) => el.open),
+      false,
+    );
+    await tools.locator('summary').first().click();
+    expect(
+      'opening it shows each tool call',
+      await tools.getByText(/Checking your application status|Writing the email/).count(),
+      2,
+    );
+
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
+    expect(
+      'approving replaces the buttons with the outcome',
+      [
+        await page.getByText('Approved').count(),
+        await page.getByRole('button', { name: 'Reject' }).count(),
+      ],
+      [1, 0],
+    );
+
+    await page.getByRole('button', { name: 'Not helpful' }).click();
+    await page.getByRole('textbox', { name: /What was wrong/ }).fill('Too long');
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
+    expect(
+      'a rating ends with thanks',
+      await page.getByText('Thank you for your feedback.').count(),
+      1,
+    );
+
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: 'Copy code' }).click();
+    expect(
+      'the copy button copies the code',
+      await page.evaluate(() => navigator.clipboard.readText()),
+      "SELECT email FROM applications WHERE id = 'A-1024';",
+    );
+  },
+
   async 'email suggestions: keyboard, pointer, scrolling'(page) {
     await page.goto(story('parts-form-formfield--email-with-domains'));
     const box = page.getByRole('combobox', { name: 'Email address' });

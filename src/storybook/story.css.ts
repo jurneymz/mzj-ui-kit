@@ -12,6 +12,8 @@ export const narrow = style({ maxWidth: 420 });
 export const medium = style({ maxWidth: 480 });
 export const wide = style({ maxWidth: 520 });
 export const wider = style({ ...stack(vars.space[4]), maxWidth: 600 });
+/** A column for an article or a long answer. */
+export const article = style({ maxWidth: 680 });
 export const short = style({ maxWidth: 160 });
 
 /* Stacks of fields */
