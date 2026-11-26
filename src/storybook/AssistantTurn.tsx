@@ -1,9 +1,9 @@
 import { Avatar } from '../avatar/Avatar';
+import { AnswerParts } from '../chat/AnswerParts';
 import { Message } from '../chat/Message';
 import { ChatBubbleIcon } from '../icons';
 import { Spinner } from '../spinner/Spinner';
 import { AnswerFooter, type AnswerFooterProps } from './AnswerFooter';
-import { AnswerPartView } from './AnswerPartView';
 import { useStoryText } from './storyLocale';
 import type { AssistantDemoMessage } from './useAssistantDemo';
 
@@ -13,7 +13,7 @@ import type { AssistantDemoMessage } from './useAssistantDemo';
  * button); a running tool shows its own spinner.
  */
 function isWaiting(message: AssistantDemoMessage) {
-  return !message.done && message.parts.length === 0;
+  return message.answer.status === 'writing' && message.answer.parts.length === 0;
 }
 
 /**
@@ -38,10 +38,7 @@ export function AssistantTurn({ message, onCopy, onRegenerate }: AnswerFooterPro
       avatar={<Avatar name={t('Assistant')} icon={<ChatBubbleIcon size={16} />} />}
       footer={<AnswerFooter message={message} onCopy={onCopy} onRegenerate={onRegenerate} />}
     >
-      {message.parts.map((part, index) => (
-        // Pieces are only ever added at the end, so the position is a safe key.
-        <AnswerPartView key={index} part={part} />
-      ))}
+      <AnswerParts parts={message.answer.parts} />
       {isWaiting(message) && <Spinner size="sm" label={t('Writing the answer')} />}
     </Message>
   );

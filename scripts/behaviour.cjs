@@ -665,7 +665,8 @@ const tests = {
     const beside = await panel.boundingBox();
     expect('it sits to the right of the content', beside.x > content.x + content.width / 2, true);
     await panel.getByRole('button', { name: 'Close panel' }).click();
-    expect('the close button removes it', await panel.count(), 0);
+    await panel.waitFor({ state: 'detached', timeout: 2000 }).catch(() => {});
+    expect('the close button slides it out, then removes it', await panel.count(), 0);
 
     await page.setViewportSize({ width: 390, height: 700 });
     await mark.click();

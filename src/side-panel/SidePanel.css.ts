@@ -1,14 +1,20 @@
-import { fallbackVar, style, styleVariants } from '@vanilla-extract/css';
+import { fallbackVar, globalStyle, keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
-import { narrowScreen } from '../theme/focus.css';
-import { stickyTop } from '../theme/layout.css';
+import { narrowScreen, reducedMotion } from '../theme/focus.css';
+import { pageBottom, pageSide, pageTop, stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 /** Panel width: about a third of the row, between a minimum and a maximum that follow the text size. */
 const PANEL_WIDTH = 'clamp(18em, 36%, 28em)';
 const top = fallbackVar(stickyTop, '0px');
+const insetTop = fallbackVar(pageTop, '0px');
+const paddingTop = fallbackVar(pageTop, vars.space[24]);
+const insetSide = fallbackVar(pageSide, '0px');
+const insetBottom = fallbackVar(pageBottom, '0px');
+/** The title sits in a row as tall as the close button; this lifts it level with the page title. */
+const TITLE_LIFT = '6px';
 
-const layoutBase = style({ display: 'grid', alignItems: 'start', gap: vars.space[32] });
+const layoutBase = style({ display: 'grid', alignItems: 'start', gap: vars.space[40] });
 export const layout = styleVariants({
   single: [layoutBase, { gridTemplateColumns: 'minmax(0, 1fr)' }],
   split: [
@@ -21,33 +27,51 @@ export const layout = styleVariants({
 });
 export const content = style({ minWidth: 0 });
 
+const slideIn = keyframes({
+  from: { transform: 'translateX(24px)', opacity: 0 },
+  to: { transform: 'none', opacity: 1 },
+});
+const slideOut = keyframes({
+  from: { transform: 'none', opacity: 1 },
+  to: { transform: 'translateX(24px)', opacity: 0 },
+});
+
 /**
- * Flat, with a line at its left: a column of the page, not a card floating over it.
- * It stays in view while the content scrolls, and scrolls by itself when it is taller than the window.
+ * A grey column that reaches the top, the right and the bottom of the window, the mirror of the
+ * menu at the left of `AppShell`: part of the frame of the screen, not a card and not a line drawn
+ * in the page. It stays in view while the content scrolls, and scrolls by itself when it is long.
  */
 export const panel = style({
   position: 'sticky',
-  top: `calc(${top} + ${vars.space[16]})`,
+  top,
   boxSizing: 'border-box',
-  maxHeight: `calc(100dvh - ${top} - ${vars.space[32]})`,
+  height: `calc(100dvh - ${top})`,
   minWidth: 0,
-  paddingLeft: vars.space[24],
-  borderLeft: `1px solid ${vars.color.divider}`,
+  margin: `calc(-1 * ${insetTop}) calc(-1 * ${insetSide}) calc(-1 * ${insetBottom}) 0`,
+  padding: `calc(${paddingTop} - ${TITLE_LIFT}) ${vars.space[24]} ${vars.space[24]}`,
+  background: vars.color.surfaceSubtle,
   overflowY: 'auto',
   fontFamily: vars.font.sans,
   color: vars.color.text,
+  animation: `${slideIn} 200ms ease-out`,
   '@media': {
-    // Under the content: a line above instead of beside, and no height of its own.
+    [reducedMotion]: { animation: 'none' },
+    // Under the content, from one edge of the screen to the other, as tall as what it holds.
     [narrowScreen]: {
       position: 'static',
-      maxHeight: 'none',
-      paddingLeft: 0,
-      paddingTop: vars.space[24],
-      borderLeft: 'none',
-      borderTop: `1px solid ${vars.color.divider}`,
+      height: 'auto',
+      marginLeft: `calc(-1 * ${insetSide})`,
+      padding: `${vars.space[16]} ${insetSide} ${vars.space[24]}`,
       overflowY: 'visible',
     },
   },
+});
+
+/** On the layout while the panel leaves. `SplitLayout` takes the panel out when this has ended. */
+export const closing = style({});
+globalStyle(`${closing} > ${panel}`, {
+  animation: `${slideOut} 160ms ease-in forwards`,
+  '@media': { [reducedMotion]: { animation: 'none' } },
 });
 
 export const header = style({ ...row(vars.space[8]), minHeight: vars.size.target });

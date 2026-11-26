@@ -7,7 +7,8 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["vite/client"]
   },
-  "include": ["src", ".storybook/*.ts", ".storybook/*.tsx"]
+  "include": ["src", "examples", ".storybook/*.ts", ".storybook/*.tsx"]
 }

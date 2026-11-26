@@ -1,24 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ToolCallStatus } from '../chat/ToolCall';
+import {
+  answerText,
+  applyAnswerEvent,
+  emptyAnswer,
+  type Answer,
+  type AnswerEvent,
+} from '../chat/answer';
 import type { StoryText } from './storyDictionary';
 import type { TranslateStoryText } from './storyLocale';
-
-/** One piece of an answer, in the order it appeared: something said, or a tool that was used. */
-export type AnswerPart =
-  | { kind: 'text'; text: string }
-  | { kind: 'tool'; name: string; detail: string; status: ToolCallStatus };
 
 export interface AssistantDemoMessage {
   id: number;
   role: 'user' | 'assistant';
   /** What the person asked. Empty for an answer. */
   text: string;
-  /** The answer, piece by piece. Empty for a question. */
-  parts: AnswerPart[];
-  /** The answer is complete (or was stopped). */
-  done: boolean;
-  failed: boolean;
+  /** The answer, built from events exactly as an app builds it from its backend. */
+  answer: Answer;
 }
+
+const noAnswer: Answer = { parts: [], status: 'done' };
 
 export interface AssistantDemoOptions {
   /** The assistant uses tools before and while it answers. Without it, it only writes. */
@@ -56,6 +56,9 @@ const TYPING_TICK = 40;
 const CHARACTERS_PER_TICK = 3;
 /** In the failing story, the answer breaks off after this many characters. */
 const FAILS_AFTER = 12;
+const PARAGRAPH = '\n\n';
+const DONE: AnswerEvent = { type: 'done' };
+const FAILED: AnswerEvent = { type: 'error' };
 
 /**
  * A made-up assistant for the Assistant stories. No model is called: it plays a script.
@@ -68,26 +71,39 @@ export function useAssistantDemo(
 ) {
   const script = tools ? toolScript : plainScript;
 
-  /** The whole script as it looks when finished (or broken off, in the failing story). */
-  const finishedParts = (): AnswerPart[] => {
-    const parts: AnswerPart[] = script.map((step) =>
-      step.kind === 'text'
-        ? { kind: 'text', text: t(step.text) }
-        : { kind: 'tool', name: t(step.name), detail: t(step.detail), status: 'done' },
-    );
-    if (!failing) return parts;
-    const firstText = parts.findIndex((part) => part.kind === 'text');
-    const broken = parts.slice(0, firstText + 1);
-    const last = broken[firstText];
-    if (last.kind === 'text')
-      broken[firstText] = { ...last, text: last.text.slice(0, FAILS_AFTER) };
-    return broken;
+  /** The events of the whole script, as a backend would send them. */
+  const scriptEvents = (): AnswerEvent[] => {
+    const events: AnswerEvent[] = [];
+    let previous = '';
+    script.forEach((step, index) => {
+      const id = String(index);
+      if (step.kind === 'tool') {
+        events.push({ type: 'toolStart', id, name: t(step.name), detail: t(step.detail) });
+        events.push({ type: 'toolEnd', id });
+      } else {
+        // Two texts in a row are two paragraphs.
+        const whole = previous === 'text' ? PARAGRAPH + t(step.text) : t(step.text);
+        events.push({ type: 'text', text: whole });
+      }
+      previous = step.kind;
+    });
+    return events;
+  };
+
+  /** The answer as it looks when finished (or broken off, in the failing story). */
+  const finishedAnswer = (): Answer => {
+    if (!failing) return [...scriptEvents(), DONE].reduce(applyAnswerEvent, emptyAnswer);
+    const firstText = scriptEvents().find((event) => event.type === 'text');
+    const broken: AnswerEvent[] = [];
+    if (firstText && firstText.type === 'text')
+      broken.push({ type: 'text', text: firstText.text.slice(0, FAILS_AFTER) });
+    return [...broken, FAILED].reduce(applyAnswerEvent, emptyAnswer);
   };
 
   const first: AssistantDemoMessage[] = answered
     ? [
-        { id: 1, role: 'user', text: t('How do I apply?'), parts: [], done: true, failed: false },
-        { id: 2, role: 'assistant', text: '', parts: finishedParts(), done: true, failed: failing },
+        { id: 1, role: 'user', text: t('How do I apply?'), answer: noAnswer },
+        { id: 2, role: 'assistant', text: '', answer: finishedAnswer() },
       ]
     : [];
 
@@ -104,32 +120,20 @@ export function useAssistantDemo(
     [],
   );
 
-  const change = (id: number, update: (message: AssistantDemoMessage) => AssistantDemoMessage) => {
+  /** The one way an answer changes: an event, through the reducer of the library. */
+  const send = (id: number, event: AnswerEvent) => {
     setMessages((before) =>
-      before.map((message) => (message.id === id ? update(message) : message)),
+      before.map((message) => {
+        if (message.id !== id) return message;
+        return { ...message, answer: applyAnswerEvent(message.answer, event) };
+      }),
     );
   };
 
-  /** Replaces the last part of the answer `id`. */
-  const changeLastPart = (id: number, part: AnswerPart) => {
-    change(id, (message) => ({ ...message, parts: [...message.parts.slice(0, -1), part] }));
-  };
-  const addPart = (id: number, part: AnswerPart) => {
-    change(id, (message) => ({ ...message, parts: [...message.parts, part] }));
-  };
-
-  const finish = (id: number, failed: boolean) => {
+  const finish = (id: number, event: AnswerEvent) => {
     run.current += 1;
     setBusy(false);
-    change(id, (message) => ({
-      ...message,
-      done: true,
-      failed,
-      // A tool that was still running when the answer ended did not finish.
-      parts: message.parts.map((part) =>
-        part.kind === 'tool' && part.status === 'running' ? { ...part, status: 'failed' } : part,
-      ),
-    }));
+    send(id, event);
   };
 
   /** Plays the script into a new assistant message. */
@@ -141,52 +145,46 @@ export function useAssistantDemo(
     const stopped = () => run.current !== mine;
     const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    setMessages((before) => [
-      ...before,
-      { id, role: 'assistant', text: '', parts: [], done: false, failed: false },
-    ]);
+    setMessages((before) => [...before, { id, role: 'assistant', text: '', answer: emptyAnswer }]);
     setBusy(true);
 
     await wait(THINKING_TIME);
     if (stopped()) return;
 
-    for (const step of script) {
-      if (step.kind === 'tool') {
-        const tool = { kind: 'tool', name: t(step.name), detail: t(step.detail) } as const;
-        addPart(id, { ...tool, status: 'running' });
+    for (const event of scriptEvents()) {
+      if (event.type === 'toolStart') {
+        send(id, event);
         await wait(TOOL_TIME);
         if (stopped()) return;
-        changeLastPart(id, { ...tool, status: 'done' });
+        continue;
+      }
+      if (event.type !== 'text') {
+        send(id, event);
         continue;
       }
 
-      const whole = t(step.text);
-      addPart(id, { kind: 'text', text: '' });
-      for (let written = CHARACTERS_PER_TICK; ; written += CHARACTERS_PER_TICK) {
+      // Text arrives a few characters at a time.
+      for (let written = 0; written < event.text.length; written += CHARACTERS_PER_TICK) {
         await wait(TYPING_TICK);
         if (stopped()) return;
-        if (failing && written > FAILS_AFTER) {
-          finish(id, true);
+        if (failing && written >= FAILS_AFTER) {
+          finish(id, FAILED);
           return;
         }
-        changeLastPart(id, { kind: 'text', text: whole.slice(0, written) });
-        if (written >= whole.length) break;
+        send(id, { type: 'text', text: event.text.slice(written, written + CHARACTERS_PER_TICK) });
       }
     }
-    finish(id, false);
+    finish(id, DONE);
   };
 
   const ask = (text: string) => {
     nextId.current += 1;
     const id = nextId.current;
-    setMessages((before) => [
-      ...before,
-      { id, role: 'user', text, parts: [], done: true, failed: false },
-    ]);
+    setMessages((before) => [...before, { id, role: 'user', text, answer: noAnswer }]);
     void write();
   };
 
-  const stop = () => finish(nextId.current, false);
+  const stop = () => finish(nextId.current, DONE);
 
   /** Drops the last answer and writes it again. */
   const regenerate = () => {
@@ -197,9 +195,7 @@ export function useAssistantDemo(
   return { messages, busy, ask, stop, regenerate };
 }
 
-/** The text of an answer without its tool calls: what "Copy" puts on the clipboard. */
+/** What "Copy" puts on the clipboard. */
 export function textOf(message: AssistantDemoMessage) {
-  const texts = [];
-  for (const part of message.parts) if (part.kind === 'text') texts.push(part.text);
-  return texts.join('\n');
+  return answerText(message.answer);
 }

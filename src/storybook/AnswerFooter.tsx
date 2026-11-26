@@ -17,9 +17,9 @@ export function AnswerFooter({ message, onCopy, onRegenerate }: AnswerFooterProp
   const t = useStoryText();
   const handleCopy = () => onCopy(message);
 
-  if (!message.done) return null;
+  if (message.answer.status === 'writing') return null;
 
-  if (message.failed) {
+  if (message.answer.status === 'failed') {
     return (
       <Banner tone="error" title={<T>The answer could not be written</T>} announce>
         <Button variant="outline" size="sm" onClick={onRegenerate}>

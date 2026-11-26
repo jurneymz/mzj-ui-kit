@@ -21,18 +21,22 @@ Works in Next.js App Router: the bundle is marked `'use client'`.
 
 Every component has a page in Storybook with its states and its props. This is the map.
 
-| Group       | Components                                                                |
-| ----------- | ------------------------------------------------------------------------- |
-| Actions     | `Button`, `IconButton`                                                    |
-| Text fields | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`      |
-| Choices     | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                  |
-| Dates       | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar` |
-| Files       | `FileUpload`, `createS3Uploader`, `useUppyUpload`                         |
-| Form flow   | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`       |
-| Messages    | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Term`        |
-| Overlays    | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)            |
-| Screen      | `AppShell`, `NavList`, `NavItem`, `DataTable`, `CopyField`                |
-| Theme       | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`          |
+| Group        | Components                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------ |
+| Actions      | `Button`, `IconButton`                                                                                       |
+| Text fields  | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`                                         |
+| Choices      | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                     |
+| Dates        | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                    |
+| Files        | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                            |
+| Form flow    | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                          |
+| Messages     | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                 |
+| Overlays     | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                               |
+| Screen       | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                       |
+| Conversation | `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
+| Answer state | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                             |
+| Long text    | `Prose`, `CodeBlock`, `Disclosure`                                                                           |
+| Sources      | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`                                 |
+| Theme        | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                             |
 
 Sizes, colours and states follow the DADS React examples
 (github.com/digital-go-jp/design-system-example-components-react) wherever DADS has the component.
@@ -190,6 +194,48 @@ There is no chat-only screen component: a conversation is put together from part
   empty and what to do next.
 - Examples / Chat and AI / Agent shows them together.
 
+### Connecting a backend (AWS or any other)
+
+The components only show what they are given. They call no server and keep no answer. Three pieces
+connect them to a backend, and only the first knows the backend:
+
+| Piece                                           | Where                            | Knows                        |
+| ----------------------------------------------- | -------------------------------- | ---------------------------- |
+| Adapter: what the backend sends → `AnswerEvent` | one file in the app, with a test | Bedrock, AgentCore, your API |
+| `applyAnswerEvent(answer, event)` → `Answer`    | this package, a plain function   | nothing                      |
+| `<AnswerParts parts={answer.parts} />`          | this package                     | nothing                      |
+
+```tsx
+import { AnswerParts, Message, applyAnswerEvent, emptyAnswer } from 'mzj-ui-kit';
+import { toAnswerEvents } from './bedrockConverseStream'; // the adapter
+
+const [answer, send] = useReducer(applyAnswerEvent, emptyAnswer); // or a store
+
+for await (const event of response.stream) toAnswerEvents(event).forEach(send);
+
+<Message variant="plain" author="Assistant">
+  <AnswerParts parts={answer.parts} toolLabel={toolLabel} />
+</Message>;
+```
+
+- `AnswerEvent` is five things: `text`, `toolStart`, `toolEnd`, `done`, `error`. An adapter is a
+  function that gives these and nothing else.
+- `examples/aws/bedrockConverseStream.ts` is an adapter for Amazon Bedrock `ConverseStream`, with
+  its test. Copy both into the app. The package itself has no AWS dependency. For AgentCore or a
+  Lambda that sends its own events, write the same kind of file for that shape.
+- Every adapter needs one test: what it gives passes `isAnswerEvent`. It runs without a browser or a
+  server (`pnpm test:unit` here), and it is what fails first when the backend changes.
+- The other direction has its adapter too: `examples/aws/chatRequests.ts`. The screen says what the
+  person decided (`ChatDecision`: ask, approve, reject, rate) and the adapter builds the request: a
+  Bedrock user message, or a rating for the app's own API. Its test checks every decision against
+  the contract.
+- `applyAnswerEvent` does not change the answer it is given, so it works in `useReducer`, Zustand,
+  Redux or anything else. Open and closed work the same way everywhere: `open` in, `onClose` out.
+- `toolLabel` turns the name of a function into words for the reader (`search_guide` → "Searching
+  the guide"). `renderText` draws the text another way, for example Markdown inside `Prose`.
+- The screen stays thin: it holds the reducer and passes props. Anything that knows the wire goes
+  in the adapter; anything drawn more than twice becomes a part.
+
 ### Sources and corrections (RAG)
 
 General parts for showing what a search found and what it suggests. They go anywhere: inside a
@@ -223,12 +269,11 @@ General parts for showing what a search found and what it suggests. They go anyw
 
 ```tsx
 <SplitLayout
+  open={open}
   panel={
-    open && (
-      <SidePanel title="Sources" onClose={close}>
-        ...
-      </SidePanel>
-    )
+    <SidePanel title="Sources" onClose={close}>
+      ...
+    </SidePanel>
   }
 >
   ...the document, the form, the conversation...
@@ -236,8 +281,12 @@ General parts for showing what a search found and what it suggests. They go anyw
 ```
 
 - `SidePanel` is for what belongs to the content but is not part of it: the sources of an answer,
-  suggested corrections, the details of a selected row. It is a flat column with a line at its left,
-  not a card over the page, and it does not take the focus away as a dialog does.
+  suggested corrections, the details of a selected row. It is a grey column that reaches the top,
+  the right and the bottom of the window (the mirror of the menu of `AppShell`), not a card over the
+  page, and it does not take the focus away as a dialog does.
+- `open` is yours: keep it in `useState`, a store (Zustand, Redux) or the URL and pass it in.
+  `SplitLayout` has no state of its own. It slides the panel in, and out before removing it; with
+  reduced motion there is no animation.
 - It stays in view while the content scrolls (under the header of an `AppShell`), and moves under the
   content on a narrow screen.
 - To show which item was asked for, give `SourceCard` `selected`. See Examples / Chat and AI / Content with side panel:
@@ -585,6 +634,7 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 | `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                               |
 | `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                              |
 | `pnpm test`            | Everything a change must pass: builds Storybook, then the accessibility audit and the behaviour tests                                                                                               |
+| `pnpm test:unit`       | Tests of the example adapters in `examples/` (no browser). `pnpm lint` runs them too                                                                                                                |
 | `pnpm test:behaviour`  | Uses the components in a real browser: forms, email suggestions, uploads (with a stand-in S3), Uppy, Japanese, touch, dialog. `node scripts/behaviour.cjs "dialog"` runs one                        |
 | `pnpm lint`            | React rules (hooks, compiler checks) and JSX accessibility rules. Must pass with no warnings                                                                                                        |
 | `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                  |

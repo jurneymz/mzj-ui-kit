@@ -1,7 +1,7 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { focusRing, narrowScreen, reduceMotion } from '../theme/focus.css';
-import { stickyTop } from '../theme/layout.css';
+import { pageBottom, pageSide, pageTop, stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 const HEADER_HEIGHT = '56px';
@@ -118,10 +118,15 @@ export const sidebar = style({
 
 export const main = style({
   minWidth: 0,
-  padding: `${vars.space[32]} ${vars.space[40]} ${vars.space[40]}`,
+  vars: { [pageTop]: vars.space[32], [pageSide]: vars.space[40], [pageBottom]: vars.space[40] },
+  padding: `${pageTop} ${pageSide} ${pageBottom}`,
   // Focused by the skip link only, to move reading here. It is not a control, so no ring.
   outline: 'none',
-  '@media': { [narrowScreen]: { padding: `${vars.space[24]} ${vars.space[16]}` } },
+  '@media': {
+    [narrowScreen]: {
+      vars: { [pageTop]: vars.space[24], [pageSide]: vars.space[16], [pageBottom]: vars.space[24] },
+    },
+  },
 });
 
 const slideIn = keyframes({ from: { transform: 'translateX(100%)' }, to: { transform: 'none' } });

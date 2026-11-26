@@ -64,7 +64,7 @@ function Example({ startOpen = false }: ExampleProps) {
 
   return (
     <AppShell title={<T>Application Desk</T>}>
-      <SplitLayout panel={open && sources}>
+      <SplitLayout open={open} panel={sources}>
         <div className={st.page}>
           <h1 className={st.pageTitle}>
             <T>Application check</T>
