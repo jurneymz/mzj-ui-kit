@@ -22,6 +22,10 @@ export interface FieldsetProps extends Omit<ComponentPropsWithoutRef<'fieldset'>
   children: ReactNode;
 }
 
+export interface FieldsetBaseProps extends FieldsetProps {
+  radio?: GroupContextValue['radio'];
+}
+
 export function FieldsetBase({
   legend,
   description,
@@ -34,7 +38,7 @@ export function FieldsetBase({
   className,
   children,
   ...rest
-}: FieldsetProps & { radio?: GroupContextValue['radio'] }) {
+}: FieldsetBaseProps) {
   const id = useId();
   const invalid = Boolean(error);
   const group = useMemo(() => ({ invalid, size, radio }), [invalid, size, radio]);

@@ -17,8 +17,12 @@ const swatches = [
   ['tintActive', vars.color.keyTintActive],
 ] as const;
 
+export interface KeyColorSampleProps {
+  name: string;
+}
+
 /** The parts that show the key colour, drawn with whatever key colour surrounds them. */
-export function KeyColorSample({ name }: { name: string }) {
+export function KeyColorSample({ name }: KeyColorSampleProps) {
   return (
     <div className={s.sample}>
       <ul className={s.swatches}>

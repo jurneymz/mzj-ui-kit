@@ -4,7 +4,11 @@ import * as st from '../../storybook/story.css';
 import { Fieldset } from '../fieldset/Fieldset';
 import { DateRangePicker, type DateRangePickerProps } from './DateRangePicker';
 
-function Example({ wrong = false, ...props }: DateRangePickerProps & { wrong?: boolean }) {
+interface ExampleProps extends DateRangePickerProps {
+  wrong?: boolean;
+}
+
+function Example({ wrong = false, ...props }: ExampleProps) {
   return (
     <div className={st.stageCalendar}>
       <Fieldset

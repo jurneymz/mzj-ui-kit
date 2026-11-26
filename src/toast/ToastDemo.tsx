@@ -5,8 +5,12 @@ import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 import { useToast } from './ToastContext';
 
+export interface ToastDemoProps {
+  startShown?: boolean;
+}
+
 /** Story helper: buttons that show a toast. `startShown` shows one that stays, for the checks. */
-export function ToastDemo({ startShown = false }: { startShown?: boolean }) {
+export function ToastDemo({ startShown = false }: ToastDemoProps) {
   const toast = useToast();
   const t = useStoryText();
 

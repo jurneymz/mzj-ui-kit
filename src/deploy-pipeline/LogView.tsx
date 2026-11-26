@@ -10,8 +10,13 @@ const PREFIX: Record<LogKind, ReactNode> = {
   success: '✓',
 };
 
+export interface LogViewProps {
+  entries: LogEntry[];
+  label?: string;
+}
+
 /** Terminal-style output. With no entries it shows a prompt and a cursor. */
-export function LogView({ entries, label }: { entries: LogEntry[]; label?: string }) {
+export function LogView({ entries, label }: LogViewProps) {
   const { pipeline } = useMessages();
   return (
     <div className={s.root} role="log" aria-label={label ?? pipeline.output}>

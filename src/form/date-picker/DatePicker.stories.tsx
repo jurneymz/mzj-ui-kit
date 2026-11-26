@@ -4,7 +4,11 @@ import * as st from '../../storybook/story.css';
 import { Fieldset } from '../fieldset/Fieldset';
 import { DatePicker, type DatePickerProps } from './DatePicker';
 
-function Example({ wrong = false, ...props }: DatePickerProps & { wrong?: boolean }) {
+interface ExampleProps extends DatePickerProps {
+  wrong?: boolean;
+}
+
+function Example({ wrong = false, ...props }: ExampleProps) {
   return (
     <div className={st.stageCalendar}>
       <Fieldset

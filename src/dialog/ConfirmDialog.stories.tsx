@@ -5,7 +5,11 @@ import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 import { ConfirmDialog } from './ConfirmDialog';
 
-function Example({ startOpen = false }: { startOpen?: boolean }) {
+interface ExampleProps {
+  startOpen?: boolean;
+}
+
+function Example({ startOpen = false }: ExampleProps) {
   const [open, setOpen] = useState(startOpen);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);

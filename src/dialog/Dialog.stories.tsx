@@ -8,7 +8,11 @@ import { DialogTitle } from './DialogTitle';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 
-function Example({ startOpen = false }: { startOpen?: boolean }) {
+interface ExampleProps {
+  startOpen?: boolean;
+}
+
+function Example({ startOpen = false }: ExampleProps) {
   const [open, setOpen] = useState(startOpen);
   return (
     <>

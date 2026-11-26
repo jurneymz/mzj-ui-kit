@@ -3,7 +3,11 @@ import { T } from '../../storybook/T';
 import { Fieldset } from '../fieldset/Fieldset';
 import { DateInput, type DateInputProps } from './DateInput';
 
-function Example({ wrong = false, ...props }: DateInputProps & { wrong?: boolean }) {
+interface ExampleProps extends DateInputProps {
+  wrong?: boolean;
+}
+
+function Example({ wrong = false, ...props }: ExampleProps) {
   return (
     <Fieldset
       legend={<T>Date of birth</T>}

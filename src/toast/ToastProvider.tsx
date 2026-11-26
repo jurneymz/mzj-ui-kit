@@ -7,13 +7,17 @@ interface ShownToast extends ToastOptions {
   id: number;
 }
 
+export interface ToastProviderProps {
+  children: ReactNode;
+}
+
 /**
  * Put it once around the app. Anything inside can then call `useToast()`.
  *
  * A toast is for a short result that needs no answer ("Saved.", "Link copied."). It is read aloud,
  * and closes itself. For anything the person must read or act on, use `Banner` or `ConfirmDialog`.
  */
-export function ToastProvider({ children }: { children: ReactNode }) {
+export function ToastProvider({ children }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ShownToast[]>([]);
   const nextId = useRef(0);
 

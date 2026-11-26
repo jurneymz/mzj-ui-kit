@@ -9,8 +9,12 @@ const questions: StoryText[] = [
   'How long does it take?',
 ];
 
+export interface SuggestionsProps {
+  onAsk: (question: string) => void;
+}
+
 /** Questions to start from, shown while the conversation is empty. Pressing one asks it. */
-export function Suggestions({ onAsk }: { onAsk: (question: string) => void }) {
+export function Suggestions({ onAsk }: SuggestionsProps) {
   const t = useStoryText();
   return (
     <div className={st.buttons}>

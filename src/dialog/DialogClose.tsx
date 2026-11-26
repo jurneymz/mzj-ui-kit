@@ -4,8 +4,12 @@ import * as s from './Dialog.css';
 import { useDialog } from './DialogContext';
 import { useMessages } from '../locale/LocaleContext';
 
+export interface DialogCloseProps {
+  label?: string;
+}
+
 /** Round close button pinned to the top-right corner. */
-export function DialogClose({ label }: { label?: string }) {
+export function DialogClose({ label }: DialogCloseProps) {
   const { close } = useDialog('DialogClose');
   const messages = useMessages();
   return (

@@ -39,8 +39,12 @@ export const sampleRecipients: Recipient[] = [
   link: 'https://pay.example.com/l/6329103',
 }));
 
+export interface RecipientsTableProps {
+  recipients?: Recipient[];
+}
+
 /** Recipients table whose "Share link" button opens the share dialog for that row. */
-export function RecipientsTable({ recipients = sampleRecipients }: { recipients?: Recipient[] }) {
+export function RecipientsTable({ recipients = sampleRecipients }: RecipientsTableProps) {
   const [sharing, setSharing] = useState<Recipient | null>(null);
   const { paymentLinks: text } = useMessages();
   const closeDialog = () => setSharing(null);

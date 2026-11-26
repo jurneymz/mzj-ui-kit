@@ -21,7 +21,11 @@ const prefectures = [
   'Okinawa',
 ] as const;
 
-function Example({ startWith = '' }: { startWith?: string }) {
+interface ExampleProps {
+  startWith?: string;
+}
+
+function Example({ startWith = '' }: ExampleProps) {
   const t = useStoryText();
   const options = prefectures.map((name) => ({ value: name.toLowerCase(), label: t(name) }));
   return (

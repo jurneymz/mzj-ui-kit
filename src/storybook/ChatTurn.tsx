@@ -7,8 +7,12 @@ import type { ChatDemoMessage } from './useChatDemo';
 /** The other person in the made-up conversation. */
 const OTHER = 'Sora';
 
+export interface ChatTurnProps {
+  message: ChatDemoMessage;
+}
+
 /** One message of the chat story: mine in a bubble at the right, the other person's at the left. */
-export function ChatTurn({ message }: { message: ChatDemoMessage }) {
+export function ChatTurn({ message }: ChatTurnProps) {
   const t = useStoryText();
 
   // A line written for the story is translated; what was typed is shown as it is.

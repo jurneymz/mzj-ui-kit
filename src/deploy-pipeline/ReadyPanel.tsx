@@ -2,16 +2,14 @@ import type { ReactNode } from 'react';
 import { PlayArrowIcon } from '../icons';
 import * as s from './ReadyPanel.css';
 
-/** Idle-state message: icon tile, title and one line of description. */
-export function ReadyPanel({
-  title,
-  description,
-  icon = <PlayArrowIcon />,
-}: {
+export interface ReadyPanelProps {
   title: string;
   description?: string;
   icon?: ReactNode;
-}) {
+}
+
+/** Idle-state message: icon tile, title and one line of description. */
+export function ReadyPanel({ title, description, icon = <PlayArrowIcon /> }: ReadyPanelProps) {
   return (
     <div className={s.root}>
       <span className={s.tile} aria-hidden="true">
