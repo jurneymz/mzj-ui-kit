@@ -154,6 +154,59 @@ There is no chat-only screen component: a conversation is put together from part
 - Examples / Chat and Examples / Assistant show the two put together with `AppShell`, `Spinner`,
   `Banner`, `IconButton` and `useToast`.
 
+### Sources and corrections (RAG)
+
+General parts for showing what a search found and what it suggests. They go anywhere: inside a
+`Message`, beside a document, in a table.
+
+```tsx
+<p>
+  The guide asks for the deadline as a date.<CitationMark index={1} href="#source-1" />
+</p>
+<TextDiff before="Submit the form until Friday." after="Submit the form by Friday, 14 March." />
+<SourceList>
+  <SourceCard id="source-1" index={1} title="Application guide" href="/guide" meta="Page 12" score={0.92}>
+    <Highlight>Write the deadline as a date.</Highlight> Applications are accepted online.
+  </SourceCard>
+</SourceList>
+```
+
+- `SourceList` has two looks, both from the DADS resource list: `variant="list"` (default) is rows with
+  a line under each, for inside an answer or a side panel; `variant="frame"` is framed cards side by
+  side, for a page of results of its own.
+- `SourceCard`: the name of a document, how well it matched (`score`, 0 to 1), and the passage that was
+  used. `Highlight` marks the words that matched.
+- `Score` is also usable on its own: "Similarity 92%" with a short bar. The number is always shown.
+- `CitationMark` is the numbered mark in the text. It jumps to the `SourceCard` with that `id`.
+- `TextDiff` shows a correction in place: removed text stays readable under a red line, added text is
+  underlined and bold, the way an office document shows a revision. No coloured boxes. `diffText(before, after, lang)` gives the runs
+  if you want to draw them yourself.
+- Examples / Answer with sources shows them together with `ToolCall` and `Message`.
+
+### Content with a panel at the right
+
+```tsx
+<SplitLayout
+  panel={
+    open && (
+      <SidePanel title="Sources" onClose={close}>
+        ...
+      </SidePanel>
+    )
+  }
+>
+  ...the document, the form, the conversation...
+</SplitLayout>
+```
+
+- `SidePanel` is for what belongs to the content but is not part of it: the sources of an answer,
+  suggested corrections, the details of a selected row. It is a flat column with a line at its left,
+  not a card over the page, and it does not take the focus away as a dialog does.
+- It stays in view while the content scrolls (under the header of an `AppShell`), and moves under the
+  content on a narrow screen.
+- To show which item was asked for, give `SourceCard` `selected`. See Examples / Content with side panel:
+  pressing a `CitationMark` opens the panel and marks its source.
+
 ### Choosing from a list
 
 `Select` for a list short enough to scan. `Combobox` for a long one: type to narrow it down.

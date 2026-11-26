@@ -1,6 +1,7 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { focusRing, narrowScreen, reduceMotion } from '../theme/focus.css';
+import { stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 const HEADER_HEIGHT = '56px';
@@ -13,6 +14,8 @@ const HOVER_ON_BAND = 'rgba(0, 0, 0, 0.2)';
 const PRESSED_ON_BAND = 'rgba(0, 0, 0, 0.35)';
 
 export const root = style({
+  // Anything inside that sticks to the top (a side panel) stops under the header band.
+  vars: { [stickyTop]: HEADER_HEIGHT },
   display: 'grid',
   gridTemplateRows: 'auto 1fr',
   minHeight: '100dvh',

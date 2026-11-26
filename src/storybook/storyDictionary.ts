@@ -210,6 +210,35 @@ export const storyDictionary = {
   'The answer could not be written': '回答を作成できませんでした',
   'Try again': 'もう一度試す',
 
+  // sources, scores and corrections
+  'Page 12': '12ページ',
+  'Fee table': '手数料一覧',
+  'Updated 1 April 2025': '2025年4月1日更新',
+  'Frequently asked questions': 'よくある質問',
+  'Applications are accepted online.': '申請はオンラインで受け付けています。',
+  'Prepare an identity document and your bank account details.':
+    '本人確認書類と口座情報を用意してください。',
+  'The fee for a standard application is 300 yen.': '通常申請の手数料は300円です。',
+  'Please check this sentence of my application.': '申請書のこの文を確認してください。',
+  'Searching for similar documents': '類似文書を検索',
+  '3 documents found.': '3件の文書が見つかりました。',
+  'The guide asks for the deadline as a date.': 'ガイドでは、期限を日付で書くよう求めています。',
+  'The fee should be stated as well.': '手数料も明記してください。',
+  'Suggested correction': '修正案',
+  'Please submit the form until Friday.': '金曜日まで申請書を提出してください。',
+  'Please submit the form by Friday, 14 March.': '3月14日（金）までに申請書を提出してください。',
+  'Write the deadline as a date.': '期限は日付で記入してください。',
+
+  // side panel
+  'Application check': '申請書の確認',
+  'The assistant compared your draft with similar documents.':
+    'アシスタントが下書きを類似文書と比較しました。',
+  'Show sources': '参照元を表示',
+  Sources: '参照元',
+  'Purpose of the application': '申請の目的',
+  'This application is for the subsidy for small businesses.': '小規模事業者向け補助金の申請です。',
+  Deadline: '提出期限',
+
   // term
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',

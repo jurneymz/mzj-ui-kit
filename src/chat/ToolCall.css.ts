@@ -3,30 +3,26 @@ import { row, text } from '../theme/common.css';
 import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
-/** A quiet outlined row inside an answer. Opening follows the DADS disclosure (native <details>). */
+/**
+ * A plain line inside an answer, opened like the DADS disclosure (native <details>): no box around
+ * it, so nothing changes size when it opens.
+ */
 export const root = style({
-  boxSizing: 'border-box',
-  // One fixed width, open or closed and whatever the name, so nothing around it moves when it opens.
-  // It only gets narrower when its place is narrower than this.
-  width: 'min(28em, 100%)',
-  border: `1px solid ${vars.color.divider}`,
-  borderRadius: vars.radius[8],
-  background: vars.color.surface,
+  maxWidth: '100%',
   fontFamily: vars.font.sans,
   ...text.caption,
   color: vars.color.text,
   whiteSpace: 'normal',
 });
 
-const rowPadding = `${vars.space[8]} ${vars.space[12]}`;
-export const line = style({ ...row(vars.space[8]), padding: rowPadding });
+export const line = style({ ...row(vars.space[8]), minHeight: vars.size.icon.lg });
 
 export const summary = style({
   ...row(vars.space[8]),
+  width: 'fit-content',
+  maxWidth: '100%',
   minHeight: vars.size.target,
-  boxSizing: 'border-box',
-  padding: rowPadding,
-  borderRadius: vars.radius[8],
+  borderRadius: vars.radius[4],
   listStyle: 'none',
   textUnderlineOffset: 3,
   cursor: 'pointer',
@@ -34,19 +30,21 @@ export const summary = style({
   ':hover': { textDecoration: 'underline' },
   selectors: { '&::-webkit-details-marker': { display: 'none' } },
 });
-export const name = style({ flex: 1, minWidth: 0, overflowWrap: 'anywhere' });
+export const name = style({ minWidth: 0, overflowWrap: 'anywhere' });
 
-/** At the right end. Points down when closed, up when open. */
+/** After the name. Points down when closed, up when open. */
 export const arrow = style({
   flex: 'none',
-  marginLeft: 'auto',
   selectors: { [`${root}[open] &`]: { transform: 'rotate(180deg)' } },
 });
 
+/** Under the name, in line with it (past the 16px icon and the gap), behind a fine line. */
 export const details = style({
-  padding: vars.space[12],
-  borderTop: `1px solid ${vars.color.divider}`,
-  fontFamily: vars.font.mono,
+  maxWidth: '40em',
+  marginLeft: 7,
+  padding: `${vars.space[4]} 0 ${vars.space[8]} ${vars.space[16]}`,
+  borderLeft: `2px solid ${vars.color.divider}`,
+  color: vars.color.textSecondary,
   overflowWrap: 'anywhere',
   whiteSpace: 'pre-wrap',
 });

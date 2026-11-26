@@ -623,6 +623,58 @@ const tests = {
     expect('copying says so', await page.getByText('Copied.').count(), 1);
   },
 
+  async 'sources: citation, score, correction'(page) {
+    await page.goto(story('examples-answer-with-sources--default'));
+    const mark = page.getByRole('link', { name: 'Source 2' });
+    await mark.waitFor();
+    await mark.click();
+    expect('a citation mark jumps to its source', new URL(page.url()).hash, '#source-2');
+    expect(
+      'the score is read as words and a number',
+      await page.locator('#source-1').getByText('Similarity').innerText(),
+      'Similarity 92%',
+    );
+    expect(
+      'a correction marks what is removed and what is added',
+      [await page.locator('del').allTextContents(), await page.locator('ins').allTextContents()],
+      [['Removed: until'], ['Added: by', 'Added: , 14 March']],
+    );
+    expect(
+      'the matching words of a passage are a <mark>',
+      await page.locator('#source-1 mark').innerText(),
+      'Write the deadline as a date.',
+    );
+  },
+
+  async 'side panel: opens beside the content, marks the source, closes'(page) {
+    await page.goto(story('examples-content-with-side-panel--closed'));
+    const panel = page.getByRole('complementary', { name: 'Sources' });
+    const mark = page.getByRole('link', { name: 'Source 1' });
+    await mark.waitFor();
+    expect('the panel is not there to begin with', await panel.count(), 0);
+    await mark.click();
+    expect(
+      'pressing a citation opens it and marks that source',
+      [
+        await panel.count(),
+        await panel.locator('[aria-current="true"]').getByRole('link').innerText(),
+      ],
+      [1, 'Application guide'],
+    );
+    const content = await page.getByRole('heading', { level: 1 }).boundingBox();
+    const beside = await panel.boundingBox();
+    expect('it sits to the right of the content', beside.x > content.x + content.width / 2, true);
+    await panel.getByRole('button', { name: 'Close panel' }).click();
+    expect('the close button removes it', await panel.count(), 0);
+
+    await page.setViewportSize({ width: 390, height: 700 });
+    await mark.click();
+    const under = await panel.boundingBox();
+    const text = await mark.boundingBox();
+    expect('on a narrow screen it goes under the content', under.y > text.y, true);
+    await page.setViewportSize({ width: 900, height: 900 });
+  },
+
   async 'email suggestions: keyboard, pointer, scrolling'(page) {
     await page.goto(story('parts-form-formfield--email-with-domains'));
     const box = page.getByRole('combobox', { name: 'Email address' });

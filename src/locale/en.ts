@@ -24,6 +24,14 @@ export const en: Messages = {
     toolDone: 'Done',
     toolFailed: 'Failed',
   },
+  sidePanel: { close: 'Close panel' },
+  rag: {
+    sources: 'Sources',
+    source: (index) => `Source ${index}`,
+    similarity: 'Similarity',
+    removed: 'Removed',
+    added: 'Added',
+  },
   calendar: {
     year: 'Year',
     previousMonth: 'Previous month',

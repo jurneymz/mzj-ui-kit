@@ -28,6 +28,14 @@ export const ja: Messages = {
     toolDone: '完了',
     toolFailed: '失敗',
   },
+  sidePanel: { close: 'パネルを閉じる' },
+  rag: {
+    sources: '参照元',
+    source: (index) => `参照元${index}`,
+    similarity: '類似度',
+    removed: '削除',
+    added: '追加',
+  },
   calendar: {
     year: '年',
     previousMonth: '前の月',

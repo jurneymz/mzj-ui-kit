@@ -39,6 +39,21 @@ export interface Messages {
     toolDone: string;
     toolFailed: string;
   };
+  sidePanel: {
+    /** Accessible name of the button that closes the panel. */
+    close: string;
+  };
+  rag: {
+    /** Accessible name of a list of sources. */
+    sources: string;
+    /** Accessible name of the mark that points to a source: "Source 2". */
+    source: (index: number) => string;
+    /** What a score measures, read before the number: "Similarity 92%". */
+    similarity: string;
+    /** Read before removed and added text in a `TextDiff`. */
+    removed: string;
+    added: string;
+  };
   calendar: {
     /** Accessible name of the year select. */
     year: string;
