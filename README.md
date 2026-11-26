@@ -470,6 +470,9 @@ Written so the next person can follow a value from where it is decided to where 
   then `function Avatar({ name }: AvatarProps)`. Never an inline type in the signature
   (`({ name }: { name: string })`), not even for one prop. To add to another component's props, extend:
   `interface ExampleProps extends DateInputProps { wrong?: boolean }`.
+- `interface` for props and any other object shape; `type` only for what an interface cannot say: a
+  union (`type Tone = 'info' | 'error'`), a function type, an alias. `extends` reports a property that
+  clashes with the one it inherits, where `&` would let it through.
 - No ternary that picks between two elements inside JSX (`{a ? <X /> : <Y />}`), least of all inside a
   `.map()`. Move the choice into a small component of its own that returns early:
   `if (part.kind === 'tool') return <ToolCall ... />; return <p>...</p>;`. `{condition && <X />}` is fine.
