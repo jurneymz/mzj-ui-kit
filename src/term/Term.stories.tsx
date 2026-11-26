@@ -7,7 +7,7 @@ import { Term } from './Term';
  * Esc closes it. Use it for a term the reader may not know, not for something they must read.
  */
 const meta = {
-  title: 'Parts/Term',
+  title: 'Parts/Feedback/Term',
   component: Term,
   args: {
     children: 'business days',

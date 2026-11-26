@@ -29,7 +29,7 @@ function S3Upload() {
 }
 
 const meta = {
-  title: 'Parts/FileUpload with S3',
+  title: 'Parts/Files/FileUpload with S3',
   component: S3Upload,
   tags: ['!autodocs'],
 } satisfies Meta<typeof S3Upload>;

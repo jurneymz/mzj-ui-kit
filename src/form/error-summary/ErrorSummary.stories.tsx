@@ -29,7 +29,7 @@ function Example() {
 
 /**
  * Every problem of a form at the top of it. Press a message to go to its field.
- * In a whole form, see Examples / Contact form.
+ * In a whole form, see Examples / Forms / Contact form.
  */
 const meta = {
   title: 'Parts/Form/ErrorSummary',

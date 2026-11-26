@@ -4,7 +4,7 @@ import { Spinner } from './Spinner';
 
 /** Shows that something is loading. Screen readers hear the label ("Loading" unless you set one). */
 const meta = {
-  title: 'Parts/Spinner',
+  title: 'Parts/Feedback/Spinner',
   component: Spinner,
 } satisfies Meta<typeof Spinner>;
 export default meta;

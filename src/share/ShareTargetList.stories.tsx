@@ -4,7 +4,7 @@ import { ShareTargetList } from './ShareTargetList';
 import * as st from '../storybook/story.css';
 
 const meta = {
-  title: 'Parts/ShareTargetList',
+  title: 'Parts/Data/ShareTargetList',
   component: ShareTargetList,
   args: {
     heading: 'Share to',

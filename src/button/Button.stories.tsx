@@ -12,7 +12,7 @@ const icon = iconArg('icon', {
 });
 
 const meta = {
-  title: 'Parts/Button',
+  title: 'Parts/Actions/Button',
   component: Button,
   decorators: [icon.decorator],
   args: { children: 'Save', variant: 'solid', size: 'md' },

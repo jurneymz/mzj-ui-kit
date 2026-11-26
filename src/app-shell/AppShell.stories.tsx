@@ -83,7 +83,7 @@ function Example() {
  * the sidebar turns into a drawer behind the menu button. Press Tab once to see the skip link.
  */
 const meta = {
-  title: 'Examples/App shell',
+  title: 'Examples/Screens/App shell',
   component: Example,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Example>;

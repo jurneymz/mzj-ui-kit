@@ -19,7 +19,7 @@ import { Stepper } from './Stepper';
 import * as st from '../storybook/story.css';
 
 const [build, test, preview] = defaultStages;
-const meta = { title: 'Parts/Pipeline' } satisfies Meta;
+const meta = { title: 'Parts/Feedback/Pipeline' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

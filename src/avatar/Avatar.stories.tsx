@@ -5,7 +5,7 @@ import { Avatar } from './Avatar';
 
 /** A round mark for a person or a service. Always put the name next to it as text. */
 const meta = {
-  title: 'Parts/Avatar',
+  title: 'Parts/Data/Avatar',
   component: Avatar,
   args: { name: 'Hana Tanaka' },
 } satisfies Meta<typeof Avatar>;

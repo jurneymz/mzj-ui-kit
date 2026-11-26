@@ -7,7 +7,7 @@ import { TextDiff } from './TextDiff';
  * worked out by words (with the browser's word boundaries, which also work for Japanese).
  */
 const meta = {
-  title: 'Parts/TextDiff',
+  title: 'Parts/Chat and AI/TextDiff',
   component: TextDiff,
   args: {
     before: 'Please submit the form until Friday.',

@@ -121,7 +121,7 @@ const toIso = (date) => `${date.year}-${date.month}-${date.day}`;
 
 const tests = {
   async 'plain form: errors, focus, submit'(page) {
-    await page.goto(story('examples-contact-form--default'));
+    await page.goto(story('examples-forms-contact-form--default'));
     await page.getByRole('button', { name: 'Send' }).click();
     const name = page.getByRole('textbox', { name: /Name/ });
     expect(
@@ -175,7 +175,7 @@ const tests = {
   },
 
   async 'React Hook Form: register, errors, upload guard, reset'(page) {
-    await page.goto(story('examples-contact-form-react-hook-form--default'));
+    await page.goto(story('examples-forms-contact-form-react-hook-form--default'));
     await page.getByRole('button', { name: 'Send' }).click();
     const name = page.getByRole('textbox', { name: /Name/ });
     expect(
@@ -252,7 +252,7 @@ const tests = {
   },
 
   async 'app shell: skip link, drawer on a narrow screen'(page) {
-    await page.goto(story('examples-app-shell--default'));
+    await page.goto(story('examples-screens-app-shell--default'));
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.waitForTimeout(500); // Storybook renders the story once more after it first appears
     await page.keyboard.press('Tab');
@@ -338,7 +338,7 @@ const tests = {
     await toggle.press('Space');
     expect('Space turns it off', await toggle.getAttribute('aria-checked'), 'false');
 
-    await page.goto(story('parts-form-dateinput--with-error'));
+    await page.goto(story('parts-dates-dateinput--with-error'));
     const day = page.getByRole('textbox', { name: 'Day' });
     expect(
       'each box is marked invalid by the fieldset',
@@ -356,7 +356,7 @@ const tests = {
   },
 
   async 'calendar: keys, limits'(page) {
-    await page.goto(story('parts-calendar--chosen'));
+    await page.goto(story('parts-dates-calendar--chosen'));
     const focusedDay = () => page.evaluate(() => document.activeElement.dataset.day);
     const pressed = () => page.locator('[aria-pressed="true"]').getAttribute('data-day');
     await page.locator('[data-day="2025-02-18"]').focus();
@@ -381,7 +381,7 @@ const tests = {
     await page.getByRole('button', { name: 'Clear' }).click();
     expect('Clear removes the choice', await page.locator('[aria-pressed="true"]').count(), 0);
 
-    await page.goto(story('parts-calendar--with-limits'));
+    await page.goto(story('parts-dates-calendar--with-limits'));
     expect(
       'days outside the limits cannot be chosen',
       [
@@ -393,7 +393,7 @@ const tests = {
   },
 
   async 'date range picker: pick two days, type, close'(page) {
-    await page.goto(story('parts-form-daterangepicker--empty'));
+    await page.goto(story('parts-dates-daterangepicker--empty'));
     const open = page.getByRole('button', { name: 'Choose from the calendar' });
     const calendar = page.getByRole('dialog', { name: 'Calendar' });
     const sent = async () => [
@@ -442,7 +442,7 @@ const tests = {
   },
 
   async 'date range picker: calendar, keyboard, range'(page) {
-    await page.goto(story('parts-form-daterangepicker--filled'));
+    await page.goto(story('parts-dates-daterangepicker--filled'));
     const open = page.getByRole('button', { name: 'Choose from the calendar' });
     const calendar = page.getByRole('dialog', { name: 'Calendar' });
     const focusedDay = () => page.evaluate(() => document.activeElement.getAttribute('data-day'));
@@ -478,7 +478,7 @@ const tests = {
     await page.keyboard.press('Escape');
     expect('Esc closes the calendar', await calendar.count(), 0);
 
-    await page.goto(story('parts-form-daterangepicker--with-error'));
+    await page.goto(story('parts-dates-daterangepicker--with-error'));
     await page.getByText('Enter an end date on or after the start date.').waitFor();
     expect(
       'an error marks all six boxes',
@@ -488,7 +488,7 @@ const tests = {
   },
 
   async 'React Hook Form: combobox, date range and switch'(page) {
-    await page.goto(story('examples-booking-form-react-hook-form--default'));
+    await page.goto(story('examples-forms-booking-form-react-hook-form--default'));
     const send = page.getByRole('button', { name: 'Send' });
     await send.waitFor();
     await send.click();
@@ -544,7 +544,7 @@ const tests = {
   },
 
   async 'chat and assistant: send, new line, stop, copy'(page) {
-    await page.goto(story('examples-chat--default'));
+    await page.goto(story('examples-chat-and-ai-chat--default'));
     const log = page.getByRole('log', { name: 'Messages' });
     const box = page.getByRole('textbox', { name: 'Message' });
     await box.waitFor();
@@ -567,7 +567,7 @@ const tests = {
       .waitFor({ timeout: 4000 });
     expect('the reply is added to the log', await log.locator('li').count(), 4);
 
-    await page.goto(story('examples-assistant--with-tools'));
+    await page.goto(story('examples-chat-and-ai-assistant--with-tools'));
     const answerLog = page.getByRole('log');
     await page.getByRole('button', { name: 'How do I apply?' }).click();
     const stop = page.getByRole('button', { name: 'Stop' });
@@ -615,7 +615,7 @@ const tests = {
       1,
     );
 
-    await page.goto(story('examples-assistant--without-tools'));
+    await page.goto(story('examples-chat-and-ai-assistant--without-tools'));
     await page.getByRole('button', { name: 'How do I apply?' }).click();
     await page.getByRole('button', { name: 'Copy the answer' }).waitFor({ timeout: 6000 });
     expect('without tools there is no tool call', await page.locator('details').count(), 0);
@@ -624,7 +624,7 @@ const tests = {
   },
 
   async 'sources: citation, score, correction'(page) {
-    await page.goto(story('examples-answer-with-sources--default'));
+    await page.goto(story('examples-chat-and-ai-answer-with-sources--default'));
     const mark = page.getByRole('link', { name: 'Source 2' });
     await mark.waitFor();
     await mark.click();
@@ -647,7 +647,7 @@ const tests = {
   },
 
   async 'side panel: opens beside the content, marks the source, closes'(page) {
-    await page.goto(story('examples-content-with-side-panel--closed'));
+    await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });
     const mark = page.getByRole('link', { name: 'Source 1' });
     await mark.waitFor();
@@ -730,7 +730,7 @@ const tests = {
   },
 
   async 'file upload: rejection, failure, retry, remove'(page) {
-    await page.goto(story('parts-fileupload--multiple'));
+    await page.goto(story('parts-files-fileupload--multiple'));
     const nfd = '보고서.pdf'.normalize('NFD'); // how macOS sends Korean file names
     await page.locator('input[type=file]').setInputFiles([
       { name: nfd, mimeType: 'application/pdf', buffer: Buffer.alloc(1000) },
@@ -768,7 +768,7 @@ const tests = {
   },
 
   async 'S3 uploader: bytes, names, signature, retry, cancel'(page, { s3 }) {
-    await page.goto(story('parts-fileupload-with-s3--default'));
+    await page.goto(story('parts-files-fileupload-with-s3--default'));
     const pick = (files) => page.locator('input[type=file]').setInputFiles(files);
     const binary = crypto.randomBytes(200 * 1024);
     binary[0] = 0xff; // not valid UTF-8 on purpose
@@ -834,7 +834,7 @@ const tests = {
   },
 
   async 'Uppy adapter: restrictions and progress come from Uppy'(page) {
-    await page.goto(story('parts-fileupload-with-uppy--default'));
+    await page.goto(story('parts-files-fileupload-with-uppy--default'));
     await page.locator('input[type=file]').setInputFiles([
       { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.alloc(3000) },
       { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.alloc(10) },
@@ -853,7 +853,7 @@ const tests = {
   },
 
   async 'Japanese: built-in text and sample text switch together'(page) {
-    await page.goto(story('examples-contact-form-react-hook-form--default', 'ja'));
+    await page.goto(story('examples-forms-contact-form-react-hook-form--default', 'ja'));
     await page.getByRole('button', { name: '送信' }).click();
     expect(
       'the page language is set',
@@ -876,7 +876,7 @@ const tests = {
   async 'touch screens: no sticky hover, larger targets'(page, { browser }) {
     const context = await browser.newContext({ ...devices['iPhone 13'] });
     const phone = await context.newPage();
-    await phone.goto(story('parts-button--outline'));
+    await phone.goto(story('parts-actions-button--outline'));
     const button = phone.getByRole('button').first();
     const before = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
     await button.tap();
@@ -885,7 +885,7 @@ const tests = {
       await button.evaluate((el) => getComputedStyle(el).backgroundColor),
       before,
     );
-    await phone.goto(story('parts-button--sizes'));
+    await phone.goto(story('parts-actions-button--sizes'));
     expect(
       'the small button grows to 44px',
       await phone
@@ -893,7 +893,7 @@ const tests = {
         .evaluate((el) => el.getBoundingClientRect().height),
       44,
     );
-    await phone.goto(story('parts-fileupload--multiple'));
+    await phone.goto(story('parts-files-fileupload--multiple'));
     expect(
       'the drop hint is hidden',
       await phone.getByText('or drop files here').isVisible(),
@@ -903,7 +903,7 @@ const tests = {
   },
 
   async 'dialog: opens, closes with Esc, returns focus'(page) {
-    await page.goto(story('parts-dialog--closed'));
+    await page.goto(story('parts-overlays-dialog--closed'));
     const opener = page.getByRole('button', { name: 'Open dialog' });
     await opener.click();
     expect('the dialog is open', await page.getByRole('dialog').isVisible(), true);

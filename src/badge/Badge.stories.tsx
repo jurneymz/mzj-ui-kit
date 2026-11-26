@@ -5,12 +5,11 @@ import { Badge } from './Badge';
 
 /** A short state label. The text says the state; the colour only helps to scan. */
 const meta = {
-  title: 'Parts/Badge',
+  title: 'Parts/Feedback/Badge',
   component: Badge,
   args: { children: 'Draft' },
 } satisfies Meta<typeof Badge>;
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
 export const Neutral: Story = {};

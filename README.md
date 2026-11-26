@@ -70,7 +70,7 @@ a "Skip to main content" link. With a router, pass its link: `<NavItem as={Link}
 
 ### A form from start to finish
 
-Check, confirm, then replace the form with the result (see Examples / Contact form):
+Check, confirm, then replace the form with the result (see Examples / Forms / Contact form):
 
 ```tsx
 <form noValidate onSubmit={check}>
@@ -151,7 +151,7 @@ There is no chat-only screen component: a conversation is put together from part
   `<ToolCall name="Searching the application guide" status="running" />`. The states are `running`,
   `done` and `failed`. Name it in the reader's words, not after the function. With children it opens
   to show what went in and what came out.
-- Examples / Chat and Examples / Assistant show the two put together with `AppShell`, `Spinner`,
+- Examples / Chat and AI / Chat and Examples / Chat and AI / Assistant show the two put together with `AppShell`, `Spinner`,
   `Banner`, `IconButton` and `useToast`.
 
 ### Sources and corrections (RAG)
@@ -181,7 +181,7 @@ General parts for showing what a search found and what it suggests. They go anyw
 - `TextDiff` shows a correction in place: removed text stays readable under a red line, added text is
   underlined and bold, the way an office document shows a revision. No coloured boxes. `diffText(before, after, lang)` gives the runs
   if you want to draw them yourself.
-- Examples / Answer with sources shows them together with `ToolCall` and `Message`.
+- Examples / Chat and AI / Answer with sources shows them together with `ToolCall` and `Message`.
 
 ### Content with a panel at the right
 
@@ -204,7 +204,7 @@ General parts for showing what a search found and what it suggests. They go anyw
   not a card over the page, and it does not take the focus away as a dialog does.
 - It stays in view while the content scrolls (under the header of an `AppShell`), and moves under the
   content on a narrow screen.
-- To show which item was asked for, give `SourceCard` `selected`. See Examples / Content with side panel:
+- To show which item was asked for, give `SourceCard` `selected`. See Examples / Chat and AI / Content with side panel:
   pressing a `CitationMark` opens the panel and marks its source.
 
 ### Choosing from a list
@@ -332,7 +332,7 @@ import { FormField, Input, Select, Textarea, RadioGroup, Radio, Fieldset, Checkb
 - Write "Required" as text. Do not use an asterisk or colour alone.
 - An error says what is wrong and how to fix it, and sits right under the control.
 - `required` sets `aria-required`, not the browser's own validation. Validate in your submit handler,
-  add `noValidate` to the form, and move focus to the first field with an error (see Examples / Contact form).
+  add `noValidate` to the form, and move focus to the first field with an error (see Examples / Forms / Contact form).
 
 ## React Hook Form
 
@@ -371,11 +371,11 @@ problem there too, in the order of the fields.
 The parts whose value is not one text input have their own adapters: `RhfSwitch` (a boolean),
 `RhfCombobox` (the option value; it brings its own label and error), and `RhfDateInput`,
 `RhfDatePicker`, `RhfDateRangePicker` (put them in an `RhfFieldset` with the same `name`, which shows
-the error). Check a date with `toIsoDate` in a rule or a resolver. See Examples / Booking form.
+the error). Check a date with `toIsoDate` in a rule or a resolver. See Examples / Forms / Booking form.
 
 On a failed submit, focus moves to the first field with an error. Without the adapter the components
 still work with plain `register`: `<FormField label="Name" error={errors.name?.message}><Input {...register('name')} /></FormField>`.
-See Examples / Contact form (React Hook Form).
+See Examples / Forms / Contact form (React Hook Form).
 
 ## File upload
 

@@ -4,7 +4,7 @@ import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
 import * as st from '../storybook/story.css';
 
 const meta = {
-  title: 'Examples/Payment links',
+  title: 'Examples/Screens/Payment links',
   component: RecipientsTable,
   parameters: { layout: 'fullscreen' },
   decorators: [

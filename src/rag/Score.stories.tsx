@@ -4,7 +4,7 @@ import { Score } from './Score';
 
 /** How well a document matched a search, as a percentage with a short bar. `value` is 0 to 1. */
 const meta = {
-  title: 'Parts/Score',
+  title: 'Parts/Chat and AI/Score',
   component: Score,
   args: { value: 0.92 },
 } satisfies Meta<typeof Score>;

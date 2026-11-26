@@ -70,7 +70,7 @@ function UppyDemo() {
 }
 
 const meta = {
-  title: 'Parts/FileUpload with Uppy',
+  title: 'Parts/Files/FileUpload with Uppy',
   component: UppyDemo,
 } satisfies Meta<typeof UppyDemo>;
 export default meta;

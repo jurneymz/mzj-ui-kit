@@ -24,7 +24,7 @@ function Example({ wrong = false, ...props }: ExampleProps) {
 
 /** The DADS date picker: three boxes to type into, and a button that opens a calendar. */
 const meta = {
-  title: 'Parts/Form/DatePicker',
+  title: 'Parts/Dates/DatePicker',
   component: Example,
 } satisfies Meta<typeof Example>;
 export default meta;

@@ -44,7 +44,7 @@ function Example({ variant }: ExampleProps) {
  * words in a `Highlight`. The number is the one `CitationMark`s in the text point to.
  */
 const meta = {
-  title: 'Parts/SourceCard',
+  title: 'Parts/Chat and AI/SourceCard',
   component: Example,
 } satisfies Meta<typeof Example>;
 export default meta;

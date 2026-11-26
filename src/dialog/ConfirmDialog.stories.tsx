@@ -33,10 +33,10 @@ function Example({ startOpen = false }: ExampleProps) {
 
 /**
  * Asks before something that cannot be taken back. Name the main button after what it does.
- * With a summary inside, see Examples / Contact form.
+ * With a summary inside, see Examples / Forms / Contact form.
  */
 const meta = {
-  title: 'Parts/ConfirmDialog',
+  title: 'Parts/Overlays/ConfirmDialog',
   component: Example,
   parameters: { layout: 'fullscreen' },
   decorators: [

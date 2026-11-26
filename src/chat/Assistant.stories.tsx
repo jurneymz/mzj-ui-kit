@@ -60,7 +60,7 @@ function AssistantExample(options: AssistantDemoOptions) {
 }
 
 const meta = {
-  title: 'Examples/Assistant',
+  title: 'Examples/Chat and AI/Assistant',
   component: AssistantExample,
   parameters: { layout: 'fullscreen' },
   decorators: [

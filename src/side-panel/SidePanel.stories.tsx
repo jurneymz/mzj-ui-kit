@@ -102,7 +102,7 @@ function Example({ startOpen = false }: ExampleProps) {
 }
 
 const meta = {
-  title: 'Examples/Content with side panel',
+  title: 'Examples/Chat and AI/Content with side panel',
   component: Example,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Example>;

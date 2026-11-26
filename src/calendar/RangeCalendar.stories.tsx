@@ -6,7 +6,7 @@ import { RangeCalendar } from './RangeCalendar';
  * shaded. A pick before the start moves the start.
  */
 const meta = {
-  title: 'Parts/RangeCalendar',
+  title: 'Parts/Dates/RangeCalendar',
   component: RangeCalendar,
 } satisfies Meta<typeof RangeCalendar>;
 export default meta;

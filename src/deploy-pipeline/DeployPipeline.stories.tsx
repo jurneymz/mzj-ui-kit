@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import DeployPipeline from './DeployPipeline';
 
 const meta = {
-  title: 'Examples/Deploy pipeline',
+  title: 'Examples/Screens/Deploy pipeline',
   component: DeployPipeline,
   args: { title: 'Deploy Pipeline', branch: 'main', sha: 'a3f7c1d' },
   // `stages` holds icon elements, so it has no control.

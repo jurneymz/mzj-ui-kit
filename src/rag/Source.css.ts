@@ -30,6 +30,10 @@ export const card = style({
   display: 'flex',
   alignItems: 'flex-start',
   gap: vars.space[16],
+  boxSizing: 'border-box',
+  // Room for a name and two lines under it, even when a source has only a name: the rows of a
+  // list keep a steady rhythm instead of one being much shorter than the others.
+  minHeight: '6.5em',
   padding: `${vars.space[16]} ${vars.space[8]}`,
   borderBottom: `1px solid ${vars.color.divider}`,
   selectors: {

@@ -25,7 +25,7 @@ function Example({ wrong = false, ...props }: ExampleProps) {
  * `toIsoDate(value)` gives "YYYY-MM-DD", or "" while the date is incomplete or not real.
  */
 const meta = {
-  title: 'Parts/Form/DateInput',
+  title: 'Parts/Dates/DateInput',
   component: Example,
 } satisfies Meta<typeof Example>;
 export default meta;

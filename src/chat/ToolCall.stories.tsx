@@ -9,7 +9,7 @@ import { ToolCall } from './ToolCall';
  * what went in and what came out.
  */
 const meta = {
-  title: 'Parts/ToolCall',
+  title: 'Parts/Chat and AI/ToolCall',
   component: ToolCall,
   args: { name: 'Searching the application guide', status: 'running' },
 } satisfies Meta<typeof ToolCall>;

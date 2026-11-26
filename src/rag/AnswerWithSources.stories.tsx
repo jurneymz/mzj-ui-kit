@@ -73,7 +73,7 @@ function AnswerWithSources() {
 }
 
 const meta = {
-  title: 'Examples/Answer with sources',
+  title: 'Examples/Chat and AI/Answer with sources',
   component: AnswerWithSources,
 } satisfies Meta<typeof AnswerWithSources>;
 export default meta;

@@ -3,7 +3,7 @@ import { CopyField } from './CopyField';
 import * as st from '../storybook/story.css';
 
 const meta = {
-  title: 'Parts/CopyField',
+  title: 'Parts/Data/CopyField',
   component: CopyField,
   args: { label: 'Share your link', value: 'https://pay.example.com/l/6329103' },
   decorators: [

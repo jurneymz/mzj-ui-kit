@@ -62,7 +62,7 @@ const demoUpload: Uploader<{ key: string }> = (file, { name, signal, onProgress 
   });
 
 /**
- * The same form as Examples / Contact form, with React Hook Form and zod.
+ * The same form as Examples / Forms / Contact form, with React Hook Form and zod.
  * No `register`, no `errors.x?.message`, no focus code: the adapter does those.
  * Valid values are shown back in a dialog before sending; once sent, the result replaces the form.
  * Open the "Form State" panel below the canvas to watch the values and errors change.
@@ -191,7 +191,7 @@ function ContactFormRhf() {
 }
 
 const meta = {
-  title: 'Examples/Contact form (React Hook Form)',
+  title: 'Examples/Forms/Contact form (React Hook Form)',
   component: ContactFormRhf,
 } satisfies Meta<typeof ContactFormRhf>;
 export default meta;

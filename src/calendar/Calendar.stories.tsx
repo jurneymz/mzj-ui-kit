@@ -6,7 +6,7 @@ import { Calendar } from './Calendar';
  * week, Page Up and Page Down by a month, Enter or Space chooses.
  */
 const meta = {
-  title: 'Parts/Calendar',
+  title: 'Parts/Dates/Calendar',
   component: Calendar,
   args: { defaultValue: '2025-02-18' },
 } satisfies Meta<typeof Calendar>;

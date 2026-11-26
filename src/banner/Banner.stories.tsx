@@ -9,7 +9,7 @@ import { Banner } from './Banner';
  * Set `announce` when it appears after something the person did.
  */
 const meta = {
-  title: 'Parts/Banner',
+  title: 'Parts/Feedback/Banner',
   component: Banner,
   args: {
     title: 'Maintenance on 12 March',

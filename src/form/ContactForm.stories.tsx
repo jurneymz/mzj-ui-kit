@@ -155,7 +155,7 @@ function ContactForm() {
 }
 
 const meta = {
-  title: 'Examples/Contact form',
+  title: 'Examples/Forms/Contact form',
   component: ContactForm,
 } satisfies Meta<typeof ContactForm>;
 export default meta;

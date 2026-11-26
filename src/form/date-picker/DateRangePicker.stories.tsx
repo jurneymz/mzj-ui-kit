@@ -27,7 +27,7 @@ function Example({ wrong = false, ...props }: ExampleProps) {
  * first day, then the last. The dates can also be typed.
  */
 const meta = {
-  title: 'Parts/Form/DateRangePicker',
+  title: 'Parts/Dates/DateRangePicker',
   component: Example,
 } satisfies Meta<typeof Example>;
 export default meta;

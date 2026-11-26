@@ -106,7 +106,7 @@ function ChatExample() {
 }
 
 const meta = {
-  title: 'Examples/Chat',
+  title: 'Examples/Chat and AI/Chat',
   component: ChatExample,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ChatExample>;

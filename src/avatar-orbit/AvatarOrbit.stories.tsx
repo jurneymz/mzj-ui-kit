@@ -12,7 +12,7 @@ const icon = iconArg('icon', {
 });
 
 const meta = {
-  title: 'Parts/AvatarOrbit',
+  title: 'Parts/Data/AvatarOrbit',
   component: AvatarOrbit,
   argTypes: { ...icon.argTypes },
   args: { icon: 'Link', avatars: ['AR', 'MK', 'JS', 'TN'] },

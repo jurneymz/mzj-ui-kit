@@ -21,7 +21,7 @@ function Example() {
 
 /** What was entered, shown back as label and value pairs. Used inside `ConfirmDialog` before sending. */
 const meta = {
-  title: 'Parts/SummaryList',
+  title: 'Parts/Data/SummaryList',
   component: Example,
 } satisfies Meta<typeof Example>;
 export default meta;

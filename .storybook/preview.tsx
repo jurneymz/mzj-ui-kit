@@ -76,6 +76,19 @@ const preview: Preview = {
   initialGlobals: { locale: 'en', keyColor: 'blue' },
   decorators: [withKeyColor, withLocale],
   parameters: {
+    options: {
+      // The order of the sidebar. Parts are grouped by what they are for, not by the alphabet.
+      storySort: {
+        order: [
+          'Theme',
+          'Guides',
+          'Parts',
+          ['Actions', 'Form', 'Dates', 'Files', 'Feedback', 'Overlays', 'Data', 'Chat and AI'],
+          'Examples',
+          ['Forms', 'Screens', 'Chat and AI'],
+        ],
+      },
+    },
     layout: 'padded',
     controls: { expanded: true },
     // Accessibility violations fail the story instead of only being listed.

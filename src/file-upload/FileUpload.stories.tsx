@@ -29,7 +29,7 @@ const demoUpload: Uploader<{ key: string }> = (file, { name, signal, onProgress 
   });
 
 const meta = {
-  title: 'Parts/FileUpload',
+  title: 'Parts/Files/FileUpload',
   component: FileUpload,
   args: {
     label: 'Attachments',

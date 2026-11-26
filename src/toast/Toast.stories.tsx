@@ -8,7 +8,7 @@ import { ToastProvider } from './ToastProvider';
  * `useToast()` anywhere: `toast({ message: 'Saved.' })`. It closes itself after 6 seconds.
  */
 const meta = {
-  title: 'Parts/Toast',
+  title: 'Parts/Feedback/Toast',
   component: ToastDemo,
   parameters: { layout: 'fullscreen' },
   decorators: [

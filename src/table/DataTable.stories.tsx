@@ -42,6 +42,6 @@ function Example() {
   );
 }
 
-const meta = { title: 'Parts/DataTable', component: Example } satisfies Meta<typeof Example>;
+const meta = { title: 'Parts/Data/DataTable', component: Example } satisfies Meta<typeof Example>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {};

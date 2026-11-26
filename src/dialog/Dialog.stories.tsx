@@ -41,7 +41,7 @@ function Example({ startOpen = false }: ExampleProps) {
 }
 
 const meta = {
-  title: 'Parts/Dialog',
+  title: 'Parts/Overlays/Dialog',
   component: Example,
   parameters: { layout: 'fullscreen' },
   decorators: [

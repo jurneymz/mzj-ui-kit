@@ -20,10 +20,10 @@ function Example() {
 
 /**
  * Shown in place of a form once it has been sent. Focus moves to the title when it appears.
- * In a flow, see Examples / Contact form.
+ * In a flow, see Examples / Forms / Contact form.
  */
 const meta = {
-  title: 'Parts/CompletionMessage',
+  title: 'Parts/Feedback/CompletionMessage',
   component: Example,
 } satisfies Meta<typeof Example>;
 export default meta;

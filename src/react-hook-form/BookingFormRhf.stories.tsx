@@ -86,7 +86,7 @@ function BookingForm() {
 }
 
 const meta = {
-  title: 'Examples/Booking form (React Hook Form)',
+  title: 'Examples/Forms/Booking form (React Hook Form)',
   component: BookingForm,
 } satisfies Meta<typeof BookingForm>;
 export default meta;

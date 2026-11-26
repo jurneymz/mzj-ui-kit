@@ -10,7 +10,7 @@ const icon = iconArg(
 );
 
 const meta = {
-  title: 'Parts/IconButton',
+  title: 'Parts/Actions/IconButton',
   component: IconButton,
   argTypes: {
     ...icon.argTypes,
