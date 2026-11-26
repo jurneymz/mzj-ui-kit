@@ -21,22 +21,23 @@ Works in Next.js App Router: the bundle is marked `'use client'`.
 
 Every component has a page in Storybook with its states and its props. This is the map.
 
-| Group        | Components                                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------ |
-| Actions      | `Button`, `IconButton`                                                                                       |
-| Text fields  | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`                                         |
-| Choices      | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                     |
-| Dates        | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                    |
-| Files        | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                            |
-| Form flow    | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                          |
-| Messages     | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                 |
-| Overlays     | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                               |
-| Screen       | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                       |
-| Conversation | `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
-| Answer state | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                             |
-| Long text    | `Prose`, `CodeBlock`, `Disclosure`                                                                           |
-| Sources      | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`                                 |
-| Theme        | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                             |
+| Group             | Components                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| Actions           | `Button`, `IconButton`                                                                                       |
+| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`                                         |
+| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                     |
+| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                    |
+| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                            |
+| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                          |
+| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                 |
+| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                               |
+| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                       |
+| Conversation      | `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
+| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`              |
+| Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                             |
+| Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                           |
+| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`                                 |
+| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                             |
 
 Sizes, colours and states follow the DADS React examples
 (github.com/digital-go-jp/design-system-example-components-react) wherever DADS has the component.
@@ -193,6 +194,47 @@ There is no chat-only screen component: a conversation is put together from part
 - `Skeleton` stands in for text that is on its way; `EmptyState` says why a list or a conversation is
   empty and what to do next.
 - Examples / Chat and AI / Agent shows them together.
+
+### Earlier conversations
+
+```tsx
+<AppShell
+  title="Application Desk"
+  nav={
+    <ConversationList>
+      {groupConversations(conversations, new Date()).map((group) => (
+        <ConversationGroup key={group.period} period={group.period}>
+          {group.items.map((conversation) => (
+            <ConversationItem
+              key={conversation.id}
+              href={`/chat/${conversation.id}`}
+              current={conversation.id === currentId}
+              actions={
+                <ActionMenu
+                  label={`Actions for ${conversation.title}`}
+                  items={items}
+                  onSelect={act}
+                />
+              }
+            >
+              {conversation.title}
+            </ConversationItem>
+          ))}
+        </ConversationGroup>
+      ))}
+    </ConversationList>
+  }
+/>
+```
+
+- `groupConversations` sorts anything with an `updatedAt` into Today, Yesterday, Last 7 days and
+  Earlier. It is a plain function: give it the day, it gives the groups.
+- `ConversationItem` is a row of the DADS menu list with room for its actions. Titles wrap; they are
+  never cut off. `as={Link}` takes the link of a router.
+- `ActionMenu` is a button that opens a few actions for one thing, anywhere (a table row, a card).
+  Arrow keys, Enter, Esc. `open` + `onOpenChange` when the app keeps the state. Mark what cannot be
+  taken back `danger`, and still ask first with `ConfirmDialog`.
+- The list keeps no state: which conversation is current, renaming and deleting are the app's.
 
 ### Connecting a backend (AWS or any other)
 

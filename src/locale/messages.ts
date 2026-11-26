@@ -64,6 +64,18 @@ export interface Messages {
     /** Read out and shown once the rating is in. */
     thanks: string;
   };
+  conversationList: {
+    /** Accessible name of the list of earlier conversations. */
+    label: string;
+    today: string;
+    yesterday: string;
+    lastWeek: string;
+    earlier: string;
+    /** Accessible name of the button that opens the actions of one conversation. */
+    actions: (title: string) => string;
+    rename: string;
+    delete: string;
+  };
   sidePanel: {
     /** Accessible name of the button that closes the panel. */
     close: string;

@@ -34,6 +34,16 @@ export const en: Messages = {
     send: 'Send',
     thanks: 'Thank you for your feedback.',
   },
+  conversationList: {
+    label: 'Conversations',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    lastWeek: 'Last 7 days',
+    earlier: 'Earlier',
+    actions: (title) => `Actions for ${title}`,
+    rename: 'Rename',
+    delete: 'Delete',
+  },
   sidePanel: { close: 'Close panel' },
   rag: {
     sources: 'Sources',

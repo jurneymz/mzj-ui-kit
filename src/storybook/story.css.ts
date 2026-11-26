@@ -101,3 +101,18 @@ export const assistantPage = style({
 });
 /** A sentence of an answer. The answer itself spaces its pieces. */
 export const answerText = style({ margin: 0 });
+
+/* A sidebar with a button above a list */
+export const sidebarStack = style({ display: 'grid', gap: vars.space[16] });
+export const sidebarAction = style({ padding: `0 ${vars.space[16]}` });
+/* Room for a menu that opens under its button, at the right of the row */
+export const menuStage = style({
+  display: 'flex',
+  flexDirection: 'row-reverse',
+  justifyContent: 'flex-end',
+  alignItems: 'center',
+  gap: vars.space[16],
+  minHeight: 220,
+  alignContent: 'start',
+  paddingLeft: 160,
+});

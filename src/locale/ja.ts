@@ -38,6 +38,16 @@ export const ja: Messages = {
     send: '送信',
     thanks: 'ご協力ありがとうございます。',
   },
+  conversationList: {
+    label: '会話の履歴',
+    today: '今日',
+    yesterday: '昨日',
+    lastWeek: '過去7日間',
+    earlier: 'それ以前',
+    actions: (title) => `「${title}」の操作`,
+    rename: '名前を変更',
+    delete: '削除',
+  },
   sidePanel: { close: 'パネルを閉じる' },
   rag: {
     sources: '参照元',

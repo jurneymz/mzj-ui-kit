@@ -646,6 +646,64 @@ const tests = {
     );
   },
 
+  async 'conversation list: groups, menu by keyboard, rename, delete'(page) {
+    await page.goto(story('examples-chat-and-ai-conversation-list--default'));
+    const list = page.getByRole('group', { name: 'Conversations' });
+    await list.waitFor();
+    expect(
+      'the conversations are grouped by period, newest first',
+      await list.locator('h3').allInnerTexts(),
+      ['Today', 'Yesterday', 'Last 7 days', 'Earlier'],
+    );
+    expect(
+      'the current conversation is marked',
+      await list.locator('[aria-current="page"]').innerText(),
+      'How to apply online',
+    );
+
+    const button = page.getByRole('button', { name: 'Actions for Fee for a standard application' });
+    await button.focus();
+    await page.keyboard.press('ArrowDown');
+    const menu = page.getByRole('menu');
+    await menu.waitFor();
+    expect(
+      'Arrow Down opens the menu on its first action',
+      await page.evaluate(() => document.activeElement.innerText),
+      'Rename',
+    );
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    expect(
+      'the arrows go round',
+      await page.evaluate(() => document.activeElement.innerText),
+      'Rename',
+    );
+    await page.keyboard.press('Escape');
+    expect(
+      'Esc closes it and gives the focus back to the button',
+      [await menu.count(), await button.evaluate((el) => el === document.activeElement)],
+      [0, true],
+    );
+
+    await button.click();
+    await page.getByRole('menuitem', { name: 'Rename' }).click();
+    await page.getByLabel('Title').fill('Fees');
+    await page.getByRole('button', { name: 'Save' }).click();
+    expect('renaming changes the row', await list.getByRole('link', { name: 'Fees' }).count(), 1);
+
+    await page.getByRole('button', { name: 'Actions for Fees' }).click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+    expect('deleting asks first, then removes the row', await list.getByRole('link').count(), 4);
+
+    await button
+      .page()
+      .getByRole('button', { name: /^Actions for How/ })
+      .click();
+    await page.getByRole('heading', { level: 1 }).click();
+    expect('a press outside closes the menu', await menu.count(), 0);
+  },
+
   async 'side panel: opens beside the content, marks the source, closes'(page) {
     await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });
