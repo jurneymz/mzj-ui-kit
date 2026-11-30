@@ -750,7 +750,7 @@ const tests = {
       2,
     );
 
-    await page.getByRole('button', { name: 'Send', exact: true }).click();
+    await page.getByRole('log').getByRole('button', { name: 'Send', exact: true }).click();
     expect(
       'approving replaces the buttons with the outcome',
       [
@@ -762,7 +762,7 @@ const tests = {
 
     await page.getByRole('button', { name: 'Not helpful' }).click();
     await page.getByRole('textbox', { name: /What was wrong/ }).fill('Too long');
-    await page.getByRole('button', { name: 'Send', exact: true }).click();
+    await page.getByRole('log').getByRole('button', { name: 'Send', exact: true }).click();
     expect(
       'a rating ends with thanks',
       await page.getByText('Thank you for your feedback.').count(),

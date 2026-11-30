@@ -146,3 +146,4 @@ export type {
   ConversationPeriod,
 } from './conversation-list/conversationGroups';
 export { proportion } from './theme/layout.css';
+export { emailPattern, isEmail } from './form/email';

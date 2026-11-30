@@ -254,9 +254,17 @@ const inPage = () => {
       for (const c of cons) note(`[${mode.name}] console`, s.id, c);
       if (mode.name !== 'reduced-motion') {
         await p.addScriptTag({ content: axe });
-        const a = await p.evaluate(() =>
-          axe.run('body', { rules: { region: { enabled: false } } }),
-        );
+        // Storybook's own accessibility addon may be running axe on the same page: wait and try again.
+        let a;
+        for (let attempt = 0; ; attempt += 1) {
+          try {
+            a = await p.evaluate(() => axe.run('body', { rules: { region: { enabled: false } } }));
+            break;
+          } catch (error) {
+            if (attempt >= 8 || !/already running/.test(error.message)) throw error;
+            await p.waitForTimeout(300);
+          }
+        }
         for (const v of a.violations)
           note(`[${mode.name}] axe ${v.id}`, s.id, v.nodes[0].html.slice(0, 80));
       }

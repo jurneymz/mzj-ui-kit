@@ -55,7 +55,7 @@
     "format:check": "prettier --check .",
     "audit:a11y": "node scripts/audit.cjs en && node scripts/audit.cjs ja",
     "test:behaviour": "node scripts/behaviour.cjs",
-    "test:unit": "node --test --experimental-strip-types \"examples/**/*.test.ts\"",
+    "test:unit": "node --test --experimental-strip-types \"examples/**/*.test.ts\" \"tests/**/*.test.ts\"",
     "test": "pnpm build-storybook && pnpm audit:a11y && pnpm test:behaviour",
     "lint:package": "publint",
     "chromatic": "chromatic --exit-zero-on-changes",

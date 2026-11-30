@@ -24,7 +24,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Group             | Components                                                                                                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Actions           | `Button`, `IconButton`                                                                                                     |
-| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`                                                       |
+| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`                            |
 | Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                   |
 | Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                  |
 | Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                          |
@@ -356,6 +356,22 @@ General parts for showing what a search found and what it suggests. They go anyw
   content on a narrow screen.
 - To show which item was asked for, give `SourceCard` `selected`. See Examples / Chat and AI / Content with side panel:
   pressing a `CitationMark` opens the panel and marks its source.
+
+### Checking an email address
+
+```tsx
+import { emailPattern, isEmail } from 'mzj-ui-kit';
+
+register('email', {
+  pattern: { value: emailPattern, message: 'Enter an email address such as name@example.com.' },
+});
+if (!isEmail(answers.email)) errors.email = '...';
+```
+
+One pattern for every form, so nobody writes their own. It is loose on purpose: it catches a
+missing @ or dot, allows `.`, `+`, `_` and `-` before the @, and puts no upper limit on the ending
+(.cloud, .technology). Whether the address is real is shown by sending it a message, not by a
+stricter pattern. `Input` and `EmailInput` do not check anything themselves: the form decides.
 
 ### Choosing from a list
 

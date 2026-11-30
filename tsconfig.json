@@ -10,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "examples", ".storybook/*.ts", ".storybook/*.tsx"]
+  "include": ["src", "examples", "tests", ".storybook/*.ts", ".storybook/*.tsx"]
 }
