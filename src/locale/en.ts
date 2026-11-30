@@ -44,6 +44,13 @@ export const en: Messages = {
     rename: 'Rename',
     delete: 'Delete',
   },
+  breadcrumbs: { label: 'Breadcrumbs' },
+  pagination: {
+    label: 'Pages',
+    previous: 'Previous',
+    next: 'Next',
+    status: (page, pageCount) => `Page ${page} of ${pageCount}`,
+  },
   sidePanel: { close: 'Close panel' },
   rag: {
     sources: 'Sources',

@@ -147,3 +147,11 @@ export type {
 } from './conversation-list/conversationGroups';
 export { proportion } from './theme/layout.css';
 export { emailPattern, isEmail } from './form/email';
+export { Tabs } from './tabs/Tabs';
+export type { TabsProps } from './tabs/Tabs';
+export type { TabItem } from './tabs/TabButton';
+export { Breadcrumbs } from './breadcrumbs/Breadcrumbs';
+export type { BreadcrumbsProps } from './breadcrumbs/Breadcrumbs';
+export type { BreadcrumbItem } from './breadcrumbs/Breadcrumb';
+export { Pagination } from './pagination/Pagination';
+export type { PaginationProps } from './pagination/Pagination';

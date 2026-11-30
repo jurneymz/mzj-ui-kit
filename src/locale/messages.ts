@@ -76,6 +76,18 @@ export interface Messages {
     rename: string;
     delete: string;
   };
+  breadcrumbs: {
+    /** Accessible name of the navigation. */
+    label: string;
+  };
+  pagination: {
+    /** Accessible name of the navigation. */
+    label: string;
+    previous: string;
+    next: string;
+    /** Read out when the page changes: "Page 3 of 10". */
+    status: (page: number, pageCount: number) => string;
+  };
   sidePanel: {
     /** Accessible name of the button that closes the panel. */
     close: string;

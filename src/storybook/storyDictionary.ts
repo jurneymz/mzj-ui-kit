@@ -21,6 +21,24 @@ export const storyDictionary = {
   Medium: '中',
   Small: '小',
 
+  // navigation
+  'Application details': '申請の詳細',
+  Details: '詳細',
+  History: '履歴',
+  Files: 'ファイル',
+  'Subsidy for small businesses.': '小規模事業者向け補助金。',
+  'Application received': '申請を受け付けました',
+  'No files yet.': 'ファイルはまだありません。',
+  'Files the applicant sends appear here.': '申請者が送ったファイルがここに表示されます。',
+  'Application A-1024': '申請 A-1024',
+  'What happened to this application': 'この申請の経過',
+  Date: '日付',
+  Event: '内容',
+  'Review started': '確認を開始しました',
+  'Documents checked': '書類を確認しました',
+  'Bank account confirmed': '口座を確認しました',
+  'Documents added': '書類が追加されました',
+
   // conversation list
   'How can I help?': 'ご用件をお聞かせください',
   'Ask a question about your application.': '申請について質問を入力してください。',

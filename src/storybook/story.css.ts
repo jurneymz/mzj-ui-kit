@@ -100,3 +100,10 @@ export const menuStage = style({
   alignContent: 'start',
   paddingLeft: 160,
 });
+
+/* A table with its page navigation under it */
+export const tableWithPages = style({
+  display: 'grid',
+  gap: vars.space[16],
+  justifyItems: 'start',
+});

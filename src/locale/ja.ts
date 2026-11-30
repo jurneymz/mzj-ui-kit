@@ -48,6 +48,13 @@ export const ja: Messages = {
     rename: '名前を変更',
     delete: '削除',
   },
+  breadcrumbs: { label: 'パンくずリスト' },
+  pagination: {
+    label: 'ページ送り',
+    previous: '前へ',
+    next: '次へ',
+    status: (page, pageCount) => `${pageCount}ページ中${page}ページ目`,
+  },
   sidePanel: { close: 'パネルを閉じる' },
   rag: {
     sources: '参照元',

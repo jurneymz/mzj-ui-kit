@@ -704,6 +704,65 @@ const tests = {
     expect('a press outside closes the menu', await menu.count(), 0);
   },
 
+  async 'record page: breadcrumbs, tabs by keyboard, pages'(page) {
+    await page.goto(story('examples-screens-record-page--default'));
+    const crumbs = page.getByRole('navigation', { name: 'Breadcrumbs' });
+    await crumbs.waitFor();
+    expect(
+      'the pages above are links and the current page is text',
+      [
+        await crumbs.getByRole('link').allInnerTexts(),
+        await crumbs.locator('[aria-current="page"]').innerText(),
+      ],
+      [['Home', 'Applications'], 'A-1024'],
+    );
+
+    const tabs = page.getByRole('tab');
+    const widths = () => tabs.evaluateAll((all) => all.map((tab) => tab.offsetWidth));
+    const widthsBefore = await widths();
+    await tabs.first().focus();
+    await page.keyboard.press('ArrowRight');
+    expect(
+      'Right moves to the next tab and shows it at once',
+      [
+        await page.evaluate(() => document.activeElement.innerText),
+        await page.getByRole('tabpanel').getAttribute('aria-labelledby'),
+      ],
+      ['History', await tabs.nth(1).getAttribute('id')],
+    );
+    expect('choosing a tab does not change the width of any tab', await widths(), widthsBefore);
+    expect(
+      'only the chosen tab is in the Tab order',
+      await tabs.evaluateAll((all) => all.map((tab) => tab.tabIndex)),
+      [-1, 0, -1],
+    );
+
+    const pages = page.getByRole('navigation', { name: 'Pages' });
+    const previous = pages.getByRole('button', { name: 'Previous' });
+    const next = pages.getByRole('button', { name: 'Next' });
+    expect('on the first page Previous cannot be pressed', await previous.isDisabled(), true);
+    await next.click();
+    expect(
+      'Next shows the next rows and says the page',
+      [
+        await page.getByRole('rowheader').allInnerTexts(),
+        await pages.getByRole('status').textContent(),
+      ],
+      [['2026-03-12', '2026-03-10'], 'Page 2 of 3'],
+    );
+    await next.click();
+    expect('on the last page Next cannot be pressed', await next.isDisabled(), true);
+
+    await tabs.nth(1).focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('ArrowRight');
+    expect(
+      'End goes to the last tab, and Right from there goes round to the first',
+      await page.evaluate(() => document.activeElement.innerText),
+      'Details',
+    );
+  },
+
   async 'side panel: opens beside the content, marks the source, closes'(page) {
     await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });

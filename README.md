@@ -32,6 +32,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                               |
 | Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                             |
 | Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                                     |
+| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`                                                                                        |
 | Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
 | Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                           |
@@ -194,6 +195,32 @@ There is no chat-only screen component: a conversation is put together from part
 - `Skeleton` stands in for text that is on its way; `EmptyState` says why a list or a conversation is
   empty and what to do next.
 - Examples / Chat and AI / Agent shows them together.
+
+### Finding the way: breadcrumbs, tabs, pages
+
+```tsx
+<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Applications', href: '/applications' }, { label: 'A-1024' }]} />
+
+<Tabs
+  label="Application details"
+  value={tab}
+  onChange={setTab}
+  items={[
+    { id: 'details', label: 'Details', content: <SummaryList items={details} /> },
+    { id: 'history', label: 'History', content: <History /> },
+  ]}
+/>
+
+<Pagination page={page} pageCount={10} onPageChange={setPage} />
+```
+
+- `Breadcrumbs`: the pages above as links, the last item as the current page. `linkAs={Link}` takes
+  the link of a router.
+- `Tabs` are for views of the same thing, not for going to another page. Arrow keys move between
+  them. Leave out `value` and the tabs keep the choice themselves.
+- `Pagination` follows the DADS page navigation: previous, "3 / 10", next, and no row of page
+  numbers. It keeps no state: `page` comes from the app (state, a store, the URL).
+- Examples / Screens / Record page shows the three together.
 
 ### Proportions of a screen
 
