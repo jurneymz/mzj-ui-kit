@@ -37,7 +37,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
 | Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                           |
 | Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                                         |
-| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`                                               |
+| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`               |
 | Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                           |
 
 Sizes, colours and states follow the DADS React examples
@@ -218,6 +218,8 @@ There is no chat-only screen component: a conversation is put together from part
   the link of a router.
 - `Tabs` are for views of the same thing, not for going to another page. Arrow keys move between
   them. Leave out `value` and the tabs keep the choice themselves.
+- A `DataTable` column with `fit: true` is as narrow as its content (a date, a state, a button);
+  the other columns share the rest.
 - `Pagination` follows the DADS page navigation: previous, "3 / 10", next, and no row of page
   numbers. It keeps no state: `page` comes from the app (state, a store, the URL).
 - Examples / Screens / Record page shows the three together.
@@ -356,6 +358,10 @@ General parts for showing what a search found and what it suggests. They go anyw
   underlined and bold, the way an office document shows a revision. No coloured boxes. `diffText(before, after, lang)` gives the runs
   if you want to draw them yourself.
 - Examples / Chat and AI / Answer with sources shows them together with `ToolCall` and `Message`.
+- `Suggestion` is one correction to decide on: the change in place (`TextDiff`), the reason, and
+  "Apply" / "Dismiss". `status` (`pending`, `accepted`, `dismissed`) is kept by the app, which also
+  changes the text when a suggestion is applied. With `onUndo` a decision can be taken back. Put them
+  in a `SuggestionList`.
 
 ### Content with a panel at the right
 

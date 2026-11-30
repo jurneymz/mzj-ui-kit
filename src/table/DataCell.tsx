@@ -1,3 +1,4 @@
+import { cx } from '../theme/cx';
 import * as s from './DataTable.css';
 import type { Column } from './DataTable';
 
@@ -10,10 +11,10 @@ export interface DataCellProps<Row> {
 export function DataCell<Row>({ column, row }: DataCellProps<Row>) {
   if (column.rowHeader) {
     return (
-      <th scope="row" className={s.rowHeader}>
+      <th scope="row" className={cx(s.rowHeader, column.fit && s.fit)}>
         {column.cell(row)}
       </th>
     );
   }
-  return <td className={s.cell}>{column.cell(row)}</td>;
+  return <td className={cx(s.cell, column.fit && s.fit)}>{column.cell(row)}</td>;
 }

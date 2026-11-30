@@ -34,7 +34,7 @@ export function ApplicationHistory() {
         rows={rows}
         rowKey={(row) => row.date}
         columns={[
-          { id: 'date', header: t('Date'), rowHeader: true, cell: (row) => row.date },
+          { id: 'date', header: t('Date'), rowHeader: true, fit: true, cell: (row) => row.date },
           { id: 'event', header: t('Event'), cell: (row) => t(row.event) },
         ]}
       />

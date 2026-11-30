@@ -156,3 +156,8 @@ export type { BreadcrumbsProps } from './breadcrumbs/Breadcrumbs';
 export type { BreadcrumbItem } from './breadcrumbs/Breadcrumb';
 export { Pagination } from './pagination/Pagination';
 export type { PaginationProps } from './pagination/Pagination';
+export { Suggestion } from './rag/Suggestion';
+export type { SuggestionProps } from './rag/Suggestion';
+export { SuggestionList } from './rag/SuggestionList';
+export type { SuggestionListProps } from './rag/SuggestionList';
+export type { SuggestionStatus } from './rag/SuggestionActions';

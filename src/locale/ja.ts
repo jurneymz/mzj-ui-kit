@@ -56,6 +56,14 @@ export const ja: Messages = {
     status: (page, pageCount) => `${pageCount}ページ中${page}ページ目`,
   },
   sidePanel: { close: 'パネルを閉じる' },
+  suggestion: {
+    list: '修正案',
+    accept: '反映する',
+    dismiss: '見送る',
+    accepted: '反映しました',
+    dismissed: '見送りました',
+    undo: '元に戻す',
+  },
   rag: {
     sources: '参照元',
     source: (index) => `参照元${index}`,

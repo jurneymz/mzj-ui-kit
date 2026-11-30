@@ -780,6 +780,39 @@ const tests = {
     );
   },
 
+  async 'suggestion: apply, dismiss, undo'(page) {
+    await page.goto(story('parts-chat-and-ai-suggestion--pending'));
+    const items = page.getByRole('list', { name: 'Suggestions' }).getByRole('listitem');
+    await items.first().waitFor();
+    const first = items.nth(0);
+    const second = items.nth(1);
+    const heightBefore = (await first.boundingBox()).height;
+
+    await first.getByRole('button', { name: 'Apply' }).click();
+    expect(
+      'applying replaces the buttons with the outcome, and the row keeps its height',
+      [
+        await first.getByRole('status').innerText(),
+        await first.getByRole('button', { name: 'Apply' }).count(),
+        (await first.boundingBox()).height,
+      ],
+      ['Applied', 0, heightBefore],
+    );
+    expect(
+      'the other suggestion still waits',
+      await second.getByRole('button', { name: 'Dismiss' }).count(),
+      1,
+    );
+    await second.getByRole('button', { name: 'Dismiss' }).click();
+    expect('dismissing says so', await second.getByRole('status').innerText(), 'Dismissed');
+    await first.getByRole('button', { name: 'Undo' }).click();
+    expect(
+      'Undo brings the buttons back',
+      await first.getByRole('button', { name: 'Apply' }).count(),
+      1,
+    );
+  },
+
   async 'side panel: opens beside the content, marks the source, closes'(page) {
     await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });

@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { cx } from '../theme/cx';
 import { DataCell } from './DataCell';
 import * as s from './DataTable.css';
 
@@ -8,6 +9,11 @@ export interface Column<Row> {
   cell: (row: Row) => ReactNode;
   /** Marks the cell that names the row, so screen readers read it with every other cell. */
   rowHeader?: boolean;
+  /**
+   * As narrow as what is in it, on one line: a date, a number, a state, a button. The columns
+   * without it share the room that is left.
+   */
+  fit?: boolean;
 }
 
 export interface DataTableProps<Row> {
@@ -33,7 +39,7 @@ export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProp
         <thead>
           <tr>
             {columns.map((c) => (
-              <th key={c.id} scope="col" className={s.headCell}>
+              <th key={c.id} scope="col" className={cx(s.headCell, c.fit && s.fit)}>
                 {c.header}
               </th>
             ))}

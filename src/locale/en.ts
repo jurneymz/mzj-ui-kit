@@ -52,6 +52,14 @@ export const en: Messages = {
     status: (page, pageCount) => `Page ${page} of ${pageCount}`,
   },
   sidePanel: { close: 'Close panel' },
+  suggestion: {
+    list: 'Suggestions',
+    accept: 'Apply',
+    dismiss: 'Dismiss',
+    accepted: 'Applied',
+    dismissed: 'Dismissed',
+    undo: 'Undo',
+  },
   rag: {
     sources: 'Sources',
     source: (index) => `Source ${index}`,

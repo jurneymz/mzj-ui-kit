@@ -44,3 +44,5 @@ export const secondary = style({
   ...text.caption,
   color: vars.color.textSecondary,
 });
+/** A column as narrow as its content. 1% is the way to say "as little as possible" in a table. */
+export const fit = style({ width: '1%', whiteSpace: 'nowrap' });

@@ -92,6 +92,16 @@ export interface Messages {
     /** Accessible name of the button that closes the panel. */
     close: string;
   };
+  suggestion: {
+    /** Accessible name of a list of suggestions. */
+    list: string;
+    accept: string;
+    dismiss: string;
+    /** Shown in place of the buttons once decided. */
+    accepted: string;
+    dismissed: string;
+    undo: string;
+  };
   rag: {
     /** Accessible name of a list of sources. */
     sources: string;
