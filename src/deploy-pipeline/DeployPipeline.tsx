@@ -31,7 +31,7 @@ export interface DeployPipelineProps {
 }
 
 /** The assembled widget. Every part below is exported, so copy this file to build your own arrangement. */
-export default function DeployPipeline({
+export function DeployPipeline({
   className,
   title: titleProp,
   branch = 'main',

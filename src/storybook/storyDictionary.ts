@@ -21,6 +21,18 @@ export const storyDictionary = {
   Medium: '中',
   Small: '小',
 
+  // payment links
+  Germany: 'ドイツ',
+  Japan: '日本',
+  Netherlands: 'オランダ',
+  Australia: 'オーストラリア',
+  Mexico: 'メキシコ',
+  'United Kingdom': '英国',
+  IBAN: 'IBAN',
+  CLABE: 'CLABE',
+  'Account number': '口座番号',
+  'BSB and account number': 'BSBと口座番号',
+
   // navigation
   'Application details': '申請の詳細',
   Details: '詳細',

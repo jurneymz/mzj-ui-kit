@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import DeployPipeline from './DeployPipeline';
+import { DeployPipeline } from './DeployPipeline';
 
 const meta = {
   title: 'Examples/Screens/Deploy pipeline',

@@ -1,5 +1,6 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { forcedColors } from '../theme/focus.css';
+import { vars as theme } from '../theme/tokens.css';
 import { vars } from './tokens.css';
 import { centered, text } from '../theme/common.css';
 
@@ -52,8 +53,8 @@ export const step = style({
 
 const tileBase = style({
   position: 'relative',
-  width: 38,
-  height: 38,
+  width: theme.size.icon.xl,
+  height: theme.size.icon.xl,
   boxSizing: 'border-box',
   ...centered,
   borderRadius: vars.radius.tile,

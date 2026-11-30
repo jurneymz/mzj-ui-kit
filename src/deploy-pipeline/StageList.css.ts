@@ -19,7 +19,7 @@ const rowBase = style({
   alignItems: 'center',
   gap: vars.space[12],
   minHeight: ROW_HEIGHT,
-  padding: '0 8.5px 0 8px',
+  padding: `0 ${vars.space[8]}`,
   borderRadius: vars.radius.row,
   fontSize: vars.text.body.size,
   fontWeight: vars.text.body.weight,

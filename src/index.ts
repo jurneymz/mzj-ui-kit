@@ -43,7 +43,8 @@ export type { Column, DataTableProps } from './table/DataTable';
 
 // assembled examples
 export { SharePaymentLinkDialog } from './payment-links/SharePaymentLinkDialog';
-export { RecipientsTable, sampleRecipients } from './payment-links/RecipientsTable';
+export { RecipientsTable } from './payment-links/RecipientsTable';
+export type { RecipientsTableProps } from './payment-links/RecipientsTable';
 export type { Recipient } from './payment-links/RecipientsTable';
 export * from './deploy-pipeline';
 export { ErrorSummary } from './form/error-summary/ErrorSummary';

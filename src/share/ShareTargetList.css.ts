@@ -31,8 +31,8 @@ export const target = style({
   ...focusRing,
 });
 export const tile = style({
-  width: 48,
-  height: 48,
+  width: vars.size.control.md,
+  height: vars.size.control.md,
   ...centered,
   borderRadius: vars.radius[12],
   background: vars.color.keySubtle,

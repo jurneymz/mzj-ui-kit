@@ -1,4 +1,4 @@
-export { default as DeployPipeline } from './DeployPipeline';
+export { DeployPipeline } from './DeployPipeline';
 export type { DeployPipelineProps } from './DeployPipeline';
 
 // parts

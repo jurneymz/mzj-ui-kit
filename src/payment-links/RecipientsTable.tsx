@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '../button/Button';
 import { CellText } from '../table/CellText';
 import { DataTable, type Column } from '../table/DataTable';
+import { ShareLinkButton } from './ShareLinkButton';
 import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
 import * as s from './RecipientsTable.css';
 import { KindIcon } from './RecipientKindIcon';
@@ -19,40 +19,12 @@ export interface Recipient {
   link: string;
 }
 
-/** Made-up sample rows. Currency, country, method and account type go together as they do in real life. */
-export const sampleRecipients: Recipient[] = [
-  ['Aoba Logistics', 'company', 'EUR', 'Germany', 'SEPA', 'DE04...8281', 'IBAN'],
-  ['Hana Tanaka', 'person', 'JPY', 'Japan', 'Zengin', '0321...9719', 'Account number'],
-  ['Kita Trading', 'company', 'EUR', 'Netherlands', 'SEPA', 'NL91...1102', 'IBAN'],
-  [
-    'Minato Studio',
-    'company',
-    'AUD',
-    'Australia',
-    'Local',
-    '0629...3704',
-    'BSB and account number',
-  ],
-  ['Ren Sato', 'person', 'MXN', 'Mexico', 'SPEI', '0021...4407', 'CLABE'],
-  ['Sora Media', 'company', 'GBP', 'United Kingdom', 'Faster Payments', 'GB29...6690', 'IBAN'],
-].map(([name, kind, currency, country, method, account, accountType], i) => ({
-  id: String(i),
-  name,
-  kind: kind as Recipient['kind'],
-  currency,
-  country,
-  method,
-  account,
-  accountType,
-  link: 'https://pay.example.com/l/6329103',
-}));
-
 export interface RecipientsTableProps {
-  recipients?: Recipient[];
+  recipients: Recipient[];
 }
 
 /** Recipients table whose "Share link" button opens the share dialog for that row. */
-export function RecipientsTable({ recipients = sampleRecipients }: RecipientsTableProps) {
+export function RecipientsTable({ recipients }: RecipientsTableProps) {
   const [sharing, setSharing] = useState<Recipient | null>(null);
   const { paymentLinks: text } = useMessages();
   const closeDialog = () => setSharing(null);
@@ -88,16 +60,7 @@ export function RecipientsTable({ recipients = sampleRecipients }: RecipientsTab
     {
       id: 'share',
       header: text.columns.link,
-      cell: (r) => (
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setSharing(r)}
-          aria-label={text.shareLinkWith(r.name)}
-        >
-          {text.shareLink}
-        </Button>
-      ),
+      cell: (r) => <ShareLinkButton recipient={r} onShare={setSharing} />,
     },
   ];
 
