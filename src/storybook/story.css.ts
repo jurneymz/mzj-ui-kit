@@ -102,8 +102,4 @@ export const menuStage = style({
 });
 
 /* A table with its page navigation under it */
-export const tableWithPages = style({
-  display: 'grid',
-  gap: vars.space[16],
-  justifyItems: 'start',
-});
+export const tableWithPages = style({ display: 'grid', gap: vars.space[16] });

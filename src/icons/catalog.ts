@@ -139,6 +139,7 @@ export const catalog = [
   { name: 'LinkIcon', group: 'Material Symbols', style: 'line', Icon: icons.LinkIcon },
   { name: 'MoreHorizIcon', group: 'Material Symbols', style: 'line', Icon: icons.MoreHorizIcon },
   { name: 'PlayArrowIcon', group: 'Material Symbols', style: 'line', Icon: icons.PlayArrowIcon },
+  { name: 'PlayArrowFillIcon', group: 'Material Symbols', style: 'line', Icon: icons.PlayArrowFillIcon },
   { name: 'RemoveIcon', group: 'Material Symbols', style: 'line', Icon: icons.RemoveIcon },
   { name: 'ScienceIcon', group: 'Material Symbols', style: 'line', Icon: icons.ScienceIcon },
   { name: 'VisibilityIcon', group: 'Material Symbols', style: 'line', Icon: icons.VisibilityIcon },

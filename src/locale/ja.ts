@@ -125,8 +125,8 @@ export const ja: Messages = {
     shareTo: '共有先',
     email: 'メール',
     columns: {
-      name: '表示名（任意）',
-      country: '国',
+      name: '受取人',
+      currency: '通貨',
       method: '方法',
       account: '口座情報',
       link: '支払いリンク',

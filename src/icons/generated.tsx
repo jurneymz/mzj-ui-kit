@@ -273,6 +273,8 @@ export const LinkIcon = /*#__PURE__*/ createIcon('LinkIcon', '0 -960 960 960', <
 export const MoreHorizIcon = /*#__PURE__*/ createIcon('MoreHorizIcon', '0 -960 960 960', <path d="M225.55-443.54q-15.1 0-25.71-10.75-10.61-10.74-10.61-25.83 0-15.09 10.75-25.72 10.74-10.62 25.83-10.62 15.09 0 25.91 10.75 10.82 10.74 10.82 25.83 0 15.09-10.87 25.72-10.86 10.62-26.12 10.62Zm254.33 0q-15.09 0-25.72-10.75-10.62-10.74-10.62-25.83 0-15.09 10.75-25.72 10.74-10.62 25.83-10.62 15.09 0 25.72 10.75 10.62 10.74 10.62 25.83 0 15.09-10.75 25.72-10.74 10.62-25.83 10.62Zm254.31 0q-15.09 0-25.91-10.75-10.82-10.74-10.82-25.83 0-15.09 10.87-25.72 10.86-10.62 26.12-10.62 15.1 0 25.71 10.75 10.61 10.74 10.61 25.83 0 15.09-10.75 25.72-10.74 10.62-25.83 10.62Z" />);
 /** material-symbols/play_arrow.svg */
 export const PlayArrowIcon = /*#__PURE__*/ createIcon('PlayArrowIcon', '0 -960 960 960', <path d="M340-238.39v-487.68l383.07 243.84L340-238.39Zm45.39-243.84Zm0 161 253.99-161-253.99-161v322Z" />);
+/** material-symbols/play_arrow_fill.svg */
+export const PlayArrowFillIcon = /*#__PURE__*/ createIcon('PlayArrowFillIcon', '0 -960 960 960', <path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z" />);
 /** material-symbols/remove.svg */
 export const RemoveIcon = /*#__PURE__*/ createIcon('RemoveIcon', '0 -960 960 960', <path d="M220-457.31v-45.38h520v45.38H220Z" />);
 /** material-symbols/science.svg */

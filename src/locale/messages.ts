@@ -181,7 +181,7 @@ export interface Messages {
     linkLabel: string;
     shareTo: string;
     email: string;
-    columns: { name: string; country: string; method: string; account: string; link: string };
+    columns: { name: string; currency: string; method: string; account: string; link: string };
     shareLink: string;
     /** Accessible name of the button of one row. Must contain `shareLink`. */
     shareLinkWith: (name: string) => string;

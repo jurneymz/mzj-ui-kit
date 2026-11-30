@@ -6,9 +6,9 @@ import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 
 const icon = iconArg('icon', {
-  Inbox: <InboxIcon size={16} />,
-  Download: <DownloadIcon size={16} />,
-  NewWindow: <NewWindowIcon size={16} />,
+  Inbox: <InboxIcon />,
+  Download: <DownloadIcon />,
+  NewWindow: <NewWindowIcon />,
 });
 
 const meta = {

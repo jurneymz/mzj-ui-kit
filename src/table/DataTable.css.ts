@@ -3,7 +3,8 @@ import { focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 import { text } from '../theme/common.css';
 
-export const root = style({ overflowX: 'auto', borderRadius: vars.radius[4], ...focusRing });
+// No rounded corners: with the scrolling they would cut the ends of the lines under the rows.
+export const root = style({ overflowX: 'auto', ...focusRing });
 export const table = style({
   width: '100%',
   borderCollapse: 'collapse',

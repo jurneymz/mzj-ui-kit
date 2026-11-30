@@ -19,14 +19,22 @@ export interface Recipient {
   link: string;
 }
 
-/** Made-up sample rows. */
+/** Made-up sample rows. Currency, country, method and account type go together as they do in real life. */
 export const sampleRecipients: Recipient[] = [
-  ['Aoba Logistics', 'company', 'USD', 'United States', 'SEPA', 'DE04...8281', 'IBAN'],
-  ['Hana Tanaka', 'person', 'JPY', 'Japan', 'SPEI', '0321...9719', 'CLABE'],
-  ['Kita Trading', 'company', 'CAD', 'Canada', 'Book Transfer', 'SE45...1102', 'IBAN'],
-  ['Minato Studio', 'company', 'AUD', 'Australia', 'SEPA', 'DE04...8281', 'IBAN'],
-  ['Ren Sato', 'person', 'CNY', 'China', 'SPEI', '8812..4407', 'Account number'],
-  ['Sora Media', 'company', 'INR', 'India', 'Local', 'HK22..6690', 'IBAN'],
+  ['Aoba Logistics', 'company', 'EUR', 'Germany', 'SEPA', 'DE04...8281', 'IBAN'],
+  ['Hana Tanaka', 'person', 'JPY', 'Japan', 'Zengin', '0321...9719', 'Account number'],
+  ['Kita Trading', 'company', 'EUR', 'Netherlands', 'SEPA', 'NL91...1102', 'IBAN'],
+  [
+    'Minato Studio',
+    'company',
+    'AUD',
+    'Australia',
+    'Local',
+    '0629...3704',
+    'BSB and account number',
+  ],
+  ['Ren Sato', 'person', 'MXN', 'Mexico', 'SPEI', '0021...4407', 'CLABE'],
+  ['Sora Media', 'company', 'GBP', 'United Kingdom', 'Faster Payments', 'GB29...6690', 'IBAN'],
 ].map(([name, kind, currency, country, method, account, accountType], i) => ({
   id: String(i),
   name,
@@ -67,9 +75,9 @@ export function RecipientsTable({ recipients = sampleRecipients }: RecipientsTab
       ),
     },
     {
-      id: 'country',
-      header: text.columns.country,
-      cell: (r) => <CellText primary={r.currency} secondary={`${r.currency} ${r.country}`} />,
+      id: 'currency',
+      header: text.columns.currency,
+      cell: (r) => <CellText primary={r.currency} secondary={r.country} />,
     },
     { id: 'method', header: text.columns.method, cell: (r) => r.method },
     {

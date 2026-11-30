@@ -121,8 +121,8 @@ export const en: Messages = {
     shareTo: 'Share to',
     email: 'Email',
     columns: {
-      name: 'Preferred Name (optional)',
-      country: 'Country',
+      name: 'Recipient',
+      currency: 'Currency',
       method: 'Method',
       account: 'Account Details',
       link: 'Payment link',

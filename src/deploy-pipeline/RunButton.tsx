@@ -1,5 +1,5 @@
 import { Button } from '../button/Button';
-import { PlayArrowIcon, UpdateIcon } from '../icons';
+import { PlayArrowFillIcon, UpdateIcon } from '../icons';
 import type { RunStatus } from './types';
 import { useMessages } from '../locale/LocaleContext';
 
@@ -21,13 +21,13 @@ export function RunButton({ status, currentLabel, onStart }: RunButtonProps) {
   }
   if (status === 'idle') {
     return (
-      <Button size="sm" icon={<PlayArrowIcon size={16} />} onClick={onStart}>
+      <Button size="sm" icon={<PlayArrowFillIcon />} onClick={onStart}>
         {pipeline.deploy}
       </Button>
     );
   }
   return (
-    <Button size="sm" icon={<UpdateIcon size={16} />} onClick={onStart}>
+    <Button size="sm" icon={<UpdateIcon />} onClick={onStart}>
       {pipeline.redeploy}
     </Button>
   );

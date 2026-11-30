@@ -740,7 +740,11 @@ const tests = {
     const pages = page.getByRole('navigation', { name: 'Pages' });
     const previous = pages.getByRole('button', { name: 'Previous' });
     const next = pages.getByRole('button', { name: 'Next' });
-    expect('on the first page Previous cannot be pressed', await previous.isDisabled(), true);
+    expect(
+      'on the first page Previous cannot be pressed',
+      await previous.getAttribute('aria-disabled'),
+      'true',
+    );
     await next.click();
     expect(
       'Next shows the next rows and says the page',
@@ -751,7 +755,20 @@ const tests = {
       [['2026-03-12', '2026-03-10'], 'Page 2 of 3'],
     );
     await next.click();
-    expect('on the last page Next cannot be pressed', await next.isDisabled(), true);
+    expect(
+      'on the last page Next cannot be pressed, and it keeps the focus',
+      [
+        await next.getAttribute('aria-disabled'),
+        await next.evaluate((el) => el === document.activeElement),
+      ],
+      ['true', true],
+    );
+    await next.click({ force: true });
+    expect(
+      'pressing it again does nothing',
+      await pages.getByRole('status').textContent(),
+      'Page 3 of 3',
+    );
 
     await tabs.nth(1).focus();
     await page.keyboard.press('End');

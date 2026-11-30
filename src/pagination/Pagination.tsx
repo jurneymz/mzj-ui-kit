@@ -21,12 +21,26 @@ export interface PaginationProps extends Omit<ComponentPropsWithoutRef<'nav'>, '
 export function Pagination({ page, pageCount, onPageChange, className, ...rest }: PaginationProps) {
   const { pagination } = useMessages();
 
-  const handlePrevious = () => onPageChange(page - 1);
-  const handleNext = () => onPageChange(page + 1);
+  const isFirst = page <= 1;
+  const isLast = page >= pageCount;
+
+  // At an end the button stays where it is and keeps the focus (`aria-disabled`, not `disabled`):
+  // a button that turns `disabled` while it is focused drops the focus to the top of the page.
+  const handlePrevious = () => {
+    if (!isFirst) onPageChange(page - 1);
+  };
+  const handleNext = () => {
+    if (!isLast) onPageChange(page + 1);
+  };
 
   return (
     <nav aria-label={pagination.label} className={cx(s.root, className)} {...rest}>
-      <Button variant="text" icon={<ArrowLeftIcon />} disabled={page <= 1} onClick={handlePrevious}>
+      <Button
+        variant="text"
+        icon={<ArrowLeftIcon />}
+        aria-disabled={isFirst}
+        onClick={handlePrevious}
+      >
         {pagination.previous}
       </Button>
       <span className={s.counter}>
@@ -37,7 +51,7 @@ export function Pagination({ page, pageCount, onPageChange, className, ...rest }
           {pagination.status(page, pageCount)}
         </span>
       </span>
-      <Button variant="text" disabled={page >= pageCount} onClick={handleNext}>
+      <Button variant="text" aria-disabled={isLast} onClick={handleNext}>
         {pagination.next}
         <ArrowRightIcon />
       </Button>
