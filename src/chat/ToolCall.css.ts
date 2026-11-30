@@ -1,6 +1,7 @@
 import { style } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { focusRing } from '../theme/focus.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 /**
@@ -40,7 +41,7 @@ export const arrow = style({
 
 /** Under the name, in line with it (past the 16px icon and the gap), behind a fine line. */
 export const details = style({
-  maxWidth: '40em',
+  maxWidth: proportion.narrow,
   marginLeft: 7,
   padding: `${vars.space[4]} 0 ${vars.space[8]} ${vars.space[16]}`,
   borderLeft: `2px solid ${vars.color.divider}`,

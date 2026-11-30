@@ -1,11 +1,11 @@
 import { fallbackVar, globalStyle, keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { narrowScreen, reducedMotion } from '../theme/focus.css';
-import { pageBottom, pageSide, pageTop, stickyTop } from '../theme/layout.css';
+import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
-/** Panel width: about a third of the row, between a minimum and a maximum that follow the text size. */
-const PANEL_WIDTH = 'clamp(18em, 36%, 28em)';
+/** Panel width: the smaller part of the golden section of the row (38.2%), between a minimum and a maximum that follow the text size. */
+const PANEL_WIDTH = `clamp(${proportion.sidebar}, 38.2%, ${proportion.narrow})`;
 const top = fallbackVar(stickyTop, '0px');
 const insetTop = fallbackVar(pageTop, '0px');
 const paddingTop = fallbackVar(pageTop, vars.space[24]);

@@ -1,5 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { listReset, row } from '../theme/common.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 /**
@@ -13,7 +14,8 @@ const base = style({
   ...row(vars.space[8]),
   boxSizing: 'border-box',
   minHeight: vars.size.target,
-  padding: `10px ${vars.space[16]}`,
+  // 24px at the left, in line with the product name in the header band above.
+  padding: `10px ${vars.space[16]} 10px ${proportion.frameInset}`,
   // Fluid text: 16px in a full-width panel, shrinking with the panel down to 14px, the smallest
   // size DADS allows. `cqi` is 1% of the width of the panel. A label that still does not fit wraps.
   fontSize: 'clamp(0.875em, 7.2cqi, 1em)',

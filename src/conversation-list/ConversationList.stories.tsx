@@ -3,11 +3,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell } from '../app-shell/AppShell';
 import { Button } from '../button/Button';
 import { ConfirmDialog } from '../dialog/ConfirmDialog';
-import { EmptyState } from '../empty-state/EmptyState';
 import { FormField } from '../form/field/FormField';
 import { Input } from '../form/input/Input';
 import { AddIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
+import { ConversationPane } from '../storybook/ConversationPane';
 import { ConversationRow, type ConversationAction } from '../storybook/ConversationRow';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
@@ -32,6 +32,7 @@ interface Pending {
  * Earlier conversations in the sidebar of `AppShell`, grouped by `groupConversations`. Each row has
  * an `ActionMenu`: "Rename" asks for the new title, "Delete" asks first (`ConfirmDialog`). The list
  * keeps nothing itself: which one is current, and what the menu does, belong to the app.
+ * The page beside it is the assistant of the other examples; "New conversation" empties it.
  */
 function Example() {
   const t = useStoryText();
@@ -61,13 +62,13 @@ function Example() {
   const renaming = pending !== null && pending.action === 'rename';
   const deleting = pending !== null && pending.action === 'delete';
 
-  let pageTitle = t('No conversation selected');
+  let pageTitle = t('New conversation');
   if (demo.current) pageTitle = demo.current.title;
 
   const nav = (
     <div className={st.sidebarStack}>
       <div className={st.sidebarAction}>
-        <Button variant="outline" size="sm" icon={<AddIcon />} onClick={demo.startNew}>
+        <Button variant="outline" icon={<AddIcon />} onClick={demo.startNew}>
           <T>New conversation</T>
         </Button>
       </div>
@@ -91,14 +92,11 @@ function Example() {
 
   return (
     <AppShell title={<T>Application Desk</T>} nav={nav}>
-      <div className={st.page}>
-        <h1 className={st.pageTitle}>{pageTitle}</h1>
-        {!demo.current && (
-          <EmptyState title={<T>No conversation selected</T>}>
-            <T>Choose a conversation, or start a new one.</T>
-          </EmptyState>
-        )}
-      </div>
+      <ConversationPane
+        key={demo.currentId}
+        title={pageTitle}
+        answered={demo.current !== undefined}
+      />
 
       <ConfirmDialog
         open={renaming}

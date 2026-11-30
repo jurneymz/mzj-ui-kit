@@ -90,6 +90,8 @@ export { MessageList } from './chat/MessageList';
 export type { MessageListProps } from './chat/MessageList';
 export { Message } from './chat/Message';
 export type { MessageProps } from './chat/Message';
+export { ChatLayout } from './chat/ChatLayout';
+export type { ChatLayoutProps } from './chat/ChatLayout';
 export { Composer } from './chat/Composer';
 export type { ComposerProps } from './chat/Composer';
 export { ToolCall } from './chat/ToolCall';
@@ -143,3 +145,4 @@ export type {
   ConversationGroupOf,
   ConversationPeriod,
 } from './conversation-list/conversationGroups';
+export { proportion } from './theme/layout.css';

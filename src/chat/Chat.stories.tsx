@@ -16,6 +16,7 @@ import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
 import { useChatDemo } from '../storybook/useChatDemo';
+import { ChatLayout } from './ChatLayout';
 import { Composer } from './Composer';
 import { Message } from './Message';
 import { MessageList } from './MessageList';
@@ -58,6 +59,27 @@ function ChatExample() {
     </NavList>
   );
 
+  const composer = (
+    <Composer
+      onSend={handleSend}
+      sendDisabled={upload.isUploading}
+      attachments={
+        <FileList items={upload.items} onRemove={upload.remove} onRetry={upload.retry} />
+      }
+      tools={
+        <>
+          <IconButton
+            variant="ghost"
+            aria-label={t('Attach a file')}
+            icon={<AddIcon />}
+            onClick={handleAttach}
+          />
+          <input ref={picker} type="file" multiple hidden onChange={handleFiles} />
+        </>
+      }
+    />
+  );
+
   return (
     <AppShell
       title={<T>Team chat</T>}
@@ -68,10 +90,7 @@ function ChatExample() {
       }
       nav={nav}
     >
-      <div className={st.chatInShell}>
-        <h1 className={st.pageTitle}>
-          <T>General</T>
-        </h1>
+      <ChatLayout title={<T>General</T>} composer={composer}>
         <MessageList>
           {chat.messages.map((message) => (
             <ChatTurn key={message.id} message={message} />
@@ -82,25 +101,7 @@ function ChatExample() {
             </Message>
           )}
         </MessageList>
-        <Composer
-          onSend={handleSend}
-          sendDisabled={upload.isUploading}
-          attachments={
-            <FileList items={upload.items} onRemove={upload.remove} onRetry={upload.retry} />
-          }
-          tools={
-            <>
-              <IconButton
-                variant="ghost"
-                aria-label={t('Attach a file')}
-                icon={<AddIcon />}
-                onClick={handleAttach}
-              />
-              <input ref={picker} type="file" multiple hidden onChange={handleFiles} />
-            </>
-          }
-        />
-      </div>
+      </ChatLayout>
     </AppShell>
   );
 }

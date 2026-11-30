@@ -1,7 +1,7 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { focusRing, narrowScreen, reduceMotion } from '../theme/focus.css';
-import { pageBottom, pageSide, pageTop, stickyTop } from '../theme/layout.css';
+import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 const HEADER_HEIGHT = '56px';
@@ -9,7 +9,8 @@ const HEADER_HEIGHT = '56px';
  * Sidebar width: a share of the window, between a minimum and a maximum.
  * The limits are in em, so they grow with the text when someone enlarges it.
  */
-const SIDEBAR_WIDTH = 'clamp(12em, 22vw, 15em)';
+// The DADS drawer width on a wide window, narrower on a small one, never under 14em.
+const SIDEBAR_WIDTH = `clamp(14em, 24vw, ${proportion.sidebar})`;
 const HOVER_ON_BAND = 'rgba(0, 0, 0, 0.2)';
 const PRESSED_ON_BAND = 'rgba(0, 0, 0, 0.35)';
 
@@ -109,7 +110,8 @@ export const sidebar = style({
   // The menu inside sizes its text from the width of this panel (see NavList.css.ts).
   containerType: 'inline-size',
   height: `calc(100dvh - ${HEADER_HEIGHT})`,
-  padding: `${vars.space[16]} 0`,
+  // The same 24px above the first row as at its left.
+  padding: `${proportion.frameInset} 0`,
   // A grey panel, not a line, separates the navigation from the page.
   background: vars.color.surfaceSubtle,
   overflowY: 'auto',
@@ -118,7 +120,11 @@ export const sidebar = style({
 
 export const main = style({
   minWidth: 0,
-  vars: { [pageTop]: vars.space[32], [pageSide]: vars.space[40], [pageBottom]: vars.space[40] },
+  vars: {
+    [pageTop]: proportion.pageInset,
+    [pageSide]: proportion.pageInset,
+    [pageBottom]: proportion.pageInset,
+  },
   padding: `${pageTop} ${pageSide} ${pageBottom}`,
   // Focused by the skip link only, to move reading here. It is not a control, so no ring.
   outline: 'none',

@@ -1,5 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { row, stack, text } from '../theme/common.css';
+import { pageBottom, pageTop, proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 /**
@@ -8,17 +9,17 @@ import { vars } from '../theme/tokens.css';
  */
 
 /* Widths */
-export const narrow = style({ maxWidth: 420 });
-export const medium = style({ maxWidth: 480 });
-export const wide = style({ maxWidth: 520 });
-export const wider = style({ ...stack(vars.space[4]), maxWidth: 600 });
+export const narrow = style({ maxWidth: proportion.narrow });
+export const medium = style({ maxWidth: proportion.narrow });
+export const wide = style({ maxWidth: proportion.narrow });
+export const wider = style({ ...stack(vars.space[4]), maxWidth: proportion.column });
 /** A column for an article or a long answer. */
-export const article = style({ maxWidth: 680 });
+export const article = style({ maxWidth: proportion.column });
 export const short = style({ maxWidth: 160 });
 
 /* Stacks of fields */
-export const fields = style({ ...stack(vars.space[16]), maxWidth: 420 });
-export const fieldsLoose = style({ ...stack(vars.space[24]), maxWidth: 480 });
+export const fields = style({ ...stack(vars.space[16]), maxWidth: proportion.narrow });
+export const fieldsLoose = style({ ...stack(vars.space[24]), maxWidth: proportion.narrow });
 export const choices = style({ display: 'grid', justifyItems: 'start' });
 
 /* Rows of buttons */
@@ -74,37 +75,20 @@ export const partFrame = style({
 export const partFrameContainer = style([partFrame, { containerType: 'inline-size' }]);
 
 /* A page inside the app shell */
-export const page = style({ display: 'grid', gap: vars.space[24], maxWidth: 960 });
+export const page = style({ display: 'grid', gap: vars.space[24], maxWidth: proportion.wide });
 export const pageTitle = style({ margin: 0, ...text.headingMedium, color: vars.color.textStrong });
 
-/* Chat and assistant examples: the title, the messages (which scroll) and the composer */
-const chatColumn = style({
-  display: 'grid',
-  gridTemplateRows: 'auto minmax(0, 1fr) auto',
-  gap: vars.space[16],
-});
-/** Inside `AppShell`: the window minus the header band and the padding of <main>. */
-export const chatInShell = style([
-  chatColumn,
-  { height: 'calc(100dvh - 56px - 72px)', maxWidth: 760 },
-]);
-/** On its own: a centred column as tall as the window. The suggestions sit between title and list. */
+/** A conversation on its own, without `AppShell`: room around the `ChatLayout`, which fills the window. */
 export const assistantPage = style({
-  display: 'grid',
-  gridTemplateRows: 'auto auto minmax(0, 1fr) auto',
-  gap: vars.space[16],
-  boxSizing: 'border-box',
-  height: '100dvh',
-  maxWidth: 760,
-  margin: '0 auto',
+  vars: { [pageTop]: vars.space[24], [pageBottom]: vars.space[24] },
   padding: vars.space[24],
 });
 /** A sentence of an answer. The answer itself spaces its pieces. */
 export const answerText = style({ margin: 0 });
 
 /* A sidebar with a button above a list */
-export const sidebarStack = style({ display: 'grid', gap: vars.space[16] });
-export const sidebarAction = style({ padding: `0 ${vars.space[16]}` });
+export const sidebarStack = style({ display: 'grid', gap: vars.space[24] });
+export const sidebarAction = style({ display: 'grid', padding: `0 ${vars.space[24]}` });
 /* Room for a menu that opens under its button, at the right of the row */
 export const menuStage = style({
   display: 'flex',

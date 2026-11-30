@@ -21,23 +21,23 @@ Works in Next.js App Router: the bundle is marked `'use client'`.
 
 Every component has a page in Storybook with its states and its props. This is the map.
 
-| Group             | Components                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| Actions           | `Button`, `IconButton`                                                                                       |
-| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`                                         |
-| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                     |
-| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                    |
-| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                            |
-| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                          |
-| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                 |
-| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                               |
-| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                       |
-| Conversation      | `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
-| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`              |
-| Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                             |
-| Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                           |
-| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`                                 |
-| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                             |
+| Group             | Components                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Actions           | `Button`, `IconButton`                                                                                                     |
+| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`                                                       |
+| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                   |
+| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                  |
+| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                          |
+| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                        |
+| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                               |
+| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                             |
+| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                                     |
+| Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
+| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
+| Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                           |
+| Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                                         |
+| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`                                               |
+| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                           |
 
 Sizes, colours and states follow the DADS React examples
 (github.com/digital-go-jp/design-system-example-components-react) wherever DADS has the component.
@@ -194,6 +194,29 @@ There is no chat-only screen component: a conversation is put together from part
 - `Skeleton` stands in for text that is on its way; `EmptyState` says why a list or a conversation is
   empty and what to do next.
 - Examples / Chat and AI / Agent shows them together.
+
+### Proportions of a screen
+
+The parts of a screen are sized from one another, each step the one before times the golden ratio
+(1.618), rounded to the DADS 8px grid. `proportion` holds the values; `AppShell`, `NavList`
+and `ChatLayout` already use them.
+
+|                    | Size           | From                | Used by                                                                    |
+| ------------------ | -------------- | ------------------- | -------------------------------------------------------------------------- |
+| Inset of the frame | 24px           |                     | header band, rows and top of the sidebar, side panel                       |
+| Inset of the page  | 40px           | 24 x 1.618          | around the content of `AppShell`, on all four sides                        |
+| Sidebar            | 288px (18em)   | the DADS drawer     | sidebar, drawer, tooltip of `Term`, `ActionMenu`                           |
+| Narrow column      | 472px (29.5em) | 760 / 1.618         | `Dialog`, toast, a chat bubble, a short form, the side panel at its widest |
+| Reading column     | 760px (47.5em) | 288 x 1.618 x 1.618 | `ChatLayout`, an article                                                   |
+| Wide page          | 1232px (77em)  | 760 x 1.618         | a table, a dashboard                                                       |
+
+- Content and `SidePanel` share the row 61.8% to 38.2%.
+- Sizes inside a component (a 48px button, a 44px row, 8px corners) are the DADS values and are not
+  part of this: the proportions are for how the parts of a screen sit next to one another.
+- The product name in the header and the rows of the sidebar start on the same line (24px).
+- `ChatLayout` is the page of a conversation: `title`, the messages as children, `composer`. One
+  centred column of the reading width, as tall as the window; only the messages scroll, and the
+  title, the bubbles and the composer share the same left and right edge.
 
 ### Earlier conversations
 

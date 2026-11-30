@@ -22,6 +22,8 @@ export const storyDictionary = {
   Small: '小',
 
   // conversation list
+  'How can I help?': 'ご用件をお聞かせください',
+  'Ask a question about your application.': '申請について質問を入力してください。',
   'New conversation': '新しい会話',
   'How to apply online': 'オンライン申請の方法',
   'Fee for a standard application': '通常申請の手数料',
@@ -33,8 +35,6 @@ export const storyDictionary = {
   'It cannot be restored.': '削除すると元に戻せません。',
   'Rename the conversation': '会話の名前を変更',
   'Conversation deleted.': '会話を削除しました。',
-  'Choose a conversation, or start a new one.': '会話を選ぶか、新しい会話を始めてください。',
-  'No conversation selected': '会話が選択されていません',
   'Actions for the application': '申請の操作',
   Withdraw: '取り下げ',
   'Chosen: ': '選択した操作: ',

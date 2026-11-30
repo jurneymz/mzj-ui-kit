@@ -1,6 +1,7 @@
 import { style } from '@vanilla-extract/css';
 import { text } from '../theme/common.css';
 import { focusRing, forcedColors } from '../theme/focus.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 export const root = style({ position: 'relative', display: 'inline-block' });
@@ -27,7 +28,7 @@ export const tip = style({
   zIndex: 10,
   boxSizing: 'border-box',
   width: 'max-content',
-  maxWidth: 'min(280px, 80vw)',
+  maxWidth: `min(${proportion.sidebar}, 80vw)`,
   marginBottom: vars.space[4],
   padding: `${vars.space[8]} ${vars.space[12]}`,
   border: '1px solid transparent', // becomes a visible edge in forced-colour modes

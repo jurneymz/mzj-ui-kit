@@ -12,6 +12,7 @@ import {
 } from '../storybook/useAssistantDemo';
 import { useToast } from '../toast/ToastContext';
 import { ToastProvider } from '../toast/ToastProvider';
+import { ChatLayout } from './ChatLayout';
 import { Composer } from './Composer';
 import { MessageList } from './MessageList';
 
@@ -33,28 +34,30 @@ function AssistantExample(options: AssistantDemoOptions) {
     toast({ message: t('Copied.') });
   };
 
+  const composer = (
+    <Composer
+      onSend={assistant.ask}
+      busy={assistant.busy}
+      onStop={assistant.stop}
+      label={t('Ask a question')}
+    />
+  );
+
   return (
     <div className={st.assistantPage}>
-      <h1 className={st.pageTitle}>
-        <T>Application guide</T>
-      </h1>
-      {assistant.messages.length === 0 && <Suggestions onAsk={assistant.ask} />}
-      <MessageList>
-        {assistant.messages.map((message) => (
-          <AssistantTurn
-            key={message.id}
-            message={message}
-            onCopy={handleCopy}
-            onRegenerate={assistant.regenerate}
-          />
-        ))}
-      </MessageList>
-      <Composer
-        onSend={assistant.ask}
-        busy={assistant.busy}
-        onStop={assistant.stop}
-        label={t('Ask a question')}
-      />
+      <ChatLayout title={<T>Application guide</T>} composer={composer}>
+        {assistant.messages.length === 0 && <Suggestions onAsk={assistant.ask} />}
+        <MessageList>
+          {assistant.messages.map((message) => (
+            <AssistantTurn
+              key={message.id}
+              message={message}
+              onCopy={handleCopy}
+              onRegenerate={assistant.regenerate}
+            />
+          ))}
+        </MessageList>
+      </ChatLayout>
     </div>
   );
 }

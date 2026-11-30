@@ -1,5 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { row, stack, text } from '../theme/common.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 export const root = style({
@@ -13,7 +14,7 @@ export const question = style({
   color: vars.color.textSecondary,
   marginRight: vars.space[8],
 });
-export const explain = style({ ...stack(vars.space[8]), maxWidth: '32em' });
+export const explain = style({ ...stack(vars.space[8]), maxWidth: proportion.narrow });
 export const thanks = style({
   margin: 0,
   fontFamily: vars.font.sans,

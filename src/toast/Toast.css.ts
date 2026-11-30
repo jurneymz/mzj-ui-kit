@@ -1,6 +1,7 @@
 import { keyframes, style } from '@vanilla-extract/css';
 import { stack, text } from '../theme/common.css';
 import { reduceMotion } from '../theme/focus.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 const rise = keyframes({
@@ -25,7 +26,7 @@ export const toast = style({
   alignItems: 'flex-start',
   gap: vars.space[12],
   boxSizing: 'border-box',
-  width: 'min(100%, 420px)',
+  width: `min(100%, ${proportion.narrow})`,
   padding: vars.space[16],
   border: `1px solid ${vars.color.divider}`,
   borderRadius: vars.radius[12],

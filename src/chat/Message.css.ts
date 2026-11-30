@@ -1,6 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { listReset, row, stack, text } from '../theme/common.css';
 import { focusRing } from '../theme/focus.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
 /** The scrolling region. Give its place a height (see the examples). */
@@ -31,11 +32,12 @@ export const message = styleVariants({
 export const content = style({
   ...stack(vars.space[4]),
   minWidth: 0,
-  maxWidth: 'min(40em, 85%)',
+  // A bubble is at most the narrow column: short lines, and room beside it to tell who spoke.
+  maxWidth: `min(${proportion.narrow}, 85%)`,
   selectors: {
     // A plain answer takes its full width from the start, so nothing inside it (a tool call, the
     // text as it arrives) changes the width while it is being written.
-    [`${message.plain} &`]: { flex: 1 },
+    [`${message.plain} &`]: { flex: 1, maxWidth: 'none' },
   },
 });
 export const meta = style({

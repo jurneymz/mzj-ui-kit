@@ -1,6 +1,6 @@
-import { style, styleVariants } from '@vanilla-extract/css';
+import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
-import { forcedColors } from '../theme/focus.css';
+import { forcedColors, reducedMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 export const root = style({ position: 'relative', display: 'inline-flex', flex: 'none' });
@@ -10,6 +10,11 @@ export const root = style({ position: 'relative', display: 'inline-flex', flex: 
  * that opens over the page. It hangs from the right edge of its button, so it stays inside a
  * sidebar or a table.
  */
+const appear = keyframes({
+  from: { opacity: 0, transform: 'translateY(-4px)' },
+  to: { opacity: 1, transform: 'none' },
+});
+
 export const menu = style({
   position: 'absolute',
   zIndex: 10,
@@ -24,6 +29,8 @@ export const menu = style({
   background: vars.color.surface,
   boxShadow: vars.elevation[4],
   fontFamily: vars.font.sans,
+  animation: `${appear} 120ms ease-out`,
+  '@media': { [reducedMotion]: { animation: 'none' } },
 });
 
 const itemBase = style({

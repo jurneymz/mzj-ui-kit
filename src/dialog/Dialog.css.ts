@@ -1,5 +1,6 @@
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { reduceMotion } from '../theme/focus.css';
+import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 import { text } from '../theme/common.css';
 
@@ -12,7 +13,7 @@ const backdropIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
 
 export const root = style({
   boxSizing: 'border-box',
-  width: 'min(100vw - 32px, 420px)',
+  width: `min(100vw - 32px, ${proportion.narrow})`,
   maxHeight: 'calc(100dvh - 32px)',
   padding: vars.space[8],
   border: '1px solid transparent', // becomes a visible edge in forced-colour modes
