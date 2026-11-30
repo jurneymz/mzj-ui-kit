@@ -1,4 +1,4 @@
-import { keyframes, style } from '@vanilla-extract/css';
+import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { stack, text } from '../theme/common.css';
 import { reduceMotion } from '../theme/focus.css';
 import { proportion } from '../theme/layout.css';
@@ -21,22 +21,31 @@ export const region = style({
   pointerEvents: 'none',
 });
 
-export const toast = style({
+/**
+ * The frame of the DADS notification banner: white, with a 3px line in the colour of its tone.
+ * No shadow: the thick line is what sets it apart from the page behind it.
+ */
+const toastBase = style({
   display: 'flex',
   alignItems: 'flex-start',
   gap: vars.space[12],
   boxSizing: 'border-box',
   width: `min(100%, ${proportion.narrow})`,
   padding: vars.space[16],
-  border: `1px solid ${vars.color.divider}`,
+  border: '3px solid',
   borderRadius: vars.radius[12],
   background: vars.color.surface,
-  boxShadow: vars.elevation[8],
   fontFamily: vars.font.sans,
   color: vars.color.text,
   pointerEvents: 'auto',
   animation: `${rise} 200ms ease-out both`,
   ...reduceMotion,
+});
+export const toast = styleVariants({
+  info: [toastBase, { borderColor: vars.color.info }],
+  success: [toastBase, { borderColor: vars.color.success }],
+  warning: [toastBase, { borderColor: vars.color.warning }],
+  error: [toastBase, { borderColor: vars.color.error }],
 });
 export const message = style({ flex: 1, minWidth: 0, margin: 0, ...text.body });
 // Pulls the 44px button up and out so the toast keeps its height.

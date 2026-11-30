@@ -30,7 +30,7 @@ export function ToastItem({
   const handleClose = () => onDismiss(id);
 
   return (
-    <div className={s.toast}>
+    <div className={s.toast[tone]}>
       <ToneIcon tone={tone} />
       <p className={s.message}>{message}</p>
       <IconButton
