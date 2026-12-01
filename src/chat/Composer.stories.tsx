@@ -23,4 +23,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
 export const Writing: Story = { args: { defaultValue: 'First line\nsecond line' } };
+/** With `maxLength`: a count under the box, and a message that is too long cannot be sent. */
+export const WithLimit: Story = { args: { maxLength: 40, defaultValue: 'How do I apply online?' } };
+export const OverTheLimit: Story = {
+  args: { maxLength: 40, defaultValue: 'Please tell me every step of the online application.' },
+};
 export const Busy: Story = { args: { busy: true, onStop: () => undefined } };

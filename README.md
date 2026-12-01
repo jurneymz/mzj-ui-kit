@@ -24,7 +24,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Group             | Components                                                                                                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Actions           | `Button`, `IconButton`                                                                                                     |
-| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`                            |
+| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`, `CharacterCount`          |
 | Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                   |
 | Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                  |
 | Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                          |
@@ -32,7 +32,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                               |
 | Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                             |
 | Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                                     |
-| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`                                                                                        |
+| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                      |
 | Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
 | Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                           |
@@ -223,6 +223,14 @@ There is no chat-only screen component: a conversation is put together from part
 - `Pagination` follows the DADS page navigation: previous, "3 / 10", next, and no row of page
   numbers. It keeps no state: `page` comes from the app (state, a store, the URL).
 - Examples / Screens / Record page shows the three together.
+- `StepNavigation` shows where the person is in a task with several steps (the DADS step
+  navigation): `steps`, and `current` starting at 0. Steps before it are done, steps after it are
+  ahead; `current={steps.length}` when all are done. `orientation="vertical"` for many steps or a
+  narrow place. It shows the steps and does not move between them.
+- `CharacterCount` is "120 / 500" under a text box. Give it to the field:
+  `<FormField count={<CharacterCount count={text.length} max={500} />}>`. The error starts at the
+  left and the count stays at the right, on one line. It never cuts the text off; the form says no when it is
+  too long. `Composer` has it built in: `maxLength={500}` shows the count and holds Send back.
 
 ### Proportions of a screen
 
@@ -315,7 +323,9 @@ for await (const event of response.stream) toAnswerEvents(event).forEach(send);
 - `AnswerEvent` is five things: `text`, `toolStart`, `toolEnd`, `done`, `error`. An adapter is a
   function that gives these and nothing else.
 - `examples/aws/bedrockConverseStream.ts` is an adapter for Amazon Bedrock `ConverseStream`, with
-  its test. Copy both into the app. The package itself has no AWS dependency. For AgentCore or a
+  its test. Copy both into the app. Its field names were checked against the Bedrock API
+  reference and the types of `@aws-sdk/client-bedrock-runtime` 3.1181.0, not against the live
+  service. The package itself has no AWS dependency. For AgentCore or a
   Lambda that sends its own events, write the same kind of file for that shape.
 - Every adapter needs one test: what it gives passes `isAnswerEvent`. It runs without a browser or a
   server (`pnpm test:unit` here), and it is what fails first when the backend changes.

@@ -8,7 +8,10 @@
  *
  * Two wire shapes are here, as examples:
  * - the user message of Amazon Bedrock `Converse` (a question, or the result of an approval that the
- *   model asked for as a tool). Check the field names against the SDK version the app uses.
+ *   model asked for as a tool). Checked in November 2026 against the Bedrock API reference
+ *   (ToolResultBlock) and the types of `@aws-sdk/client-bedrock-runtime` 3.1181.0: a
+ *   `BedrockUserMessage` is accepted where the SDK asks for a `Message`. `status` is only read by
+ *   some models. Not run against the live service.
  * - a rating sent to the app's own API. That shape is made up: replace it with the real one.
  */
 

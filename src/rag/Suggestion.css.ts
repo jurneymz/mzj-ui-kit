@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { style, styleVariants } from '@vanilla-extract/css';
 import { listReset, row, stack, text } from '../theme/common.css';
 import { vars } from '../theme/tokens.css';
 
@@ -17,6 +17,19 @@ export const title = style({ margin: 0, ...text.label, color: vars.color.textStr
  */
 export const reason = style({ margin: 0, ...text.body, color: vars.color.textSecondary });
 
+/** The text once decided. A dismissed suggestion steps back: it is no longer something to do. */
+// The line height of `TextDiff`, so the row is as tall decided as it was waiting.
+const textBase = style({
+  margin: 0,
+  ...text.body,
+  lineHeight: vars.lineHeight.loose,
+  overflowWrap: 'anywhere',
+});
+export const settled = styleVariants({
+  accepted: [textBase],
+  dismissed: [textBase, { color: vars.color.textSecondary }],
+});
+
 /**
  * The buttons and the outcome take turns in a row of the same height, so the list does not jump
  * when a suggestion is decided.
@@ -26,4 +39,9 @@ export const actions = style({
   flexWrap: 'wrap',
   minHeight: vars.size.target,
 });
-export const outcome = style({ ...row(vars.space[8]), margin: 0, ...text.label });
+const outcomeBase = style({ ...row(vars.space[8]), margin: 0, ...text.label });
+export const outcome = styleVariants({
+  accepted: [outcomeBase],
+  // Words only, in grey: nothing happened, so there is nothing to mark with an icon.
+  dismissed: [outcomeBase, { fontWeight: vars.fontWeight.normal, color: vars.color.textSecondary }],
+});

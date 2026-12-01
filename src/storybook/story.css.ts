@@ -103,3 +103,11 @@ export const menuStage = style({
 
 /* A table with its page navigation under it */
 export const tableWithPages = style({ display: 'grid', gap: vars.space[16] });
+
+/* The choices above a composer: side by side, aligned at the bottom, wrapping on a narrow screen */
+export const modelChoice = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'flex-end',
+  gap: `${vars.space[8]} ${vars.space[24]}`,
+});

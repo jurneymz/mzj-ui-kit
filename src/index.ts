@@ -161,3 +161,8 @@ export type { SuggestionProps } from './rag/Suggestion';
 export { SuggestionList } from './rag/SuggestionList';
 export type { SuggestionListProps } from './rag/SuggestionList';
 export type { SuggestionStatus } from './rag/SuggestionActions';
+export { StepNavigation } from './step-navigation/StepNavigation';
+export type { StepNavigationProps } from './step-navigation/StepNavigation';
+export type { Step, StepOrientation } from './step-navigation/StepItem';
+export { CharacterCount } from './form/character-count/CharacterCount';
+export type { CharacterCountProps } from './form/character-count/CharacterCount';

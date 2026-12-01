@@ -67,3 +67,35 @@ test('an error from the service breaks the answer off and fails the running tool
   assert.equal(answer.status, 'failed');
   assert.equal(answer.parts[1].kind === 'tool' && answer.parts[1].status, 'failed');
 });
+
+test('a tool that Bedrock ran itself ends when its result block starts', () => {
+  assert.deepEqual(
+    toAnswerEvents({
+      contentBlockStart: { contentBlockIndex: 2, start: { toolResult: { toolUseId: 'tool-1' } } },
+    }),
+    [{ type: 'toolEnd', id: 'tool-1', failed: false }],
+  );
+  assert.deepEqual(
+    toAnswerEvents({
+      contentBlockStart: { start: { toolResult: { toolUseId: 'tool-1', status: 'error' } } },
+    }),
+    [{ type: 'toolEnd', id: 'tool-1', failed: true }],
+  );
+});
+
+test('every stop reason of the API reference is handled', () => {
+  const ends = [
+    'end_turn',
+    'stop_sequence',
+    'max_tokens',
+    'guardrail_intervened',
+    'content_filtered',
+    'model_context_window_exceeded',
+  ];
+  for (const stopReason of ends) {
+    assert.deepEqual(toAnswerEvents({ messageStop: { stopReason } }), [{ type: 'done' }]);
+  }
+  for (const stopReason of ['malformed_model_output', 'malformed_tool_use']) {
+    assert.deepEqual(toAnswerEvents({ messageStop: { stopReason } }), [{ type: 'error' }]);
+  }
+});

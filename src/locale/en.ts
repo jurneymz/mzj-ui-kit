@@ -52,6 +52,11 @@ export const en: Messages = {
     status: (page, pageCount) => `Page ${page} of ${pageCount}`,
   },
   sidePanel: { close: 'Close panel' },
+  stepNavigation: { step: 'Step', done: 'Done' },
+  characterCount: {
+    left: (count) => `${count} characters left`,
+    over: (count) => `${count} characters too many`,
+  },
   suggestion: {
     list: 'Suggestions',
     accept: 'Apply',

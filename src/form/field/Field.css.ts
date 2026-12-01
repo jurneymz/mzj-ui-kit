@@ -45,3 +45,9 @@ export const error = style({
 });
 // Lines the 16px icon up with the first line of text (16px x 1.5 line height = 24px).
 export const errorIcon = style({ flex: 'none', marginTop: 4 });
+
+/** Under the control when there is a count: the error from the left, the count at the right. */
+export const below = style({ display: 'flex', alignItems: 'flex-start', gap: vars.space[16] });
+export const belowError = style({ flex: 1, minWidth: 0 });
+/** Keeps to the right with or without an error beside it, and never wraps. */
+export const belowCount = style({ flex: 'none', marginLeft: 'auto' });

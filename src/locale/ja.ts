@@ -56,6 +56,11 @@ export const ja: Messages = {
     status: (page, pageCount) => `${pageCount}ページ中${page}ページ目`,
   },
   sidePanel: { close: 'パネルを閉じる' },
+  stepNavigation: { step: 'ステップ', done: '完了' },
+  characterCount: {
+    left: (count) => `残り${count}文字`,
+    over: (count) => `${count}文字超過しています`,
+  },
   suggestion: {
     list: '修正案',
     accept: '反映する',

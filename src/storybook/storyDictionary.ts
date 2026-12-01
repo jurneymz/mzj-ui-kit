@@ -33,6 +33,19 @@ export const storyDictionary = {
   'Account number': '口座番号',
   'BSB and account number': 'BSBと口座番号',
 
+  // steps, counts, model choice
+  'Steps of the application': '申請の手順',
+  'Your details': '申請者情報',
+  'Identity document and bank account': '本人確認書類と口座情報',
+  Check: '確認',
+  Sent: '送信完了',
+  'Write 40 characters or fewer.': '40文字以内で入力してください。',
+  Model: 'モデル',
+  Fast: '高速',
+  Balanced: '標準',
+  Careful: '高精度',
+  'Search the application guide': '申請ガイドを検索する',
+
   // suggestions
   'The fee is about 300 yen.': '手数料は300円くらいです。',
   'The fee table gives the exact amount.': '手数料一覧に正確な金額があります。',

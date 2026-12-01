@@ -1,5 +1,6 @@
 import type { ChangeEvent, KeyboardEvent, ReactNode, SubmitEvent } from 'react';
 import { Button } from '../button/Button';
+import { CharacterCount } from '../form/character-count/CharacterCount';
 import { Textarea } from '../form/textarea/Textarea';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
@@ -31,6 +32,11 @@ export interface ComposerProps {
   tools?: ReactNode;
   /** Above the box: the files that will go with the message (`FileList`). */
   attachments?: ReactNode;
+  /**
+   * The longest message allowed. With it, a count shows under the box ("120 / 500"), and a
+   * message that is too long cannot be sent. Typing is never cut off.
+   */
+  maxLength?: number;
   /** The box grows with the text up to this many lines, then scrolls. Default: 6. */
   maxRows?: number;
   className?: string;
@@ -53,6 +59,7 @@ export function Composer({
   stopLabel,
   tools,
   attachments,
+  maxLength,
   maxRows = 6,
   className,
 }: ComposerProps) {
@@ -60,7 +67,8 @@ export function Composer({
   const [text, setText] = useControllableState(value, defaultValue, onChange);
   const box = useAutoGrow(text, maxRows);
 
-  const canSend = !busy && !sendDisabled && text.trim() !== '';
+  const tooLong = maxLength !== undefined && text.length > maxLength;
+  const canSend = !busy && !sendDisabled && !tooLong && text.trim() !== '';
 
   const send = () => {
     if (!canSend) return;
@@ -112,6 +120,7 @@ export function Composer({
         />
         {action}
       </div>
+      {maxLength !== undefined && <CharacterCount count={text.length} max={maxLength} />}
     </form>
   );
 }

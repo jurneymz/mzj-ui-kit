@@ -2,6 +2,7 @@ import { Button } from '../button/Button';
 import { useMessages } from '../locale/LocaleContext';
 import { ToneIcon } from '../tone/ToneIcon';
 import * as s from './Suggestion.css';
+import { UndoButton } from './UndoButton';
 
 export type SuggestionStatus = 'pending' | 'accepted' | 'dismissed';
 
@@ -30,24 +31,24 @@ export function SuggestionActions({ status, onAccept, onDismiss, onUndo }: Sugge
     );
   }
 
-  let outcome = suggestion.dismissed;
-  let icon = <ToneIcon tone="info" />;
   if (status === 'accepted') {
-    outcome = suggestion.accepted;
-    icon = <ToneIcon tone="success" />;
+    return (
+      <div className={s.actions}>
+        <p className={s.outcome.accepted} role="status">
+          <ToneIcon tone="success" />
+          {suggestion.accepted}
+        </p>
+        <UndoButton onUndo={onUndo} />
+      </div>
+    );
   }
 
   return (
     <div className={s.actions}>
-      <p className={s.outcome} role="status">
-        {icon}
-        {outcome}
+      <p className={s.outcome.dismissed} role="status">
+        {suggestion.dismissed}
       </p>
-      {onUndo && (
-        <Button variant="text" size="sm" onClick={onUndo}>
-          {suggestion.undo}
-        </Button>
-      )}
+      <UndoButton onUndo={onUndo} />
     </div>
   );
 }

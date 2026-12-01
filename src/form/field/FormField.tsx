@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import { Field, FieldProps } from './Field';
+import * as s from './Field.css';
 import { FieldDescription } from './FieldDescription';
 import { FieldError } from './FieldError';
 import { FieldLabel, FieldLabelProps } from './FieldLabel';
@@ -14,6 +15,11 @@ export interface FormFieldProps extends Omit<FieldProps, 'invalid'> {
   /** Text of the required mark. */
   requiredLabel?: ReactNode;
   labelSize?: FieldLabelProps['size'];
+  /**
+   * Under the control, at the right of the error: a `CharacterCount`. The error starts at the left
+   * and the count stays at the right, on one line.
+   */
+  count?: ReactNode;
   /** The control: `Input`, `Textarea`, `Select`, or anything that calls `useFieldControl`. */
   children: ReactNode;
 }
@@ -29,6 +35,7 @@ export function FormField({
   required,
   requiredLabel,
   labelSize,
+  count,
   children,
   ...rest
 }: FormFieldProps) {
@@ -40,7 +47,13 @@ export function FormField({
       </FieldLabel>
       {description && <FieldDescription>{description}</FieldDescription>}
       {children}
-      {error && <FieldError>{error}</FieldError>}
+      {count === undefined && error && <FieldError>{error}</FieldError>}
+      {count !== undefined && (
+        <div className={s.below}>
+          {error && <FieldError className={s.belowError}>{error}</FieldError>}
+          <div className={s.belowCount}>{count}</div>
+        </div>
+      )}
     </Field>
   );
 }

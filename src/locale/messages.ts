@@ -92,6 +92,18 @@ export interface Messages {
     /** Accessible name of the button that closes the panel. */
     close: string;
   };
+  stepNavigation: {
+    /** Read before the number of a step: "Step 2". */
+    step: string;
+    /** Read after the number of a finished step. */
+    done: string;
+  };
+  characterCount: {
+    /** Read when few characters are left: "12 characters left". */
+    left: (count: number) => string;
+    /** Read when there are too many: "8 characters too many". */
+    over: (count: number) => string;
+  };
   suggestion: {
     /** Accessible name of a list of suggestions. */
     list: string;

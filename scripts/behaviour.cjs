@@ -799,6 +799,11 @@ const tests = {
       ['Applied', 0, heightBefore],
     );
     expect(
+      'once applied it shows the new text without the marks of a change',
+      [await first.locator('del, ins').count(), await first.locator('p').first().innerText()],
+      [0, 'Please submit the form by Friday, 14 March.'],
+    );
+    expect(
       'the other suggestion still waits',
       await second.getByRole('button', { name: 'Dismiss' }).count(),
       1,
@@ -810,6 +815,55 @@ const tests = {
       'Undo brings the buttons back',
       await first.getByRole('button', { name: 'Apply' }).count(),
       1,
+    );
+  },
+
+  async 'steps and character count'(page) {
+    await page.goto(story('parts-navigation-stepnavigation--second-step'));
+    const steps = page
+      .getByRole('list', { name: 'Steps of the application' })
+      .getByRole('listitem');
+    await steps.first().waitFor();
+    expect(
+      'each step is read as "Step", its number, its state and its name',
+      await steps.evaluateAll((all) => all.map((step) => step.textContent)),
+      [
+        'Step1DoneYour details',
+        'Step2DocumentsIdentity document and bank account',
+        'Step3Check',
+        'Step4Sent',
+      ],
+    );
+    expect(
+      'only the step being worked on is marked as current',
+      await steps.evaluateAll((all) => all.map((step) => step.getAttribute('aria-current'))),
+      [null, 'step', null, null],
+    );
+
+    await page.goto(story('parts-chat-and-ai-composer--with-limit'));
+    const box = page.getByRole('textbox');
+    const send = page.getByRole('button', { name: 'Send' });
+    await box.waitFor();
+    expect(
+      'within the limit the message can be sent and nothing is announced',
+      [await send.getAttribute('aria-disabled'), await page.getByRole('status').textContent()],
+      ['false', ''],
+    );
+    await box.fill('Please tell me about the fee, thank you');
+    expect(
+      'near the limit screen readers hear how many are left',
+      await page.getByRole('status').textContent(),
+      '1 characters left',
+    );
+    await box.fill('Please tell me every step of the online application.');
+    expect(
+      'over the limit the text is kept, the count says how many too many, and Send is off',
+      [
+        (await box.inputValue()).length,
+        await page.getByRole('status').textContent(),
+        await send.getAttribute('aria-disabled'),
+      ],
+      [52, '12 characters too many', 'true'],
     );
   },
 
