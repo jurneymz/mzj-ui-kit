@@ -237,6 +237,8 @@ There is no chat-only screen component: a conversation is put together from part
   under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,
   description 16px → 14px); if it still does not fit, it ends in an ellipsis and the whole of it
   shows when the pointer rests on it.
+- All the cards of a `CardGrid` use the same sizes: when one of them has to set its title or its
+  description smaller, the others follow, so large and small text never sit side by side.
 - `tags` is a list of names, or of names with a `tone`. They keep to one line; those that do not
   fit are counted in a "+2" at the end, with their names in its tooltip and for screen readers.
 - This is the one part that cuts text off, because a grid of cards has to stay even. Write the

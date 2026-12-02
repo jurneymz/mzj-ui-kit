@@ -1,4 +1,5 @@
 import * as s from './Card.css';
+import { useGridStep, useReportStep } from './useCardFit';
 import { useFitLines } from './useFitLines';
 
 export interface CardDescriptionProps {
@@ -14,7 +15,10 @@ const SMALLEST = 1;
  * stays in `title`, for a pointer that rests on it.
  */
 export function CardDescription({ children }: CardDescriptionProps) {
-  const { roomRef, textRef, step } = useFitLines(children, SMALLEST);
+  // Shown at the size the grid uses; the grid is told what this description needs by itself.
+  const gridStep = useGridStep('description');
+  const { roomRef, textRef, step, own } = useFitLines(children, SMALLEST, gridStep);
+  useReportStep('description', own);
   const size = step === 0 ? s.descriptionText[0] : s.descriptionText[1];
 
   return (

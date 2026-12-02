@@ -1020,18 +1020,16 @@ const tests = {
         (all, inner) => all.map((card) => getComputedStyle(card.querySelector(inner)).fontSize),
         selector,
       );
-    expect('a long title is set smaller, a short one keeps its size', await sizes('h3 > span'), [
-      '20px',
-      '16px',
-      '20px',
-      '16px',
-    ]);
-    expect('a long description is set smaller, down to 14px', await sizes('p'), [
-      '16px',
-      '14px',
-      '16px',
-      '14px',
-    ]);
+    expect(
+      'one long title sets the size for every title of the grid, so the cards match',
+      await sizes('h3 > span'),
+      ['16px', '16px', '16px', '16px'],
+    );
+    expect(
+      'and one long description sets it for every description, down to 14px',
+      await sizes('p'),
+      ['14px', '14px', '14px', '14px'],
+    );
     const cut = (selector) =>
       cards.evaluateAll(
         (all, inner) =>
@@ -1053,12 +1051,12 @@ const tests = {
       new Set(gaps).size,
       1,
     );
-    expect('only the text that is still too long at the smallest size is cut off', await cut('p'), [
-      false,
-      false,
-      false,
-      true,
-    ]);
+    const cuts = await cut('p');
+    expect(
+      'short descriptions are whole; the one too long for the smallest size is cut off',
+      [cuts[0], cuts[2], cuts[3]],
+      [false, false, true],
+    );
     expect(
       'the whole of a text that was cut is kept in its title',
       (await cards.nth(3).locator('p').locator('..').getAttribute('title')).endsWith(

@@ -92,7 +92,8 @@ export const title = style({
 /** Step 0: up to two lines of 20px. Step 1: up to three lines of 16px, in the same room. */
 export const titleText = styleVariants({
   0: [lines(2, '1.25em', 1.5)],
-  1: [lines(3, '1em', 1.25)],
+  // 1.4, not tighter: the underline of the last line needs its room inside the box.
+  1: [lines(3, '1em', 1.4)],
 });
 
 /**

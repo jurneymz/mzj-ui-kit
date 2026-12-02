@@ -3,8 +3,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 interface Fit {
   /** The text this was worked out for. */
   text: string;
-  /** The size being tried: 0 is the largest. */
-  step: number;
+  /** The size this text needs by itself: 0 is the largest. */
+  own: number;
   /** Goes up each time the search starts again, so the measuring runs again. */
   round: number;
 }
@@ -18,18 +18,20 @@ interface Fit {
  * `roomRef` goes on the box with the height, `textRef` on the text inside it. The number of lines
  * is set on the text element itself, because it is only known once the browser has laid it out.
  */
-export function useFitLines(text: string, lastStep: number) {
+export function useFitLines(text: string, lastStep: number, atLeast = 0) {
   const roomRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
-  const [fit, setFit] = useState<Fit>({ text, step: 0, round: 0 });
+  const [fit, setFit] = useState<Fit>({ text, own: 0, round: 0 });
 
   // Another text: from the largest size again.
   let current = fit;
   if (fit.text !== text) {
-    current = { text, step: 0, round: fit.round + 1 };
+    current = { text, own: 0, round: fit.round + 1 };
     setFit(current);
   }
-  const { step, round } = current;
+  const { own, round } = current;
+  // The other cards of the grid may ask for a smaller size than this text needs by itself.
+  const step = Math.max(own, atLeast);
 
   // Before the browser paints, so a size that does not fit is never seen.
   useLayoutEffect(() => {
@@ -47,7 +49,7 @@ export function useFitLines(text: string, lastStep: number) {
 
     // Too long for the room, and a smaller size is left to try.
     const shrinks = needs > holds && step < lastStep;
-    if (shrinks) setFit({ text, step: step + 1, round });
+    if (shrinks) setFit({ text, own: step + 1, round });
   }, [text, step, round, lastStep]);
 
   // Another size of the room (the title above took another line, the card another width): again.
@@ -61,11 +63,11 @@ export function useFitLines(text: string, lastStep: number) {
       const now = measure();
       if (now === before) return;
       before = now;
-      setFit((last) => ({ text: last.text, step: 0, round: last.round + 1 }));
+      setFit((last) => ({ text: last.text, own: 0, round: last.round + 1 }));
     });
     observer.observe(room);
     return () => observer.disconnect();
   }, []);
 
-  return { roomRef, textRef, step };
+  return { roomRef, textRef, step, own };
 }

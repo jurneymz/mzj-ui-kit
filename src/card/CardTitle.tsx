@@ -1,5 +1,6 @@
 import type { ElementType } from 'react';
 import * as s from './Card.css';
+import { useGridStep, useReportStep } from './useCardFit';
 import { useFitStep } from './useFitStep';
 
 export interface CardTitleProps {
@@ -21,7 +22,10 @@ const SMALLEST = 1;
  */
 export function CardTitle({ children, headingLevel, href, linkAs: Link }: CardTitleProps) {
   const Heading: ElementType = `h${headingLevel}`;
-  const { ref, step } = useFitStep<HTMLSpanElement>(children, SMALLEST);
+  // Shown at the size the grid uses; the grid is told what this title needs by itself.
+  const gridStep = useGridStep('title');
+  const { ref, step, own } = useFitStep<HTMLSpanElement>(children, SMALLEST, gridStep);
+  useReportStep('title', own);
   const size = step === 0 ? s.titleText[0] : s.titleText[1];
 
   let text = <>{children}</>;
