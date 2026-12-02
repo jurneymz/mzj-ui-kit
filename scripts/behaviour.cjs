@@ -1041,9 +1041,21 @@ const tests = {
           }),
         selector,
       );
+    const gaps = await cards.evaluateAll((all) =>
+      all.map((card) => {
+        const title = card.querySelector('h3').getBoundingClientRect();
+        const description = card.querySelector('p').getBoundingClientRect();
+        return Math.round(description.top - title.bottom);
+      }),
+    );
+    expect(
+      'the description starts right under the title, whether the title has one line or three',
+      new Set(gaps).size,
+      1,
+    );
     expect('only the text that is still too long at the smallest size is cut off', await cut('p'), [
       false,
-      true,
+      false,
       false,
       true,
     ]);

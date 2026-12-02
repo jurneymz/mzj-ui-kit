@@ -1,0 +1,71 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+
+interface Fit {
+  /** The text this was worked out for. */
+  text: string;
+  /** The size being tried: 0 is the largest. */
+  step: number;
+  /** Goes up each time the search starts again, so the measuring runs again. */
+  round: number;
+}
+
+/**
+ * Fits a text into a room whose height is whatever is left over (the description of a card, under
+ * a title of one, two or three lines). It works out how many lines the room holds at the size
+ * being tried; if the text needs more, it tries the next smaller size; at the last size the text
+ * is cut at that many lines. It starts again when the text or the size of the room changes.
+ *
+ * `roomRef` goes on the box with the height, `textRef` on the text inside it. The number of lines
+ * is set on the text element itself, because it is only known once the browser has laid it out.
+ */
+export function useFitLines(text: string, lastStep: number) {
+  const roomRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [fit, setFit] = useState<Fit>({ text, step: 0, round: 0 });
+
+  // Another text: from the largest size again.
+  let current = fit;
+  if (fit.text !== text) {
+    current = { text, step: 0, round: fit.round + 1 };
+    setFit(current);
+  }
+  const { step, round } = current;
+
+  // Before the browser paints, so a size that does not fit is never seen.
+  useLayoutEffect(() => {
+    const room = roomRef.current;
+    const words = textRef.current;
+    if (!room) return;
+    if (!words) return;
+
+    const lineHeight = parseFloat(getComputedStyle(words).lineHeight);
+    const holds = Math.max(1, Math.floor((room.clientHeight + 1) / lineHeight));
+    // The height of the whole text, cut or not.
+    const needs = Math.ceil((words.scrollHeight - 1) / lineHeight);
+
+    words.style.setProperty('-webkit-line-clamp', String(holds));
+
+    // Too long for the room, and a smaller size is left to try.
+    const shrinks = needs > holds && step < lastStep;
+    if (shrinks) setFit({ text, step: step + 1, round });
+  }, [text, step, round, lastStep]);
+
+  // Another size of the room (the title above took another line, the card another width): again.
+  useLayoutEffect(() => {
+    const room = roomRef.current;
+    if (!room) return;
+    const measure = () => `${room.clientWidth}x${room.clientHeight}`;
+
+    let before = measure();
+    const observer = new ResizeObserver(() => {
+      const now = measure();
+      if (now === before) return;
+      before = now;
+      setFit((last) => ({ text: last.text, step: 0, round: last.round + 1 }));
+    });
+    observer.observe(room);
+    return () => observer.disconnect();
+  }, []);
+
+  return { roomRef, textRef, step };
+}

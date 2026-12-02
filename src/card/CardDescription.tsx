@@ -1,5 +1,5 @@
 import * as s from './Card.css';
-import { useFitStep } from './useFitStep';
+import { useFitLines } from './useFitLines';
 
 export interface CardDescriptionProps {
   children: string;
@@ -9,16 +9,17 @@ export interface CardDescriptionProps {
 const SMALLEST = 1;
 
 /**
- * The description of a `Card`, in a room of a set height. A long one is set smaller, then cut off;
- * the whole of it stays in `title`, for a pointer that rests on it.
+ * The description of a `Card`. It starts right under the title and has whatever room the title
+ * leaves. A long one is set smaller, then cut off at the last line that fits; the whole of it
+ * stays in `title`, for a pointer that rests on it.
  */
 export function CardDescription({ children }: CardDescriptionProps) {
-  const { ref, step } = useFitStep<HTMLParagraphElement>(children, SMALLEST);
+  const { roomRef, textRef, step } = useFitLines(children, SMALLEST);
   const size = step === 0 ? s.descriptionText[0] : s.descriptionText[1];
 
   return (
-    <div className={s.description} title={children}>
-      <p ref={ref} className={size} data-cut="intended">
+    <div ref={roomRef} className={s.description} title={children}>
+      <p ref={textRef} className={size} data-cut="intended">
         {children}
       </p>
     </div>

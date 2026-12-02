@@ -232,8 +232,9 @@ There is no chat-only screen component: a conversation is put together from part
 
 - A thumbnail (cropped to 3:2), a title, a description and tags: four props, no children. The
   DADS card: a white box with a line and 16px corners, no shadow.
-- Every card is the same height, whatever it says. The title has the room of two lines, the
-  description of three. A text that does not fit is set smaller first (title 20px → 16px,
+- Every card is the same height, whatever it says. The title and the description share a room
+  of five lines: the title takes what it needs (up to two), and the description starts right
+  under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,
   description 16px → 14px); if it still does not fit, it ends in an ellipsis and the whole of it
   shows when the pointer rests on it.
 - `tags` is a list of names, or of names with a `tone`. They keep to one line; those that do not

@@ -5,8 +5,8 @@ import { vars } from '../theme/tokens.css';
 /**
  * The DADS card (card example 3): a white box with a 1px gray-420 line and 16px corners, no shadow.
  *
- * Every card is the same height, whatever it says. The title and the description each have a box
- * of a set height. A text that does not fit is set smaller first (down to 14px, the smallest size
+ * Every card is the same height, whatever it says. The title and the description share a room of
+ * a set height. A text that does not fit is set smaller first (down to 14px, the smallest size
  * DADS allows); if it still does not fit, it ends in an ellipsis. The tags keep to one line.
  */
 const PAD = vars.space[24];
@@ -69,15 +69,27 @@ function lines(count: number, fontSize: string, lineHeight: number) {
   } as const;
 }
 
-/** The room of the title: two lines of 20px. */
-export const title = style({
-  height: '3.75em', // 2 lines x 20px x 1.5
+/**
+ * The room for the title and the description together: two lines of 20px and three of 16px.
+ * The title takes what it needs, the description starts right under it and has the rest, so a
+ * short title leaves no hole above the description.
+ */
+export const text = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: vars.space[8],
+  height: `calc(3.75em + ${vars.space[8]} + 5.1em)`,
   margin: `${vars.space[16]} ${PAD} 0`,
+});
+
+export const title = style({
+  flex: 'none',
+  margin: 0,
   fontSize: 'inherit',
   fontWeight: vars.fontWeight.bold,
   color: vars.color.textStrong,
 });
-/** Step 0: two lines of 20px. Step 1: three lines of 16px, in the same room. */
+/** Step 0: up to two lines of 20px. Step 1: up to three lines of 16px, in the same room. */
 export const titleText = styleVariants({
   0: [lines(2, '1.25em', 1.5)],
   1: [lines(3, '1em', 1.25)],
@@ -98,16 +110,21 @@ export const link = style({
   selectors: { [`${card}:hover &`]: { textDecorationThickness: 3 } },
 });
 
-/** The room of the description: three lines of 16px. */
-export const description = style({
-  height: '5.1em', // 3 lines x 16px x 1.7
-  margin: `${vars.space[8]} ${PAD} 0`,
-  color: vars.color.text,
+/** What the title leaves of the room. */
+export const description = style({ flex: 1, minHeight: 0, overflow: 'hidden' });
+/**
+ * Step 0: 16px. Step 1: 14px. How many lines show is worked out from the room that is left
+ * (`useFitLines`) and set on the element.
+ */
+const descriptionBase = style({
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  overflow: 'hidden',
+  margin: 0,
 });
-/** Step 0: three lines of 16px. Step 1: four lines of 14px, in the same room. */
 export const descriptionText = styleVariants({
-  0: [lines(3, '1em', 1.7), { margin: 0 }],
-  1: [lines(4, '0.875em', 1.45), { margin: 0 }],
+  0: [descriptionBase, { fontSize: '1em', lineHeight: 1.7 }],
+  1: [descriptionBase, { fontSize: '0.875em', lineHeight: 1.45 }],
 });
 
 /**
