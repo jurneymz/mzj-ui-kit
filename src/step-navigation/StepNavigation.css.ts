@@ -136,15 +136,48 @@ export const number = styleVariants({
   ],
 });
 
-/** The tick of a finished step, at the top right of its circle, on white so the line stops at it. */
-export const tick = style({
+/** On top of the place in the order: what was said about the step. */
+export const numberMarked = styleVariants({
+  /**
+   * Failed: a white circle with the number in the colour of an error, also when it is the current
+   * step (red on the dark fill could not be read). The icon and the word under it say so too.
+   */
+  error: { background: vars.color.surface, color: vars.color.error },
+  editing: {},
+  /** Left out: a thin dashed circle. */
+  skipped: { border: `1px dashed ${vars.color.text}` },
+});
+
+/** The icon at the top right of the circle, on white so the line between the steps stops at it. */
+const markBase = style({
   position: 'absolute',
   top: -10,
   left: 'calc(50% + 6px)',
   display: 'block',
   borderRadius: vars.radius.full,
   background: vars.color.surface,
-  color: vars.color.textSecondary,
+});
+export const mark = styleVariants({
+  done: [markBase, { color: vars.color.textSecondary }],
+  error: [markBase, { color: vars.color.error }],
+  editing: [markBase, { borderRadius: 0, color: vars.color.text }],
+});
+
+/** The word under the circle ("Error", "Editing"), on white, in the room above the title. */
+export const markLabel = style({
+  position: 'absolute',
+  top: 'calc(100% + 8px)',
+  left: '50%',
+  transform: 'translateX(-50%)',
+  width: '4em',
+  height: '1.2em',
+  background: vars.color.surface,
+  fontSize: vars.fontSize[14],
+  fontWeight: vars.fontWeight.normal,
+  lineHeight: 1.2,
+  textAlign: 'center',
+  whiteSpace: 'nowrap',
+  color: vars.color.text,
 });
 
 export const title = style({

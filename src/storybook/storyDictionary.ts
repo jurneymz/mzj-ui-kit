@@ -33,6 +33,42 @@ export const storyDictionary = {
   'Account number': '口座番号',
   'BSB and account number': 'BSBと口座番号',
 
+  // long task and usage
+  'Proposal draft': '提案書の下書き',
+  'Steps of the draft': '下書きの手順',
+  'Read the request': '依頼内容を読む',
+  'Search similar proposals': '類似の提案書を探す',
+  'Write the draft': '下書きを書く',
+  Review: 'レビュー',
+  'Reading the uploaded file': 'アップロードされたファイルを読み込み中',
+  'Listing the requirements': '要件を整理中',
+  'Searching past proposals': '過去の提案書を検索中',
+  'Comparing 3 documents': '3件の文書を比較中',
+  'Writing the outline': '構成を作成中',
+  'Writing each section': '各章を執筆中',
+  'Checking against the requirements': '要件と照合中',
+  'Start writing': '作成を開始',
+  'This takes about 15 minutes': '15分ほどかかります',
+  'You can leave this page. The work goes on, and the result appears here.':
+    'このページを離れても作業は続き、結果はここに表示されます。',
+  'The draft is ready': '下書きができました',
+  'A step could not be finished': '完了できなかった手順があります',
+  'The steps before it are kept. Try again to go on from here.':
+    'それまでの手順は保存されています。再試行すると、ここから続行します。',
+  'All four steps are done.': '4つの手順がすべて完了しました。',
+  'Tokens used by this task': 'この作業で使用したトークン',
+  'Tokens this month': '今月のトークン',
+  tokens: 'トークン',
+  Input: '入力',
+  Output: '出力',
+
+  // table
+  'Three sample rows': 'サンプルの3行',
+  Currency: '通貨',
+  Action: '操作',
+  Canada: 'カナダ',
+  India: 'インド',
+
   // steps, counts, model choice
   'Steps of the application': '申請の手順',
   'Your details': '申請者情報',
@@ -339,7 +375,6 @@ export const storyDictionary = {
 
   // table and share list
   Country: '国',
-  Action: '操作',
   Network: 'ネットワーク',
   Chat: 'チャット',
 } satisfies Record<string, string>;

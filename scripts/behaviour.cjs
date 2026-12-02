@@ -867,6 +867,143 @@ const tests = {
     );
   },
 
+  async 'table sort and tabs in a column'(page) {
+    await page.goto(story('parts-data-datatable--sortable'));
+    const header = page.getByRole('columnheader', { name: 'Currency' });
+    await header.waitFor();
+    const names = () => page.getByRole('rowheader').allInnerTexts();
+    expect('before any sort no column is marked', await header.getAttribute('aria-sort'), 'none');
+    await header.getByRole('button').click();
+    expect(
+      'the first press sorts upward and says so',
+      [await header.getAttribute('aria-sort'), await names()],
+      ['ascending', ['Kita Trading', 'Sora Media', 'Hana Tanaka']],
+    );
+    await header.getByRole('button').click();
+    expect(
+      'the second press turns it round',
+      [await header.getAttribute('aria-sort'), await names()],
+      ['descending', ['Hana Tanaka', 'Sora Media', 'Kita Trading']],
+    );
+    await page.getByRole('columnheader', { name: 'Name' }).getByRole('button').click();
+    expect(
+      'sorting by another column takes the mark off the first',
+      await header.getAttribute('aria-sort'),
+      'none',
+    );
+
+    await page.goto(story('parts-navigation-tabs--left'));
+    const tabs = page.getByRole('tab');
+    await tabs.first().focus();
+    expect(
+      'tabs in a column say so',
+      await page.getByRole('tablist').getAttribute('aria-orientation'),
+      'vertical',
+    );
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowDown');
+    expect(
+      'Down moves to the next tab; Right does nothing in a column',
+      await page.evaluate(() => document.activeElement.innerText),
+      'History',
+    );
+    const tabBox = await tabs.first().boundingBox();
+    const panelBox = await page.getByRole('tabpanel').boundingBox();
+    expect(
+      'the panel is to the right of the tabs',
+      panelBox.x >= tabBox.x + tabBox.width - 1,
+      true,
+    );
+  },
+
+  async 'long task and usage meter'(page) {
+    await page.goto(story('examples-chat-and-ai-long-task--not-started'));
+    const steps = page.getByRole('list', { name: 'Steps of the draft' }).getByRole('listitem');
+    const current = () =>
+      steps.evaluateAll((all) => all.findIndex((step) => step.getAttribute('aria-current')));
+    const meter = page.getByRole('meter', { name: 'Tokens used by this task' });
+    await meter.waitFor();
+    expect(
+      'before the start the first step is current and nothing is used',
+      [await current(), await meter.getAttribute('aria-valuenow')],
+      [0, '0'],
+    );
+    await page.getByRole('button', { name: 'Start writing' }).click();
+    await page.getByText('This takes about 15 minutes').waitFor();
+    await page.getByText('Listing the requirements').waitFor({ timeout: 4000 });
+    expect(
+      'the tool calls of the step show under it: the finished one, then the running one',
+      await steps.nth(0).getByRole('status').allInnerTexts(),
+      ['Running'],
+    );
+    await page.getByText('The draft is ready').waitFor({ timeout: 12000 });
+    expect(
+      'at the end every step is done, none is current, and the cost has added up',
+      [
+        await current(),
+        await steps.getByText('Done').count(),
+        await meter.getAttribute('aria-valuenow'),
+      ],
+      [-1, 4, '175000'],
+    );
+
+    await page.goto(story('parts-feedback-usagemeter--over-the-limit'));
+    const over = page.getByRole('meter', { name: 'Tokens this month' });
+    await over.waitFor();
+    expect(
+      'over the limit the meter says so in words',
+      await over.getAttribute('aria-valuetext'),
+      '107% used. The limit is reached.',
+    );
+  },
+
+  async 'steps: error, editing, skipped, and a long task that fails'(page) {
+    const list = () =>
+      page.getByRole('list', { name: 'Steps of the application' }).getByRole('listitem');
+    const second = async (id) => {
+      await page.goto(story(id));
+      await list().first().waitFor();
+      return list()
+        .nth(1)
+        .evaluate((step) => step.textContent);
+    };
+    expect(
+      'a failed step says "Error" after its number',
+      await second('parts-navigation-stepnavigation--with-error'),
+      'Step2ErrorDocumentsIdentity document and bank account',
+    );
+    expect(
+      'a step being changed says "Editing"',
+      await second('parts-navigation-stepnavigation--editing'),
+      'Step2EditingDocumentsIdentity document and bank account',
+    );
+    expect(
+      'a step left out says "Skipped"',
+      await second('parts-navigation-stepnavigation--skipped'),
+      'Step2SkippedDocumentsIdentity document and bank account',
+    );
+
+    await page.goto(story('examples-chat-and-ai-long-task--failed'));
+    const steps = page.getByRole('list', { name: 'Steps of the draft' }).getByRole('listitem');
+    const retry = page.getByRole('button', { name: 'Try again' });
+    await retry.waitFor();
+    expect(
+      'the step that failed is marked, and its tool call shows as failed',
+      [
+        await steps.nth(2).getByText('Error', { exact: true }).count(),
+        await steps.nth(2).getByRole('img', { name: 'Failed' }).count(),
+      ],
+      [1, 1],
+    );
+    await retry.click();
+    await page.getByText('The draft is ready').waitFor({ timeout: 8000 });
+    expect(
+      'after "Try again" the task goes on to the end and the mark is gone',
+      await steps.getByText('Error', { exact: true }).count(),
+      0,
+    );
+  },
+
   async 'side panel: opens beside the content, marks the source, closes'(page) {
     await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });

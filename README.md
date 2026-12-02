@@ -29,13 +29,13 @@ Every component has a page in Storybook with its states and its props. This is t
 | Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                  |
 | Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                          |
 | Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                        |
-| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `Term`                               |
+| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                 |
 | Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                             |
 | Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                                     |
 | Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                      |
 | Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
-| Answer state      | `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                           |
+| Answer state      | `useConversation`, `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                        |
 | Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                                         |
 | Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`               |
 | Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                           |
@@ -218,6 +218,9 @@ There is no chat-only screen component: a conversation is put together from part
   the link of a router.
 - `Tabs` are for views of the same thing, not for going to another page. Arrow keys move between
   them. Leave out `value` and the tabs keep the choice themselves.
+  `position` puts the tabs above (default), below, left or right of the panel.
+- A `DataTable` column with `sortable: true` has a button for a header. The table shows `sort`
+  and calls `onSortChange`; it does not sort. Sort `rows` in the app or on the server.
 - A `DataTable` column with `fit: true` is as narrow as its content (a date, a state, a button);
   the other columns share the rest.
 - `Pagination` follows the DADS page navigation: previous, "3 / 10", next, and no row of page
@@ -226,7 +229,8 @@ There is no chat-only screen component: a conversation is put together from part
 - `StepNavigation` shows where the person is in a task with several steps (the DADS step
   navigation): `steps`, and `current` starting at 0. Steps before it are done, steps after it are
   ahead; `current={steps.length}` when all are done. `orientation="vertical"` for many steps or a
-  narrow place. It shows the steps and does not move between them.
+  narrow place. It shows the steps and does not move between them. A step can carry a `state`:
+  `error` (it failed), `editing` (a finished step is being changed) or `skipped`.
 - `CharacterCount` is "120 / 500" under a text box. Give it to the field:
   `<FormField count={<CharacterCount count={text.length} max={500} />}>`. The error starts at the
   left and the count stays at the right, on one line. It never cuts the text off; the form says no when it is
@@ -301,44 +305,72 @@ and `ChatLayout` already use them.
 The components only show what they are given. They call no server and keep no answer. Three pieces
 connect them to a backend, and only the first knows the backend:
 
-| Piece                                           | Where                            | Knows                        |
-| ----------------------------------------------- | -------------------------------- | ---------------------------- |
-| Adapter: what the backend sends → `AnswerEvent` | one file in the app, with a test | Bedrock, AgentCore, your API |
-| `applyAnswerEvent(answer, event)` → `Answer`    | this package, a plain function   | nothing                      |
-| `<AnswerParts parts={answer.parts} />`          | this package                     | nothing                      |
+| Piece                                           | Where                            | Knows               |
+| ----------------------------------------------- | -------------------------------- | ------------------- |
+| Adapter: what the backend sends → `AnswerEvent` | one file in the app, with a test | AgentCore, your API |
+| `applyAnswerEvent(answer, event)` → `Answer`    | this package, a plain function   | nothing             |
+| `<AnswerParts parts={answer.parts} />`          | this package                     | nothing             |
 
 ```tsx
-import { AnswerParts, Message, applyAnswerEvent, emptyAnswer } from 'mzj-ui-kit';
-import { toAnswerEvents } from './bedrockConverseStream'; // the adapter
+import {
+  AnswerParts,
+  ChatLayout,
+  Composer,
+  Message,
+  MessageList,
+  useConversation,
+} from 'mzj-ui-kit';
+import { agentCoreSend } from './agentcoreBinding'; // the binding: one function
 
-const [answer, send] = useReducer(applyAnswerEvent, emptyAnswer); // or a store
+const chat = useConversation({ send: agentCoreSend(client, getSession) });
 
-for await (const event of response.stream) toAnswerEvents(event).forEach(send);
-
-<Message variant="plain" author="Assistant">
-  <AnswerParts parts={answer.parts} toolLabel={toolLabel} />
-</Message>;
+<ChatLayout
+  title="Application guide"
+  composer={<Composer onSend={chat.ask} busy={chat.busy} onStop={chat.stop} />}
+>
+  <MessageList>
+    {chat.turns.map((turn) => (
+      <Turn key={turn.id} turn={turn} /> // a question: turn.text; an answer: <AnswerParts parts={turn.answer.parts} />
+    ))}
+  </MessageList>
+</ChatLayout>;
 ```
 
+- `useConversation` keeps the turns, whether an answer is being written, and gives `ask`, `stop`
+  and `regenerate`. The backend is one function, `send(question, emit, signal)`: send the question,
+  call `emit` for every event that comes back, return when the answer has ended. The stories run on
+  the same hook with a made-up `send`.
+- `examples/aws/agentcoreBinding.ts` is that function for the AgentCore template: it wraps the
+  template's `AgentCoreClient`. Copy it with `agentcoreStream.ts`.
 - `AnswerEvent` is five things: `text`, `toolStart`, `toolEnd`, `done`, `error`. An adapter is a
   function that gives these and nothing else.
-- `examples/aws/bedrockConverseStream.ts` is an adapter for Amazon Bedrock `ConverseStream`, with
-  its test. Copy both into the app. Its field names were checked against the Bedrock API
-  reference and the types of `@aws-sdk/client-bedrock-runtime` 3.1181.0, not against the live
-  service. The package itself has no AWS dependency. For AgentCore or a
-  Lambda that sends its own events, write the same kind of file for that shape.
+- `examples/aws/agentcoreStream.ts` is the adapter for a frontend built on the AWS template
+  "Fullstack solution template for AgentCore". There the browser calls AgentCore Runtime with
+  `fetch` and reads server-sent events; the template's parsers give `StreamEvent`s, and the adapter
+  turns those into `AnswerEvent`s. No AWS SDK is involved, and the package has no AWS dependency.
+  For another backend, write the same kind of file for its events.
 - Every adapter needs one test: what it gives passes `isAnswerEvent`. It runs without a browser or a
   server (`pnpm test:unit` here), and it is what fails first when the backend changes.
-- The other direction has its adapter too: `examples/aws/chatRequests.ts`. The screen says what the
-  person decided (`ChatDecision`: ask, approve, reject, rate) and the adapter builds the request: a
-  Bedrock user message, or a rating for the app's own API. Its test checks every decision against
-  the contract.
+- The other direction needs no file here: the template's `AgentCoreClient.invoke` builds the
+  request. For an API of your own (a rating, an approval), write an adapter from what the person
+  decided to the request, with a test against its contract.
 - `applyAnswerEvent` does not change the answer it is given, so it works in `useReducer`, Zustand,
   Redux or anything else. Open and closed work the same way everywhere: `open` in, `onClose` out.
 - `toolLabel` turns the name of a function into words for the reader (`search_guide` → "Searching
   the guide"). `renderText` draws the text another way, for example Markdown inside `Prose`.
 - The screen stays thin: it holds the reducer and passes props. Anything that knows the wire goes
   in the adapter; anything drawn more than twice becomes a part.
+
+### A long task, and what it costs
+
+- `UsageMeter` shows how much of a limit is used (tokens, requests, storage): the numbers, a flat
+  bar, and the share in words. From 80% the words say the limit is close, at 100% that it is
+  reached. `<UsageMeter label="Tokens this month" used={84000} limit={200000} unit="tokens" />`
+- An answer can carry its cost: a `usage` event (`inputTokens`, `outputTokens`) adds up in
+  `answer.usage`. The backend has to send it; the AgentCore template does not by default.
+- Examples / Chat and AI / Long task shows an agent working through a plan for many minutes:
+  `StepNavigation` (down) with the `ToolCall`s of the current step under it, a `Banner` that says
+  how long it takes and that the page can be left, and a `UsageMeter` for the cost so far.
 
 ### Sources and corrections (RAG)
 

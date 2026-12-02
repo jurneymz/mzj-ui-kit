@@ -5,28 +5,25 @@ export interface TabItem {
   /** Given back to `onChange`. */
   id: string;
   label: ReactNode;
-  /** What shows under the tabs when this one is chosen. */
+  /** What shows beside the tabs when this one is chosen. */
   content: ReactNode;
 }
 
 export interface TabButtonProps {
   item: TabItem;
   selected: boolean;
+  position: s.TabPosition;
   tabId: string;
   panelId: string;
   onSelect: (id: string) => void;
 }
 
 /** One tab of `Tabs`. Only the chosen tab is in the Tab order; the arrows reach the others. */
-export function TabButton({ item, selected, tabId, panelId, onSelect }: TabButtonProps) {
+export function TabButton({ item, selected, position, tabId, panelId, onSelect }: TabButtonProps) {
   const handleClick = () => onSelect(item.id);
 
-  let className = s.tab.other;
   let tabIndex = -1;
-  if (selected) {
-    className = s.tab.selected;
-    tabIndex = 0;
-  }
+  if (selected) tabIndex = 0;
 
   return (
     <button
@@ -36,7 +33,7 @@ export function TabButton({ item, selected, tabId, panelId, onSelect }: TabButto
       aria-selected={selected}
       aria-controls={panelId}
       tabIndex={tabIndex}
-      className={className}
+      className={s.tab[position]}
       onClick={handleClick}
     >
       <span className={s.label}>

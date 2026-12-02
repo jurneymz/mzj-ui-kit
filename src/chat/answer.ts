@@ -13,9 +13,17 @@ export type AnswerPart =
 
 export type AnswerStatus = 'writing' | 'done' | 'failed';
 
+/** What an answer cost, when the backend says so. */
+export interface AnswerUsage {
+  inputTokens: number;
+  outputTokens: number;
+}
+
 export interface Answer {
   parts: AnswerPart[];
   status: AnswerStatus;
+  /** Added up over the answer. Absent until the backend sends a `usage` event. */
+  usage?: AnswerUsage;
 }
 
 /** What can happen to an answer while it is written. The only thing an adapter has to produce. */
@@ -29,6 +37,8 @@ export type AnswerEvent =
   | { type: 'toolStart'; id: string; name: string; detail?: string }
   /** A tool ended. `detail` is what to show when the row is opened. */
   | { type: 'toolEnd'; id: string; detail?: string; failed?: boolean }
+  /** Tokens used so far in this answer. Several of these add up (one for each call of the model). */
+  | { type: 'usage'; inputTokens: number; outputTokens: number }
   /** The answer is complete, or the person stopped it. */
   | { type: 'done' }
   /** The answer broke off. */
@@ -61,6 +71,14 @@ function failRunningTools(parts: AnswerPart[]): AnswerPart[] {
   });
 }
 
+function addUsage(before: AnswerUsage | undefined, more: AnswerUsage): AnswerUsage {
+  if (!before) return { inputTokens: more.inputTokens, outputTokens: more.outputTokens };
+  return {
+    inputTokens: before.inputTokens + more.inputTokens,
+    outputTokens: before.outputTokens + more.outputTokens,
+  };
+}
+
 /**
  * The answer after one event. It does not change the answer it is given, so it works as a reducer:
  * `useReducer(applyAnswerEvent, emptyAnswer)`, or inside a store.
@@ -85,10 +103,12 @@ export function applyAnswerEvent(answer: Answer, event: AnswerEvent): Answer {
       };
     case 'toolEnd':
       return { ...answer, parts: endTool(answer.parts, event.id, event.detail, event.failed) };
+    case 'usage':
+      return { ...answer, usage: addUsage(answer.usage, event) };
     case 'done':
-      return { parts: failRunningTools(answer.parts), status: 'done' };
+      return { ...answer, parts: failRunningTools(answer.parts), status: 'done' };
     case 'error':
-      return { parts: failRunningTools(answer.parts), status: 'failed' };
+      return { ...answer, parts: failRunningTools(answer.parts), status: 'failed' };
   }
 }
 
@@ -99,7 +119,7 @@ export function answerText(answer: Answer): string {
   return texts.join('\n\n');
 }
 
-const EVENT_TYPES = ['text', 'toolStart', 'toolEnd', 'done', 'error'];
+const EVENT_TYPES = ['text', 'toolStart', 'toolEnd', 'usage', 'done', 'error'];
 
 /**
  * Checks that a value is an `AnswerEvent`. For the test of an adapter: whatever the backend sends,
@@ -113,5 +133,8 @@ export function isAnswerEvent(value: unknown): value is AnswerEvent {
   if (event.type === 'toolStart')
     return typeof event.id === 'string' && typeof event.name === 'string';
   if (event.type === 'toolEnd') return typeof event.id === 'string';
+  if (event.type === 'usage') {
+    return typeof event.inputTokens === 'number' && typeof event.outputTokens === 'number';
+  }
   return true;
 }

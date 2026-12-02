@@ -111,3 +111,14 @@ export const modelChoice = style({
   alignItems: 'flex-end',
   gap: `${vars.space[8]} ${vars.space[24]}`,
 });
+
+/* A long task: its state, its steps beside what is being done now, and what it has cost */
+export const longTask = style({
+  display: 'grid',
+  gap: vars.space[24],
+  maxWidth: proportion.column,
+});
+export const longTaskTools = style({ display: 'grid', gap: vars.space[8], justifyItems: 'start' });
+
+/* A button under the text of a banner */
+export const bannerAction = style({ marginTop: vars.space[8] });

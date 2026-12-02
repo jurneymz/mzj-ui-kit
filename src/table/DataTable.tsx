@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
 import { DataCell } from './DataCell';
 import * as s from './DataTable.css';
+import { HeadCell } from './HeadCell';
 
 export interface Column<Row> {
   id: string;
@@ -14,6 +14,16 @@ export interface Column<Row> {
    * without it share the room that is left.
    */
   fit?: boolean;
+  /** The header becomes a button that asks for the rows to be sorted by this column. */
+  sortable?: boolean;
+}
+
+export type SortDirection = 'ascending' | 'descending';
+
+export interface TableSort {
+  /** The `id` of the column the rows are sorted by. */
+  columnId: string;
+  direction: SortDirection;
 }
 
 export interface DataTableProps<Row> {
@@ -21,10 +31,23 @@ export interface DataTableProps<Row> {
   columns: Column<Row>[];
   rows: Row[];
   rowKey: (row: Row) => string;
+  /**
+   * How the rows are sorted now. The table only shows it and asks for a change: sort `rows`
+   * yourself, in the app or on the server, and give them back in that order.
+   */
+  sort?: TableSort;
+  onSortChange?: (sort: TableSort) => void;
 }
 
 /** Plain semantic table. Put buttons in a cell instead of making the whole row clickable. */
-export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProps<Row>) {
+export function DataTable<Row>({
+  caption,
+  columns,
+  rows,
+  rowKey,
+  sort,
+  onSortChange,
+}: DataTableProps<Row>) {
   const captionId = useId();
 
   return (
@@ -38,10 +61,8 @@ export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProp
         </caption>
         <thead>
           <tr>
-            {columns.map((c) => (
-              <th key={c.id} scope="col" className={cx(s.headCell, c.fit && s.fit)}>
-                {c.header}
-              </th>
+            {columns.map((column) => (
+              <HeadCell key={column.id} column={column} sort={sort} onSortChange={onSortChange} />
             ))}
           </tr>
         </thead>

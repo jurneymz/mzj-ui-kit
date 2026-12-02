@@ -52,10 +52,21 @@ export const en: Messages = {
     status: (page, pageCount) => `Page ${page} of ${pageCount}`,
   },
   sidePanel: { close: 'Close panel' },
-  stepNavigation: { step: 'Step', done: 'Done' },
+  stepNavigation: {
+    step: 'Step',
+    done: 'Done',
+    error: 'Error',
+    editing: 'Editing',
+    skipped: 'Skipped',
+  },
   characterCount: {
     left: (count) => `${count} characters left`,
     over: (count) => `${count} characters too many`,
+  },
+  usage: {
+    used: (percent) => `${percent}% used`,
+    nearLimit: (percent) => `${percent}% used. Close to the limit.`,
+    overLimit: (percent) => `${percent}% used. The limit is reached.`,
   },
   suggestion: {
     list: 'Suggestions',

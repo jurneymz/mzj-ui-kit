@@ -37,7 +37,7 @@ export type { ShareTarget, ShareTargetListProps } from './share/ShareTargetList'
 export { AvatarOrbit } from './avatar-orbit/AvatarOrbit';
 export { DataTable } from './table/DataTable';
 export { CellText } from './table/CellText';
-export type { Column, DataTableProps } from './table/DataTable';
+export type { Column, DataTableProps, SortDirection, TableSort } from './table/DataTable';
 
 // Icons live in their own entry point: import { AddIcon } from 'mzj-ui-kit/icons'.
 
@@ -100,7 +100,9 @@ export type { ToolCallProps, ToolCallStatus } from './chat/ToolCall';
 export { AnswerParts } from './chat/AnswerParts';
 export type { AnswerPartsProps } from './chat/AnswerParts';
 export { applyAnswerEvent, answerText, emptyAnswer, isAnswerEvent } from './chat/answer';
-export type { Answer, AnswerEvent, AnswerPart, AnswerStatus } from './chat/answer';
+export type { Answer, AnswerEvent, AnswerPart, AnswerStatus, AnswerUsage } from './chat/answer';
+export { useConversation } from './chat/useConversation';
+export type { ConversationOptions, ConversationTurn, SendQuestion } from './chat/useConversation';
 export { Score } from './rag/Score';
 export type { ScoreProps } from './rag/Score';
 export { SourceList } from './rag/SourceList';
@@ -151,6 +153,7 @@ export { emailPattern, isEmail } from './form/email';
 export { Tabs } from './tabs/Tabs';
 export type { TabsProps } from './tabs/Tabs';
 export type { TabItem } from './tabs/TabButton';
+export type { TabPosition } from './tabs/Tabs.css';
 export { Breadcrumbs } from './breadcrumbs/Breadcrumbs';
 export type { BreadcrumbsProps } from './breadcrumbs/Breadcrumbs';
 export type { BreadcrumbItem } from './breadcrumbs/Breadcrumb';
@@ -163,6 +166,8 @@ export type { SuggestionListProps } from './rag/SuggestionList';
 export type { SuggestionStatus } from './rag/SuggestionActions';
 export { StepNavigation } from './step-navigation/StepNavigation';
 export type { StepNavigationProps } from './step-navigation/StepNavigation';
-export type { Step, StepOrientation } from './step-navigation/StepItem';
+export type { Step, StepMarkKind, StepOrientation } from './step-navigation/StepItem';
 export { CharacterCount } from './form/character-count/CharacterCount';
 export type { CharacterCountProps } from './form/character-count/CharacterCount';
+export { UsageMeter } from './usage/UsageMeter';
+export type { UsageMeterProps } from './usage/UsageMeter';

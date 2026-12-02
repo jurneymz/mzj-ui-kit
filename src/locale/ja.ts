@@ -56,10 +56,21 @@ export const ja: Messages = {
     status: (page, pageCount) => `${pageCount}ページ中${page}ページ目`,
   },
   sidePanel: { close: 'パネルを閉じる' },
-  stepNavigation: { step: 'ステップ', done: '完了' },
+  stepNavigation: {
+    step: 'ステップ',
+    done: '完了',
+    error: 'エラー',
+    editing: '編集中',
+    skipped: 'スキップされました',
+  },
   characterCount: {
     left: (count) => `残り${count}文字`,
     over: (count) => `${count}文字超過しています`,
+  },
+  usage: {
+    used: (percent) => `${percent}%使用`,
+    nearLimit: (percent) => `${percent}%使用。上限に近づいています。`,
+    overLimit: (percent) => `${percent}%使用。上限に達しました。`,
   },
   suggestion: {
     list: '修正案',

@@ -10,11 +10,15 @@ export interface TabsState {
 }
 
 /**
- * Behind `Tabs`: which tab shows, and the keyboard of the ARIA tabs pattern. Left and Right move to
- * the tab beside (and round the ends), Home and End to the first and last; the tab that gets the
- * focus shows at once.
+ * Behind `Tabs`: which tab shows, and the keyboard of the ARIA tabs pattern. The arrows move to the
+ * tab beside (and round the ends), Home and End to the first and last; the tab that gets the focus
+ * shows at once.
  */
-export function useTabs(ids: string[], { value, defaultValue, onChange }: TabsState) {
+export function useTabs(
+  ids: string[],
+  vertical: boolean,
+  { value, defaultValue, onChange }: TabsState,
+) {
   const baseId = useId();
   const listRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useControllableState(value, defaultValue ?? ids[0], onChange);
@@ -27,8 +31,15 @@ export function useTabs(ids: string[], { value, defaultValue, onChange }: TabsSt
     const last = ids.length - 1;
 
     let next = -1;
-    if (event.key === 'ArrowRight') next = index >= last ? 0 : index + 1;
-    if (event.key === 'ArrowLeft') next = index <= 0 ? last : index - 1;
+    // Tabs side by side move with Left and Right; tabs in a column with Up and Down.
+    let forward = 'ArrowRight';
+    let back = 'ArrowLeft';
+    if (vertical) {
+      forward = 'ArrowDown';
+      back = 'ArrowUp';
+    }
+    if (event.key === forward) next = index >= last ? 0 : index + 1;
+    if (event.key === back) next = index <= 0 ? last : index - 1;
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = last;
     if (next < 0) return;

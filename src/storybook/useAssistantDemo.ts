@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import {
   answerText,
   applyAnswerEvent,
@@ -6,17 +5,12 @@ import {
   type Answer,
   type AnswerEvent,
 } from '../chat/answer';
+import { useConversation, type ConversationTurn, type SendQuestion } from '../chat/useConversation';
 import type { StoryText } from './storyDictionary';
 import type { TranslateStoryText } from './storyLocale';
 
-export interface AssistantDemoMessage {
-  id: number;
-  role: 'user' | 'assistant';
-  /** What the person asked. Empty for an answer. */
-  text: string;
-  /** The answer, built from events exactly as an app builds it from its backend. */
-  answer: Answer;
-}
+/** A turn of the demo is a turn of the library: the stories show what an app would have. */
+export type AssistantDemoMessage = ConversationTurn;
 
 const noAnswer: Answer = { parts: [], status: 'done' };
 
@@ -61,7 +55,8 @@ const DONE: AnswerEvent = { type: 'done' };
 const FAILED: AnswerEvent = { type: 'error' };
 
 /**
- * A made-up assistant for the Assistant stories. No model is called: it plays a script.
+ * A made-up assistant for the Assistant stories, on the `useConversation` of the library. The only
+ * made-up part is `send`: no model is called, it plays a script.
  * With `tools`, it shows each tool call as running, then done, and writes between them, one step
  * after another. It can be stopped, and asked to answer again.
  */
@@ -107,92 +102,40 @@ export function useAssistantDemo(
       ]
     : [];
 
-  const [messages, setMessages] = useState(first);
-  const [busy, setBusy] = useState(false);
-  const nextId = useRef(first.length);
-  // Each run has a number. Stopping (or starting another run) changes it, and the old run gives up.
-  const run = useRef(0);
-
-  useEffect(
-    () => () => {
-      run.current += 1;
-    },
-    [],
-  );
-
-  /** The one way an answer changes: an event, through the reducer of the library. */
-  const send = (id: number, event: AnswerEvent) => {
-    setMessages((before) =>
-      before.map((message) => {
-        if (message.id !== id) return message;
-        return { ...message, answer: applyAnswerEvent(message.answer, event) };
-      }),
-    );
-  };
-
-  const finish = (id: number, event: AnswerEvent) => {
-    run.current += 1;
-    setBusy(false);
-    send(id, event);
-  };
-
-  /** Plays the script into a new assistant message. */
-  const write = async () => {
-    nextId.current += 1;
-    const id = nextId.current;
-    run.current += 1;
-    const mine = run.current;
-    const stopped = () => run.current !== mine;
+  /** The made-up backend: plays the script, a few characters at a time, until it is stopped. */
+  const play: SendQuestion = async (_question, emit, signal) => {
     const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    setMessages((before) => [...before, { id, role: 'assistant', text: '', answer: emptyAnswer }]);
-    setBusy(true);
-
     await wait(THINKING_TIME);
-    if (stopped()) return;
-
     for (const event of scriptEvents()) {
+      if (signal.aborted) return;
       if (event.type === 'toolStart') {
-        send(id, event);
+        emit(event);
         await wait(TOOL_TIME);
-        if (stopped()) return;
         continue;
       }
       if (event.type !== 'text') {
-        send(id, event);
+        emit(event);
         continue;
       }
 
       // Text arrives a few characters at a time.
       for (let written = 0; written < event.text.length; written += CHARACTERS_PER_TICK) {
         await wait(TYPING_TICK);
-        if (stopped()) return;
-        if (failing && written >= FAILS_AFTER) {
-          finish(id, FAILED);
-          return;
-        }
-        send(id, { type: 'text', text: event.text.slice(written, written + CHARACTERS_PER_TICK) });
+        if (signal.aborted) return;
+        // In the failing story the connection breaks, as a request to a backend would.
+        if (failing && written >= FAILS_AFTER) throw new Error('The connection was lost');
+        emit({ type: 'text', text: event.text.slice(written, written + CHARACTERS_PER_TICK) });
       }
     }
-    finish(id, DONE);
   };
 
-  const ask = (text: string) => {
-    nextId.current += 1;
-    const id = nextId.current;
-    setMessages((before) => [...before, { id, role: 'user', text, answer: noAnswer }]);
-    void write();
-  };
+  const { turns, busy, ask, stop, regenerate } = useConversation({
+    send: play,
+    initialTurns: first,
+  });
 
-  const stop = () => finish(nextId.current, DONE);
-
-  /** Drops the last answer and writes it again. */
-  const regenerate = () => {
-    setMessages((before) => before.slice(0, -1));
-    void write();
-  };
-
-  return { messages, busy, ask, stop, regenerate };
+  return { messages: turns, busy, ask, stop, regenerate };
 }
 
 /** What "Copy" puts on the clipboard. */

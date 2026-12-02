@@ -97,12 +97,24 @@ export interface Messages {
     step: string;
     /** Read after the number of a finished step. */
     done: string;
+    /** Shown under the circle of a step that failed. */
+    error: string;
+    /** Shown under the circle of a finished step that is being changed. */
+    editing: string;
+    /** Read after the number of a step that was left out. */
+    skipped: string;
   };
   characterCount: {
     /** Read when few characters are left: "12 characters left". */
     left: (count: number) => string;
     /** Read when there are too many: "8 characters too many". */
     over: (count: number) => string;
+  };
+  usage: {
+    /** Under a `UsageMeter`: "42% used". */
+    used: (percent: number) => string;
+    nearLimit: (percent: number) => string;
+    overLimit: (percent: number) => string;
   };
   suggestion: {
     /** Accessible name of a list of suggestions. */
