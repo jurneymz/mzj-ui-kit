@@ -67,6 +67,7 @@ export const ja: Messages = {
     left: (count) => `残り${count}文字`,
     over: (count) => `${count}文字超過しています`,
   },
+  card: { moreTags: (count) => `他${count}件` },
   usage: {
     used: (percent) => `${percent}%使用`,
     nearLimit: (percent) => `${percent}%使用。上限に近づいています。`,

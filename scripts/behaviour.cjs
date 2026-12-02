@@ -1004,6 +1004,92 @@ const tests = {
     );
   },
 
+  async 'cards: one height, text made smaller then cut, one link'(page) {
+    await page.setViewportSize({ width: 700, height: 900 });
+    await page.goto(story('parts-data-card--with-thumbnails'));
+    const cards = page.getByRole('listitem');
+    await cards.first().waitFor();
+    const heights = await cards.evaluateAll((all) => all.map((card) => card.offsetHeight));
+    expect(
+      'four cards with very different text, on two rows, are all the same height',
+      [heights.length, new Set(heights).size],
+      [4, 1],
+    );
+    const sizes = (selector) =>
+      cards.evaluateAll(
+        (all, inner) => all.map((card) => getComputedStyle(card.querySelector(inner)).fontSize),
+        selector,
+      );
+    expect('a long title is set smaller, a short one keeps its size', await sizes('h3 > span'), [
+      '20px',
+      '16px',
+      '20px',
+      '16px',
+    ]);
+    expect('a long description is set smaller, down to 14px', await sizes('p'), [
+      '16px',
+      '14px',
+      '16px',
+      '14px',
+    ]);
+    const cut = (selector) =>
+      cards.evaluateAll(
+        (all, inner) =>
+          all.map((card) => {
+            const el = card.querySelector(inner);
+            return el.scrollHeight > el.clientHeight + 1;
+          }),
+        selector,
+      );
+    expect('only the text that is still too long at the smallest size is cut off', await cut('p'), [
+      false,
+      true,
+      false,
+      true,
+    ]);
+    expect(
+      'the whole of a text that was cut is kept in its title',
+      (await cards.nth(3).locator('p').locator('..').getAttribute('title')).endsWith(
+        'before the deadline.',
+      ),
+      true,
+    );
+    const tagRow = cards.nth(3).locator(':scope > div').last();
+    const tags = tagRow.locator(':scope > span');
+    const tagTexts = await tags.allInnerTexts();
+    const shownTags = tagTexts.length - 1;
+    expect(
+      'five tags do not fit: those that do are on one line, followed by a count of the rest',
+      [
+        await tags.evaluateAll(
+          (all) => new Set(all.map((tag) => Math.round(tag.getBoundingClientRect().top))).size,
+        ),
+        tagTexts[tagTexts.length - 1].startsWith(`+${5 - shownTags}`),
+        shownTags < 5,
+      ],
+      [1, true, true],
+    );
+    expect(
+      'the count names the tags it stands for, in its tooltip and for screen readers',
+      [await tags.last().getAttribute('title'), (await tags.last().textContent()).includes('Fees')],
+      [
+        ['Subsidy', 'Documents', 'Small businesses', 'Guide', 'Fees'].slice(shownTags).join(', '),
+        true,
+      ],
+    );
+    expect(
+      'a card is one link, named by its title',
+      await cards.nth(2).getByRole('link').allInnerTexts(),
+      ['Fee table'],
+    );
+    const box = await cards.nth(2).boundingBox();
+    await page.mouse.click(box.x + box.width - 12, box.y + 40);
+    await page
+      .waitForFunction(() => window.location.hash === '#fees', null, { timeout: 2000 })
+      .catch(() => {});
+    expect('pressing anywhere on the card follows the link', new URL(page.url()).hash, '#fees');
+  },
+
   async 'side panel: opens beside the content, marks the source, closes'(page) {
     await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });

@@ -51,7 +51,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                        |
 | Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                 |
 | Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                             |
-| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`                                     |
+| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`, `CardGrid`, `Card`                 |
 | Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                      |
 | Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
@@ -215,6 +215,34 @@ There is no chat-only screen component: a conversation is put together from part
 - `Skeleton` stands in for text that is on its way; `EmptyState` says why a list or a conversation is
   empty and what to do next.
 - Examples / Chat and AI / Agent shows them together.
+
+### Cards
+
+```tsx
+<CardGrid>
+  <Card
+    title="Application guide"
+    href="/guide"
+    thumbnail={<img src="/guide.jpg" alt="" />}
+    description="How to apply online, step by step."
+    tags={['Guide', { label: 'Open', tone: 'info' }]}
+  />
+</CardGrid>
+```
+
+- A thumbnail (cropped to 3:2), a title, a description and tags: four props, no children. The
+  DADS card: a white box with a line and 16px corners, no shadow.
+- Every card is the same height, whatever it says. The title has the room of two lines, the
+  description of three. A text that does not fit is set smaller first (title 20px → 16px,
+  description 16px → 14px); if it still does not fit, it ends in an ellipsis and the whole of it
+  shows when the pointer rests on it.
+- `tags` is a list of names, or of names with a `tone`. They keep to one line; those that do not
+  fit are counted in a "+2" at the end, with their names in its tooltip and for screen readers.
+- This is the one part that cuts text off, because a grid of cards has to stay even. Write the
+  title and the description for the room there is; the page the card leads to has the rest.
+- With `href` the title is a link and the whole card can be pressed. `linkAs={Link}` takes the link
+  of a router. A card holds no buttons of its own.
+- `headingLevel` sets the heading of the title (default `h3`).
 
 ### Finding the way: breadcrumbs, tabs, pages
 

@@ -122,3 +122,12 @@ export const longTaskTools = style({ display: 'grid', gap: vars.space[8], justif
 
 /* A button under the text of a banner */
 export const bannerAction = style({ marginTop: vars.space[8] });
+
+/* Stands in for a picture: an icon in the middle of the room the picture would take */
+export const sampleThumbnail = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '100%',
+  height: '100%',
+  color: vars.color.textSecondary,
+});

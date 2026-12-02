@@ -21,7 +21,7 @@ breaks that, and has none of the keyboard, screen-reader and Japanese-input hand
 - Make it look machine-made: no thin grey frames around everything, no floating shadow cards, no
   pastel boxes, no pill-shaped highlights, no coloured bar down the left edge, no gradients, no emoji
   as icons. Flat surfaces, DADS lines and the key colour are the look.
-- Cut text off with an ellipsis. Text wraps.
+- Cut text off with an ellipsis. Text wraps. (`Card` is the one part that does, to keep a grid even.)
 - Show a state by colour alone. A word or an icon says it too.
 - Make up sample data that looks real: no real people, companies, brands or logos.
 
@@ -97,13 +97,14 @@ before sending → `CompletionMessage` in place of the form.
 
 ### Data
 
-| Need                              | Use                                                                            |
-| --------------------------------- | ------------------------------------------------------------------------------ |
-| A table                           | `DataTable` (`fit` and `sortable` columns, `CellText` for two lines in a cell) |
-| Label and value pairs             | `SummaryList`                                                                  |
-| Something that opens to show more | `Disclosure`                                                                   |
-| A value to copy                   | `CopyField`                                                                    |
-| A person or an assistant          | `Avatar`                                                                       |
+| Need                                           | Use                                                                            |
+| ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| A set of things to choose from, with a picture | `CardGrid` with `Card`                                                         |
+| A table                                        | `DataTable` (`fit` and `sortable` columns, `CellText` for two lines in a cell) |
+| Label and value pairs                          | `SummaryList`                                                                  |
+| Something that opens to show more              | `Disclosure`                                                                   |
+| A value to copy                                | `CopyField`                                                                    |
+| A person or an assistant                       | `Avatar`                                                                       |
 
 ### Chat and AI
 

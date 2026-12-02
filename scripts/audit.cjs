@@ -171,6 +171,9 @@ const inPage = () => {
     const rg = document.createRange();
     rg.selectNodeContents(n);
     const r = rg.getBoundingClientRect();
+    // Text that a part cuts off on purpose (a card of a set height), with the whole of it in
+    // `title`, is marked `data-cut="intended"` and is not a finding.
+    if (p.closest('[data-cut="intended"]')) continue;
     for (let a = p; a && a !== document.body; a = a.parentElement) {
       const cs = getComputedStyle(a);
       if (cs.overflow === 'hidden' || cs.overflowX === 'hidden' || cs.overflowY === 'hidden') {
@@ -275,7 +278,18 @@ const inPage = () => {
           const f = await p.evaluate(() => {
             const e = document.activeElement;
             if (!e || e === document.body) return null;
-            const cs = getComputedStyle(e);
+            // The indicator may be on the element, or on a part around it that shows the focus for
+            // it (a card whose title is the link): the nearest one with an outline counts.
+            let shown = e;
+            for (let a = e; a && a !== document.body; a = a.parentElement) {
+              const width = parseFloat(getComputedStyle(a).outlineWidth);
+              const drawn = getComputedStyle(a).outlineStyle !== 'none';
+              if (drawn && width >= 2) {
+                shown = a;
+                break;
+              }
+            }
+            const cs = getComputedStyle(shown);
             return {
               t:
                 e.tagName +

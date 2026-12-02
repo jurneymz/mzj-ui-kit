@@ -110,6 +110,10 @@ export interface Messages {
     /** Read when there are too many: "8 characters too many". */
     over: (count: number) => string;
   };
+  card: {
+    /** Read in place of the "+2" after the tags of a card: "2 more". */
+    moreTags: (count: number) => string;
+  };
   usage: {
     /** Under a `UsageMeter`: "42% used". */
     used: (percent: number) => string;

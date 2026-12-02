@@ -62,6 +62,22 @@ export const storyDictionary = {
   Input: '入力',
   Output: '出力',
 
+  // cards
+  'Documents needed for the subsidy for small businesses and where to send them, with the deadlines for each kind of business':
+    '小規模事業者向け補助金に必要な書類と提出先、および事業形態ごとの提出期限について',
+  'The documents differ by the kind of business. A sole proprietor sends an identity document, a tax return and a bank statement. A company sends its registration, its accounts for two years, a tax certificate and a list of its officers. Send them online or by post to the office of your prefecture before the deadline.':
+    '必要な書類は事業形態によって異なります。個人事業主は本人確認書類、確定申告書、通帳の写しを提出します。法人は登記事項証明書、2期分の決算書、納税証明書、役員名簿を提出します。期限までにオンラインまたは郵送で都道府県の窓口へ提出してください。',
+  Guide: 'ガイド',
+  'How to apply online, step by step.': 'オンライン申請の手順を順番に説明します。',
+  'Subsidy for small businesses: who can apply and what to prepare':
+    '小規模事業者向け補助金：対象者と準備するもの',
+  Open: '受付中',
+  Subsidy: '補助金',
+  'Small businesses': '小規模事業者',
+  "For businesses with 20 employees or fewer. Prepare an identity document, your bank account details and last year's tax return. Applications close on 14 March.":
+    '従業員20名以下の事業者が対象です。本人確認書類、口座情報、前年の確定申告書をご用意ください。申請の締め切りは3月14日です。',
+  Fees: '手数料',
+
   // table
   'Three sample rows': 'サンプルの3行',
   Currency: '通貨',

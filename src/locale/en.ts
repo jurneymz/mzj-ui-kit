@@ -63,6 +63,7 @@ export const en: Messages = {
     left: (count) => `${count} characters left`,
     over: (count) => `${count} characters too many`,
   },
+  card: { moreTags: (count) => `${count} more` },
   usage: {
     used: (percent) => `${percent}% used`,
     nearLimit: (percent) => `${percent}% used. Close to the limit.`,

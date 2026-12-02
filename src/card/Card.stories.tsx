@@ -1,0 +1,85 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ApplicationIcon, DocumentsIcon, MoneyIcon } from '../icons';
+import { SampleThumbnail } from '../storybook/SampleThumbnail';
+import { useStoryText } from '../storybook/storyLocale';
+import * as st from '../storybook/story.css';
+import { Card } from './Card';
+import { CardGrid } from './CardGrid';
+
+interface ExampleProps {
+  /** Show the cards without their pictures. */
+  plain?: boolean;
+}
+
+/**
+ * Four cards with very different amounts of text, all the same height. A text that does not fit
+ * its room is set smaller first (the second card); when that is not enough it ends in an ellipsis
+ * (the fourth card), and the whole text shows when the pointer rests on it. Tags keep to one line,
+ * with a count of those that did not fit ("+2").
+ * The whole card is one link.
+ */
+function Example({ plain = false }: ExampleProps) {
+  const t = useStoryText();
+
+  let guide;
+  let subsidy;
+  let fees;
+  let documents;
+  if (!plain) {
+    guide = <SampleThumbnail icon={<DocumentsIcon size={40} />} />;
+    subsidy = <SampleThumbnail icon={<ApplicationIcon size={40} />} />;
+    fees = <SampleThumbnail icon={<MoneyIcon size={40} />} />;
+    documents = <SampleThumbnail icon={<DocumentsIcon size={40} />} />;
+  }
+
+  return (
+    <div className={st.page}>
+      <CardGrid>
+        <Card
+          title={t('Application guide')}
+          href="#guide"
+          thumbnail={guide}
+          description={t('How to apply online, step by step.')}
+          tags={[t('Guide')]}
+        />
+        <Card
+          title={t('Subsidy for small businesses: who can apply and what to prepare')}
+          href="#subsidy"
+          thumbnail={subsidy}
+          description={t(
+            "For businesses with 20 employees or fewer. Prepare an identity document, your bank account details and last year's tax return. Applications close on 14 March.",
+          )}
+          tags={[{ label: t('Open'), tone: 'info' }, t('Subsidy'), t('Small businesses')]}
+        />
+        <Card
+          title={t('Fee table')}
+          href="#fees"
+          thumbnail={fees}
+          description={t('The fee for a standard application is 300 yen.')}
+          tags={[t('Fees')]}
+        />
+        <Card
+          title={t(
+            'Documents needed for the subsidy for small businesses and where to send them, with the deadlines for each kind of business',
+          )}
+          href="#documents"
+          thumbnail={documents}
+          description={t(
+            'The documents differ by the kind of business. A sole proprietor sends an identity document, a tax return and a bank statement. A company sends its registration, its accounts for two years, a tax certificate and a list of its officers. Send them online or by post to the office of your prefecture before the deadline.',
+          )}
+          tags={[t('Subsidy'), t('Documents'), t('Small businesses'), t('Guide'), t('Fees')]}
+        />
+      </CardGrid>
+    </div>
+  );
+}
+
+const meta = {
+  title: 'Parts/Data/Card',
+  component: Example,
+} satisfies Meta<typeof Example>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithThumbnails: Story = {};
+export const WithoutThumbnails: Story = { args: { plain: true } };
