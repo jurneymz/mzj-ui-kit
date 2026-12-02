@@ -170,5 +170,7 @@ Open the Storybook example, then build the screen from the same parts.
 - No ternary that chooses between two elements in JSX, and none inside `.map()`. Work the element
   out above, or make a small component.
 - No nested ternaries, no chains of `?.` three deep. Early returns and named variables.
+- One condition to an `if`: not `if (a || b || c) return`, but one line for each reason to stop.
+  When conditions belong together, name the combination first and test the name.
 - Words on buttons say what happens ("Send", "Delete the file"), not "OK" or "Yes".
 - An error says what to do next.

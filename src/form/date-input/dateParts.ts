@@ -15,7 +15,8 @@ export function toIsoDate({ year, month, day }: DateParts): string {
   const y = Number(year);
   const m = Number(month);
   const d = Number(day);
-  if (!year || !month || !day) return '';
+  const isComplete = [year, month, day].every((part) => part !== '');
+  if (!isComplete) return '';
   if (![y, m, d].every(Number.isInteger)) return '';
 
   // A real date survives the round trip: 31 February comes back as March, so it does not match.

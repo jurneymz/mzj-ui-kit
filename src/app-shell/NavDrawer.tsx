@@ -23,15 +23,21 @@ export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
-    if (!open && el.open) el.close();
+    if (open) {
+      if (!el.open) el.showModal();
+    }
+    if (!open) {
+      if (el.open) el.close();
+    }
   }, [open]);
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
     const target = event.target as HTMLElement;
     const onBackdrop = target === event.currentTarget;
     const onLink = target.closest('a') !== null;
-    if (onBackdrop || onLink) onClose();
+    // A press beside the drawer closes it; so does following a link inside it.
+    if (onBackdrop) onClose();
+    else if (onLink) onClose();
   };
 
   return (

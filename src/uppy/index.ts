@@ -96,7 +96,9 @@ function progressOf(file: UppyFileLike, status: UploadStatus): number {
 
   const { bytesUploaded, bytesTotal, percentage } = file.progress;
   const total = bytesTotal || file.size || 0;
-  if (typeof bytesUploaded === 'number' && total > 0) return Math.min(bytesUploaded / total, 1);
+  if (typeof bytesUploaded === 'number') {
+    if (total > 0) return Math.min(bytesUploaded / total, 1);
+  }
   if (typeof percentage === 'number') return percentage / 100;
   return 0;
 }
@@ -109,7 +111,9 @@ function fileOf(file: UppyFileLike, name: string): File {
 }
 
 function nameOf(file: UppyFileLike): string {
-  if (file.meta && typeof file.meta.name === 'string') return normalizeFileName(file.meta.name);
+  if (file.meta) {
+    if (typeof file.meta.name === 'string') return normalizeFileName(file.meta.name);
+  }
   return normalizeFileName(file.name ?? '');
 }
 
@@ -208,7 +212,12 @@ export function useUppyUpload(
         }
       }
       setRejections(rejected);
-      if (added && autoStart && !uppy.opts.autoProceed) void uppy.upload().catch(() => undefined);
+      // Uppy starts by itself when `autoProceed` is on; otherwise this starts it.
+      const startsItself = uppy.opts.autoProceed === true;
+      if (!added) return;
+      if (!autoStart) return;
+      if (startsItself) return;
+      void uppy.upload().catch(() => undefined);
     },
     [uppy, autoStart, failedMessage],
   );
@@ -237,7 +246,8 @@ export function useUppyUpload(
 /** `accept` string for `FileUpload` from Uppy's `restrictions.allowedFileTypes`. */
 export function uppyAccept(uppy: UppyLike): string | undefined {
   const { restrictions } = uppy.opts;
-  if (!restrictions || !restrictions.allowedFileTypes) return undefined;
+  if (!restrictions) return undefined;
+  if (!restrictions.allowedFileTypes) return undefined;
   if (restrictions.allowedFileTypes.length === 0) return undefined;
   return restrictions.allowedFileTypes.join(',');
 }

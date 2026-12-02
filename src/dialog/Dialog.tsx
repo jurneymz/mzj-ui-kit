@@ -28,8 +28,12 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
-    if (!open && el.open) el.close();
+    if (open) {
+      if (!el.open) el.showModal();
+    }
+    if (!open) {
+      if (el.open) el.close();
+    }
   }, [open]);
 
   // A click on the backdrop lands on the <dialog> element itself; a click inside lands on a child.

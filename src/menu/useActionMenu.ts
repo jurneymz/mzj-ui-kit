@@ -35,7 +35,8 @@ export function useActionMenu({ open, defaultOpen = false, onOpenChange }: Actio
 
   // Opening moves the focus to the first action, as a menu is expected to.
   useEffect(() => {
-    if (!isOpen || !menuRef.current) return;
+    if (!isOpen) return;
+    if (!menuRef.current) return;
     menuRef.current.querySelector<HTMLElement>(ITEM)?.focus();
   }, [isOpen]);
 
@@ -43,7 +44,9 @@ export function useActionMenu({ open, defaultOpen = false, onOpenChange }: Actio
   useEffect(() => {
     if (!isOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+      if (rootRef.current) {
+        if (!rootRef.current.contains(event.target as Node)) setOpen(false);
+      }
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);

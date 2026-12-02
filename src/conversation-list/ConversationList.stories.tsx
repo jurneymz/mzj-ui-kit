@@ -49,7 +49,9 @@ function Example() {
   const handleCancel = () => setPending(null);
   const handleTitle = (event: ChangeEvent<HTMLInputElement>) => setTitle(event.target.value);
   const handleRename = () => {
-    if (pending && title.trim() !== '') demo.rename(pending.conversation.id, title.trim());
+    if (pending) {
+      if (title.trim() !== '') demo.rename(pending.conversation.id, title.trim());
+    }
     setPending(null);
   };
   const handleDelete = () => {

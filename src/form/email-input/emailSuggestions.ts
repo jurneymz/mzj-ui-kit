@@ -17,7 +17,8 @@ export function suggestEmails(value: string, domains: readonly string[], max = I
 // Changes the value the way typing does, so `onChange` fires for controlled and uncontrolled use alike.
 export function typeInto(input: HTMLInputElement, value: string) {
   const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-  if (!descriptor || !descriptor.set) return;
+  if (!descriptor) return;
+  if (!descriptor.set) return;
   descriptor.set.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }

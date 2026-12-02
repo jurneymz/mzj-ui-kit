@@ -67,7 +67,10 @@ export function useLongTaskDemo({ startAt = 0, running = false, failAt }: LongTa
   let tools: LongTaskTool[] = [];
   LONG_TASK.forEach((candidate, index) => {
     const end = before + candidate.tools.length;
-    if (stage === LONG_TASK.length && finished < end) {
+    // The first stage that is not finished yet is the one being worked on.
+    const notFound = stage === LONG_TASK.length;
+    const isCurrent = notFound && finished < end;
+    if (isCurrent) {
       stage = index;
       const doneHere = finished - before;
       tools = candidate.tools.map((name, position) => {

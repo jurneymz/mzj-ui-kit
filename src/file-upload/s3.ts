@@ -68,8 +68,11 @@ function explain(status: number, body: string): S3UploadError {
       'Could not reach the storage server. Check the connection, and the bucket CORS rules if this happens every time.',
       0,
     );
-  if (status === 403 && !code)
+  // 403 without a code from S3: the signed link itself was turned away.
+  const linkRefused = status === 403 && !code;
+  if (linkRefused) {
     return new S3UploadError('The upload link expired or was refused. Try again.', status);
+  }
   return new S3UploadError(
     (code && hints[code]) || detail || `Upload failed (${status}).`,
     status,
@@ -107,9 +110,12 @@ function send(
       if (event.lengthComputable) onProgress(event.loaded / event.total);
     };
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        resolve({ etag: readEtag(xhr) });
-      } else reject(explain(xhr.status, xhr.responseText));
+      const succeeded = xhr.status >= 200 && xhr.status < 300;
+      if (!succeeded) {
+        reject(explain(xhr.status, xhr.responseText));
+        return;
+      }
+      resolve({ etag: readEtag(xhr) });
     };
     xhr.onerror = () => reject(explain(0, ''));
     xhr.onabort = () => reject(new DOMException('Upload cancelled', 'AbortError'));
@@ -178,9 +184,14 @@ export function createS3Uploader({
           contentType,
         };
       } catch (error) {
-        const retryable =
-          error instanceof S3UploadError && (error.status === 0 || error.status >= 500);
-        if (signal.aborted || !retryable || attempt >= retries) throw error;
+        // Worth another try: the network dropped (0) or the server failed (5xx).
+        if (!(error instanceof S3UploadError)) throw error;
+        if (error.status !== 0) {
+          if (error.status < 500) throw error;
+        }
+        // No more tries: the person cancelled, or the tries are used up.
+        if (signal.aborted) throw error;
+        if (attempt >= retries) throw error;
         onProgress(0);
         await wait(500 * 2 ** attempt, signal);
       }

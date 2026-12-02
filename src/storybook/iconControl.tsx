@@ -17,7 +17,8 @@ export function iconArg(prop: string, icons: Record<string, ReactNode>, { allowN
   const byName: Record<string, ReactNode> = allowNone ? { None: undefined, ...icons } : icons;
   const decorator: Decorator = (Story, context) => {
     const value = context.args[prop];
-    if (typeof value !== 'string' || !(value in byName)) return <Story />;
+    if (typeof value !== 'string') return <Story />;
+    if (!(value in byName)) return <Story />;
     return <Story args={{ ...context.args, [prop]: byName[value] }} />;
   };
   return {

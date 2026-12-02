@@ -13,6 +13,7 @@ export const emptyRange: DateRange = { start: '', end: '' };
  */
 export function pickDay(range: DateRange, day: string): DateRange {
   const startingOver = !range.start || Boolean(range.end);
-  if (startingOver || day < range.start) return { start: day, end: '' };
+  if (startingOver) return { start: day, end: '' };
+  if (day < range.start) return { start: day, end: '' };
   return { start: range.start, end: day };
 }

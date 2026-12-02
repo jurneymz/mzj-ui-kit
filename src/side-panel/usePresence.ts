@@ -17,13 +17,18 @@ export interface Presence {
  */
 export function usePresence(open: boolean): Presence {
   const [present, setPresent] = useState(open);
-  if (open && !present) setPresent(true);
+  if (open) {
+    if (!present) setPresent(true);
+  }
   let closing = present && !open;
 
-  // Never on the server: nothing is closing on the first render.
-  if (closing && window.matchMedia(REDUCED_MOTION).matches) {
-    setPresent(false);
-    closing = false;
+  // With reduced motion there is no way out to play: it leaves at once.
+  // (Never on the server: nothing is closing on the first render.)
+  if (closing) {
+    if (window.matchMedia(REDUCED_MOTION).matches) {
+      setPresent(false);
+      closing = false;
+    }
   }
 
   const finish = () => setPresent(false);

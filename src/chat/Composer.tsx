@@ -85,7 +85,10 @@ export function Composer({
   };
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     // While Japanese (or any IME) text is being composed, Enter confirms the conversion.
-    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+    if (event.key !== 'Enter') return;
+    // Shift+Enter starts a new line.
+    if (event.shiftKey) return;
+    if (event.nativeEvent.isComposing) return;
     event.preventDefault();
     send();
   };
@@ -96,7 +99,8 @@ export function Composer({
       {sendLabel ?? chat.send}
     </Button>
   );
-  if (busy && onStop) {
+  const canStop = busy && onStop !== undefined;
+  if (canStop) {
     action = (
       <Button variant="outline" onClick={onStop}>
         {stopLabel ?? chat.stop}

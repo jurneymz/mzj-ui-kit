@@ -62,8 +62,9 @@ export function usePipelineRun(stages: Stage[], onComplete?: () => void): Pipeli
       const begin = stages.slice(0, index).reduce((sum, earlier) => sum + earlier.duration, 0);
       const local = elapsed - begin;
       if (status === 'idle') return { stage, status: 'pending', elapsed: 0 };
-      if (status === 'done' || local >= stage.duration)
-        return { stage, status: 'done', elapsed: stage.duration };
+      const finished: StageState = { stage, status: 'done', elapsed: stage.duration };
+      if (status === 'done') return finished;
+      if (local >= stage.duration) return finished;
       if (local >= 0) return { stage, status: 'active', elapsed: local };
       return { stage, status: 'pending', elapsed: 0 };
     });

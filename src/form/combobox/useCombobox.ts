@@ -56,7 +56,9 @@ export function useCombobox({
   const matches = options.filter((option) => option.label.toLowerCase().includes(needle));
 
   let activeId: string | undefined;
-  if (open && active >= 0) activeId = `${listId}-${active}`;
+  if (open) {
+    if (active >= 0) activeId = `${listId}-${active}`;
+  }
 
   // Keep the active row in view while moving through a scrolling list.
   useEffect(() => {
@@ -106,7 +108,9 @@ export function useCombobox({
   const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
     // What was typed is the exact label of an option: take it. Anything else is dropped.
     const exact = options.find((option) => option.label.toLowerCase() === needle);
-    if (typed !== null && exact) setChosen(exact.value);
+    if (typed !== null) {
+      if (exact) setChosen(exact.value);
+    }
     close();
     onBlur?.(event);
   };
@@ -122,7 +126,8 @@ export function useCombobox({
         move(-1);
         return;
       case 'Enter':
-        if (!open || active < 0) return; // nothing highlighted: let the form submit
+        if (!open) return;
+        if (active < 0) return; // nothing highlighted: let the form submit
         event.preventDefault();
         choose(matches[active]);
         return;

@@ -27,10 +27,13 @@ function Example(options: LongTaskOptions) {
     const isCurrent = index === task.stage;
     let description;
     let state: StepMarkKind | undefined;
-    if (isCurrent && (task.working || task.failed)) {
-      description = <LongTaskTools tools={task.tools} />;
+    if (isCurrent) {
+      if (task.working) description = <LongTaskTools tools={task.tools} />;
+      if (task.failed) {
+        description = <LongTaskTools tools={task.tools} />;
+        state = 'error';
+      }
     }
-    if (isCurrent && task.failed) state = 'error';
     return { title: t(stage.title), description, state };
   });
   const used = task.usage.inputTokens + task.usage.outputTokens;

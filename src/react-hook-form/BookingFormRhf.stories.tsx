@@ -49,7 +49,8 @@ function BookingForm() {
     const period = value as DateRangeParts; // the value of the "period" field
     const start = toIsoDate(period.start);
     const end = toIsoDate(period.end);
-    if (!start || !end) return t('Enter both dates.');
+    if (!start) return t('Enter both dates.');
+    if (!end) return t('Enter both dates.');
     if (end < start) return t('Enter an end date on or after the start date.');
     return true;
   };

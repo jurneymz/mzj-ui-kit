@@ -35,7 +35,9 @@ export function MessageList({ label, className, children, ...rest }: MessageList
   // After every render: new or longer messages have changed the height.
   useEffect(() => {
     const el = list.current;
-    if (el && atBottom.current) el.scrollTop = el.scrollHeight;
+    if (el) {
+      if (atBottom.current) el.scrollTop = el.scrollHeight;
+    }
   });
 
   return (

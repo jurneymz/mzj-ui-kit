@@ -47,8 +47,12 @@ export function useFieldControl<Props extends ControlInput>(props: Props, invali
 
   // Accessibility wiring. Anything the caller set explicitly is kept.
   if (result.id === undefined) result.id = field.controlId;
-  if (result['aria-invalid'] === undefined && isInvalid) result['aria-invalid'] = true;
-  if (result['aria-required'] === undefined && field.required) result['aria-required'] = true;
+  if (result['aria-invalid'] === undefined) {
+    if (isInvalid) result['aria-invalid'] = true;
+  }
+  if (result['aria-required'] === undefined) {
+    if (field.required) result['aria-required'] = true;
+  }
   result['aria-describedby'] = joinIds(
     props['aria-describedby'],
     field.has.description && field.descriptionId,

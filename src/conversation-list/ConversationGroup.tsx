@@ -18,7 +18,9 @@ export function ConversationGroup({ period, label, children }: ConversationGroup
   const labelId = useId();
 
   let name = label;
-  if (name === undefined && period) name = conversationList[period];
+  if (name === undefined) {
+    if (period) name = conversationList[period];
+  }
 
   return (
     <section aria-labelledby={labelId}>

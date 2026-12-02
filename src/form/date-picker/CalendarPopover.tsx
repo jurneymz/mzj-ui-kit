@@ -24,7 +24,9 @@ export function CalendarPopover({ onClose, children }: CalendarPopoverProps) {
   useEffect(() => {
     const handlePress = (event: PointerEvent) => {
       const picker = panel.current?.parentElement;
-      if (picker && !picker.contains(event.target as Node)) onClose();
+      if (picker) {
+        if (!picker.contains(event.target as Node)) onClose();
+      }
     };
     document.addEventListener('pointerdown', handlePress);
     return () => document.removeEventListener('pointerdown', handlePress);

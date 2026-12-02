@@ -53,7 +53,9 @@ export function useEmailCombobox({
   let controlsId: string | undefined;
   let activeId: string | undefined;
   if (open) controlsId = listId;
-  if (open && active >= 0) activeId = `${listId}-${active}`;
+  if (open) {
+    if (active >= 0) activeId = `${listId}-${active}`;
+  }
 
   // Keep the active row in view while moving through a scrolling list.
   useEffect(() => {
@@ -121,7 +123,8 @@ export function useEmailCombobox({
         move(-1);
         return;
       case 'Enter':
-        if (!open || active < 0) return; // nothing highlighted: let the form submit
+        if (!open) return;
+        if (active < 0) return; // nothing highlighted: let the form submit
         event.preventDefault();
         choose(suggestions[active]);
         return;

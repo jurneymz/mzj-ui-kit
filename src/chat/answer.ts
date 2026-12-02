@@ -49,7 +49,8 @@ export const emptyAnswer: Answer = { parts: [], status: 'writing' };
 
 function addText(parts: AnswerPart[], text: string): AnswerPart[] {
   const last = parts[parts.length - 1];
-  if (last === undefined || last.kind !== 'text') return [...parts, { kind: 'text', text }];
+  if (last === undefined) return [...parts, { kind: 'text', text }];
+  if (last.kind !== 'text') return [...parts, { kind: 'text', text }];
   return [...parts.slice(0, -1), { kind: 'text', text: last.text + text }];
 }
 
@@ -58,7 +59,8 @@ function endTool(parts: AnswerPart[], id: string, detail?: string, failed = fals
   if (failed) status = 'failed';
 
   return parts.map((part) => {
-    if (part.kind !== 'tool' || part.id !== id) return part;
+    if (part.kind !== 'tool') return part;
+    if (part.id !== id) return part;
     return { ...part, status, detail: detail ?? part.detail };
   });
 }
@@ -66,7 +68,8 @@ function endTool(parts: AnswerPart[], id: string, detail?: string, failed = fals
 /** A tool that was still running when the answer ended did not finish. */
 function failRunningTools(parts: AnswerPart[]): AnswerPart[] {
   return parts.map((part) => {
-    if (part.kind !== 'tool' || part.status !== 'running') return part;
+    if (part.kind !== 'tool') return part;
+    if (part.status !== 'running') return part;
     return { ...part, status: 'failed' };
   });
 }
@@ -126,9 +129,11 @@ const EVENT_TYPES = ['text', 'toolStart', 'toolEnd', 'usage', 'done', 'error'];
  * what the adapter gives must pass this.
  */
 export function isAnswerEvent(value: unknown): value is AnswerEvent {
-  if (typeof value !== 'object' || value === null) return false;
+  if (typeof value !== 'object') return false;
+  if (value === null) return false;
   const event = value as Record<string, unknown>;
-  if (typeof event.type !== 'string' || !EVENT_TYPES.includes(event.type)) return false;
+  if (typeof event.type !== 'string') return false;
+  if (!EVENT_TYPES.includes(event.type)) return false;
   if (event.type === 'text') return typeof event.text === 'string';
   if (event.type === 'toolStart')
     return typeof event.id === 'string' && typeof event.name === 'string';

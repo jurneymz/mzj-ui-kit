@@ -19,7 +19,8 @@ const NOT_FOR_SCREENS = ['en', 'ja', 'LocaleContext', 'useMessages', 'reducedMot
 /** "Button", "vars as theme", "type ButtonProps" → the name the package exports, or '' for a type. */
 function nameInList(item) {
   const text = item.trim();
-  if (text === '' || text.startsWith('type ')) return '';
+  if (text === '') return '';
+  if (text.startsWith('type ')) return '';
 
   const renamed = text.split(/\s+as\s+/);
   return renamed[renamed.length - 1];

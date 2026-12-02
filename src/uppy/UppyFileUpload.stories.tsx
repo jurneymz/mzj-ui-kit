@@ -28,7 +28,9 @@ function createUppy() {
         for (let step = 1; step <= 10; step += 1) {
           await new Promise((resolve) => setTimeout(resolve, 200));
           if (!uppy.getFile(file.id)) return; // removed meanwhile
-          if (file.name?.toLowerCase().includes('fail') && step === 5) {
+          // A file with "fail" in its name breaks off half-way.
+          const breaksOff = step === 5 && Boolean(file.name?.toLowerCase().includes('fail'));
+          if (breaksOff) {
             uppy.emit(
               'upload-error',
               uppy.getFile(file.id),

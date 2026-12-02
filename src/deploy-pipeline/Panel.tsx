@@ -17,7 +17,8 @@ export function Panel({ className, animateHeight, style, children, ...rest }: Pa
 
   useLayoutEffect(() => {
     const el = content.current;
-    if (!animateHeight || !el) return;
+    if (!animateHeight) return;
+    if (!el) return;
     const measure = () => setHeight(el.offsetHeight);
     measure();
     const observer = new ResizeObserver(measure);

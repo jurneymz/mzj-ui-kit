@@ -95,7 +95,9 @@ export function FileUpload<R = unknown>({
   let external: UploadItem<R>[] | undefined;
   if (controller) external = controller.items;
   useEffect(() => {
-    if (external && onChange) onChange(external);
+    if (external) {
+      if (onChange) onChange(external);
+    }
     // Runs when the items change, not when the parent passes a new `onChange` function.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [external]);

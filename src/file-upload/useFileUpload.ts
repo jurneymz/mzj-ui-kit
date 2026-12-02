@@ -134,7 +134,9 @@ export function useFileUpload<R = unknown>({
           (error: unknown) => {
             if (controller.signal.aborted) return; // removed by the user
             let message = latest.current.text.failed;
-            if (error instanceof Error && error.message) message = error.message;
+            if (error instanceof Error) {
+              if (error.message) message = error.message;
+            }
             patch(item.id, { status: 'error', error: message });
           },
         )
@@ -172,26 +174,44 @@ export function useFileUpload<R = unknown>({
       const reject = (file: File, reason: RejectReason, message: string) =>
         rejected.push({ name: normalizeFileName(file.name), reason, message });
       let overLimit = false;
+      // No limit given: nothing is too large, and the list is never full.
+      const sizeLimit = maxSize ?? Infinity;
+      const fileLimit = maxFiles ?? Infinity;
 
       for (const file of Array.from(incoming)) {
         const name = normalizeFileName(file.name);
-        if (!accepts(file, accept)) reject(file, 'type', text.type(name));
-        else if (maxSize !== undefined && file.size > maxSize)
-          reject(file, 'size', text.size(name, maxSize));
-        else if ([...current, ...accepted].some((item) => sameFile(item.file, file)))
+        const already = [...current, ...accepted];
+
+        // The first reason that applies is the one the person is told.
+        if (!accepts(file, accept)) {
+          reject(file, 'type', text.type(name));
+          continue;
+        }
+        if (file.size > sizeLimit) {
+          reject(file, 'size', text.size(name, sizeLimit));
+          continue;
+        }
+        if (already.some((item) => sameFile(item.file, file))) {
           reject(file, 'duplicate', text.duplicate(name));
-        else if (maxFiles !== undefined && current.length + accepted.length >= maxFiles)
+          continue;
+        }
+        if (already.length >= fileLimit) {
           overLimit = true;
-        else accepted.push({ id: newId(), file, name, status: 'queued', progress: 0 });
+          continue;
+        }
+        accepted.push({ id: newId(), file, name, status: 'queued', progress: 0 });
       }
-      if (overLimit && maxFiles !== undefined)
-        rejected.push({ name: '', reason: 'count', message: text.count(maxFiles) });
+      // One message for all the files that were one too many.
+      if (overLimit) rejected.push({ name: '', reason: 'count', message: text.count(fileLimit) });
 
       setRejections(rejected);
-      if (replace && accepted.length) {
+      if (accepted.length === 0) return;
+      if (replace) {
         controllers.current.forEach((controller) => controller.abort());
         setItems(accepted);
-      } else if (accepted.length) setItems((prev) => [...prev, ...accepted]);
+        return;
+      }
+      setItems((prev) => [...prev, ...accepted]);
     },
     [accept, maxSize, maxFiles, text],
   );

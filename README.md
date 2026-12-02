@@ -755,6 +755,10 @@ Written so the next person can follow a value from where it is decided to where 
 
 - No nested ternaries. A ternary is for one plain either/or; anything more is `if` with early returns,
   a `switch`, or a small named function (`statusOf`, `stateText`, `messageOf`).
+- One condition to an `if`. Several reasons to stop are several lines (`if (a) return; if (b)
+return;`), each with its reason beside it. When conditions do belong together, the combination
+  gets a name first (`const isComplete = ...`) and the `if` reads the name. `pnpm lint` enforces
+  this.
 - A default is resolved once, near the top, into a named variable. No chains like `a ?? b?.c ?? d`.
 - A context that may be missing has a complete default value (`noField`, `noGroup`), so readers of it
   never write `?.`. The "am I inside a Field?" question is answered in one place.

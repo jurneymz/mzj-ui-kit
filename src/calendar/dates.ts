@@ -69,8 +69,12 @@ export function monthWeeks(iso: string): (string | null)[][] {
 
 /** Keeps a day inside the allowed span. An empty limit means "no limit". */
 export function clampDay(iso: string, min: string, max: string) {
-  if (min && iso < min) return min;
-  if (max && iso > max) return max;
+  if (min) {
+    if (iso < min) return min;
+  }
+  if (max) {
+    if (iso > max) return max;
+  }
   return iso;
 }
 

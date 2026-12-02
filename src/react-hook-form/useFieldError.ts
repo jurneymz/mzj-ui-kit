@@ -21,6 +21,8 @@ export function messageOf(
   fallback: string,
 ): string | undefined {
   if (!error) return undefined;
-  if (typeof error.message === 'string' && error.message !== '') return error.message;
+  if (typeof error.message === 'string') {
+    if (error.message !== '') return error.message;
+  }
   return fallback;
 }

@@ -90,8 +90,9 @@ export function useAssistantDemo(
     if (!failing) return [...scriptEvents(), DONE].reduce(applyAnswerEvent, emptyAnswer);
     const firstText = scriptEvents().find((event) => event.type === 'text');
     const broken: AnswerEvent[] = [];
-    if (firstText && firstText.type === 'text')
+    if (firstText?.type === 'text') {
       broken.push({ type: 'text', text: firstText.text.slice(0, FAILS_AFTER) });
+    }
     return [...broken, FAILED].reduce(applyAnswerEvent, emptyAnswer);
   };
 
@@ -124,7 +125,9 @@ export function useAssistantDemo(
         await wait(TYPING_TICK);
         if (signal.aborted) return;
         // In the failing story the connection breaks, as a request to a backend would.
-        if (failing && written >= FAILS_AFTER) throw new Error('The connection was lost');
+        if (failing) {
+          if (written >= FAILS_AFTER) throw new Error('The connection was lost');
+        }
         emit({ type: 'text', text: event.text.slice(written, written + CHARACTERS_PER_TICK) });
       }
     }

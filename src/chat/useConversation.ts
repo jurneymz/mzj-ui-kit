@@ -72,7 +72,8 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
 
   /** Ends the answer `id` if it is still the one being written. */
   const end = (id: number, event: AnswerEvent) => {
-    if (running.current === null || running.current.id !== id) return;
+    if (running.current === null) return;
+    if (running.current.id !== id) return;
     running.current = null;
     setBusy(false);
     apply(id, event);
@@ -89,8 +90,14 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
 
     // Events of an answer that was stopped, or replaced by a newer one, are dropped.
     const emit = (event: AnswerEvent) => {
-      if (running.current === null || running.current.id !== id) return;
-      if (event.type === 'done' || event.type === 'error') {
+      if (running.current === null) return;
+      if (running.current.id !== id) return;
+      // The two events that end an answer also free the conversation for the next question.
+      if (event.type === 'done') {
+        end(id, event);
+        return;
+      }
+      if (event.type === 'error') {
         end(id, event);
         return;
       }

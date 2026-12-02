@@ -41,13 +41,17 @@ export function RangeCalendar({
 
   // The end to draw: the real one, or the day under the pointer while the end is still open.
   let end = range.end;
-  if (!end && pointed > range.start) end = pointed;
+  if (!end) {
+    if (pointed > range.start) end = pointed;
+  }
 
   const markOf = (day: string): DayMark => {
     if (!range.start) return undefined;
     if (day === range.start) return end ? 'start' : 'selected';
     if (day === end) return 'end';
-    if (day > range.start && day < end) return 'between';
+    if (day > range.start) {
+      if (day < end) return 'between';
+    }
     return undefined;
   };
 

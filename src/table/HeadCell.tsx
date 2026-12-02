@@ -26,7 +26,9 @@ export function HeadCell<Row>({ column, sort, onSortChange }: HeadCellProps<Row>
   }
 
   let direction: TableSort['direction'] | undefined;
-  if (sort && sort.columnId === column.id) direction = sort.direction;
+  if (sort) {
+    if (sort.columnId === column.id) direction = sort.direction;
+  }
 
   const handleClick = () => {
     let next: TableSort['direction'] = 'ascending';

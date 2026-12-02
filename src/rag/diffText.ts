@@ -40,8 +40,15 @@ export function diffText(before: string, after: string, lang: string): DiffPiece
   /** Adds to the last run when it is of the same kind, so neighbours read as one. */
   const push = (kind: DiffPiece['kind'], text: string) => {
     const last = pieces[pieces.length - 1];
-    if (last && last.kind === kind) last.text += text;
-    else pieces.push({ kind, text });
+    if (last === undefined) {
+      pieces.push({ kind, text });
+      return;
+    }
+    if (last.kind !== kind) {
+      pieces.push({ kind, text });
+      return;
+    }
+    last.text += text;
   };
 
   let i = 0;

@@ -49,9 +49,10 @@ export function RhfFileUpload<T extends FieldValues = FieldValues, R = unknown>(
   const { field, fieldState } = useController({ control, name, rules });
 
   const blocked = useCallback(() => {
-    if (state.current.some((item) => item.status === 'queued' || item.status === 'uploading'))
-      return stillUploading;
-    if (state.current.some((item) => item.status === 'error')) return hasFailed;
+    const statuses = state.current.map((item) => item.status);
+    if (statuses.includes('queued')) return stillUploading;
+    if (statuses.includes('uploading')) return stillUploading;
+    if (statuses.includes('error')) return hasFailed;
     return undefined;
   }, [stillUploading, hasFailed]);
 
@@ -65,7 +66,9 @@ export function RhfFileUpload<T extends FieldValues = FieldValues, R = unknown>(
     state.current = items;
     // Drop the "still uploading" message once it is no longer true.
     const guardShown = fieldState.error !== undefined && fieldState.error.type === 'guard';
-    if (guardShown && !blocked()) clearErrors(name);
+    if (guardShown) {
+      if (!blocked()) clearErrors(name);
+    }
 
     // The form value is the results of the finished files. Only report it when it really changed.
     const done = items.filter((item) => item.status === 'done').map((item) => item.result as R);

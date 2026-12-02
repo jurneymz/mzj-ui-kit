@@ -43,7 +43,9 @@ export function StepItem({ step, number, state, orientation }: StepItemProps) {
 
   // What is said about the step comes first; a finished step with nothing said gets its tick.
   let mark: StepMarkKind | 'done' | undefined = step.state;
-  if (mark === undefined && state === 'done') mark = 'done';
+  if (mark === undefined) {
+    if (state === 'done') mark = 'done';
+  }
 
   return (
     <li className={s.step[orientation]} aria-current={ariaCurrent}>

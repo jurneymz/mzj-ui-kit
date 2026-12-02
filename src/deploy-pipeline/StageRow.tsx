@@ -27,12 +27,15 @@ export function StageRow({ label, status, duration, statusLabel: statusLabelProp
       {dots}
     </span>
   );
-  if (status === 'done' && duration) {
-    meta = (
-      <time className={s.rowMeta} dateTime={isoDuration(duration)}>
-        {duration}
-      </time>
-    );
+  // A finished stage shows how long it took, when that is known.
+  if (status === 'done') {
+    if (duration) {
+      meta = (
+        <time className={s.rowMeta} dateTime={isoDuration(duration)}>
+          {duration}
+        </time>
+      );
+    }
   }
 
   return (

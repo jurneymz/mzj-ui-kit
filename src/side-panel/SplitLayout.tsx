@@ -26,7 +26,9 @@ export function SplitLayout({ children, panel, open = true, className }: SplitLa
   const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
     // Only the panel itself: animations of what is inside it come up here too.
     const isPanel = (event.target as HTMLElement).parentElement === event.currentTarget;
-    if (closing && isPanel) finish();
+    if (closing) {
+      if (isPanel) finish();
+    }
   };
 
   let layout = s.layout.single;

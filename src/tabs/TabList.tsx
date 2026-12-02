@@ -27,7 +27,8 @@ export function TabList({
   onKeyDown,
 }: TabListProps) {
   let orientation: 'horizontal' | 'vertical' = 'horizontal';
-  if (position === 'left' || position === 'right') orientation = 'vertical';
+  if (position === 'left') orientation = 'vertical';
+  if (position === 'right') orientation = 'vertical';
 
   return (
     // eslint-disable-next-line jsx-a11y/interactive-supports-focus

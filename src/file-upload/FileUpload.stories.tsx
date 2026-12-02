@@ -14,7 +14,9 @@ const demoUpload: Uploader<{ key: string }> = (file, { name, signal, onProgress 
     const timer = setInterval(() => {
       sent += 0.1;
       onProgress(sent);
-      if (name.toLowerCase().includes('fail') && sent >= 0.5) {
+      // A file with "fail" in its name breaks off half-way.
+      const breaksOff = name.toLowerCase().includes('fail') && sent >= 0.5;
+      if (breaksOff) {
         clearInterval(timer);
         reject(new Error('The server refused this file.'));
       } else if (sent >= 1) {
