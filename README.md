@@ -17,6 +17,26 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 The package ships compiled JavaScript and one CSS file. The app does not need vanilla-extract or the DADS token package.
 Works in Next.js App Router: the bundle is marked `'use client'`.
 
+## For AI assistants
+
+`AI_RULES.md` tells an AI assistant (Claude Code, Cursor, Copilot) to build screens from the parts
+of this library instead of writing new ones: what to use for what, which screen to start from, what
+not to do, and how the code is written. It ships with the package.
+
+In the app that uses the library, add this to `CLAUDE.md` (or `AGENTS.md`, or the rules file of the
+tool in use):
+
+```md
+## UI
+
+Before writing or changing any UI, read `node_modules/mzj-ui-kit/AI_RULES.md` and follow it.
+Build screens from the parts of `mzj-ui-kit`. Do not write new styled components, and do not add
+another UI library. If no part fits, say so and ask.
+```
+
+`pnpm lint` fails when something the package exports is not named in `AI_RULES.md`, so the rules
+cannot fall behind the library.
+
 ## Components
 
 Every component has a page in Storybook with its states and its props. This is the map.

@@ -40,6 +40,7 @@
   },
   "files": [
     "dist",
+    "AI_RULES.md",
     "THIRD_PARTY_NOTICES.md",
     "icons-src/dads/LICENSE.txt",
     "icons-src/material-symbols/LICENSE"
@@ -50,7 +51,7 @@
     "icons": "node scripts/generate-icons.cjs",
     "build": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/after-build.cjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . --max-warnings 0 && node scripts/check-story-text.cjs && pnpm test:unit",
+    "lint": "eslint . --max-warnings 0 && node scripts/check-story-text.cjs && node scripts/check-ai-rules.cjs && pnpm test:unit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "audit:a11y": "node scripts/audit.cjs en && node scripts/audit.cjs ja",
