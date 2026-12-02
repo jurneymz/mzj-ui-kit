@@ -1064,7 +1064,19 @@ const tests = {
       ),
       true,
     );
-    const tagRow = cards.nth(3).locator(':scope > div').last();
+    const shapes = await cards.first().evaluate((card) =>
+      [...card.children].map((part) => {
+        const box = part.getBoundingClientRect();
+        return Math.round((box.width / box.height) * 10) / 10;
+      }),
+    );
+    expect(
+      'the picture and the words are two golden rectangles of the same size',
+      shapes,
+      [1.6, 1.6],
+    );
+    const body = cards.nth(3).locator(':scope > div').last();
+    const tagRow = body.locator(':scope > div').last();
     const tags = tagRow.locator(':scope > span');
     const tagTexts = await tags.allInnerTexts();
     const shownTags = tagTexts.length - 1;

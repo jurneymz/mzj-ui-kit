@@ -11,7 +11,7 @@ export interface CardProps extends Omit<ComponentPropsWithoutRef<'li'>, 'title' 
   href?: string;
   /** The link component of your router, e.g. `linkAs={Link}` with Next.js. Default: a plain <a>. */
   linkAs?: ElementType;
-  /** A picture: `<img src="..." alt="" />`. It is cropped to 3:2. */
+  /** A picture: `<img src="..." alt="" />`. It is cropped to a golden rectangle (1.618 : 1). */
   thumbnail?: ReactNode;
   /** A sentence or two under the title. */
   description?: string;
@@ -52,13 +52,15 @@ export function Card({
   return (
     <li className={cx(s.card, className)} {...rest}>
       {thumbnail && <div className={s.thumbnail}>{thumbnail}</div>}
-      <div className={s.text}>
-        <CardTitle headingLevel={headingLevel} href={href} linkAs={linkAs}>
-          {title}
-        </CardTitle>
-        <CardDescription>{description}</CardDescription>
+      <div className={s.body}>
+        <div className={s.text}>
+          <CardTitle headingLevel={headingLevel} href={href} linkAs={linkAs}>
+            {title}
+          </CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </div>
+        <CardTags tags={tags.map(toCardTag)} />
       </div>
-      <CardTags tags={tags.map(toCardTag)} />
     </li>
   );
 }

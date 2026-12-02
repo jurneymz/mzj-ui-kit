@@ -5,8 +5,8 @@ import { vars } from '../theme/tokens.css';
 /**
  * The DADS card (card example 3): a white box with a 1px gray-420 line and 16px corners, no shadow.
  *
- * Every card is the same height, whatever it says. The title and the description share a room of
- * a set height. A text that does not fit is set smaller first (down to 14px, the smallest size
+ * Every card is the same shape, whatever it says: a golden rectangle for the picture and one for
+ * the words. The title and the description share the room the words have. A text that does not fit is set smaller first (down to 14px, the smallest size
  * DADS allows); if it still does not fit, it ends in an ellipsis. The tags keep to one line.
  */
 const PAD = vars.space[24];
@@ -43,12 +43,29 @@ export const card = style({
   },
 });
 
-/** 3:2, whatever the picture: it is cropped to fill, so every thumbnail is the same size. */
+/** The golden ratio, as everywhere in the frame of a screen (see `proportion`). */
+const GOLDEN = '1.618 / 1';
+
+/**
+ * A golden rectangle, whatever the picture: it is cropped to fill, so every thumbnail is the
+ * same size.
+ */
 export const thumbnail = style({
-  aspectRatio: '3 / 2',
+  aspectRatio: GOLDEN,
   borderBottom: `1px solid ${vars.color.divider}`,
   background: vars.color.surfaceSubtle,
   overflow: 'hidden',
+});
+
+/**
+ * Under the thumbnail, a second golden rectangle of the same size for the words: the card is the
+ * two stacked, and keeps that shape at any width.
+ */
+export const body = style({
+  display: 'flex',
+  flexDirection: 'column',
+  aspectRatio: GOLDEN,
+  minHeight: 0,
 });
 globalStyle(`${thumbnail} > :where(img, svg, video)`, {
   display: 'block',
@@ -70,7 +87,7 @@ function lines(count: number, fontSize: string, lineHeight: number) {
 }
 
 /**
- * The room for the title and the description together: two lines of 20px and three of 16px.
+ * The room for the title and the description together: what the body has left above the tags.
  * The title takes what it needs, the description starts right under it and has the rest, so a
  * short title leaves no hole above the description.
  */
@@ -78,7 +95,8 @@ export const text = style({
   display: 'flex',
   flexDirection: 'column',
   gap: vars.space[8],
-  height: `calc(3.75em + ${vars.space[8]} + 5.1em)`,
+  flex: 1,
+  minHeight: 0,
   margin: `${vars.space[16]} ${PAD} 0`,
 });
 
@@ -89,11 +107,11 @@ export const title = style({
   fontWeight: vars.fontWeight.bold,
   color: vars.color.textStrong,
 });
-/** Step 0: up to two lines of 20px. Step 1: up to three lines of 16px, in the same room. */
+/** Step 0: up to two lines of 20px. Step 1: up to two lines of 16px, which leaves a line more below. */
 export const titleText = styleVariants({
   0: [lines(2, '1.25em', 1.5)],
   // 1.4, not tighter: the underline of the last line needs its room inside the box.
-  1: [lines(3, '1em', 1.4)],
+  1: [lines(2, '1em', 1.4)],
 });
 
 /**
@@ -135,6 +153,7 @@ export const descriptionText = styleVariants({
 export const tags = style({
   ...row(vars.space[8]),
   flexWrap: 'wrap',
+  flex: 'none',
   height: '1.75em',
   margin: `${vars.space[16]} ${PAD} ${PAD}`,
   overflow: 'hidden',

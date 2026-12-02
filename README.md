@@ -230,11 +230,13 @@ There is no chat-only screen component: a conversation is put together from part
 </CardGrid>
 ```
 
-- A thumbnail (cropped to 3:2), a title, a description and tags: four props, no children. The
-  DADS card: a white box with a line and 16px corners, no shadow.
-- Every card is the same height, whatever it says. The title and the description share a room
-  of five lines: the title takes what it needs (up to two), and the description starts right
-  under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,
+- A thumbnail, a title, a description and tags: four props, no children. The DADS card: a white
+  box with a line and 16px corners, no shadow.
+- The card is two golden rectangles (1.618 : 1) of the same size, one on the other: the picture,
+  cropped to fill, and the words. It keeps that shape at any width.
+- Every card is the same height, whatever it says. The title and the description share the room
+  above the tags: the title takes what it needs (up to two lines), and the description starts
+  right under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,
   description 16px → 14px); if it still does not fit, it ends in an ellipsis and the whole of it
   shows when the pointer rests on it.
 - All the cards of a `CardGrid` use the same sizes: when one of them has to set its title or its
