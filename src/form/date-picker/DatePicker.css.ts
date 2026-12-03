@@ -2,6 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { row, stack, text } from '../../theme/common.css';
 import { focusRing } from '../../theme/focus.css';
 import { vars } from '../../theme/tokens.css';
+import { enter } from '../../theme/motion.css';
 
 /** Holds the field and the calendar that opens under it. */
 export const root = style({ position: 'relative', width: 'fit-content', maxWidth: '100%' });
@@ -54,15 +55,18 @@ export const arrow = styleVariants({
 });
 
 /** Under the field, at its left edge. On a narrow screen it never runs past the right edge. */
-export const popover = style({
-  position: 'absolute',
-  zIndex: 10,
-  top: `calc(100% + ${vars.space[8]})`,
-  left: 0,
-  maxWidth: 'calc(100vw - 32px)',
-  border: `1px solid ${vars.color.border}`,
-  borderRadius: vars.radius[8],
-  background: vars.color.surface,
-  boxShadow: vars.elevation[4],
-  overflow: 'hidden',
-});
+export const popover = style([
+  enter.drop,
+  {
+    position: 'absolute',
+    zIndex: 10,
+    top: `calc(100% + ${vars.space[8]})`,
+    left: 0,
+    maxWidth: 'calc(100vw - 32px)',
+    border: `1px solid ${vars.color.border}`,
+    borderRadius: vars.radius[8],
+    background: vars.color.surface,
+    boxShadow: vars.elevation[4],
+    overflow: 'hidden',
+  },
+]);

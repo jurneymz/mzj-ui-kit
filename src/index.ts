@@ -197,3 +197,7 @@ export type { CardTag } from './card/CardTags';
 export { CardGrid } from './card/CardGrid';
 export type { CardGridProps } from './card/CardGrid';
 export type { CardOrientation } from './card/CardFitContext';
+
+// Ways of appearing and going away, as classes: `<Card className={enter.rise} />`.
+export { enter, leave } from './theme/motion.css';
+export type { Enter, Leave } from './theme/motion.css';

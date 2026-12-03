@@ -133,3 +133,25 @@ export const sampleThumbnail = style({
   height: '100%',
   color: vars.color.textSecondary,
 });
+
+/* The boxes of the motion sample: each one plays one way of appearing */
+export const motionBoxes = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: vars.space[16],
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+  overflow: 'hidden',
+});
+export const motionBox = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '10em',
+  height: '6em',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius[8],
+  background: vars.color.surface,
+  fontFamily: vars.font.mono,
+  ...text.caption,
+});

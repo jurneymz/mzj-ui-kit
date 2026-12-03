@@ -1,8 +1,9 @@
-import { keyframes, style, styleVariants } from '@vanilla-extract/css';
+import { style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
-import { focusRing, narrowScreen, reduceMotion } from '../theme/focus.css';
+import { focusRing, narrowScreen } from '../theme/focus.css';
 import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
+import { enterAnimation, entering } from '../theme/motion.css';
 
 const HEADER_HEIGHT = '56px';
 /**
@@ -135,9 +136,6 @@ export const main = style({
   },
 });
 
-const slideIn = keyframes({ from: { transform: 'translateX(100%)' }, to: { transform: 'none' } });
-const fadeIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
-
 /** The DADS right drawer: 288px wide, white, over a dimmed page. */
 export const drawer = style({
   position: 'fixed',
@@ -155,10 +153,10 @@ export const drawer = style({
   boxShadow: vars.elevation[8],
   overflowY: 'auto',
   selectors: {
-    '&[open]': { animation: `${slideIn} ${vars.motion.enter} both`, ...reduceMotion },
+    '&[open]': entering.fromEdge,
     '&::backdrop': {
       background: vars.color.overlay,
-      animation: `${fadeIn} ${vars.motion.enter} both`,
+      animation: enterAnimation.fade,
     },
   },
 });

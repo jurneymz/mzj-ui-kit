@@ -2,6 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { forcedColors, reducedMotion, touch } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 import { listReset, row, stack, text } from '../theme/common.css';
+import { enter } from '../theme/motion.css';
 
 export const root = style({ ...stack(vars.space[12]), width: '100%', minWidth: 0 });
 
@@ -52,20 +53,23 @@ export const list = style({
   ...listReset,
 });
 
-export const item = style({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) auto',
-  alignItems: 'center',
-  columnGap: vars.space[8],
-  rowGap: vars.space[4],
-  padding: `${vars.space[8]} ${vars.space[8]} ${vars.space[8]} ${vars.space[16]}`,
-  border: `1px solid ${vars.color.divider}`,
-  borderRadius: vars.radius[8],
-  fontFamily: vars.font.sans,
-  ...text.body,
-  color: vars.color.text,
-  '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
-});
+export const item = style([
+  enter.fade,
+  {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr) auto',
+    alignItems: 'center',
+    columnGap: vars.space[8],
+    rowGap: vars.space[4],
+    padding: `${vars.space[8]} ${vars.space[8]} ${vars.space[8]} ${vars.space[16]}`,
+    border: `1px solid ${vars.color.divider}`,
+    borderRadius: vars.radius[8],
+    fontFamily: vars.font.sans,
+    ...text.body,
+    color: vars.color.text,
+    '@media': { [forcedColors]: { borderColor: 'CanvasText' } },
+  },
+]);
 export const info = style({ minWidth: 0 });
 export const name = style({
   margin: 0,

@@ -3,6 +3,8 @@
 // (`vars.motion.change`, `.enter`, `.leave`), so the whole library changes at one speed and a
 // project sets it in one place (`--mzj-motion-duration`). An animation that keeps going
 // (`infinite`: a spinner, a skeleton) has a period of its own and is left alone.
+// It also fails when a style draws a movement of its own with `keyframes`: the ways of appearing
+// and going away are all in src/theme/motion.css.ts.
 // Run by `pnpm lint`.
 const fs = require('fs');
 const path = require('path');
@@ -49,11 +51,38 @@ function ownLengths(file) {
   return found;
 }
 
-const found = styleFilesIn(path.join(ROOT, 'src')).flatMap(ownLengths);
+/** The one file where movements are drawn. */
+const MOTION_FILE = path.join('src', 'theme', 'motion.css.ts');
+const KEYFRAMES = /\bkeyframes\(/g;
+const KEEPS_GOING = /\binfinite\b/g;
+
+/**
+ * A file that draws a movement of its own. Only what keeps going (a spinner) may: so a file may
+ * call `keyframes` as many times as it has `infinite` animations, and no more.
+ */
+function drawsOwnMovement(file) {
+  if (file.endsWith(MOTION_FILE)) return false;
+  const source = fs.readFileSync(file, 'utf8');
+  const drawn = (source.match(KEYFRAMES) || []).length;
+  const keepGoing = (source.match(KEEPS_GOING) || []).length;
+  return drawn > keepGoing;
+}
+
+const styleFiles = styleFilesIn(path.join(ROOT, 'src'));
+const found = styleFiles.flatMap(ownLengths);
+const ownMovements = styleFiles.filter(drawsOwnMovement);
+
+if (ownMovements.length > 0) {
+  console.error(
+    'These styles draw a movement of their own. Take one from src/theme/motion.css.ts:\n',
+  );
+  console.error(ownMovements.map((file) => `  ${path.relative(ROOT, file)}`).join('\n'));
+  process.exit(1);
+}
 
 if (found.length > 0) {
   console.error('These styles set their own length for a change. Use vars.motion instead:\n');
   console.error(found.map((line) => `  ${line}`).join('\n'));
   process.exit(1);
 }
-console.log('motion: every change takes its length from the theme');
+console.log('motion: every change takes its length and its movement from the theme');

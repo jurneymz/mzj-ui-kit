@@ -1,13 +1,9 @@
-import { keyframes, style, styleVariants } from '@vanilla-extract/css';
+import { style, styleVariants } from '@vanilla-extract/css';
 import { stack, text } from '../theme/common.css';
 import { reduceMotion } from '../theme/focus.css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
-
-const rise = keyframes({
-  from: { opacity: 0, transform: 'translateY(8px)' },
-  to: { opacity: 1, transform: 'translateY(0)' },
-});
+import { enterAnimation } from '../theme/motion.css';
 
 /** Bottom centre of the screen, above the page. Clicks pass through the empty part. */
 export const region = style({
@@ -38,7 +34,7 @@ const toastBase = style({
   fontFamily: vars.font.sans,
   color: vars.color.text,
   pointerEvents: 'auto',
-  animation: `${rise} ${vars.motion.enter} both`,
+  animation: enterAnimation.rise,
   ...reduceMotion,
 });
 export const toast = styleVariants({

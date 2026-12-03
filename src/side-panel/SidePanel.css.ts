@@ -1,8 +1,9 @@
-import { fallbackVar, globalStyle, keyframes, style, styleVariants } from '@vanilla-extract/css';
+import { fallbackVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { narrowScreen, reducedMotion } from '../theme/focus.css';
 import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
+import { enterAnimation, leaveAnimation } from '../theme/motion.css';
 
 /** Panel width: the smaller part of the golden section of the row (38.2%), between a minimum and a maximum that follow the text size. */
 const PANEL_WIDTH = `clamp(${proportion.sidebar}, 38.2%, ${proportion.narrow})`;
@@ -27,15 +28,6 @@ export const layout = styleVariants({
 });
 export const content = style({ minWidth: 0 });
 
-const slideIn = keyframes({
-  from: { transform: 'translateX(24px)', opacity: 0 },
-  to: { transform: 'none', opacity: 1 },
-});
-const slideOut = keyframes({
-  from: { transform: 'none', opacity: 1 },
-  to: { transform: 'translateX(24px)', opacity: 0 },
-});
-
 /**
  * A grey column that reaches the top, the right and the bottom of the window, the mirror of the
  * menu at the left of `AppShell`: part of the frame of the screen, not a card and not a line drawn
@@ -53,7 +45,7 @@ export const panel = style({
   overflowY: 'auto',
   fontFamily: vars.font.sans,
   color: vars.color.text,
-  animation: `${slideIn} ${vars.motion.enter}`,
+  animation: enterAnimation.fromRight,
   '@media': {
     [reducedMotion]: { animation: 'none' },
     // Under the content, from one edge of the screen to the other, as tall as what it holds.
@@ -70,7 +62,7 @@ export const panel = style({
 /** On the layout while the panel leaves. `SplitLayout` takes the panel out when this has ended. */
 export const closing = style({});
 globalStyle(`${closing} > ${panel}`, {
-  animation: `${slideOut} ${vars.motion.leave} forwards`,
+  animation: leaveAnimation.toRight,
   '@media': { [reducedMotion]: { animation: 'none' } },
 });
 

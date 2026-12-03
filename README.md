@@ -357,6 +357,14 @@ that appears, the side panel sliding in and out. There is one length, in the the
 - In a style, write `vars.motion.change` (something that stays changes colour, size or place),
   `vars.motion.enter` (something appears) or `vars.motion.leave` (something goes away). Never a
   length of your own: `pnpm lint` fails on `transition: 'color 200ms'`.
+- How things appear and go away is kept in one file, `src/theme/motion.css.ts`, and given to the
+  parts from there: `fade` (a tab panel, a row added to a list), `rise` (a message, a toast, a
+  tooltip), `drop` (a menu, a calendar, a list of choices), `settle` (a new line of a log), `grow` (a dialog), `fromRight` (the
+  side panel), `fromEdge` (the drawer); going away, `fade` and `toRight`. Change one there and
+  every part that uses it follows.
+- An app gives one to anything with a class: `import { enter } from 'mzj-ui-kit'`, then
+  `<Card className={enter.rise} />`. In a style of the library: `style([enter.rise, { ... }])`,
+  or inside a selector `'&[open]': entering.grow`. No keyframes anywhere else.
 - What keeps turning has a period of its own and is not part of this: the spinner, the skeleton,
   the running marks of the deploy pipeline, and its progress bar, which flows with the timer.
 - With reduced motion asked for, nothing moves.

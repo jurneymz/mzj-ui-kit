@@ -2,6 +2,7 @@ import { style, styleVariants, type StyleRule } from '@vanilla-extract/css';
 import { text } from '../theme/common.css';
 import { focusRing, forcedColors } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { enter } from '../theme/motion.css';
 
 /**
  * The DADS tabs, with the sizes of the DADS React example (Tab.tsx): tabs in a 1px gray-420 frame
@@ -137,12 +138,15 @@ export const sizer = style({
   userSelect: 'none',
 });
 
-const panelBase = style({
-  padding: PAD,
-  border: LINE,
-  background: vars.color.surface,
-  ...focusRing,
-});
+const panelBase = style([
+  enter.fade,
+  {
+    padding: PAD,
+    border: LINE,
+    background: vars.color.surface,
+    ...focusRing,
+  },
+]);
 /** The frame of the panel is open on the side of the tabs: their line is its line there. */
 export const panel = styleVariants({
   top: [panelBase, { borderTop: 'none' }],

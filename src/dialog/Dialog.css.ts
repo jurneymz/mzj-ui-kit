@@ -1,15 +1,8 @@
-import { globalStyle, keyframes, style } from '@vanilla-extract/css';
-import { reduceMotion } from '../theme/focus.css';
+import { globalStyle, style } from '@vanilla-extract/css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 import { text } from '../theme/common.css';
-
-// Measured from a reference design: the panel fades in from a blur over about 5 frames at 30fps.
-const panelIn = keyframes({
-  from: { opacity: 0, transform: 'scale(0.97)', filter: 'blur(8px)' },
-  to: { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' },
-});
-const backdropIn = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } });
+import { enterAnimation, entering } from '../theme/motion.css';
 
 export const root = style({
   boxSizing: 'border-box',
@@ -25,10 +18,10 @@ export const root = style({
   ...text.body,
   overflow: 'auto',
   selectors: {
-    '&[open]': { animation: `${panelIn} ${vars.motion.enter} both`, ...reduceMotion },
+    '&[open]': entering.grow,
     '&::backdrop': {
       background: vars.color.overlay,
-      animation: `${backdropIn} ${vars.motion.enter} both`,
+      animation: enterAnimation.fade,
     },
   },
 });
