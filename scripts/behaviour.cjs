@@ -1065,7 +1065,7 @@ const tests = {
       true,
     );
     const shapes = await cards.first().evaluate((card) =>
-      [...card.children].map((part) => {
+      [...card.firstElementChild.children].map((part) => {
         const box = part.getBoundingClientRect();
         return Math.round((box.width / box.height) * 10) / 10;
       }),
@@ -1075,7 +1075,7 @@ const tests = {
       shapes,
       [1.6, 1.6],
     );
-    const body = cards.nth(3).locator(':scope > div').last();
+    const body = cards.nth(3).locator(':scope > div > div').last();
     const tagRow = body.locator(':scope > div').last();
     const tags = tagRow.locator(':scope > span');
     const tagTexts = await tags.allInnerTexts();
@@ -1110,6 +1110,47 @@ const tests = {
       .waitForFunction(() => window.location.hash === '#fees', null, { timeout: 2000 })
       .catch(() => {});
     expect('pressing anywhere on the card follows the link', new URL(page.url()).hash, '#fees');
+  },
+
+  async 'cards lying: picture beside the words, standing up when narrow'(page) {
+    await page.setViewportSize({ width: 800, height: 900 });
+    await page.goto(story('parts-data-card--horizontal'));
+    const cards = page.getByRole('listitem');
+    await cards.first().waitFor();
+    const parts = () =>
+      cards.first().evaluate((card) =>
+        [...card.firstElementChild.children].map((part) => {
+          const box = part.getBoundingClientRect();
+          return {
+            left: Math.round(box.left),
+            top: Math.round(box.top),
+            width: box.width,
+            height: Math.round(box.height),
+          };
+        }),
+      );
+    const [picture, words] = await parts();
+    expect(
+      'the picture is at the left of the words, and both are the same height',
+      [picture.left < words.left, picture.top === words.top, picture.height === words.height],
+      [true, true, true],
+    );
+    expect(
+      'the width is divided 38% to 62%, the golden section',
+      Math.round((picture.width / (picture.width + words.width)) * 100),
+      38,
+    );
+    const heights = await cards.evaluateAll((all) => all.map((card) => card.offsetHeight));
+    expect('lying cards are all the same height too', new Set(heights).size, 1);
+
+    await page.setViewportSize({ width: 420, height: 900 });
+    await page.waitForTimeout(300);
+    const [pictureNarrow, wordsNarrow] = await parts();
+    expect(
+      'a card too narrow to lie stands up: the picture above the words',
+      [pictureNarrow.left === wordsNarrow.left, pictureNarrow.top < wordsNarrow.top],
+      [true, true],
+    );
   },
 
   async 'side panel: opens beside the content, marks the source, closes'(page) {

@@ -1,7 +1,8 @@
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
+import { useContext, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
 import * as s from './Card.css';
 import { CardDescription } from './CardDescription';
+import { CardFitContext } from './CardFitContext';
 import { CardTags, type CardTag } from './CardTags';
 import { CardTitle } from './CardTitle';
 
@@ -49,17 +50,22 @@ export function Card({
   className,
   ...rest
 }: CardProps) {
+  // The grid decides whether its cards stand or lie.
+  const { orientation } = useContext(CardFitContext);
+
   return (
     <li className={cx(s.card, className)} {...rest}>
-      {thumbnail && <div className={s.thumbnail}>{thumbnail}</div>}
-      <div className={s.body}>
-        <div className={s.text}>
-          <CardTitle headingLevel={headingLevel} href={href} linkAs={linkAs}>
-            {title}
-          </CardTitle>
-          <CardDescription>{description}</CardDescription>
+      <div className={s.layout[orientation]}>
+        {thumbnail && <div className={s.thumbnail}>{thumbnail}</div>}
+        <div className={s.body}>
+          <div className={s.text}>
+            <CardTitle headingLevel={headingLevel} href={href} linkAs={linkAs}>
+              {title}
+            </CardTitle>
+            <CardDescription>{description}</CardDescription>
+          </div>
+          <CardTags tags={tags.map(toCardTag)} />
         </div>
-        <CardTags tags={tags.map(toCardTag)} />
       </div>
     </li>
   );

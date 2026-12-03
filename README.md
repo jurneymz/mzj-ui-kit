@@ -234,6 +234,9 @@ There is no chat-only screen component: a conversation is put together from part
   box with a line and 16px corners, no shadow.
 - The card is two golden rectangles (1.618 : 1) of the same size, one on the other: the picture,
   cropped to fill, and the words. It keeps that shape at any width.
+- `<CardGrid orientation="horizontal">` lays the cards down: the picture beside the words, the
+  width divided 38.2% to 61.8% (the golden section), one or two wide cards to a row. A card that
+  gets narrower than 30em stands up by itself.
 - Every card is the same height, whatever it says. The title and the description share the room
   above the tags: the title takes what it needs (up to two lines), and the description starts
   right under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,

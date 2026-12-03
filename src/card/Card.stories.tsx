@@ -4,11 +4,14 @@ import { SampleThumbnail } from '../storybook/SampleThumbnail';
 import { useStoryText } from '../storybook/storyLocale';
 import * as st from '../storybook/story.css';
 import { Card } from './Card';
+import type { CardOrientation } from './CardFitContext';
 import { CardGrid } from './CardGrid';
 
 interface ExampleProps {
   /** Show the cards without their pictures. */
   plain?: boolean;
+  /** The picture above the words, or beside them. */
+  orientation?: CardOrientation;
 }
 
 /**
@@ -18,7 +21,7 @@ interface ExampleProps {
  * with a count of those that did not fit ("+2").
  * The whole card is one link.
  */
-function Example({ plain = false }: ExampleProps) {
+function Example({ plain = false, orientation }: ExampleProps) {
   const t = useStoryText();
 
   let guide;
@@ -34,7 +37,7 @@ function Example({ plain = false }: ExampleProps) {
 
   return (
     <div className={st.page}>
-      <CardGrid>
+      <CardGrid orientation={orientation}>
         <Card
           title={t('Application guide')}
           href="#guide"
@@ -83,3 +86,8 @@ type Story = StoryObj<typeof meta>;
 
 export const WithThumbnails: Story = {};
 export const WithoutThumbnails: Story = { args: { plain: true } };
+/** The picture beside the words. Narrow the window: a card too narrow for that stands up. */
+export const Horizontal: Story = { args: { orientation: 'horizontal' } };
+export const HorizontalWithoutThumbnails: Story = {
+  args: { orientation: 'horizontal', plain: true },
+};

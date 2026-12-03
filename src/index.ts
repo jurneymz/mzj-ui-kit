@@ -175,3 +175,5 @@ export { Card } from './card/Card';
 export type { CardProps } from './card/Card';
 export type { CardTag } from './card/CardTags';
 export { CardGrid } from './card/CardGrid';
+export type { CardGridProps } from './card/CardGrid';
+export type { CardOrientation } from './card/CardFitContext';

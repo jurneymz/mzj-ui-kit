@@ -3,36 +3,57 @@ import { listReset, row } from '../theme/common.css';
 import { vars } from '../theme/tokens.css';
 
 /**
- * The DADS card (card example 3): a white box with a 1px gray-420 line and 16px corners, no shadow.
+ * The DADS card (card examples 2 and 3): a white box with a 1px gray-420 line and 16px corners,
+ * no shadow.
  *
- * Every card is the same shape, whatever it says: a golden rectangle for the picture and one for
- * the words. The title and the description share the room the words have. A text that does not fit is set smaller first (down to 14px, the smallest size
- * DADS allows); if it still does not fit, it ends in an ellipsis. The tags keep to one line.
+ * Every card is the same shape, whatever it says, built from the golden ratio:
+ * - upright: a golden rectangle for the picture on one of the same size for the words;
+ * - lying: the picture beside the words, the width divided 38.2% to 61.8%, both the same height.
+ * The title and the description share the room the words have. A text that does not fit is set
+ * smaller first (down to 14px, the smallest size DADS allows); if it still does not fit, it ends
+ * in an ellipsis. The tags keep to one line.
  */
 const PAD = vars.space[24];
+const LINE = `1px solid ${vars.color.divider}`;
 
-/** As many columns as fit, each at least 18em wide; one column on a narrow screen. */
-export const grid = style({
+/** The golden ratio, as everywhere in the frame of a screen (see `proportion`). */
+const GOLDEN = '1.618 / 1';
+/** The words of a lying card: 61.8% of the width, as tall as the picture beside them. */
+const GOLDEN_SQUARED = '2.618 / 1';
+/** The least height of the words of a lying card. */
+const LYING_AT_LEAST = '10em';
+/** A lying card narrower than this stands up: the picture would be too small beside the words. */
+const ROOM_TO_LIE = '(min-width: 30em)';
+
+const gridBase = style({
   ...listReset,
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18em), 1fr))',
   gap: vars.space[24],
   fontFamily: vars.font.sans,
   color: vars.color.text,
 });
+export const grid = styleVariants({
+  /** As many columns as fit, each at least 18em wide; one column on a narrow screen. */
+  vertical: [gridBase, { gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18em), 1fr))' }],
+  /** Wide cards: one column, or two when each has 36em. */
+  horizontal: [
+    gridBase,
+    { gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 36em), 1fr))' },
+  ],
+});
 
 export const card = style({
   position: 'relative',
-  display: 'flex',
-  flexDirection: 'column',
   minWidth: 0,
-  border: `1px solid ${vars.color.divider}`,
+  border: LINE,
   borderRadius: vars.radius[16],
   background: vars.color.surface,
   // The sizes of the boxes below are in em of this size, not of the text inside them.
   fontSize: vars.fontSize[16],
   overflow: 'hidden',
   overflowWrap: 'anywhere',
+  // The layout inside asks how wide the card is (see `ROOM_TO_LIE`).
+  containerType: 'inline-size',
   selectors: {
     // The whole card is the link, so the whole card shows the focus (the DADS focus indicator).
     '&:has(a:focus-visible)': {
@@ -43,29 +64,59 @@ export const card = style({
   },
 });
 
-/** The golden ratio, as everywhere in the frame of a screen (see `proportion`). */
-const GOLDEN = '1.618 / 1';
-
-/**
- * A golden rectangle, whatever the picture: it is cropped to fill, so every thumbnail is the
- * same size.
- */
-export const thumbnail = style({
-  aspectRatio: GOLDEN,
-  borderBottom: `1px solid ${vars.color.divider}`,
-  background: vars.color.surfaceSubtle,
-  overflow: 'hidden',
+const layoutBase = style({ display: 'flex', flexDirection: 'column' });
+export const layout = styleVariants({
+  vertical: [layoutBase],
+  horizontal: [layoutBase, { '@container': { [ROOM_TO_LIE]: { flexDirection: 'row' } } }],
 });
 
 /**
- * Under the thumbnail, a second golden rectangle of the same size for the words: the card is the
- * two stacked, and keeps that shape at any width.
+ * A golden rectangle, whatever the picture: it is cropped to fill, so every thumbnail is the
+ * same size. In a lying card it is at the left, with its line at the right.
+ */
+export const thumbnail = style({
+  aspectRatio: GOLDEN,
+  borderBottom: LINE,
+  background: vars.color.surfaceSubtle,
+  overflow: 'hidden',
+  '@container': {
+    [ROOM_TO_LIE]: {
+      selectors: {
+        [`${layout.horizontal} > &`]: {
+          flex: '0 0 38.2%',
+          borderBottom: 'none',
+          borderRight: LINE,
+        },
+      },
+    },
+  },
+});
+
+/**
+ * The room for the words. Upright: a second golden rectangle under the picture. Lying: the rest
+ * of the width, as tall as the picture.
  */
 export const body = style({
   display: 'flex',
   flexDirection: 'column',
   aspectRatio: GOLDEN,
+  minWidth: 0,
   minHeight: 0,
+  '@container': {
+    [ROOM_TO_LIE]: {
+      selectors: {
+        [`${layout.horizontal} > &`]: {
+          flex: 1,
+          aspectRatio: GOLDEN_SQUARED,
+          // Never lower than a title of two lines, a line of description and the tags need. On a
+          // card too narrow to give that by its shape, the picture is cropped a little taller.
+          minHeight: LYING_AT_LEAST,
+        },
+        // Lying without a picture: only as tall as the words need, not a share of the full width.
+        [`${layout.horizontal} > &:only-child`]: { aspectRatio: 'auto' },
+      },
+    },
+  },
 });
 globalStyle(`${thumbnail} > :where(img, svg, video)`, {
   display: 'block',

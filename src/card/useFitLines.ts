@@ -41,7 +41,10 @@ export function useFitLines(text: string, lastStep: number, atLeast = 0) {
     if (!words) return;
 
     const lineHeight = parseFloat(getComputedStyle(words).lineHeight);
-    const holds = Math.max(1, Math.floor((room.clientHeight + 1) / lineHeight));
+    const whole = Math.floor((room.clientHeight + 1) / lineHeight);
+    // No room for even one line: the text is kept out of sight, not shown as a sliver.
+    words.style.setProperty('visibility', whole < 1 ? 'hidden' : 'visible');
+    const holds = Math.max(1, whole);
     // The height of the whole text, cut or not.
     const needs = Math.ceil((words.scrollHeight - 1) / lineHeight);
 
