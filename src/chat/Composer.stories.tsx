@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Attachment } from '../attachment/Attachment';
+import { AttachmentList } from '../attachment/AttachmentList';
 import * as st from '../storybook/story.css';
 import { Composer } from './Composer';
 
@@ -29,3 +31,20 @@ export const OverTheLimit: Story = {
   args: { maxLength: 40, defaultValue: 'Please tell me every step of the online application.' },
 };
 export const Busy: Story = { args: { busy: true, onStop: () => undefined } };
+/** Files that will go with the message, above the box. Each has a button to take it away. */
+export const WithAttachments: Story = {
+  args: {
+    defaultValue: 'Here are the documents.',
+    attachments: (
+      <AttachmentList aria-label="Attachments">
+        <Attachment name="application-form.pdf" size={248_000} onRemove={() => undefined} />
+        <Attachment
+          name="tax-return-2025.pdf"
+          status="uploading"
+          progress={0.4}
+          onRemove={() => undefined}
+        />
+      </AttachmentList>
+    ),
+  },
+};

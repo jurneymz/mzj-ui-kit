@@ -8,10 +8,12 @@ import type { CardOrientation } from './CardFitContext';
 import { CardGrid } from './CardGrid';
 
 interface ExampleProps {
-  /** Show the cards without their pictures. */
-  plain?: boolean;
+  /** Show the picture of each card. */
+  thumbnails?: boolean;
   /** The picture above the words, or beside them. */
   orientation?: CardOrientation;
+  /** As many cards to a row as fit, or one card as wide as the grid. */
+  columns?: 'auto' | 1;
 }
 
 /**
@@ -21,14 +23,14 @@ interface ExampleProps {
  * with a count of those that did not fit ("+2").
  * The whole card is one link.
  */
-function Example({ plain = false, orientation }: ExampleProps) {
+function Example({ thumbnails = true, orientation, columns }: ExampleProps) {
   const t = useStoryText();
 
   let guide;
   let subsidy;
   let fees;
   let documents;
-  if (!plain) {
+  if (thumbnails) {
     guide = <SampleThumbnail icon={<DocumentsIcon size={40} />} />;
     subsidy = <SampleThumbnail icon={<ApplicationIcon size={40} />} />;
     fees = <SampleThumbnail icon={<MoneyIcon size={40} />} />;
@@ -37,7 +39,7 @@ function Example({ plain = false, orientation }: ExampleProps) {
 
   return (
     <div className={st.page}>
-      <CardGrid orientation={orientation}>
+      <CardGrid orientation={orientation} columns={columns}>
         <Card
           title={t('Application guide')}
           href="#guide"
@@ -80,14 +82,22 @@ function Example({ plain = false, orientation }: ExampleProps) {
 const meta = {
   title: 'Parts/Data/Card',
   component: Example,
+  args: { thumbnails: true, orientation: 'vertical', columns: 'auto' },
+  argTypes: {
+    thumbnails: { control: 'boolean' },
+    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    columns: { control: 'inline-radio', options: ['auto', 1] },
+  },
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const WithThumbnails: Story = {};
-export const WithoutThumbnails: Story = { args: { plain: true } };
+export const WithoutThumbnails: Story = { args: { thumbnails: false } };
 /** The picture beside the words. Narrow the window: a card too narrow for that stands up. */
 export const Horizontal: Story = { args: { orientation: 'horizontal' } };
 export const HorizontalWithoutThumbnails: Story = {
-  args: { orientation: 'horizontal', plain: true },
+  args: { orientation: 'horizontal', thumbnails: false },
 };
+/** One card to a row, as wide as the grid: a list of results, with more room for the words. */
+export const HorizontalFullWidth: Story = { args: { orientation: 'horizontal', columns: 1 } };

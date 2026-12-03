@@ -78,6 +78,14 @@ export const storyDictionary = {
     '従業員20名以下の事業者が対象です。本人確認書類、口座情報、前年の確定申告書をご用意ください。申請の締め切りは3月14日です。',
   Fees: '手数料',
 
+  // a list to search, filter and select from
+  'Filter applications': '申請を絞り込む',
+  'Search applications': '申請を検索',
+  All: 'すべて',
+  Applicant: '申請者',
+  'Received on': '受付日',
+  'Applications to search, filter and select': '検索・絞り込み・選択ができる申請一覧',
+
   // table
   'Three sample rows': 'サンプルの3行',
   Currency: '通貨',

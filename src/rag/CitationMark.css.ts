@@ -12,5 +12,9 @@ export const root = style({
   textUnderlineOffset: 3,
   fontVariantNumeric: 'tabular-nums',
   ...focusRing,
-  ':hover': { color: vars.color.keyText, textDecorationThickness: 3 },
+  ':hover': {
+    color: vars.color.keyText,
+    textDecorationThickness: 3,
+    textDecorationSkipInk: 'none',
+  },
 });

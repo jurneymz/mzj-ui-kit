@@ -29,8 +29,13 @@ export const headCell = style({
   whiteSpace: 'nowrap',
 });
 export const row = style({
-  transition: `background-color ${vars.motion.fast}`,
+  transition: `background-color ${vars.motion.change}`,
   ':hover': { background: vars.color.surfaceHover },
+});
+/** A selected row: the palest key colour. Its checked box says the same without colour. */
+export const rowSelected = style({
+  background: vars.color.keyTint,
+  ':hover': { background: vars.color.keyTint },
 });
 export const cell = style({
   padding: `${vars.space[12]} ${vars.space[16]}`,
@@ -67,10 +72,36 @@ export const sortButton = style({
   textUnderlineOffset: 3,
   cursor: 'pointer',
   ...focusRing,
-  ':hover': { textDecorationThickness: 3 },
+  ':hover': { textDecorationThickness: 3, textDecorationSkipInk: 'none' },
 });
 const sortIconBase = style({ flex: 'none', marginTop: 2 });
 export const sortIcon = styleVariants({
   up: [sortIconBase],
   down: [sortIconBase, { transform: 'rotate(180deg)' }],
 });
+
+/**
+ * Above a table whose rows can be selected: how many are, and what can be done with them. It is
+ * as tall with nothing selected as with something, so the table under it does not move.
+ */
+export const selectionBar = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: `${vars.space[8]} ${vars.space[16]}`,
+  minHeight: vars.size.control.md,
+  padding: `${vars.space[8]} ${vars.space[16]}`,
+  fontFamily: vars.font.sans,
+  ...text.body,
+  color: vars.color.text,
+});
+export const selectionCount = style({ margin: 0, ...text.label, color: vars.color.textStrong });
+export const selectionHint = style({ margin: 0, color: vars.color.textSecondary });
+export const selectionActions = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: vars.space[8],
+});
+/** "Clear selection", at the far end. */
+export const selectionClear = style({ marginLeft: 'auto' });

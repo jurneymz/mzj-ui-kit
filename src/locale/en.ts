@@ -51,6 +51,16 @@ export const en: Messages = {
     next: 'Next',
     status: (page, pageCount) => `Page ${page} of ${pageCount}`,
   },
+  search: { submit: 'Search' },
+  filter: { clear: 'Clear filters' },
+  table: {
+    selectAll: 'Select all rows',
+    selectRow: (name) => `Select ${name}`,
+    selection: 'Selected rows',
+    selected: (count) => `${count} selected`,
+    noneSelected: 'Select rows to do something with several at once.',
+    clearSelection: 'Clear selection',
+  },
   sidePanel: { close: 'Close panel' },
   stepNavigation: {
     step: 'Step',

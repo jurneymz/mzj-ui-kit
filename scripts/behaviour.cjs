@@ -1091,14 +1091,7 @@ const tests = {
       ],
       [1, true, true],
     );
-    expect(
-      'the count names the tags it stands for, in its tooltip and for screen readers',
-      [await tags.last().getAttribute('title'), (await tags.last().textContent()).includes('Fees')],
-      [
-        ['Subsidy', 'Documents', 'Small businesses', 'Guide', 'Fees'].slice(shownTags).join(', '),
-        true,
-      ],
-    );
+    // What the count stands for is in its tooltip: see the test of the tooltip below.
     expect(
       'a card is one link, named by its title',
       await cards.nth(2).getByRole('link').allInnerTexts(),
@@ -1110,6 +1103,71 @@ const tests = {
       .waitForFunction(() => window.location.hash === '#fees', null, { timeout: 2000 })
       .catch(() => {});
     expect('pressing anywhere on the card follows the link', new URL(page.url()).hash, '#fees');
+  },
+
+  async 'cards: a card that leads somewhere answers the pointer'(page) {
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.goto(story('parts-data-card--with-thumbnails'));
+    const card = page.locator('ul > li:has(a)').first();
+    await card.waitFor();
+    const look = () =>
+      card.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.outlineStyle, style.outlineWidth, style.backgroundColor];
+      });
+    const [, , white] = await look();
+
+    // The ground changes over the length of `vars.motion.change`.
+    const changed = () => page.waitForTimeout(250);
+    await card.hover();
+    await changed();
+    const [line, width, grey] = await look();
+    expect('pointed at: a line of 2px around the card', [line, width], ['solid', '2px']);
+    expect('and another ground than at rest', grey !== white, true);
+
+    await page.mouse.down();
+    await changed();
+    const [, , pressed] = await look();
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+    expect('pressed: another ground again', pressed !== grey, true);
+  },
+
+  async 'cards: the count of hidden tags names them in a tooltip'(page) {
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.goto(story('parts-data-card--with-thumbnails'));
+    const card = page.locator('ul > li:has(a)').nth(3);
+    const more = card.getByRole('button');
+    const tip = card.getByRole('tooltip');
+    await more.waitFor();
+    expect('no tooltip before it is pointed at', await tip.isVisible(), false);
+
+    await more.hover();
+    expect(
+      'pointed at, it names the hidden tags',
+      await tip.innerText(),
+      'Small businesses, Guide, Fees',
+    );
+    const inside = await tip.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const around = el.closest('li').getBoundingClientRect();
+      return [box.left >= around.left, box.right <= around.right, box.top >= around.top];
+    });
+    expect('the tooltip stays inside the card', inside, [true, true, true]);
+
+    await page.mouse.move(0, 0);
+    expect('and goes when the pointer leaves', await tip.isVisible(), false);
+
+    const focused = () => page.evaluate(() => document.activeElement.textContent);
+    await more.focus();
+    expect('it can be focused, and shows then too', await tip.isVisible(), true);
+    expect('read as a count', await focused(), '+33 more');
+    await page.keyboard.press('Escape');
+    expect('Esc closes it', await tip.isVisible(), false);
+
+    const before = page.url();
+    await more.click();
+    expect('pressing it does not follow the link of the card', page.url(), before);
   },
 
   async 'cards lying: picture beside the words, standing up when narrow'(page) {
@@ -1143,13 +1201,239 @@ const tests = {
     const heights = await cards.evaluateAll((all) => all.map((card) => card.offsetHeight));
     expect('lying cards are all the same height too', new Set(heights).size, 1);
 
-    await page.setViewportSize({ width: 420, height: 900 });
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.waitForTimeout(300);
+    const [picturePhone, wordsPhone] = await parts();
+    expect(
+      'on a phone the card still lies, so the list stays short',
+      [picturePhone.left < wordsPhone.left, picturePhone.height === wordsPhone.height],
+      [true, true],
+    );
+    expect('and it is lower than it is wide', picturePhone.height < 200, true);
+    const more = page.getByRole('button').first();
+    const reach = await more.evaluate((button) => {
+      const cover = getComputedStyle(button, '::after');
+      return [parseFloat(cover.width) >= 44, parseFloat(cover.height) >= 44];
+    });
+    expect('the count of hidden tags can be touched over 44px', reach, [true, true]);
+
+    await page.setViewportSize({ width: 300, height: 900 });
     await page.waitForTimeout(300);
     const [pictureNarrow, wordsNarrow] = await parts();
     expect(
       'a card too narrow to lie stands up: the picture above the words',
       [pictureNarrow.left === wordsNarrow.left, pictureNarrow.top < wordsNarrow.top],
       [true, true],
+    );
+  },
+
+  async 'cards lying, one to a row: each as wide as the grid'(page) {
+    await page.setViewportSize({ width: 1300, height: 900 });
+    await page.goto(story('parts-data-card--horizontal-full-width'));
+    const cards = page.getByRole('listitem');
+    await cards.first().waitFor();
+    const widths = await cards.evaluateAll((all) =>
+      all.map((card) => [card.offsetWidth, card.parentElement.clientWidth, card.offsetLeft]),
+    );
+    expect(
+      'every card is as wide as the grid',
+      widths.every(([card, grid]) => card === grid),
+      true,
+    );
+    expect('and they are one under the other', new Set(widths.map(([, , left]) => left)).size, 1);
+    const heights = await cards.evaluateAll((all) => all.map((card) => card.offsetHeight));
+    expect('all the same height', new Set(heights).size, 1);
+  },
+
+  async 'cards: changed while shown, they look as if loaded that way'(page) {
+    const id = 'parts-data-card--with-thumbnails';
+    // What decides the look of a card: its size, the size of its texts, the lines and tags shown.
+    const look = (target) =>
+      target.locator('ul > li:has(a)').evaluateAll((cards) =>
+        cards.map((card) => {
+          const title = card.querySelector('a').parentElement;
+          const words = card.querySelector('p');
+          return [
+            card.offsetWidth,
+            card.offsetHeight,
+            getComputedStyle(title).fontSize,
+            getComputedStyle(words).fontSize,
+            Math.round(words.getBoundingClientRect().height),
+            card.querySelectorAll('[data-cut] ~ *, li').length,
+          ].join(' ');
+        }),
+      );
+    const change = async (updatedArgs) => {
+      await page.evaluate(
+        ([storyId, args]) =>
+          window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+            storyId,
+            updatedArgs: args,
+          }),
+        [id, updatedArgs],
+      );
+      await page.waitForTimeout(600);
+    };
+    const loaded = async (args) => {
+      const context = await page.context().browser().newContext();
+      const other = await context.newPage();
+      await other.setViewportSize({ width: 1100, height: 900 });
+      await other.goto(`${story(id)}&args=${args}`);
+      await other.locator('ul > li:has(a)').first().waitFor();
+      await other.waitForTimeout(600);
+      const found = await look(other);
+      await context.close();
+      return found;
+    };
+
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.goto(story(id));
+    await page.locator('ul > li:has(a)').first().waitFor();
+
+    await change({ orientation: 'horizontal' });
+    expect('laid down', await look(page), await loaded('orientation:horizontal'));
+    await change({ thumbnails: false });
+    expect(
+      'then without pictures',
+      await look(page),
+      await loaded('orientation:horizontal;thumbnails:!false'),
+    );
+    await change({ orientation: 'vertical' });
+    expect('then stood up again', await look(page), await loaded('thumbnails:!false'));
+    await change({ thumbnails: true });
+    expect('then with pictures again', await look(page), await loaded(''));
+
+    for (const width of [700, 420, 1300, 1100]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(400);
+    }
+    expect('and after the window was narrowed and widened', await look(page), await loaded(''));
+  },
+
+  async 'list: searching and filtering narrow the rows, and say how many are left'(page) {
+    await page.goto(story('examples-screens-list-to-search-and-select--nothing-selected'));
+    const rows = page.locator('#storybook-root tbody tr');
+    const result = page.getByRole('group', { name: 'Filter applications' }).getByRole('status');
+    await rows.first().waitFor();
+    expect(
+      'five rows at first',
+      [await rows.count(), await result.innerText()],
+      [5, 'Applications: 5 / 5'],
+    );
+
+    await page.getByRole('searchbox', { name: 'Search applications' }).fill('kita');
+    expect(
+      'typing narrows them',
+      [await rows.count(), await result.innerText()],
+      [2, 'Applications: 2 / 5'],
+    );
+
+    await page.getByRole('combobox', { name: 'State' }).selectOption('review');
+    expect('a filter narrows them too', await rows.count(), 2);
+    await page.getByRole('combobox', { name: 'State' }).selectOption('done');
+    expect(
+      'to none when nothing matches',
+      [await rows.count(), await result.innerText()],
+      [0, 'Applications: 0 / 5'],
+    );
+
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    expect(
+      'Clear filters puts the search and the filter back',
+      [
+        await rows.count(),
+        await page.getByRole('searchbox').inputValue(),
+        await page.getByRole('combobox', { name: 'State' }).inputValue(),
+      ],
+      [5, '', 'all'],
+    );
+  },
+
+  async 'list: rows are selected one by one or all at once, and the bar counts them'(page) {
+    await page.goto(story('examples-screens-list-to-search-and-select--nothing-selected'));
+    const bar = page.getByRole('group', { name: 'Selected rows' });
+    const all = page.getByRole('checkbox', { name: 'Select all rows' });
+    const one = page.getByRole('checkbox', { name: 'Select Kita Trading' });
+    await one.waitFor();
+    const top = () =>
+      page
+        .locator('#storybook-root table')
+        .evaluate((table) => Math.round(table.getBoundingClientRect().top));
+    const before = await top();
+    expect(
+      'nothing selected: the bar says how to begin, and has no buttons',
+      [await bar.innerText(), await bar.getByRole('button').count()],
+      ['Select rows to do something with several at once.', 0],
+    );
+
+    await one.check();
+    expect('one row selected', await bar.locator('p').innerText(), '1 selected');
+    expect(
+      'the box in the header shows a dash',
+      await all.evaluate((box) => box.indeterminate),
+      true,
+    );
+    expect('the table did not move', await top(), before);
+    expect('the things to do with them show', await bar.getByRole('button').allInnerTexts(), [
+      'Download',
+      'Delete',
+      'Clear selection',
+    ]);
+
+    await all.check();
+    expect(
+      'the box in the header selects every row',
+      await bar.locator('p').innerText(),
+      '5 selected',
+    );
+
+    await page.getByRole('searchbox').fill('sora');
+    expect(
+      'a selected row stays selected while a filter hides it',
+      await bar.locator('p').innerText(),
+      '5 selected',
+    );
+    await page.getByRole('checkbox', { name: 'Select all rows' }).uncheck();
+    expect(
+      'the box in the header only answers for the rows that show',
+      await bar.locator('p').innerText(),
+      '4 selected',
+    );
+
+    await bar.getByRole('button', { name: 'Clear selection' }).click();
+    expect('Clear selection empties it', await bar.getByRole('button').count(), 0);
+  },
+
+  async 'attachment: taken away in the composer, a link in a message, its state in words'(page) {
+    await page.goto(story('parts-chat-and-ai-composer--with-attachments'));
+    const files = page.getByRole('list', { name: 'Attachments' }).getByRole('listitem');
+    await files.first().waitFor();
+    const words = await files.allInnerTexts();
+    expect(
+      'each file says its name and its size or state',
+      [words[0], words[1].includes('tax-return-2025.pdf'), words[1].includes('Uploading 40%')],
+      ['application-form.pdf\n242 KB', true, true],
+    );
+    expect(
+      'and has a button to take it away, named after the file',
+      await page.getByRole('button', { name: 'Remove application-form.pdf' }).count(),
+      1,
+    );
+
+    await page.goto(story('parts-chat-and-ai-attachment--in-a-message'));
+    expect(
+      'in a message the name is a link',
+      await page.getByRole('link', { name: 'application-form.pdf' }).getAttribute('href'),
+      '#application-form',
+    );
+
+    await page.goto(story('parts-chat-and-ai-attachment--failed'));
+    expect(
+      'a file that failed says why',
+      (await page.getByRole('listitem').innerText()).includes(
+        'Failed: The file is larger than 10 MB.',
+      ),
+      true,
     );
   },
 

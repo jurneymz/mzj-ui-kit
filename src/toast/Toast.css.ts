@@ -38,7 +38,7 @@ const toastBase = style({
   fontFamily: vars.font.sans,
   color: vars.color.text,
   pointerEvents: 'auto',
-  animation: `${rise} 200ms ease-out both`,
+  animation: `${rise} ${vars.motion.enter} both`,
   ...reduceMotion,
 });
 export const toast = styleVariants({

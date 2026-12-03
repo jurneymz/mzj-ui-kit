@@ -11,6 +11,8 @@ import { typography } from './typography';
 const hex = (token: { $value?: unknown }) => String(token.$value);
 const { Neutral, Primitive, Semantic } = dads.Color;
 const gray = Neutral.SolidGray;
+/** The name `vars.motion.duration` gets below, for the other motion values to refer to. */
+const MOTION_DURATION = '--mzj-motion-duration';
 
 const values = {
   color: {
@@ -91,10 +93,19 @@ const values = {
   elevation: { 1: hex(dads.Elevation[1]), 4: hex(dads.Elevation[4]), 8: hex(dads.Elevation[8]) },
   // DADS publishes spacing as a rule (multiples of 8, with 4 for dense spots), not as tokens.
   space: { 4: '4px', 8: '8px', 12: '12px', 16: '16px', 24: '24px', 32: '32px', 40: '40px' },
+  /**
+   * How long anything takes to change: one length for the whole library. Set
+   * `--mzj-motion-duration` on `:root` in your own CSS and every change follows.
+   * Things that keep turning (a spinner, a skeleton) have their own period: that is not a change.
+   */
   motion: {
-    fast: '150ms ease',
-    base: '200ms ease',
-    layout: '350ms cubic-bezier(0.22, 1, 0.36, 1)',
+    duration: '100ms',
+    /** A colour, a size or a place that changes on something that stays. */
+    change: `var(${MOTION_DURATION}) ease`,
+    /** Something that appears: quick at first, then settling. */
+    enter: `var(${MOTION_DURATION}) ease-out`,
+    /** Something that goes away: slow at first, then gone. */
+    leave: `var(${MOTION_DURATION}) ease-in`,
   },
 };
 

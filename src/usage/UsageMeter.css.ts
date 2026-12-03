@@ -31,7 +31,7 @@ const fillBase = style({
   width: '100%',
   height: '100%',
   transformOrigin: 'left',
-  transition: `transform ${vars.motion.base}`,
+  transition: `transform ${vars.motion.change}`,
   '@media': {
     [reducedMotion]: { transition: 'none' },
     [forcedColors]: { background: 'Highlight' },

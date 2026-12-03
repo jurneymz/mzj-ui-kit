@@ -103,6 +103,8 @@ export const menuStage = style({
 
 /* A table with its page navigation under it */
 export const tableWithPages = style({ display: 'grid', gap: vars.space[16] });
+/** A `SelectionBar` and its table, as one cell of the page: the table scrolls inside it. */
+export const tableWithBar = style({ minWidth: 0 });
 
 /* The choices above a composer: side by side, aligned at the bottom, wrapping on a narrow screen */
 export const modelChoice = style({

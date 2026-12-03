@@ -55,6 +55,16 @@ export const ja: Messages = {
     next: '次へ',
     status: (page, pageCount) => `${pageCount}ページ中${page}ページ目`,
   },
+  search: { submit: '検索' },
+  filter: { clear: '絞り込みを解除' },
+  table: {
+    selectAll: 'すべての行を選択',
+    selectRow: (name) => `${name}を選択`,
+    selection: '選択した行',
+    selected: (count) => `${count}件選択中`,
+    noneSelected: '行を選択すると、まとめて操作できます。',
+    clearSelection: '選択を解除',
+  },
   sidePanel: { close: 'パネルを閉じる' },
   stepNavigation: {
     step: 'ステップ',

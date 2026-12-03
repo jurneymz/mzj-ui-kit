@@ -105,7 +105,7 @@ export const fill = style({
   height: '100%',
   background: vars.color.key,
   transformOrigin: 'left',
-  transition: `transform ${vars.motion.base}`,
+  transition: `transform ${vars.motion.change}`,
   '@media': {
     [reducedMotion]: { transition: 'none' },
     [forcedColors]: { background: 'Highlight' },

@@ -37,7 +37,25 @@ export type { ShareTarget, ShareTargetListProps } from './share/ShareTargetList'
 export { AvatarOrbit } from './avatar-orbit/AvatarOrbit';
 export { DataTable } from './table/DataTable';
 export { CellText } from './table/CellText';
-export type { Column, DataTableProps, SortDirection, TableSort } from './table/DataTable';
+export type {
+  Column,
+  DataTableProps,
+  SortDirection,
+  TableSelection,
+  TableSort,
+} from './table/DataTable';
+export { SelectionBar } from './table/SelectionBar';
+export type { SelectionBarProps } from './table/SelectionBar';
+export { SearchBox } from './search/SearchBox';
+export type { SearchBoxProps } from './search/SearchBox';
+export { FilterBar } from './search/FilterBar';
+export type { FilterBarProps } from './search/FilterBar';
+export { FilterField } from './search/FilterField';
+export type { FilterFieldProps } from './search/FilterField';
+export { Attachment } from './attachment/Attachment';
+export type { AttachmentProps } from './attachment/Attachment';
+export { AttachmentList } from './attachment/AttachmentList';
+export type { AttachmentListProps } from './attachment/AttachmentList';
 
 // Icons live in their own entry point: import { AddIcon } from 'mzj-ui-kit/icons'.
 
@@ -59,6 +77,8 @@ export type { BadgeProps } from './badge/Badge';
 export { Spinner } from './spinner/Spinner';
 export type { SpinnerProps } from './spinner/Spinner';
 export type { Tone } from './tone/tone';
+export { Tooltip } from './tooltip/Tooltip';
+export type { TooltipProps } from './tooltip/Tooltip';
 export { Term } from './term/Term';
 export type { TermProps } from './term/Term';
 export { AppShell } from './app-shell/AppShell';

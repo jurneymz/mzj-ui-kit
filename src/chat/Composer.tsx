@@ -30,7 +30,7 @@ export interface ComposerProps {
   stopLabel?: ReactNode;
   /** Before the box: a button to attach a file, to pick a tool. */
   tools?: ReactNode;
-  /** Above the box: the files that will go with the message (`FileList`). */
+  /** Above the box: the files that will go with the message (an `AttachmentList`). */
   attachments?: ReactNode;
   /**
    * The longest message allowed. With it, a count shows under the box ("120 / 500"), and a

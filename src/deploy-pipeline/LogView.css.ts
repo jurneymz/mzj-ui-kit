@@ -27,7 +27,7 @@ const lineBase = style({
   gap: vars.space[8],
   whiteSpace: 'pre-wrap',
   overflowWrap: 'anywhere',
-  animation: `${appear} 260ms ease both`,
+  animation: `${appear} ${vars.motion.enter} both`,
   ...still,
 });
 export const line = styleVariants({

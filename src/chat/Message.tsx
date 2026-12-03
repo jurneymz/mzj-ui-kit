@@ -17,6 +17,8 @@ export interface MessageProps extends Omit<ComponentPropsWithoutRef<'li'>, 'chil
   time?: ReactNode;
   /** The message. Line breaks in plain text are kept. */
   children: ReactNode;
+  /** The files that came with it: an `AttachmentList`, under the message. */
+  attachments?: ReactNode;
   /** Under the message: buttons (copy, retry) or a state (`Badge`, an error). */
   footer?: ReactNode;
 }
@@ -28,6 +30,7 @@ export function Message({
   avatar,
   time,
   children,
+  attachments,
   footer,
   className,
   ...rest
@@ -41,6 +44,7 @@ export function Message({
           {time && <span>{time}</span>}
         </p>
         <div className={s.body[variant]}>{children}</div>
+        {attachments}
         {footer && <div className={s.footer}>{footer}</div>}
       </div>
     </li>

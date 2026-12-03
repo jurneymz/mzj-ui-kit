@@ -26,7 +26,7 @@ export const root = recipe({
     textDecoration: 'none',
     textUnderlineOffset: 3,
     cursor: 'pointer',
-    transition: `background-color ${vars.motion.fast}, color ${vars.motion.fast}, border-color ${vars.motion.fast}`,
+    transition: `background-color ${vars.motion.change}, color ${vars.motion.change}, border-color ${vars.motion.change}`,
     ...focusRing, // cannot be switched off by a variant
     selectors: {
       [off]: { cursor: 'default' },
@@ -85,6 +85,7 @@ export const root = recipe({
             background: vars.color.keySubtle,
             color: vars.color.keyHover,
             textDecorationThickness: 3,
+            textDecorationSkipInk: 'none',
           },
           [active]: { background: vars.color.keySubtleActive, color: vars.color.keyActive },
           [off]: { color: vars.color.disabledOnSurface },

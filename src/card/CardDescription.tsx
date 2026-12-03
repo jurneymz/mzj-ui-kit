@@ -17,7 +17,9 @@ const SMALLEST = 1;
 export function CardDescription({ children }: CardDescriptionProps) {
   // Shown at the size the grid uses; the grid is told what this description needs by itself.
   const gridStep = useGridStep('description');
-  const { roomRef, textRef, step, own } = useFitLines(children, SMALLEST, gridStep);
+  // The title above leaves more or less room as it changes size.
+  const titleStep = useGridStep('title');
+  const { roomRef, textRef, step, own } = useFitLines(children, SMALLEST, gridStep, titleStep);
   useReportStep('description', own);
   const size = step === 0 ? s.descriptionText[0] : s.descriptionText[1];
 

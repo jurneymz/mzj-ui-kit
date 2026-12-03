@@ -1,7 +1,8 @@
 import { useId, type ReactNode } from 'react';
-import { DataCell } from './DataCell';
 import * as s from './DataTable.css';
 import { HeadCell } from './HeadCell';
+import { SelectAllCell } from './SelectAllCell';
+import { TableRow } from './TableRow';
 
 export interface Column<Row> {
   id: string;
@@ -26,6 +27,14 @@ export interface TableSort {
   direction: SortDirection;
 }
 
+export interface TableSelection<Row> {
+  /** The keys (`rowKey`) of the selected rows. Keep them in the app: they outlast a page of rows. */
+  selected: string[];
+  onChange: (selected: string[]) => void;
+  /** The name of a row, for its box: "Select Kita Trading". */
+  rowName: (row: Row) => string;
+}
+
 export interface DataTableProps<Row> {
   caption: ReactNode;
   columns: Column<Row>[];
@@ -37,6 +46,11 @@ export interface DataTableProps<Row> {
    */
   sort?: TableSort;
   onSortChange?: (sort: TableSort) => void;
+  /**
+   * With it, every row starts with a box, and the header with one for all the rows that show.
+   * What is done with the selected rows goes in a `SelectionBar` above the table.
+   */
+  selection?: TableSelection<Row>;
 }
 
 /** Plain semantic table. Put buttons in a cell instead of making the whole row clickable. */
@@ -47,8 +61,17 @@ export function DataTable<Row>({
   rowKey,
   sort,
   onSortChange,
+  selection,
 }: DataTableProps<Row>) {
   const captionId = useId();
+  const keys = rows.map(rowKey);
+
+  let selectAll;
+  if (selection) {
+    selectAll = (
+      <SelectAllCell keys={keys} selected={selection.selected} onChange={selection.onChange} />
+    );
+  }
 
   return (
     // A table wider than its place scrolls sideways. Keyboard users reach the scrolling with Tab,
@@ -61,18 +84,21 @@ export function DataTable<Row>({
         </caption>
         <thead>
           <tr>
+            {selectAll}
             {columns.map((column) => (
               <HeadCell key={column.id} column={column} sort={sort} onSortChange={onSortChange} />
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
-            <tr key={rowKey(row)} className={s.row}>
-              {columns.map((column) => (
-                <DataCell key={column.id} column={column} row={row} />
-              ))}
-            </tr>
+          {rows.map((row, index) => (
+            <TableRow
+              key={keys[index]}
+              row={row}
+              rowKey={keys[index]}
+              columns={columns}
+              selection={selection}
+            />
           ))}
         </tbody>
       </table>

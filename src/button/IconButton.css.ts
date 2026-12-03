@@ -12,7 +12,7 @@ const base = style({
   border: '1px solid transparent', // becomes a visible edge in forced-colour modes
   borderRadius: vars.radius.full,
   cursor: 'pointer',
-  transition: `background-color ${vars.motion.fast}`,
+  transition: `background-color ${vars.motion.change}`,
   ...focusRing,
 });
 

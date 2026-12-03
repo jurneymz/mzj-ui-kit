@@ -79,7 +79,11 @@ export const titleLink = style({
   textDecorationThickness: 1,
   textUnderlineOffset: 3,
   ...focusRing,
-  ':hover': { color: vars.color.keyText, textDecorationThickness: 3 },
+  ':hover': {
+    color: vars.color.keyText,
+    textDecorationThickness: 3,
+    textDecorationSkipInk: 'none',
+  },
 });
 
 export const passage = style({ margin: 0, ...text.body, overflowWrap: 'anywhere' });

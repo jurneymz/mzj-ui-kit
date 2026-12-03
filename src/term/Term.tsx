@@ -1,5 +1,5 @@
-import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import type { ReactNode } from 'react';
+import { Tooltip } from '../tooltip/Tooltip';
 import * as s from './Term.css';
 
 export interface TermProps {
@@ -19,30 +19,9 @@ export interface TermProps {
  * goes away with Esc. Screen readers read it as the description of the word.
  */
 export function Term({ children, description, className }: TermProps) {
-  const tipId = useId();
-  const [open, setOpen] = useState(false);
-
-  const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'Escape') setOpen(false);
-  };
-
   return (
-    <span className={cx(s.root, className)} onMouseEnter={handleOpen} onMouseLeave={handleClose}>
-      <button
-        type="button"
-        className={s.word}
-        aria-describedby={tipId}
-        onFocus={handleOpen}
-        onBlur={handleClose}
-        onKeyDown={handleKeyDown}
-      >
-        {children}
-      </button>
-      <span role="tooltip" id={tipId} className={s.tip} hidden={!open}>
-        {description}
-      </span>
-    </span>
+    <Tooltip description={description} className={className} triggerClassName={s.word}>
+      {children}
+    </Tooltip>
   );
 }

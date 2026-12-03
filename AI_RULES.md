@@ -94,6 +94,7 @@ before sending → `CompletionMessage` in place of the form.
 | Nothing here                              | `EmptyState`                                     |
 | How much of a limit is used               | `UsageMeter`                                     |
 | A word that needs explaining              | `Term`                                           |
+| Something small with more to say on hover | `Tooltip`                                        |
 
 ### Data
 
@@ -101,6 +102,8 @@ before sending → `CompletionMessage` in place of the form.
 | ---------------------------------------------- | ------------------------------------------------------------------------------ |
 | A set of things to choose from, with a picture | `CardGrid` with `Card`                                                         |
 | A table                                        | `DataTable` (`fit` and `sortable` columns, `CellText` for two lines in a cell) |
+| Doing something with several rows              | `DataTable` with `selection`, and a `SelectionBar` above it                    |
+| Searching and filtering a list                 | `FilterBar` with a `SearchBox` and `FilterField`s                              |
 | Label and value pairs                          | `SummaryList`                                                                  |
 | Something that opens to show more              | `Disclosure`                                                                   |
 | A value to copy                                | `CopyField`                                                                    |
@@ -108,22 +111,23 @@ before sending → `CompletionMessage` in place of the form.
 
 ### Chat and AI
 
-| Need                                             | Use                                                                               |
-| ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| The page of a conversation                       | `ChatLayout`                                                                      |
-| The messages                                     | `MessageList` with `Message`                                                      |
-| Writing a message                                | `Composer` (`maxLength`, `busy` + `onStop`)                                       |
-| The state of a conversation and the backend      | `useConversation({ send })`                                                       |
-| An answer, piece by piece                        | `AnswerParts` (`applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`)  |
-| A step the assistant took with a tool            | `ToolCall`                                                                        |
-| Asking before an action                          | `ApprovalRequest`                                                                 |
-| Was this answer useful                           | `AnswerRating`                                                                    |
-| Formatted text of an answer (HTML from Markdown) | `Prose`                                                                           |
-| Code                                             | `CodeBlock`                                                                       |
-| Earlier conversations in the sidebar             | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations` |
-| Sources of an answer                             | `SourceList` with `SourceCard`, `Score`, `CitationMark`, `Highlight`              |
-| A correction shown in place                      | `TextDiff` (`diffText`)                                                           |
-| Corrections to accept or dismiss                 | `SuggestionList` with `Suggestion`                                                |
+| Need                                             | Use                                                                                                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| The page of a conversation                       | `ChatLayout`                                                                                                                 |
+| The messages                                     | `MessageList` with `Message`                                                                                                 |
+| Writing a message                                | `Composer` (`maxLength`, `busy` + `onStop`)                                                                                  |
+| A file with a message                            | `AttachmentList` of `Attachment`s: in `Composer` (`attachments`, with `onRemove`), in `Message` (`attachments`, with `href`) |
+| The state of a conversation and the backend      | `useConversation({ send })`                                                                                                  |
+| An answer, piece by piece                        | `AnswerParts` (`applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`)                                             |
+| A step the assistant took with a tool            | `ToolCall`                                                                                                                   |
+| Asking before an action                          | `ApprovalRequest`                                                                                                            |
+| Was this answer useful                           | `AnswerRating`                                                                                                               |
+| Formatted text of an answer (HTML from Markdown) | `Prose`                                                                                                                      |
+| Code                                             | `CodeBlock`                                                                                                                  |
+| Earlier conversations in the sidebar             | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`                                            |
+| Sources of an answer                             | `SourceList` with `SourceCard`, `Score`, `CitationMark`, `Highlight`                                                         |
+| A correction shown in place                      | `TextDiff` (`diffText`)                                                                                                      |
+| Corrections to accept or dismiss                 | `SuggestionList` with `Suggestion`                                                                                           |
 
 ### Whole examples that are also exported
 
@@ -173,5 +177,7 @@ Open the Storybook example, then build the screen from the same parts.
 - No nested ternaries, no chains of `?.` three deep. Early returns and named variables.
 - One condition to an `if`: not `if (a || b || c) return`, but one line for each reason to stop.
   When conditions belong together, name the combination first and test the name.
+- No length of time in a style. A change takes `vars.motion.change`, `.enter` or `.leave` (0.1
+  second everywhere).
 - Words on buttons say what happens ("Send", "Delete the file"), not "OK" or "Yes".
 - An error says what to do next.

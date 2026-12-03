@@ -46,7 +46,10 @@ inside('a', {
 });
 // The state sits outside `:where()`: the build step that limits hover to devices that can hover
 // cannot read a `:hover` inside it.
-globalStyle(`${root} :where(a):hover`, { textDecorationThickness: 3 });
+globalStyle(`${root} :where(a):hover`, {
+  textDecorationThickness: 3,
+  textDecorationSkipInk: 'none',
+});
 globalStyle(`${root} :where(a):focus-visible`, {
   outline: `4px solid ${vars.color.focusOutline}`,
   outlineOffset: 2,

@@ -30,5 +30,5 @@ export const link = style({
   textUnderlineOffset: 3,
   cursor: 'pointer',
   ...focusRing,
-  ':hover': { textDecorationThickness: 3 },
+  ':hover': { textDecorationThickness: 3, textDecorationSkipInk: 'none' },
 });

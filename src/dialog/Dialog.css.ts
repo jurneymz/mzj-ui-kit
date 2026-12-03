@@ -25,10 +25,10 @@ export const root = style({
   ...text.body,
   overflow: 'auto',
   selectors: {
-    '&[open]': { animation: `${panelIn} 180ms ease-out both`, ...reduceMotion },
+    '&[open]': { animation: `${panelIn} ${vars.motion.enter} both`, ...reduceMotion },
     '&::backdrop': {
       background: vars.color.overlay,
-      animation: `${backdropIn} 180ms ease-out both`,
+      animation: `${backdropIn} ${vars.motion.enter} both`,
     },
   },
 });

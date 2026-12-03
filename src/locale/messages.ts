@@ -88,6 +88,27 @@ export interface Messages {
     /** Read out when the page changes: "Page 3 of 10". */
     status: (page: number, pageCount: number) => string;
   };
+  search: {
+    /** The button of a `SearchBox`. */
+    submit: string;
+  };
+  filter: {
+    /** The button that puts every filter of a `FilterBar` back. */
+    clear: string;
+  };
+  table: {
+    /** Accessible name of the box in the header that selects every row. */
+    selectAll: string;
+    /** Accessible name of the box of a row: "Select Kita Trading". */
+    selectRow: (name: string) => string;
+    /** Accessible name of the `SelectionBar`. */
+    selection: string;
+    /** In the `SelectionBar`: "3 selected". */
+    selected: (count: number) => string;
+    /** In the `SelectionBar` with nothing selected. */
+    noneSelected: string;
+    clearSelection: string;
+  };
   sidePanel: {
     /** Accessible name of the button that closes the panel. */
     close: string;

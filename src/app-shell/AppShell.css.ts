@@ -155,8 +155,11 @@ export const drawer = style({
   boxShadow: vars.elevation[8],
   overflowY: 'auto',
   selectors: {
-    '&[open]': { animation: `${slideIn} 200ms ease-out both`, ...reduceMotion },
-    '&::backdrop': { background: vars.color.overlay, animation: `${fadeIn} 200ms ease-out both` },
+    '&[open]': { animation: `${slideIn} ${vars.motion.enter} both`, ...reduceMotion },
+    '&::backdrop': {
+      background: vars.color.overlay,
+      animation: `${fadeIn} ${vars.motion.enter} both`,
+    },
   },
 });
 export const drawerTop = style({

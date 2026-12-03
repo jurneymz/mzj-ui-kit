@@ -41,24 +41,24 @@ cannot fall behind the library.
 
 Every component has a page in Storybook with its states and its props. This is the map.
 
-| Group             | Components                                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Actions           | `Button`, `IconButton`                                                                                                     |
-| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`, `CharacterCount`          |
-| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                   |
-| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                  |
-| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                          |
-| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                        |
-| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                 |
-| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                             |
-| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `CopyField`, `CardGrid`, `Card`                 |
-| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                      |
-| Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
-| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                            |
-| Answer state      | `useConversation`, `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                        |
-| Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                                         |
-| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`               |
-| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                           |
+| Group             | Components                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions           | `Button`, `IconButton`                                                                                                                                              |
+| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`, `CharacterCount`                                                   |
+| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                                                            |
+| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                                                           |
+| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                                                                   |
+| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                                                                 |
+| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                                                          |
+| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                                                                      |
+| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `SelectionBar`, `FilterBar`, `FilterField`, `SearchBox`, `CopyField`, `CardGrid`, `Card` |
+| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                                                               |
+| Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `AttachmentList`, `Attachment`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating`          |
+| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                                                                     |
+| Answer state      | `useConversation`, `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                                                 |
+| Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                                                                                  |
+| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`                                                        |
+| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                                                                    |
 
 Sizes, colours and states follow the DADS React examples
 (github.com/digital-go-jp/design-system-example-components-react) wherever DADS has the component.
@@ -172,7 +172,10 @@ There is no chat-only screen component: a conversation is put together from part
   has scrolled up. Give its place a height so it can scroll.
 - `Composer`: Enter sends, Shift+Enter starts a new line, Enter that confirms Japanese input does not
   send. With `busy` and `onStop` the Send button becomes Stop. `tools` and `attachments` take a file
-  button and a `FileList` (`useFileUpload`).
+  button and an `AttachmentList` (the files come from `useFileUpload`).
+- A file with a message is an `Attachment` in an `AttachmentList`. In the `Composer`
+  (`attachments`) give it `onRemove`, and `status="uploading"` or `"error"` while it is on its
+  way; in a `Message` (`attachments`) give it `href`, and its name is a link.
 - `ToolCall` shows a step the assistant took with a tool, inside its answer:
   `<ToolCall name="Searching the application guide" status="running" />`. The states are `running`,
   `done` and `failed`. Name it in the reader's words, not after the function. With children it opens
@@ -235,8 +238,20 @@ There is no chat-only screen component: a conversation is put together from part
 - The card is two golden rectangles (1.618 : 1) of the same size, one on the other: the picture,
   cropped to fill, and the words. It keeps that shape at any width.
 - `<CardGrid orientation="horizontal">` lays the cards down: the picture beside the words, the
-  width divided 38.2% to 61.8% (the golden section), one or two wide cards to a row. A card that
-  gets narrower than 30em stands up by itself.
+  width divided 38.2% to 61.8% (the golden section). As many go to a row as fit at 30em each. A
+  card alone in its row stops at 47.5em (`proportion.column`) and does not stretch across the
+  page.
+- On a phone a lying card stays lying, with less space around the words, so four of them fit a
+  screen where four standing ones take more than two. Only under 20em (320px, or text enlarged
+  to twice its size) does it stand up.
+- For a finger: the "+2" of the tags is touched over 44px, and the look of a card pointed at only
+  shows where a pointer can rest on things, not after a tap.
+- A lying card without a picture is a low row of one set height (11.25em), so these are all the
+  same height too.
+- A card with `href` answers the pointer as a whole: a dark line around it and a grey ground,
+  darker while it is pressed. No shadow and no lift.
+- `columns={1}` puts one card to a row, as wide as the grid: a list of results, with more room
+  for the words. Left out, the grid fits as many cards to a row as it can.
 - Every card is the same height, whatever it says. The title and the description share the room
   above the tags: the title takes what it needs (up to two lines), and the description starts
   right under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,
@@ -245,7 +260,8 @@ There is no chat-only screen component: a conversation is put together from part
 - All the cards of a `CardGrid` use the same sizes: when one of them has to set its title or its
   description smaller, the others follow, so large and small text never sit side by side.
 - `tags` is a list of names, or of names with a `tone`. They keep to one line; those that do not
-  fit are counted in a "+2" at the end, with their names in its tooltip and for screen readers.
+  fit are counted in a "+2" at the end, which names them in a `Tooltip` when it is
+  pointed at, focused or tapped (screen readers hear them as its description).
 - This is the one part that cuts text off, because a grid of cards has to stay even. Write the
   title and the description for the room there is; the page the card leads to has the rest.
 - With `href` the title is a link and the whole card can be pressed. `linkAs={Link}` takes the link
@@ -291,6 +307,59 @@ There is no chat-only screen component: a conversation is put together from part
   `<FormField count={<CharacterCount count={text.length} max={500} />}>`. The error starts at the
   left and the count stays at the right, on one line. It never cuts the text off; the form says no when it is
   too long. `Composer` has it built in: `maxLength={500}` shows the count and holds Send back.
+
+### A list to search, filter and select from
+
+```tsx
+<FilterBar label="Filter applications" result={`${rows.length} of ${total} applications`} onClear={clearFilters}>
+  <SearchBox label="Search applications" value={query} onValueChange={setQuery} />
+  <FilterField label="State">
+    <Select value={state} onChange={handleState}>...</Select>
+  </FilterField>
+</FilterBar>
+
+<SelectionBar count={selected.length} onClear={clearSelection}>
+  <Button variant="outline" size="sm">Download</Button>
+  <Button variant="outline" size="sm">Delete</Button>
+</SelectionBar>
+<DataTable
+  rows={rows}
+  rowKey={(row) => row.id}
+  selection={{ selected, onChange: setSelected, rowName: (row) => row.applicant }}
+  ...
+/>
+```
+
+- Nothing here finds or keeps anything. What was typed, the filters and the selected rows are
+  props, so a store, the address bar or a server can hold them; the rows that match are worked
+  out by the app or the server and given to the table.
+- `SearchBox` is the DADS search box. With `onSearch` it has a Search button and asks on Enter
+  and on the button; without it there is no button and the list follows the typing.
+- `FilterBar` says what was found under the controls (`result`), and reads it out when it
+  changes. "Clear filters" shows when `onClear` is given.
+- `selection` puts a box before every row and one in the header for all the rows that show
+  (a dash when only some are selected). Rows are selected by key, so a row stays selected on
+  another page or while a filter hides it.
+- Keep the `SelectionBar` above the table with nothing selected too: it says how to begin, and
+  the table does not jump when the first row is selected. Its buttons only show with a selection.
+
+### How fast things change
+
+Everything that changes takes 0.1 second: a button under the pointer, a card, a menu or a dialog
+that appears, the side panel sliding in and out. There is one length, in the theme:
+
+```css
+:root {
+  --mzj-motion-duration: 100ms; /* the default; set another and every change follows */
+}
+```
+
+- In a style, write `vars.motion.change` (something that stays changes colour, size or place),
+  `vars.motion.enter` (something appears) or `vars.motion.leave` (something goes away). Never a
+  length of your own: `pnpm lint` fails on `transition: 'color 200ms'`.
+- What keeps turning has a period of its own and is not part of this: the spinner, the skeleton,
+  the running marks of the deploy pipeline, and its progress bar, which flows with the timer.
+- With reduced motion asked for, nothing moves.
 
 ### Proportions of a screen
 
@@ -875,6 +944,7 @@ For public npm set `"access": "public"` in `.changeset/config.json`.
 ## Rules for new components
 
 - Colours, fonts, radii and shadows come from `src/theme/tokens.css.ts`. Never write a raw colour in a component.
+- A transition or an animation that plays once takes its length from `vars.motion` (`change`, `enter`, `leave`): 0.1 second everywhere.
 - Text uses a purpose-named style (`vars.text.body`, `vars.text.label`, ...), not a size step.
 - A project may only replace the key colour, in `src/theme/key-color.ts`.
 - Every interactive element spreads `focusRing` from `src/theme/focus.css.ts`.

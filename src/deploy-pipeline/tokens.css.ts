@@ -52,9 +52,11 @@ export const vars = {
     panelGap: theme.space[12],
   },
   motion: {
-    layout: theme.motion.layout,
-    progressLag: '300ms linear', // measured: the bar trails the timer by about 0.3s
-    fade: theme.motion.base,
+    layout: theme.motion.change,
+    // Not a change but a steady flow: the bar trails the timer by about 0.3s (measured).
+    progressLag: '300ms linear',
+    fade: theme.motion.change,
+    enter: theme.motion.enter,
     spin: '900ms',
     ping: '1070ms', // measured: connector dot period, 64 frames at 60fps
   },

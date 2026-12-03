@@ -53,7 +53,7 @@ export const panel = style({
   overflowY: 'auto',
   fontFamily: vars.font.sans,
   color: vars.color.text,
-  animation: `${slideIn} 200ms ease-out`,
+  animation: `${slideIn} ${vars.motion.enter}`,
   '@media': {
     [reducedMotion]: { animation: 'none' },
     // Under the content, from one edge of the screen to the other, as tall as what it holds.
@@ -70,7 +70,7 @@ export const panel = style({
 /** On the layout while the panel leaves. `SplitLayout` takes the panel out when this has ended. */
 export const closing = style({});
 globalStyle(`${closing} > ${panel}`, {
-  animation: `${slideOut} 160ms ease-in forwards`,
+  animation: `${slideOut} ${vars.motion.leave} forwards`,
   '@media': { [reducedMotion]: { animation: 'none' } },
 });
 

@@ -56,9 +56,21 @@ const inPage = () => {
       'a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])',
     ),
   ].filter(vis);
+  // What can be pressed. A link whose `::after` covers its card is pressed anywhere on the card.
+  const coversItsBox = (el) => {
+    const cover = getComputedStyle(el, '::after');
+    if (cover.content === 'none') return false;
+    if (cover.position !== 'absolute') return false;
+    return [cover.top, cover.right, cover.bottom, cover.left].every((side) => side === '0px');
+  };
+  const pressBox = (el) => {
+    if (!el.offsetParent) return el.getBoundingClientRect();
+    if (!coversItsBox(el)) return el.getBoundingClientRect();
+    return el.offsetParent.getBoundingClientRect();
+  };
   out.smallTargets = inter
     .map((el) => {
-      const r = el.getBoundingClientRect();
+      const r = pressBox(el);
       return {
         t: el.tagName + ':' + (el.getAttribute('aria-label') || el.textContent.trim().slice(0, 20)),
         w: Math.round(r.width),
@@ -68,7 +80,7 @@ const inPage = () => {
     .filter((o) => Math.min(o.w, o.h) < 24);
   out.sub44 = inter
     .map((el) => {
-      const r = el.getBoundingClientRect();
+      const r = pressBox(el);
       return {
         t: el.tagName + ':' + (el.getAttribute('aria-label') || el.textContent.trim().slice(0, 20)),
         w: Math.round(r.width),

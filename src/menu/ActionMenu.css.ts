@@ -29,7 +29,7 @@ export const menu = style({
   background: vars.color.surface,
   boxShadow: vars.elevation[4],
   fontFamily: vars.font.sans,
-  animation: `${appear} 120ms ease-out`,
+  animation: `${appear} ${vars.motion.enter}`,
   '@media': { [reducedMotion]: { animation: 'none' } },
 });
 
