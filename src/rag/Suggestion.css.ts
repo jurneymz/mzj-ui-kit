@@ -17,17 +17,11 @@ export const title = style({ margin: 0, ...text.label, color: vars.color.textStr
  */
 export const reason = style({ margin: 0, ...text.body, color: vars.color.textSecondary });
 
-/** The text once decided. A dismissed suggestion steps back: it is no longer something to do. */
-// The line height of `TextDiff`, so the row is as tall decided as it was waiting.
-const textBase = style({
-  margin: 0,
-  ...text.body,
-  lineHeight: vars.lineHeight.loose,
-  overflowWrap: 'anywhere',
-});
-export const settled = styleVariants({
-  accepted: [textBase],
-  dismissed: [textBase, { color: vars.color.textSecondary }],
+/** A dismissed suggestion steps back: it is no longer something to do. */
+export const dismissedText = style({
+  // Twice, to win over the colour `TextDiff` sets on itself.
+  selectors: { '&&': { color: vars.color.textSecondary } },
+  transition: `color ${vars.motion.change}`,
 });
 
 /**

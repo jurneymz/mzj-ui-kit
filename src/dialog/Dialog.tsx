@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../theme/cx';
+import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import * as s from './Dialog.css';
 import { DialogContext } from './DialogContext';
 
@@ -24,6 +25,7 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const openedHere = useChangedSinceMount(open);
 
   useEffect(() => {
     const el = ref.current;
@@ -46,7 +48,7 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={ref}
-      className={cx(s.root, className)}
+      className={cx(s.root, openedHere && s.opened, className)}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onClose={onClose}

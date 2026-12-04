@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { IconButton } from '../button/IconButton';
 import { MoreHorizIcon } from '../icons';
 import { cx } from '../theme/cx';
+import { enter } from '../theme/motion.css';
+import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import * as s from './ActionMenu.css';
 import { ActionMenuRow, type ActionMenuItem } from './ActionMenuRow';
 import { useActionMenu, type ActionMenuState } from './useActionMenu';
@@ -42,6 +44,9 @@ export function ActionMenu({
     handleMenuKeyDown,
   } = useActionMenu(state);
 
+  // The menu comes down when it is opened, not when the page opens with it open.
+  const openedHere = useChangedSinceMount(isOpen);
+
   const handleSelect = (id: string) => {
     close();
     onSelect(id);
@@ -67,7 +72,7 @@ export function ActionMenu({
           role="menu"
           tabIndex={-1}
           aria-label={label}
-          className={s.menu}
+          className={cx(s.menu, openedHere && enter.drop)}
           onKeyDown={handleMenuKeyDown}
         >
           {items.map((item) => (

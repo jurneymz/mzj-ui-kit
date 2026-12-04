@@ -1,7 +1,6 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
 import { text } from '../theme/common.css';
-import { enterAnimation } from '../theme/motion.css';
 
 const blink = keyframes({ '0%, 55%': { opacity: 1 }, '56%, 100%': { opacity: 0 } });
 const still = { '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } } };
@@ -23,9 +22,6 @@ const lineBase = style({
   gap: vars.space[8],
   whiteSpace: 'pre-wrap',
   overflowWrap: 'anywhere',
-  // New lines slide in rather than fade, so their text is at full contrast from the first frame.
-  animation: enterAnimation.settle,
-  ...still,
 });
 export const line = styleVariants({
   command: [lineBase, { color: vars.color.logCommand }],

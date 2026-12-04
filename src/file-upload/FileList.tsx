@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef } from 'react';
 import { cx } from '../theme/cx';
+import { EntranceScope } from '../theme/EntranceScope';
 import * as s from './FileUpload.css';
 import type { UploadItem } from './types';
 import { FileItem } from './FileItem';
@@ -27,9 +28,18 @@ export function FileList<R>({
   if (!items.length) return null;
   return (
     <ul className={cx(s.list, className)} {...rest}>
-      {items.map((item) => (
-        <FileItem key={item.id} item={item} onRemove={onRemove} onRetry={onRetry} labels={labels} />
-      ))}
+      {/* The files that are there when the list opens do not move in; those added later do. */}
+      <EntranceScope>
+        {items.map((item) => (
+          <FileItem
+            key={item.id}
+            item={item}
+            onRemove={onRemove}
+            onRetry={onRetry}
+            labels={labels}
+          />
+        ))}
+      </EntranceScope>
     </ul>
   );
 }

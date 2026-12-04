@@ -2,7 +2,7 @@ import { globalStyle, style } from '@vanilla-extract/css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 import { text } from '../theme/common.css';
-import { enterAnimation, entering } from '../theme/motion.css';
+import { entering } from '../theme/motion.css';
 
 export const root = style({
   boxSizing: 'border-box',
@@ -17,14 +17,16 @@ export const root = style({
   fontFamily: vars.font.sans,
   ...text.body,
   overflow: 'auto',
-  selectors: {
-    '&[open]': entering.grow,
-    '&::backdrop': {
-      background: vars.color.overlay,
-      animation: enterAnimation.fade,
-    },
-  },
+  selectors: { '&::backdrop': { background: vars.color.overlay } },
 });
+
+/**
+ * On a dialog the app has opened: it grows into place and the page dims. A dialog that is open
+ * when the page opens is simply there.
+ */
+export const opened = style({});
+globalStyle(`${opened}[open]`, entering.grow);
+globalStyle(`${opened}::backdrop`, entering.fade);
 
 export const body = style({ position: 'relative' });
 export const close = style({

@@ -1,4 +1,5 @@
 import { cx } from '../theme/cx';
+import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import type { TabItem } from './TabButton';
 import { TabList } from './TabList';
 import { TabPanel } from './TabPanel';
@@ -45,8 +46,12 @@ export function Tabs({ label, items, position = 'top', className, ...state }: Ta
       onKeyDown={handleKeyDown}
     />
   );
+  // The panel appears anew when another tab is chosen (`key`), not when the page opens on one.
+  const chosenHere = useChangedSinceMount(selected);
   const panel = current && (
     <TabPanel
+      key={current.id}
+      moving={chosenHere}
       item={current}
       position={position}
       tabId={tabId(current.id)}

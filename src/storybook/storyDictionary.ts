@@ -87,7 +87,7 @@ export const storyDictionary = {
   'Applications to search, filter and select': '検索・絞り込み・選択ができる申請一覧',
 
   // motion
-  'Play again': 'もう一度再生',
+  Play: '再生',
 
   // table
   'Three sample rows': 'サンプルの3行',

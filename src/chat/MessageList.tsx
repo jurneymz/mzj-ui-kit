@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
+import { EntranceScope } from '../theme/EntranceScope';
 import * as s from './Message.css';
 
 export interface MessageListProps extends ComponentPropsWithoutRef<'ol'> {
@@ -52,7 +53,8 @@ export function MessageList({ label, className, children, ...rest }: MessageList
       onScroll={handleScroll}
     >
       <ol className={s.list} {...rest}>
-        {children}
+        {/* The messages that are there when the list opens do not move in; later ones do. */}
+        <EntranceScope>{children}</EntranceScope>
       </ol>
     </div>
   );

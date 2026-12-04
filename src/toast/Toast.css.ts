@@ -1,9 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { stack, text } from '../theme/common.css';
-import { reduceMotion } from '../theme/focus.css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
-import { enterAnimation } from '../theme/motion.css';
 
 /** Bottom centre of the screen, above the page. Clicks pass through the empty part. */
 export const region = style({
@@ -34,8 +32,6 @@ const toastBase = style({
   fontFamily: vars.font.sans,
   color: vars.color.text,
   pointerEvents: 'auto',
-  animation: enterAnimation.rise,
-  ...reduceMotion,
 });
 export const toast = styleVariants({
   info: [toastBase, { borderColor: vars.color.info }],

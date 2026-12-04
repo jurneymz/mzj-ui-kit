@@ -1,6 +1,7 @@
-import { style } from '@vanilla-extract/css';
+import { style, styleVariants } from '@vanilla-extract/css';
 import { text } from '../theme/common.css';
-import { forcedColors } from '../theme/focus.css';
+import { forcedColors, reducedMotion } from '../theme/focus.css';
+import { changeAnimation, leaveAnimation, markColor, markLine } from '../theme/motion.css';
 import { vars } from '../theme/tokens.css';
 
 /**
@@ -32,4 +33,48 @@ export const added = style({
   textUnderlineOffset: 3,
   // Straight after removed text, a small gap keeps the two from reading as one word.
   selectors: { [`${removed} + &`]: { marginLeft: vars.space[4] } },
+});
+
+/*
+ * Once the change is decided the text settles: the side that lost goes out of the sentence, the
+ * side that won loses its mark and reads as plain text. With `moving` the eye can follow it.
+ */
+const still = { '@media': { [reducedMotion]: { animation: 'none' } } };
+
+/** Out of the sentence: not shown, not read, not copied. */
+export const gone = style({ display: 'none' });
+/**
+ * The same, shrinking away first, with its mark still on it: the movement ends out of the page.
+ * (It cannot start there: what is not shown does not move.)
+ */
+const shrinking = style({
+  animation: leaveAnimation.shrink,
+  '@media': { [reducedMotion]: { display: 'none', animation: 'none' } },
+});
+export const going = styleVariants({
+  removed: [removed, shrinking],
+  added: [added, shrinking],
+});
+
+/** Plain text now. The line is still there in no colour, so it can fade instead of vanishing. */
+const keptBase = style({ textDecorationColor: 'transparent' });
+const keptRemoved = style([
+  keptBase,
+  {
+    textDecorationLine: 'line-through',
+    vars: { [markColor]: vars.color.errorText, [markLine]: vars.color.errorText },
+  },
+]);
+const keptAdded = style([
+  keptBase,
+  { textDecorationLine: 'underline', textDecorationThickness: 2, textUnderlineOffset: 3 },
+]);
+const fading = style({ animation: changeAnimation.unmark, ...still });
+export const kept = styleVariants({
+  removed: [keptRemoved],
+  added: [keptAdded],
+});
+export const keeping = styleVariants({
+  removed: [keptRemoved, fading],
+  added: [keptAdded, fading],
 });

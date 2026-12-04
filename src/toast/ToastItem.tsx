@@ -5,6 +5,9 @@ import { useMessages } from '../locale/LocaleContext';
 import { ToneIcon } from '../tone/ToneIcon';
 import * as s from './Toast.css';
 import type { ToastOptions } from './ToastContext';
+import { cx } from '../theme/cx';
+import { enter } from '../theme/motion.css';
+import { useArrivedLater } from '../theme/useArrivedLater';
 
 export interface ToastItemProps extends ToastOptions {
   id: number;
@@ -28,9 +31,10 @@ export function ToastItem({
   }, [id, duration, onDismiss]);
 
   const handleClose = () => onDismiss(id);
+  const arrivedLater = useArrivedLater();
 
   return (
-    <div className={s.toast[tone]}>
+    <div className={cx(s.toast[tone], arrivedLater && enter.rise)}>
       <ToneIcon tone={tone} />
       <p className={s.message}>{message}</p>
       <IconButton

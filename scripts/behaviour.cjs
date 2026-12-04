@@ -788,6 +788,17 @@ const tests = {
     const second = items.nth(1);
     const heightBefore = (await first.boundingBox()).height;
 
+    const moving = () =>
+      page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter((animation) => animation.effect.getComputedTiming().iterations !== Infinity)
+            .filter((animation) => animation.playState === 'running').length,
+      );
+    await page.waitForTimeout(150);
+    expect('nothing plays its entrance when the page opens', await moving(), 0);
+
     await first.getByRole('button', { name: 'Apply' }).click();
     expect(
       'applying replaces the buttons with the outcome, and the row keeps its height',
@@ -798,6 +809,13 @@ const tests = {
       ],
       ['Applied', 0, heightBefore],
     );
+    // What was taken out shrinks out of the sentence over `vars.motion.follow`.
+    expect(
+      'right after applying, the words taken out are still on their way out',
+      await first.locator('p > span[aria-hidden="true"]').first().isVisible(),
+      true,
+    );
+    await page.waitForTimeout(500);
     expect(
       'once applied it shows the new text without the marks of a change',
       [await first.locator('del, ins').count(), await first.locator('p').first().innerText()],

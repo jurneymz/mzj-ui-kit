@@ -6,6 +6,9 @@ import * as s from './FileUpload.css';
 import type { UploadItem, UploadStatus } from './types';
 import { fileListLabelsOf, type FileListLabels } from './fileListLabels';
 import { useMessages } from '../locale/LocaleContext';
+import { cx } from '../theme/cx';
+import { enter } from '../theme/motion.css';
+import { useArrivedLater } from '../theme/useArrivedLater';
 
 export interface FileItemProps<R = unknown> {
   item: UploadItem<R>;
@@ -50,8 +53,10 @@ export function FileItem<R>({ item, onRemove, onRetry, labels }: FileItemProps<R
     if (onRemove) onRemove(item.id);
   };
 
+  const arrivedLater = useArrivedLater();
+
   return (
-    <li className={s.item}>
+    <li className={cx(s.item, arrivedLater && enter.fade)}>
       <div className={s.info}>
         <p className={s.name}>{item.name}</p>
         <p className={s.meta}>

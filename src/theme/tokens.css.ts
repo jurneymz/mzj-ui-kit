@@ -106,6 +106,11 @@ const values = {
     enter: `var(${MOTION_DURATION}) ease-out`,
     /** Something that goes away: slow at first, then gone. */
     leave: `var(${MOTION_DURATION}) ease-in`,
+    /**
+     * A change the eye has to follow, because the words around it move: text taken out of a
+     * sentence. Three times the length, and still set by the one duration.
+     */
+    follow: `calc(var(${MOTION_DURATION}) * 3) ease`,
   },
 };
 

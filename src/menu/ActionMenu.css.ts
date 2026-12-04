@@ -2,7 +2,6 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { forcedColors, reducedMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
-import { enterAnimation } from '../theme/motion.css';
 
 export const root = style({ position: 'relative', display: 'inline-flex', flex: 'none' });
 
@@ -25,8 +24,6 @@ export const menu = style({
   background: vars.color.surface,
   boxShadow: vars.elevation[4],
   fontFamily: vars.font.sans,
-  animation: enterAnimation.drop,
-  '@media': { [reducedMotion]: { animation: 'none' } },
 });
 
 const itemBase = style({

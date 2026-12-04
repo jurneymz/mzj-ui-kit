@@ -3,7 +3,6 @@ import { listReset, row, stack, text } from '../theme/common.css';
 import { focusRing } from '../theme/focus.css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
-import { enter } from '../theme/motion.css';
 
 /** The scrolling region. Give its place a height (see the examples). */
 export const log = style({
@@ -17,15 +16,12 @@ export const log = style({
 });
 export const list = style({ ...listReset, ...stack(vars.space[24]) });
 
-const messageBase = style([
-  enter.rise,
-  {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: vars.space[8],
-    minWidth: 0,
-  },
-]);
+const messageBase = style({
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: vars.space[8],
+  minWidth: 0,
+});
 export const message = styleVariants({
   other: [messageBase],
   // Mine: pushed to the right, the avatar (if any) after the bubble.

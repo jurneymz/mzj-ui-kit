@@ -359,12 +359,18 @@ that appears, the side panel sliding in and out. There is one length, in the the
   length of your own: `pnpm lint` fails on `transition: 'color 200ms'`.
 - How things appear and go away is kept in one file, `src/theme/motion.css.ts`, and given to the
   parts from there: `fade` (a tab panel, a row added to a list), `rise` (a message, a toast, a
-  tooltip), `drop` (a menu, a calendar, a list of choices), `settle` (a new line of a log), `grow` (a dialog), `fromRight` (the
-  side panel), `fromEdge` (the drawer); going away, `fade` and `toRight`. Change one there and
+  tooltip), `drop` (a menu, a calendar, a list of choices), `settle` (a new line of a log), `grow` (a dialog), `pop` (the tick of something done), `fromRight` (the
+  side panel), `fromEdge` (the drawer); going away, `fade`, `toRight` and `shrink` (words leaving a sentence). Change one there and
   every part that uses it follows.
 - An app gives one to anything with a class: `import { enter } from 'mzj-ui-kit'`, then
   `<Card className={enter.rise} />`. In a style of the library: `style([enter.rise, { ... }])`,
   or inside a selector `'&[open]': entering.grow`. No keyframes anywhere else.
+- Nothing plays its entrance when a page opens: what is there is simply there, and a refresh
+  does not make the screen flicker in. A movement belongs to something that happens while the
+  person is looking. A message, a file or an attachment moves in only when it is added to a list
+  that was already on the page (`EntranceScope` around the items, `useArrivedLater` in an item);
+  a tab panel, a decided suggestion or the side panel only when that changed after the part was
+  put on the page (`useChangedSinceMount`); a disclosure only when the person opens it.
 - What keeps turning has a period of its own and is not part of this: the spinner, the skeleton,
   the running marks of the deploy pipeline, and its progress bar, which flows with the timer.
 - With reduced motion asked for, nothing moves.
@@ -537,6 +543,10 @@ General parts for showing what a search found and what it suggests. They go anyw
   "Apply" / "Dismiss". `status` (`pending`, `accepted`, `dismissed`) is kept by the app, which also
   changes the text when a suggestion is applied. With `onUndo` a decision can be taken back. Put them
   in a `SuggestionList`.
+- When a suggestion is decided, its text settles before the eye: what lost shrinks out of the
+  sentence and the words after it close up, and the mark on what won fades to plain text. It
+  takes three times the usual length (`vars.motion.follow`), because the words around it move.
+  On its own, `<TextDiff settle="after" />` (or `"before"`) does the same.
 
 ### Content with a panel at the right
 

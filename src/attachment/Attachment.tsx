@@ -6,6 +6,8 @@ import { AttentionFillIcon, CloseIcon, DocumentsIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
 import { Spinner } from '../spinner/Spinner';
 import { cx } from '../theme/cx';
+import { enter } from '../theme/motion.css';
+import { useArrivedLater } from '../theme/useArrivedLater';
 import * as s from './Attachment.css';
 
 export interface AttachmentProps extends Omit<ComponentPropsWithoutRef<'li'>, 'children'> {
@@ -72,8 +74,11 @@ export function Attachment({
     if (error) detail = `${text.error}: ${error}`;
   }
 
+  // A file added to the list appears in it. Those already there when it opens do not move.
+  const arrivedLater = useArrivedLater();
+
   return (
-    <li className={cx(s.root[status], className)} {...rest}>
+    <li className={cx(s.root[status], arrivedLater && enter.fade, className)} {...rest}>
       {mark}
       <div className={s.words}>
         {title}

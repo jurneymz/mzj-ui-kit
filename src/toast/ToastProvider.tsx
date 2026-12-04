@@ -2,6 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import * as s from './Toast.css';
 import { ToastContext, type ToastOptions } from './ToastContext';
 import { ToastItem } from './ToastItem';
+import { EntranceScope } from '../theme/EntranceScope';
 
 interface ShownToast extends ToastOptions {
   id: number;
@@ -36,9 +37,11 @@ export function ToastProvider({ children }: ToastProviderProps) {
       {children}
       {/* Always in the page, so screen readers announce what is added to it. */}
       <div role="status" className={s.region}>
-        {toasts.map((toast) => (
-          <ToastItem key={toast.id} {...toast} onDismiss={dismiss} />
-        ))}
+        <EntranceScope>
+          {toasts.map((toast) => (
+            <ToastItem key={toast.id} {...toast} onDismiss={dismiss} />
+          ))}
+        </EntranceScope>
       </div>
     </ToastContext.Provider>
   );

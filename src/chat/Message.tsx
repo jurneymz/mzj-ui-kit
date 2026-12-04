@@ -1,5 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cx } from '../theme/cx';
+import { enter } from '../theme/motion.css';
+import { useArrivedLater } from '../theme/useArrivedLater';
 import * as s from './Message.css';
 
 export interface MessageProps extends Omit<ComponentPropsWithoutRef<'li'>, 'children'> {
@@ -35,8 +37,11 @@ export function Message({
   className,
   ...rest
 }: MessageProps) {
+  // A message added to a conversation comes up into it. Those already there when it opens do not.
+  const arrivedLater = useArrivedLater();
+
   return (
-    <li className={cx(s.message[variant], className)} {...rest}>
+    <li className={cx(s.message[variant], arrivedLater && enter.rise, className)} {...rest}>
       {avatar}
       <div className={s.content}>
         <p className={s.meta}>

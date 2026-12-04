@@ -19,6 +19,8 @@ import { usePipelineRun } from './usePipelineRun';
 import * as s from './DeployPipeline.css';
 import { RunButton } from './RunButton';
 import { useMessages } from '../locale/LocaleContext';
+import { cx } from '../theme/cx';
+import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 
 export interface DeployPipelineProps {
   className?: string;
@@ -52,6 +54,8 @@ export function DeployPipeline({
   }, [stagesProp, pipeline]);
   const run = usePipelineRun(stages, onComplete);
   const idle = run.status === 'idle';
+  // The newcomer fades in when the two take turns, not when the page opens on one of them.
+  const switched = useChangedSinceMount(idle);
   let currentLabel = '';
   if (run.current) currentLabel = run.current.stage.label;
 
@@ -84,7 +88,7 @@ export function DeployPipeline({
       </Panel>
 
       <Panel animateHeight>
-        <div key={idle ? 'ready' : 'stages'} className={s.fadeIn}>
+        <div key={idle ? 'ready' : 'stages'} className={cx(switched && s.fadeIn)}>
           {idle && (
             <ReadyPanel
               title={pipeline.readyTitle}

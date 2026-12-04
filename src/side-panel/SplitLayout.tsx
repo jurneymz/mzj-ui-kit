@@ -1,6 +1,7 @@
 import type { AnimationEvent, ReactNode } from 'react';
 import { cx } from '../theme/cx';
 import * as s from './SidePanel.css';
+import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import { usePresence } from './usePresence';
 
 export interface SplitLayoutProps {
@@ -21,7 +22,10 @@ export interface SplitLayoutProps {
  * scrolls, and slides out when `open` turns false. On a narrow screen the panel is under the content.
  */
 export function SplitLayout({ children, panel, open = true, className }: SplitLayoutProps) {
-  const { present, closing, finish } = usePresence(open && Boolean(panel));
+  const shows = open && Boolean(panel);
+  const { present, closing, finish } = usePresence(shows);
+  // The panel slides in when the app opens it, not when the page opens with it.
+  const openedHere = useChangedSinceMount(shows);
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
     // Only the panel itself: animations of what is inside it come up here too.
@@ -36,7 +40,7 @@ export function SplitLayout({ children, panel, open = true, className }: SplitLa
 
   return (
     <div
-      className={cx(layout, closing && s.closing, className)}
+      className={cx(layout, openedHere && s.opened, closing && s.closing, className)}
       onAnimationEnd={handleAnimationEnd}
     >
       <div className={s.content}>{children}</div>

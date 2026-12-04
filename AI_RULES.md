@@ -178,8 +178,8 @@ Open the Storybook example, then build the screen from the same parts.
 - One condition to an `if`: not `if (a || b || c) return`, but one line for each reason to stop.
   When conditions belong together, name the combination first and test the name.
 - No keyframes of your own. Something that appears takes a movement from `enter` (`fade`, `rise`,
-  `drop`, `settle`, `grow`, `fromRight`, `fromEdge`), something that goes away from `leave` (`fade`,
-  `toRight`): `<Card className={enter.rise} />`.
+  `drop`, `settle`, `grow`, `pop`, `fromRight`, `fromEdge`), something that goes away from `leave` (`fade`,
+  `toRight`, `shrink`): `<Card className={enter.rise} />`.
 - No length of time in a style. A change takes `vars.motion.change`, `.enter` or `.leave` (0.1
   second everywhere).
 - Words on buttons say what happens ("Send", "Delete the file"), not "OK" or "Yes".

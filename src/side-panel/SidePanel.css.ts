@@ -45,9 +45,7 @@ export const panel = style({
   overflowY: 'auto',
   fontFamily: vars.font.sans,
   color: vars.color.text,
-  animation: enterAnimation.fromRight,
   '@media': {
-    [reducedMotion]: { animation: 'none' },
     // Under the content, from one edge of the screen to the other, as tall as what it holds.
     [narrowScreen]: {
       position: 'static',
@@ -57,6 +55,16 @@ export const panel = style({
       overflowY: 'visible',
     },
   },
+});
+
+/**
+ * On the layout once the app has opened the panel: it comes in from the right. A panel that is
+ * open when the page opens is simply there.
+ */
+export const opened = style({});
+globalStyle(`${opened} > ${panel}`, {
+  animation: enterAnimation.fromRight,
+  '@media': { [reducedMotion]: { animation: 'none' } },
 });
 
 /** On the layout while the panel leaves. `SplitLayout` takes the panel out when this has ended. */
