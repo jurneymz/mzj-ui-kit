@@ -74,12 +74,13 @@ const change = {
 const disappear = {
   fade: keyframes({ from: { opacity: 1 }, to: { opacity: 0 } }),
   /**
-   * Words taken out of a sentence: they shrink away and the words after them close up. At the
-   * end they are out of the page altogether (not read, not copied).
+   * Words taken out of a sentence: they shrink away and the words after them close up.
+   * It ends at no size, not at `display: none`: a browser stops the movement of what is not
+   * shown, and the words would come back. Take them out of the page when it has ended.
    */
   shrink: keyframes({
-    from: { display: 'inline', fontSize: '1em', opacity: 1 },
-    to: { display: 'none', fontSize: 0, opacity: 0 },
+    from: { fontSize: '1em', opacity: 1 },
+    to: { fontSize: 0, opacity: 0 },
   }),
   /** Back to the right, where `fromRight` came from. */
   toRight: keyframes({ from: shown, to: { opacity: 0, transform: 'translateX(24px)' } }),

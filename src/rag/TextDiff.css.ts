@@ -44,10 +44,11 @@ const still = { '@media': { [reducedMotion]: { animation: 'none' } } };
 /** Out of the sentence: not shown, not read, not copied. */
 export const gone = style({ display: 'none' });
 /**
- * The same, shrinking away first, with its mark still on it: the movement ends out of the page.
- * (It cannot start there: what is not shown does not move.)
+ * On its way out, with its mark still on it: it shrinks away, and `LeavingRun` takes it out of
+ * the page when that has ended. It cannot be selected meanwhile, so it is never copied.
  */
 const shrinking = style({
+  userSelect: 'none',
   animation: leaveAnimation.shrink,
   '@media': { [reducedMotion]: { display: 'none', animation: 'none' } },
 });

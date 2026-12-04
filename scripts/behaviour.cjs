@@ -1455,6 +1455,65 @@ const tests = {
     );
   },
 
+  async 'assistant: a word of an answer draws only its own turn again'(page) {
+    // Counts how often each component function runs, the way the React developer tools do.
+    await page.addInitScript(() => {
+      window.renders = {};
+      const nameOf = (fiber) => {
+        const type = fiber.type;
+        if (!type) return null;
+        if (typeof type === 'string') return null;
+        return type.displayName || type.name || (type.type && type.type.name) || null;
+      };
+      const walk = (first) => {
+        for (let fiber = first; fiber; fiber = fiber.sibling) {
+          const name = nameOf(fiber);
+          // flags & 1: this component ran in this commit.
+          if (name && fiber.flags & 1) window.renders[name] = (window.renders[name] || 0) + 1;
+          // Nothing under it was drawn again when its children are the very ones of last time.
+          const skipped = fiber.alternate && fiber.child === fiber.alternate.child;
+          if (fiber.child && !skipped) walk(fiber.child);
+        }
+      };
+      window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+        supportsFiber: true,
+        renderers: new Map(),
+        inject: () => 1,
+        onCommitFiberRoot: (id, root) => walk(root.current),
+        onCommitFiberUnmount: () => undefined,
+        onPostCommitFiberRoot: () => undefined,
+      };
+    });
+    await page.goto(story('examples-chat-and-ai-assistant--answered'));
+    const box = page.getByRole('textbox');
+    await box.waitFor();
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      window.renders = {};
+    });
+
+    await box.fill('How long does it take?');
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: 'Send' }).waitFor();
+    const renders = await page.evaluate(() => window.renders);
+    const turns = await page.locator('[role=log] li').count();
+
+    // The conversation is drawn once for every word. With four turns on the screen, drawing all
+    // of them every time would be four turns a word; it must stay close to one.
+    expect('the answer arrived in many steps', renders.MessageList > 20, true);
+    expect('four turns are on the screen', turns, 4);
+    expect(
+      'a step draws about one turn, not all of them',
+      renders.AssistantTurn < renders.MessageList * 1.5,
+      true,
+    );
+    expect(
+      'and about one text, not the texts of the earlier answers',
+      renders.AnswerText < renders.MessageList * 1.5,
+      true,
+    );
+  },
+
   async 'side panel: opens beside the content, marks the source, closes'(page) {
     await page.goto(story('examples-chat-and-ai-content-with-side-panel--closed'));
     const panel = page.getByRole('complementary', { name: 'Sources' });
@@ -1562,6 +1621,8 @@ const tests = {
       }),
       true,
     );
+    // The height is that of five rows of text: measured once the font is there.
+    await page.evaluate(() => document.fonts.ready);
     expect(
       'the list shows five rows at most',
       await page.getByRole('listbox').evaluate((el) => el.getBoundingClientRect().height <= 230),

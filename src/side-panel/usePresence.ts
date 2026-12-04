@@ -1,6 +1,5 @@
 import { useState } from 'react';
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+import { usePrefersReducedMotion } from '../theme/usePrefersReducedMotion';
 
 export interface Presence {
   /** Keep it in the page: it is open, or still on its way out. */
@@ -16,6 +15,7 @@ export interface Presence {
  * until the animation has ended. With reduced motion there is no animation, so it leaves at once.
  */
 export function usePresence(open: boolean): Presence {
+  const reducedMotion = usePrefersReducedMotion();
   const [present, setPresent] = useState(open);
   if (open) {
     if (!present) setPresent(true);
@@ -23,12 +23,10 @@ export function usePresence(open: boolean): Presence {
   let closing = present && !open;
 
   // With reduced motion there is no way out to play: it leaves at once.
-  // (Never on the server: nothing is closing on the first render.)
-  if (closing) {
-    if (window.matchMedia(REDUCED_MOTION).matches) {
-      setPresent(false);
-      closing = false;
-    }
+  const leavesAtOnce = closing && reducedMotion;
+  if (leavesAtOnce) {
+    setPresent(false);
+    closing = false;
   }
 
   const finish = () => setPresent(false);

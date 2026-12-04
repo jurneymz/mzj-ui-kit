@@ -33,7 +33,8 @@ export function LogView({ entries, label }: LogViewProps) {
       )}
       {entries.map((entry, index) => (
         <div
-          key={`${entry.kind}:${entry.text}`}
+          // Lines are only ever added at the end, and two can say the same: the position is the key.
+          key={index}
           className={cx(s.line[entry.kind], index >= there && enter.settle)}
         >
           <span className={s.prefix} aria-hidden="true">

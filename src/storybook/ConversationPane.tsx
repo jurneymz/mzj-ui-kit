@@ -5,7 +5,7 @@ import { EmptyState } from '../empty-state/EmptyState';
 import { AssistantTurn } from './AssistantTurn';
 import { useStoryText } from './storyLocale';
 import { T } from './T';
-import { textOf, useAssistantDemo, type AssistantDemoMessage } from './useAssistantDemo';
+import { copyAnswer, useAssistantDemo } from './useAssistantDemo';
 
 export interface ConversationPaneProps {
   title: string;
@@ -18,10 +18,6 @@ export function ConversationPane({ title, answered }: ConversationPaneProps) {
   const t = useStoryText();
   const assistant = useAssistantDemo(t, { tools: true, answered });
 
-  const handleCopy = (message: AssistantDemoMessage) => {
-    void navigator.clipboard?.writeText(textOf(message));
-  };
-
   // A new conversation has nothing to list yet: it says what this place is for instead.
   let body = (
     <MessageList>
@@ -29,7 +25,7 @@ export function ConversationPane({ title, answered }: ConversationPaneProps) {
         <AssistantTurn
           key={message.id}
           message={message}
-          onCopy={handleCopy}
+          onCopy={copyAnswer}
           onRegenerate={assistant.regenerate}
         />
       ))}

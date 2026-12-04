@@ -30,8 +30,14 @@ export function Field({
   const auto = useId();
   const [has, setHas] = useState<Record<Part, boolean>>({ description: false, error: false });
   const register = useCallback((part: Part) => {
-    setHas((prev) => ({ ...prev, [part]: true }));
-    return () => setHas((prev) => ({ ...prev, [part]: false }));
+    // The same object when nothing changes, so the field is not drawn again for nothing.
+    const set = (present: boolean) =>
+      setHas((prev) => {
+        if (prev[part] === present) return prev;
+        return { ...prev, [part]: present };
+      });
+    set(true);
+    return () => set(false);
   }, []);
 
   const value = useMemo<FieldContextValue>(

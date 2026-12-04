@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useCallback, useContext } from 'react';
 import { storyDictionary, type StoryText } from './storyDictionary';
 
 export type StoryLocale = 'en' | 'ja';
@@ -20,7 +20,8 @@ export type TranslateStoryText = (text: StoryText) => string;
 /** For story components: const t = useStoryText(); then t('Save'). */
 export function useStoryText(): TranslateStoryText {
   const locale = useContext(StoryLocaleContext);
-  return (text) => translate(text, locale);
+  // The same function until the language changes, so it can be a dependency of `useCallback`.
+  return useCallback((text: StoryText) => translate(text, locale), [locale]);
 }
 
 /**

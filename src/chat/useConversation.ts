@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { applyAnswerEvent, emptyAnswer, type Answer, type AnswerEvent } from './answer';
 
 /** One turn of a conversation: what the person asked, or what the assistant answered. */
@@ -43,6 +43,10 @@ function lastQuestion(turns: ConversationTurn[]) {
  * A conversation with an assistant, whatever is behind it: the turns, whether an answer is being
  * written, and `ask`, `stop` and `regenerate`. The backend is one function, `send`.
  * Give `turns` to a `MessageList`, and `busy`, `ask` and `stop` to a `Composer`.
+ *
+ * While an answer is written, only its own turn is a new object: the others are the same as
+ * before, and `ask`, `stop` and `regenerate` are the same functions. A turn drawn by a `memo`
+ * component is therefore not drawn again for every word of another turn.
  */
 export function useConversation({ send, initialTurns = [] }: ConversationOptions) {
   const [turns, setTurns] = useState(initialTurns);
@@ -60,79 +64,95 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
     [],
   );
 
+  // The newest `send` and turns, for the functions below: they keep their identity from one
+  // render to the next, so a turn drawn with them does not have to be drawn again.
+  const latest = useRef({ send, turns });
+  useEffect(() => {
+    latest.current = { send, turns };
+  });
+
   /** The one way an answer changes: an event, through the reducer. */
-  const apply = (id: number, event: AnswerEvent) => {
+  const apply = useCallback((id: number, event: AnswerEvent) => {
     setTurns((before) =>
       before.map((turn) => {
         if (turn.id !== id) return turn;
         return { ...turn, answer: applyAnswerEvent(turn.answer, event) };
       }),
     );
-  };
+  }, []);
 
   /** Ends the answer `id` if it is still the one being written. */
-  const end = (id: number, event: AnswerEvent) => {
-    if (running.current === null) return;
-    if (running.current.id !== id) return;
-    running.current = null;
-    setBusy(false);
-    apply(id, event);
-  };
-
-  const answer = async (question: string) => {
-    nextId.current += 1;
-    const id = nextId.current;
-    const abort = new AbortController();
-    running.current = { id, abort };
-
-    setTurns((before) => [...before, { id, role: 'assistant', text: '', answer: emptyAnswer }]);
-    setBusy(true);
-
-    // Events of an answer that was stopped, or replaced by a newer one, are dropped.
-    const emit = (event: AnswerEvent) => {
+  const end = useCallback(
+    (id: number, event: AnswerEvent) => {
       if (running.current === null) return;
       if (running.current.id !== id) return;
-      // The two events that end an answer also free the conversation for the next question.
-      if (event.type === 'done') {
-        end(id, event);
-        return;
-      }
-      if (event.type === 'error') {
-        end(id, event);
-        return;
-      }
+      running.current = null;
+      setBusy(false);
       apply(id, event);
-    };
+    },
+    [apply],
+  );
 
-    try {
-      await send(question, emit, abort.signal);
-      end(id, DONE);
-    } catch {
-      end(id, FAILED);
-    }
-  };
+  const answer = useCallback(
+    async (question: string) => {
+      nextId.current += 1;
+      const id = nextId.current;
+      const abort = new AbortController();
+      running.current = { id, abort };
 
-  const ask = (text: string) => {
-    nextId.current += 1;
-    const id = nextId.current;
-    setTurns((before) => [...before, { id, role: 'user', text, answer: NO_ANSWER }]);
-    void answer(text);
-  };
+      setTurns((before) => [...before, { id, role: 'assistant', text: '', answer: emptyAnswer }]);
+      setBusy(true);
+
+      // Events of an answer that was stopped, or replaced by a newer one, are dropped.
+      const emit = (event: AnswerEvent) => {
+        if (running.current === null) return;
+        if (running.current.id !== id) return;
+        // The two events that end an answer also free the conversation for the next question.
+        if (event.type === 'done') {
+          end(id, event);
+          return;
+        }
+        if (event.type === 'error') {
+          end(id, event);
+          return;
+        }
+        apply(id, event);
+      };
+
+      try {
+        await latest.current.send(question, emit, abort.signal);
+        end(id, DONE);
+      } catch {
+        end(id, FAILED);
+      }
+    },
+    [apply, end],
+  );
+
+  const ask = useCallback(
+    (text: string) => {
+      nextId.current += 1;
+      const id = nextId.current;
+      setTurns((before) => [...before, { id, role: 'user', text, answer: NO_ANSWER }]);
+      void answer(text);
+    },
+    [answer],
+  );
 
   /** Stops the answer where it is. What was written stays. */
-  const stop = () => {
+  const stop = useCallback(() => {
     const current = running.current;
     if (current === null) return;
     current.abort.abort();
     end(current.id, DONE);
-  };
+  }, [end]);
 
   /** Drops the last answer and asks the same question again. */
-  const regenerate = () => {
-    const question = lastQuestion(turns);
+  const regenerate = useCallback(() => {
+    const question = lastQuestion(latest.current.turns);
     setTurns((before) => before.slice(0, -1));
     void answer(question);
-  };
+  }, [answer]);
 
   return { turns, busy, ask, stop, regenerate };
 }

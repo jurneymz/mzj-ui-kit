@@ -176,6 +176,12 @@ There is no chat-only screen component: a conversation is put together from part
 - A file with a message is an `Attachment` in an `AttachmentList`. In the `Composer`
   (`attachments`) give it `onRemove`, and `status="uploading"` or `"error"` while it is on its
   way; in a `Message` (`attachments`) give it `href`, and its name is a link.
+- While an answer is written the conversation is drawn again for every word, so keep that cheap:
+  `useConversation` gives back the same turn objects for the turns that did not change and the
+  same `ask`, `stop` and `regenerate`, and `AnswerParts` skips the pieces that did not change.
+  Draw a turn with a `memo` component and give it functions that stay the same (defined outside
+  the component, or with `useCallback`), as the Assistant example does: then a word draws one
+  turn, not all of them. The same goes for `toolLabel` and `renderText`.
 - `ToolCall` shows a step the assistant took with a tool, inside its answer:
   `<ToolCall name="Searching the application guide" status="running" />`. The states are `running`,
   `done` and `failed`. Name it in the reader's words, not after the function. With children it opens

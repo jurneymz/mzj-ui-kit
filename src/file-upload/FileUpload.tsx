@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { FieldError } from '../form/field/FieldError';
 import { Fieldset } from '../form/fieldset/Fieldset';
 import { type FieldsetProps } from '../form/fieldset/FieldsetBase';
@@ -94,12 +94,16 @@ export function FileUpload<R = unknown>({
   // With a controller, report its items the same way the built-in queue reports its own.
   let external: UploadItem<R>[] | undefined;
   if (controller) external = controller.items;
+  // The newest `onChange` and wording, for the two effects below: they run when the items change,
+  // not when the parent passes a new function or new words.
+  const latest = useRef({ onChange, say });
   useEffect(() => {
-    if (external) {
-      if (onChange) onChange(external);
-    }
-    // Runs when the items change, not when the parent passes a new `onChange` function.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    latest.current = { onChange, say };
+  });
+
+  useEffect(() => {
+    if (!external) return;
+    latest.current.onChange?.(external);
   }, [external]);
 
   const button = useRef<HTMLButtonElement | null>(null);
@@ -108,9 +112,9 @@ export function FileUpload<R = unknown>({
   // The live region is written to directly: an announcement is a message to the screen reader,
   // not something the component needs to render from state.
   const live = useRef<HTMLSpanElement>(null);
-  const announce = (message: string) => {
+  const announce = useCallback((message: string) => {
     if (live.current) live.current.textContent = message;
-  };
+  }, []);
 
   // Tell screen readers when a file finishes or fails. Percentages are not read out: too noisy.
   const seen = useRef(new Map<string, UploadStatus>());
@@ -118,12 +122,10 @@ export function FileUpload<R = unknown>({
     for (const item of uploader.items) {
       if (seen.current.get(item.id) === item.status) continue;
       seen.current.set(item.id, item.status);
-      if (item.status === 'done') announce(say.done(item.name));
-      if (item.status === 'error') announce(say.error(item.name));
+      if (item.status === 'done') announce(latest.current.say.done(item.name));
+      if (item.status === 'error') announce(latest.current.say.error(item.name));
     }
-    // Runs when the items change. `say` is rebuilt on every render and would re-run it for nothing.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uploader.items]);
+  }, [uploader.items, announce]);
 
   const handleRemove = (id: string) => {
     const item = uploader.items.find((entry) => entry.id === id);
@@ -163,8 +165,10 @@ export function FileUpload<R = unknown>({
         />
         {uploader.rejections.length > 0 && (
           <ul className={s.messages} role="alert">
-            {uploader.rejections.map((rejection) => (
-              <li key={`${rejection.reason}-${rejection.name}`}>
+            {uploader.rejections.map((rejection, index) => (
+              // The whole list is replaced each time files are added, and two files can have
+              // the same name: the position is the key.
+              <li key={index}>
                 <FieldError>{rejection.message}</FieldError>
               </li>
             ))}

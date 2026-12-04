@@ -141,6 +141,14 @@ export function useAssistantDemo(
   return { messages: turns, busy, ask, stop, regenerate };
 }
 
+/**
+ * Puts the text of an answer on the clipboard. Defined here, not in a screen, so it is the same
+ * function on every render and a turn that gets it is not drawn again because of it.
+ */
+export function copyAnswer(message: AssistantDemoMessage) {
+  void navigator.clipboard?.writeText(textOf(message));
+}
+
 /** What "Copy" puts on the clipboard. */
 export function textOf(message: AssistantDemoMessage) {
   return answerText(message.answer);

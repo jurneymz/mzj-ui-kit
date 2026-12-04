@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AssistantTurn } from '../storybook/AssistantTurn';
 import { useStoryText } from '../storybook/storyLocale';
@@ -35,10 +36,15 @@ function AssistantExample({ modelChoice = false, ...options }: AssistantExampleP
   const toast = useToast();
   const assistant = useAssistantDemo(t, options);
 
-  const handleCopy = (message: AssistantDemoMessage) => {
-    void navigator.clipboard?.writeText(textOf(message));
-    toast({ message: t('Copied.') });
-  };
+  // The same function from one render to the next: a turn that gets it is a `memo` component,
+  // and is not drawn again while another answer is written.
+  const handleCopy = useCallback(
+    (message: AssistantDemoMessage) => {
+      void navigator.clipboard?.writeText(textOf(message));
+      toast({ message: t('Copied.') });
+    },
+    [toast, t],
+  );
 
   let choice;
   let maxLength;

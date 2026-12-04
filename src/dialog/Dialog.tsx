@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   type ComponentPropsWithoutRef,
   type MouseEvent,
@@ -26,6 +27,12 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
   const titleId = useId();
   const descriptionId = useId();
   const openedHere = useChangedSinceMount(open);
+  // One object for as long as nothing in it changes, so the parts inside are not drawn again
+  // every time the dialog is.
+  const context = useMemo(
+    () => ({ titleId, descriptionId, close: onClose }),
+    [titleId, descriptionId, onClose],
+  );
 
   useEffect(() => {
     const el = ref.current;
@@ -55,7 +62,7 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
       onClick={handleBackdropClick}
       {...rest}
     >
-      <DialogContext.Provider value={{ titleId, descriptionId, close: onClose }}>
+      <DialogContext.Provider value={context}>
         <div className={s.body}>{children}</div>
       </DialogContext.Provider>
     </dialog>

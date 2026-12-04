@@ -1,6 +1,7 @@
 import { useMessages } from '../locale/LocaleContext';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import type { DiffPiece } from './diffText';
+import { LeavingRun } from './LeavingRun';
 import * as s from './TextDiff.css';
 
 /** Which text a decided change settles into: the new one, or the one that was there. */
@@ -30,8 +31,11 @@ export function DiffRun({ piece, settle, moving = false }: DiffRunProps) {
 
   if (settle !== undefined) {
     const won = piece.kind === WINS[settle];
+    const leaves = !won && moving;
+    // On its way out: a part of its own, so each leaving starts afresh.
+    if (leaves) return <LeavingRun kind={piece.kind} text={piece.text} />;
+
     let className = s.gone;
-    if (moving) className = s.going[piece.kind];
     if (won) className = s.kept[piece.kind];
     const wonMoving = won && moving;
     if (wonMoving) className = s.keeping[piece.kind];

@@ -156,6 +156,9 @@ Open the Storybook example, then build the screen from the same parts.
 
 - **Parts keep no state of the app.** What is open, which tab, which page, which row is current:
   keep it in the app (state, a store, the URL) and pass it in. `open` in, `onClose` out.
+- **A turn of a conversation is a `memo` component**, and the functions it gets stay the same
+  (outside the component, or `useCallback`). An answer arrives word by word: without this every
+  earlier turn is drawn again for every word.
 - **A screen never builds a request and never reads the wire.** One adapter file turns what the
   backend sends into `AnswerEvent`s (`text`, `toolStart`, `toolEnd`, `usage`, `done`, `error`), with
   a test that everything it gives passes `isAnswerEvent`.

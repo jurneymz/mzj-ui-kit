@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Avatar } from '../avatar/Avatar';
 import { AnswerParts } from '../chat/AnswerParts';
 import { Message } from '../chat/Message';
@@ -19,8 +20,15 @@ function isWaiting(message: AssistantDemoMessage) {
 /**
  * One turn of the assistant conversation: the person's question in a bubble at the right, or the
  * assistant's answer at full width, its pieces in the order they appeared.
+ *
+ * `memo`: while an answer is written, the conversation is drawn again for every word. The turns
+ * before it get the same `message` and the same functions as last time, so they are skipped.
  */
-export function AssistantTurn({ message, onCopy, onRegenerate }: AnswerFooterProps) {
+export const AssistantTurn = memo(function AssistantTurn({
+  message,
+  onCopy,
+  onRegenerate,
+}: AnswerFooterProps) {
   const t = useStoryText();
 
   if (message.role === 'user') {
@@ -42,4 +50,4 @@ export function AssistantTurn({ message, onCopy, onRegenerate }: AnswerFooterPro
       {isWaiting(message) && <Spinner size="sm" label={t('Writing the answer')} />}
     </Message>
   );
-}
+});

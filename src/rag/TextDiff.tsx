@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import { useMemo, type ComponentPropsWithoutRef } from 'react';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
 import { DiffRun, type DiffSettle } from './DiffRun';
@@ -34,7 +34,8 @@ export function TextDiff({
   ...rest
 }: TextDiffProps) {
   const { lang } = useMessages();
-  const pieces = diffText(before, after, lang);
+  // Worked out again only when the texts change: the work grows with their lengths.
+  const pieces = useMemo(() => diffText(before, after, lang), [before, after, lang]);
 
   return (
     <p className={cx(s.root, className)} {...rest}>

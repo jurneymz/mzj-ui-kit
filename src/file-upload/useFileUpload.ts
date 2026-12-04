@@ -106,16 +106,36 @@ export function useFileUpload<R = unknown>({
     [locale, messages],
   );
 
-  // The newest props and items, for callbacks that outlive a render (an upload can take minutes).
+  // The newest props, for callbacks that outlive a render (an upload can take minutes).
   // Kept in a ref and refreshed after every render, so those callbacks never see stale values.
-  const latest = useRef({ upload, onChange, items, text });
+  const latest = useRef({ upload, onChange, text });
   useEffect(() => {
-    latest.current = { upload, onChange, items, text };
+    latest.current = { upload, onChange, text };
   });
 
-  const patch = useCallback((id: string, change: Partial<UploadItem<R>>) => {
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...change } : item)));
+  // The list as it is now, for the same callbacks. `update` is the one place it changes: it
+  // shows the new list and tells the parent in the same step. (Telling the parent from an effect
+  // that watches the list would draw the parent a second time, and tell it once more on mount.)
+  const list = useRef<UploadItem<R>[]>([]);
+  const gone = useRef(false);
+  const update = useCallback((change: (before: UploadItem<R>[]) => UploadItem<R>[]) => {
+    if (gone.current) return;
+    const next = change(list.current);
+    if (next === list.current) return;
+    list.current = next;
+    setItems(next);
+    latest.current.onChange?.(next);
   }, []);
+
+  const patch = useCallback(
+    (id: string, change: Partial<UploadItem<R>>) => {
+      update((before) => {
+        if (!before.some((item) => item.id === id)) return before;
+        return before.map((item) => (item.id === id ? { ...item, ...change } : item));
+      });
+    },
+    [update],
+  );
 
   const start = useCallback(
     (item: UploadItem<R>) => {
@@ -154,21 +174,21 @@ export function useFileUpload<R = unknown>({
       .forEach(start);
   }, [items, concurrency, start]);
 
-  useEffect(() => {
-    latest.current.onChange?.(items);
-  }, [items]);
-
-  // Leaving the page cancels what is still in flight.
+  // Leaving the page cancels what is still in flight, and nothing is reported after that.
   useEffect(() => {
     const live = controllers.current;
-    return () => live.forEach((controller) => controller.abort());
+    gone.current = false;
+    return () => {
+      gone.current = true;
+      live.forEach((controller) => controller.abort());
+    };
   }, []);
 
   /** Add files from an `<input type="file">` or a drop. Files that break a rule go to `rejections`. */
   const add = useCallback(
     (incoming: FileList | readonly File[], { replace = false }: { replace?: boolean } = {}) => {
       // `replace` swaps the whole list for the new files (single-file mode).
-      const current = replace ? [] : latest.current.items;
+      const current = replace ? [] : list.current;
       const accepted: UploadItem<R>[] = [];
       const rejected: Rejection[] = [];
       const reject = (file: File, reason: RejectReason, message: string) =>
@@ -208,19 +228,22 @@ export function useFileUpload<R = unknown>({
       if (accepted.length === 0) return;
       if (replace) {
         controllers.current.forEach((controller) => controller.abort());
-        setItems(accepted);
+        update(() => accepted);
         return;
       }
-      setItems((prev) => [...prev, ...accepted]);
+      update((before) => [...before, ...accepted]);
     },
-    [accept, maxSize, maxFiles, text],
+    [accept, maxSize, maxFiles, text, update],
   );
 
   /** Take a file off the list. Cancels it if it is still uploading. */
-  const remove = useCallback((id: string) => {
-    controllers.current.get(id)?.abort();
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  }, []);
+  const remove = useCallback(
+    (id: string) => {
+      controllers.current.get(id)?.abort();
+      update((before) => before.filter((item) => item.id !== id));
+    },
+    [update],
+  );
 
   /** Put a failed file back in the queue. */
   const retry = useCallback(
@@ -231,9 +254,9 @@ export function useFileUpload<R = unknown>({
   /** Empty the list and cancel everything. */
   const clear = useCallback(() => {
     controllers.current.forEach((controller) => controller.abort());
-    setItems([]);
+    update(() => []);
     setRejections([]);
-  }, []);
+  }, [update]);
 
   return {
     items,
