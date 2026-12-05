@@ -5,8 +5,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const FOLDERS = ['src', 'examples', 'tests'];
-const EXTENSIONS = ['.ts', '.tsx'];
+const FOLDERS = ['src', 'examples', 'tests', 'scripts'];
+const EXTENSIONS = ['.ts', '.tsx', '.cjs'];
 
 const IF = /\bif \(/g;
 
@@ -35,6 +35,13 @@ function insideBrackets(source, open) {
   return '';
 }
 
+/** Whether the place is on a line that is a comment: `//`, or a line of a block comment. */
+function isInComment(source, index) {
+  const lineStart = source.lastIndexOf('\n', index) + 1;
+  const before = source.slice(lineStart, index).trim();
+  return before.startsWith('//') || before.startsWith('*') || before.startsWith('/*');
+}
+
 function lineOf(source, index) {
   return source.slice(0, index).split('\n').length;
 }
@@ -45,6 +52,8 @@ function combinedConditions(file) {
   const found = [];
 
   for (const match of source.matchAll(IF)) {
+    // An `if` written in a comment is not code.
+    if (isInComment(source, match.index)) continue;
     const open = match.index + match[0].length - 1;
     const condition = insideBrackets(source, open);
     const isCombined = condition.includes('&&') || condition.includes('||');

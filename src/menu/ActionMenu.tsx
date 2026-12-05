@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { AnimationEvent, ReactNode } from 'react';
 import { IconButton } from '../button/IconButton';
 import { MoreHorizIcon } from '../icons';
 import { cx } from '../theme/cx';
@@ -7,6 +7,7 @@ import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import * as s from './ActionMenu.css';
 import { ActionMenuRow, type ActionMenuItem } from './ActionMenuRow';
 import { useActionMenu, type ActionMenuState } from './useActionMenu';
+import { usePresence } from '../theme/usePresence';
 
 export interface ActionMenuProps extends ActionMenuState {
   /** What the button opens, for screen readers: "Actions for Fee question". */
@@ -46,6 +47,18 @@ export function ActionMenu({
 
   // The menu comes down when it is opened, not when the page opens with it open.
   const openedHere = useChangedSinceMount(isOpen);
+  // It stays in the page while it fades out, and cannot be pressed meanwhile.
+  const { present, closing, finish } = usePresence(isOpen);
+
+  let movement;
+  if (openedHere) movement = enter.drop;
+  if (closing) movement = s.leaving;
+
+  const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    // Only the menu itself: movements of what is inside it come up here too.
+    if (event.target !== event.currentTarget) return;
+    if (closing) finish();
+  };
 
   const handleSelect = (id: string) => {
     close();
@@ -65,14 +78,15 @@ export function ActionMenu({
         onClick={toggle}
         onKeyDown={handleButtonKeyDown}
       />
-      {isOpen && (
+      {present && (
         <div
           ref={menuRef}
           id={menuId}
           role="menu"
           tabIndex={-1}
           aria-label={label}
-          className={cx(s.menu, openedHere && enter.drop)}
+          className={cx(s.menu, movement)}
+          onAnimationEnd={handleAnimationEnd}
           onKeyDown={handleMenuKeyDown}
         >
           {items.map((item) => (

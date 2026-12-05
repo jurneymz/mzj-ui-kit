@@ -1,6 +1,8 @@
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
 import * as s from './Tooltip.css';
+import { leave } from '../theme/motion.css';
+import { usePresence } from '../theme/usePresence';
 
 export interface TooltipProps {
   /** What is pointed at or pressed: a word, a count. */
@@ -37,6 +39,12 @@ export function Tooltip({
   const tipId = useId();
   const [open, setOpen] = useState(false);
 
+  // The tip stays in the page while it fades out.
+  const { present, closing, finish } = usePresence(open);
+  const handleEnd = () => {
+    if (closing) finish();
+  };
+
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -59,7 +67,13 @@ export function Tooltip({
       >
         {children}
       </button>
-      <span role="tooltip" id={tipId} className={s.tip[alignTo]} hidden={!open}>
+      <span
+        role="tooltip"
+        id={tipId}
+        className={cx(s.tip[alignTo], closing && leave.fade)}
+        hidden={!present}
+        onAnimationEnd={handleEnd}
+      >
         {description}
       </span>
     </span>

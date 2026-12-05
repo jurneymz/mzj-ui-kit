@@ -1,328 +1,185 @@
-// Accessibility audit that goes beyond axe: opens every story at six settings (desktop, 320px wide,
-// reduced motion, forced colours, WCAG text spacing, 200% text) and checks reflow, clipped text,
-// text size, target size, focus indicators, heading order, nesting and console errors.
-// Usage: pnpm build-storybook && pnpm audit:a11y
+// Accessibility audit that goes beyond axe: opens every story at six settings (desktop, 320px
+// wide, reduced motion, forced colours, WCAG text spacing, 200% text) and checks reflow, clipped
+// text, text size, target size, focus indicators, heading order, nesting and console errors.
+//
+//   pnpm build-storybook                  first
+//   node scripts/audit.cjs                every story, in English
+//   node scripts/audit.cjs ja             in Japanese
+//   node scripts/audit.cjs en "card|tab"  only the stories whose id matches
+//
+// The checks that look at a page are in scripts/audit/inspectPage.cjs.
 const { chromium } = require('playwright');
 const fs = require('fs');
-const path = require('path');
-const http = require('http');
-const dir = path.join(__dirname, '..', 'storybook-static');
-// Language of the stories: `node scripts/audit.cjs ja`. English when omitted.
-const LOCALE = process.argv[2] || 'en';
+const { serveStorybook, listStories } = require('./lib/serveStorybook.cjs');
+const { inspectPage, focusedElement } = require('./audit/inspectPage.cjs');
+
 const PORT = 6107;
-const types = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.json': 'application/json',
-  '.svg': 'image/svg+xml',
-  '.woff2': 'font/woff2',
-  '.png': 'image/png',
-};
-const server = http
-  .createServer((q, r) => {
-    const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]));
-    fs.readFile(f, (e, b) => {
-      if (e) {
-        r.writeHead(404);
-        r.end();
-        return;
-      }
-      r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
-      r.end(b);
-    });
-  })
-  .listen(PORT);
-const idx = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-// Optional third argument: only stories whose id matches, e.g. `node scripts/audit.cjs en banner`.
+const LOCALE = process.argv[2] || 'en';
 const ONLY = new RegExp(process.argv[3] || '.');
-const stories = Object.values(idx.entries).filter((e) => e.type === 'story' && ONLY.test(e.id));
-const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const inPage = () => {
-  const root = document.querySelector('dialog[open]') || document.getElementById('storybook-root');
-  const vis = (el) => {
-    const r = el.getBoundingClientRect();
-    const cs = getComputedStyle(el);
-    return r.width > 1 && r.height > 1 && cs.visibility !== 'hidden' && cs.display !== 'none';
-  };
-  const hidden = (el) => !!el.closest('[aria-hidden="true"]');
-  const out = {};
-  out.overflow =
-    document.documentElement.scrollWidth > window.innerWidth + 1
-      ? `scrollWidth ${document.documentElement.scrollWidth} > ${window.innerWidth}`
-      : null;
-  const inter = [
-    ...root.querySelectorAll(
-      'a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])',
-    ),
-  ].filter(vis);
-  // What can be pressed. A link whose `::after` covers its card is pressed anywhere on the card.
-  const coversItsBox = (el) => {
-    const cover = getComputedStyle(el, '::after');
-    if (cover.content === 'none') return false;
-    if (cover.position !== 'absolute') return false;
-    return [cover.top, cover.right, cover.bottom, cover.left].every((side) => side === '0px');
-  };
-  const pressBox = (el) => {
-    if (!el.offsetParent) return el.getBoundingClientRect();
-    if (!coversItsBox(el)) return el.getBoundingClientRect();
-    return el.offsetParent.getBoundingClientRect();
-  };
-  out.smallTargets = inter
-    .map((el) => {
-      const r = pressBox(el);
-      return {
-        t: el.tagName + ':' + (el.getAttribute('aria-label') || el.textContent.trim().slice(0, 20)),
-        w: Math.round(r.width),
-        h: Math.round(r.height),
-      };
-    })
-    .filter((o) => Math.min(o.w, o.h) < 24);
-  out.sub44 = inter
-    .map((el) => {
-      const r = pressBox(el);
-      return {
-        t: el.tagName + ':' + (el.getAttribute('aria-label') || el.textContent.trim().slice(0, 20)),
-        w: Math.round(r.width),
-        h: Math.round(r.height),
-      };
-    })
-    .filter((o) => Math.min(o.w, o.h) < 44 && Math.min(o.w, o.h) >= 24);
-  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const small = new Set();
-  while (tw.nextNode()) {
-    const n = tw.currentNode;
-    if (!n.textContent.trim()) continue;
-    const p = n.parentElement;
-    if (!vis(p) || hidden(p)) continue;
-    const fs = parseFloat(getComputedStyle(p).fontSize);
-    if (fs < 14) small.add(`${fs}px "${n.textContent.trim().slice(0, 20)}"`);
-  }
-  out.smallText = [...small];
-  const phrasing = new Set([
-    'SPAN',
-    'A',
-    'BUTTON',
-    'P',
-    'LABEL',
-    'H1',
-    'H2',
-    'H3',
-    'H4',
-    'H5',
-    'H6',
-    'TIME',
-    'FIGCAPTION',
-  ]);
-  const block = new Set([
-    'DIV',
-    'P',
-    'UL',
-    'OL',
-    'SECTION',
-    'TABLE',
-    'H1',
-    'H2',
-    'H3',
-    'H4',
-    'H5',
-    'H6',
-    'HEADER',
-    'FOOTER',
-    'FIGURE',
-    'NAV',
-    'MAIN',
-    'DIALOG',
-  ]);
-  out.nesting = [...root.querySelectorAll('*')]
-    .filter(
-      (el) =>
-        el.parentElement &&
-        phrasing.has(el.parentElement.tagName) &&
-        block.has(el.tagName) &&
-        !(el.parentElement.tagName === 'A' || el.parentElement.tagName === 'FIGCAPTION'),
-    )
-    .map(
-      (el) => `<${el.tagName.toLowerCase()}> inside <${el.parentElement.tagName.toLowerCase()}>`,
-    );
-  out.nestedInteractive = [
-    ...root.querySelectorAll('a a,a button,button a,button button,label button'),
-  ].map((el) => el.outerHTML.slice(0, 60));
-  const ids = {};
-  [...document.querySelectorAll('[id]')].forEach((e) => (ids[e.id] = (ids[e.id] || 0) + 1));
-  out.dupIds = Object.keys(ids).filter((k) => ids[k] > 1);
-  out.hiddenFocusable = [
-    ...root.querySelectorAll(
-      '[aria-hidden="true"] a[href],[aria-hidden="true"] button,[aria-hidden="true"] input',
-    ),
-  ]
-    .filter(vis)
-    .map((el) => el.outerHTML.slice(0, 60));
-  const hs = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => +h.tagName[1]);
-  out.headingSkip = hs.some((l, i) => i && l > hs[i - 1] + 1) ? hs.join('>') : null;
-  out.unnamed = inter
-    .filter(
-      (el) =>
-        !(
-          el.getAttribute('aria-label') ||
-          el.getAttribute('aria-labelledby') ||
-          el.textContent.trim() ||
-          (el.labels && el.labels.length) ||
-          el.getAttribute('title')
-        ),
-    )
-    .map((el) => el.outerHTML.slice(0, 60));
-  // text cut off by an ancestor that hides overflow
-  const clipped = new Set();
-  const tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  while (tw2.nextNode()) {
-    const n = tw2.currentNode;
-    if (!n.textContent.trim()) continue;
-    const p = n.parentElement;
-    if (!vis(p) || hidden(p)) continue;
-    const rg = document.createRange();
-    rg.selectNodeContents(n);
-    const r = rg.getBoundingClientRect();
-    // Text that a part cuts off on purpose (a card of a set height), with the whole of it in
-    // `title`, is marked `data-cut="intended"` and is not a finding.
-    if (p.closest('[data-cut="intended"]')) continue;
-    for (let a = p; a && a !== document.body; a = a.parentElement) {
-      const cs = getComputedStyle(a);
-      if (cs.overflow === 'hidden' || cs.overflowX === 'hidden' || cs.overflowY === 'hidden') {
-        const ar = a.getBoundingClientRect();
-        if (r.right > ar.right + 1 || r.bottom > ar.bottom + 1 || r.left < ar.left - 1)
-          clipped.add('"' + n.textContent.trim().slice(0, 24) + '"');
-      }
-    }
-  }
-  out.clipped = [...clipped];
-  out.running = document.getAnimations().filter((a) => a.playState === 'running').length;
-  return out;
-};
-(async () => {
-  const b = await chromium.launch();
-  let total = 0;
-  const seen = {};
-  const note = (k, s, v) => {
-    const key = k + ' | ' + JSON.stringify(v);
-    if (!seen[key]) {
-      seen[key] = [];
-    }
-    seen[key].push(s);
-    total++;
-  };
-  for (const mode of [
-    { name: 'desktop', w: 1280, h: 900 },
-    { name: 'mobile320', w: 320, h: 800 },
-    { name: 'reduced-motion', w: 1280, h: 900, media: { reducedMotion: 'reduce' } },
-    { name: 'forced-colors', w: 1280, h: 900, media: { forcedColors: 'active' } },
-    {
-      name: 'text-spacing',
-      w: 320,
-      h: 800,
-      css: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}',
-    },
-    { name: 'zoom200', w: 640, h: 450 },
-  ]) {
-    const ctx = await b.newContext({ viewport: { width: mode.w, height: mode.h } });
-    const p = await ctx.newPage();
-    if (mode.media) await p.emulateMedia(mode.media);
-    const cons = [];
-    p.on('console', (m) => {
-      if (
-        ['error', 'warning'].includes(m.type()) &&
-        !/fonts\.g|Failed to load resource|net::ERR|preload assets/.test(m.text())
-      )
-        cons.push(m.text().slice(0, 140));
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+
+/** WCAG 1.4.12: text must survive these spacings. */
+const TEXT_SPACING =
+  '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}' +
+  'p{margin-bottom:2em!important}';
+
+/** The six settings every story is opened at. */
+const SETTINGS = [
+  { name: 'desktop', width: 1280, height: 900, checksFocus: true },
+  { name: 'mobile320', width: 320, height: 800 },
+  { name: 'reduced-motion', width: 1280, height: 900, media: { reducedMotion: 'reduce' } },
+  {
+    name: 'forced-colors',
+    width: 1280,
+    height: 900,
+    media: { forcedColors: 'active' },
+    checksFocus: true,
+  },
+  { name: 'text-spacing', width: 320, height: 800, css: TEXT_SPACING },
+  { name: 'zoom200', width: 640, height: 450, doubleText: true },
+];
+
+/** Findings that are one value for the page, and findings that are a list. */
+const SINGLE = ['overflow', 'headingSkip'];
+const LISTS = [
+  'clipped',
+  'smallTargets',
+  'smallText',
+  'nesting',
+  'nestedInteractive',
+  'dupIds',
+  'hiddenFocusable',
+  'unnamed',
+];
+
+/** Console messages that say nothing about the library (a font or a file the test server lacks). */
+const NOT_OURS = /fonts\.g|Failed to load resource|net::ERR|preload assets/;
+const AXE_IS_BUSY = /already running/;
+/** How many times Tab is pressed in a story to look at its focus indicators. */
+const TAB_STOPS = 25;
+
+/** Every finding, by what it says: the stories it was seen in. */
+const findings = {};
+function note(kind, storyId, value) {
+  const key = `${kind} | ${JSON.stringify(value)}`;
+  if (!findings[key]) findings[key] = [];
+  findings[key].push(storyId);
+}
+
+/** Collects what the page writes to the console, from now on. Returns the list it fills. */
+function listenToConsole(page) {
+  const messages = [];
+  page.on('console', (message) => {
+    if (!['error', 'warning'].includes(message.type())) return;
+    if (NOT_OURS.test(message.text())) return;
+    messages.push(message.text().slice(0, 140));
+  });
+  page.on('pageerror', (error) => messages.push(`pageerror ${error.message.slice(0, 140)}`));
+  return messages;
+}
+
+async function openStory(page, story, setting) {
+  const address = `http://localhost:${PORT}/iframe.html?id=${story.id}&viewMode=story&globals=locale:${LOCALE}`;
+  await page.goto(address);
+  await page.waitForTimeout(450);
+
+  if (setting.css) await page.addStyleTag({ content: setting.css });
+  if (setting.doubleText) {
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
     });
-    p.on('pageerror', (e) => cons.push('pageerror ' + e.message.slice(0, 140)));
-    for (const s of stories) {
-      cons.length = 0;
-      await p.goto(
-        `http://localhost:${PORT}/iframe.html?id=${s.id}&viewMode=story&globals=locale:${LOCALE}`,
-      );
-      await p.waitForTimeout(450);
-      if (mode.css) await p.addStyleTag({ content: mode.css });
-      if (mode.name === 'zoom200')
-        await p.evaluate(() => {
-          document.documentElement.style.fontSize = '200%';
-        });
-      await p.waitForTimeout(mode.css || mode.name === 'zoom200' ? 150 : 0);
-      const r = await p.evaluate(inPage);
-      for (const k of ['overflow', 'headingSkip'])
-        if (r[k]) note(`[${mode.name}] ${k}`, s.id, r[k]);
-      for (const k of [
-        'clipped',
-        'smallTargets',
-        'smallText',
-        'nesting',
-        'nestedInteractive',
-        'dupIds',
-        'hiddenFocusable',
-        'unnamed',
-      ])
-        for (const v of r[k]) note(`[${mode.name}] ${k}`, s.id, v);
-      if (mode.name === 'desktop')
-        for (const v of r.sub44) note('[info] target under 44px', s.id, v);
-      if (mode.name === 'reduced-motion' && r.running)
-        note('[reduced-motion] animations still running', s.id, r.running);
-      for (const c of cons) note(`[${mode.name}] console`, s.id, c);
-      if (mode.name !== 'reduced-motion') {
-        await p.addScriptTag({ content: axe });
-        // Storybook's own accessibility addon may be running axe on the same page: wait and try again.
-        let a;
-        for (let attempt = 0; ; attempt += 1) {
-          try {
-            a = await p.evaluate(() => axe.run('body', { rules: { region: { enabled: false } } }));
-            break;
-          } catch (error) {
-            if (attempt >= 8 || !/already running/.test(error.message)) throw error;
-            await p.waitForTimeout(300);
-          }
-        }
-        for (const v of a.violations)
-          note(`[${mode.name}] axe ${v.id}`, s.id, v.nodes[0].html.slice(0, 80));
-      }
-      if (mode.name === 'desktop' || mode.name === 'forced-colors') {
-        // keyboard: every tab stop must show a focus indicator
-        for (let i = 0; i < 25; i++) {
-          await p.keyboard.press('Tab');
-          const f = await p.evaluate(() => {
-            const e = document.activeElement;
-            if (!e || e === document.body) return null;
-            // The indicator may be on the element, or on a part around it that shows the focus for
-            // it (a card whose title is the link): the nearest one with an outline counts.
-            let shown = e;
-            for (let a = e; a && a !== document.body; a = a.parentElement) {
-              const width = parseFloat(getComputedStyle(a).outlineWidth);
-              const drawn = getComputedStyle(a).outlineStyle !== 'none';
-              if (drawn && width >= 2) {
-                shown = a;
-                break;
-              }
-            }
-            const cs = getComputedStyle(shown);
-            return {
-              t:
-                e.tagName +
-                ':' +
-                (e.getAttribute('aria-label') || e.textContent.trim().slice(0, 20)),
-              ow: parseFloat(cs.outlineWidth),
-              os: cs.outlineStyle,
-            };
-          });
-          if (!f) break;
-          if (!(f.ow >= 2 && f.os !== 'none')) note(`[${mode.name}] no focus indicator`, s.id, f.t);
-        }
-      }
-    }
-    await ctx.close();
   }
-  const keys = Object.keys(seen).sort();
-  for (const k of keys) console.log(k, '  x' + seen[k].length, 'e.g.', seen[k][0]);
-  const failing = keys.filter((k) => !k.startsWith('[info]'));
-  console.log(`\n[${LOCALE}] ${stories.length} stories x 6 settings. Findings: ${failing.length}`);
-  await b.close();
+  // Let the page settle after its text was changed.
+  const changedText = setting.css || setting.doubleText;
+  if (changedText) await page.waitForTimeout(150);
+}
+
+/** Runs axe. Storybook's own accessibility addon may be running it on the same page: try again. */
+async function runAxe(page) {
+  await page.addScriptTag({ content: AXE });
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await page.evaluate(() => axe.run('body', { rules: { region: { enabled: false } } }));
+    } catch (error) {
+      if (attempt >= 8) throw error;
+      if (!AXE_IS_BUSY.test(error.message)) throw error;
+      await page.waitForTimeout(300);
+    }
+  }
+}
+
+/** Tabs through the story: every stop must show where the focus is. */
+async function checkFocusIndicators(page, story, setting) {
+  for (let stop = 0; stop < TAB_STOPS; stop += 1) {
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(focusedElement);
+    if (!focused) return;
+    if (!focused.indicated) note(`[${setting.name}] no focus indicator`, story.id, focused.t);
+  }
+}
+
+async function auditStory(page, story, setting, consoleMessages) {
+  consoleMessages.length = 0;
+  await openStory(page, story, setting);
+  const found = await page.evaluate(inspectPage);
+  const at = `[${setting.name}]`;
+
+  for (const kind of SINGLE) {
+    if (found[kind]) note(`${at} ${kind}`, story.id, found[kind]);
+  }
+  for (const kind of LISTS) {
+    for (const value of found[kind]) note(`${at} ${kind}`, story.id, value);
+  }
+  // Not a failure: the DADS target is 44px where the layout allows, 24px is the rule.
+  if (setting.name === 'desktop') {
+    for (const target of found.sub44) note('[info] target under 44px', story.id, target);
+  }
+  for (const message of consoleMessages) note(`${at} console`, story.id, message);
+
+  // With reduced motion asked for nothing may move, and axe is not run a second time.
+  if (setting.name === 'reduced-motion') {
+    if (found.running) note(`${at} animations still running`, story.id, found.running);
+    return;
+  }
+
+  const axe = await runAxe(page);
+  for (const violation of axe.violations) {
+    note(`${at} axe ${violation.id}`, story.id, violation.nodes[0].html.slice(0, 80));
+  }
+  if (setting.checksFocus) await checkFocusIndicators(page, story, setting);
+}
+
+async function main() {
+  const server = await serveStorybook(PORT);
+  const browser = await chromium.launch();
+  const stories = listStories().filter((story) => ONLY.test(story.id));
+
+  for (const setting of SETTINGS) {
+    const context = await browser.newContext({
+      viewport: { width: setting.width, height: setting.height },
+    });
+    const page = await context.newPage();
+    if (setting.media) await page.emulateMedia(setting.media);
+    const consoleMessages = listenToConsole(page);
+
+    for (const story of stories) await auditStory(page, story, setting, consoleMessages);
+    await context.close();
+  }
+
+  const kinds = Object.keys(findings).sort();
+  for (const kind of kinds) {
+    console.log(kind, `  x${findings[kind].length}`, 'e.g.', findings[kind][0]);
+  }
+  const failing = kinds.filter((kind) => !kind.startsWith('[info]'));
+  console.log(
+    `\n[${LOCALE}] ${stories.length} stories x ${SETTINGS.length} settings. Findings: ${failing.length}`,
+  );
+
+  await browser.close();
   server.close();
-  process.exit(failing.length ? 1 : 0);
-})();
+  let exitCode = 0;
+  if (failing.length > 0) exitCode = 1;
+  process.exit(exitCode);
+}
+
+main();

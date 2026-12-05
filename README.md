@@ -56,7 +56,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `AttachmentList`, `Attachment`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating`          |
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                                                                     |
 | Answer state      | `useConversation`, `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                                                 |
-| Long text         | `Prose`, `CodeBlock`, `Disclosure`                                                                                                                                  |
+| Long text         | `Prose`, `CodeBlock`, `Disclosure`, `Accordion`, `AccordionItem`                                                                                                    |
 | Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`                                                        |
 | Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                                                                    |
 
@@ -225,6 +225,23 @@ There is no chat-only screen component: a conversation is put together from part
   empty and what to do next.
 - Examples / Chat and AI / Agent shows them together.
 
+### Accordion
+
+```tsx
+<Accordion>
+  <AccordionItem title="Who can apply?" defaultOpen>
+    ...
+  </AccordionItem>
+  <AccordionItem title="What documents do I need?">...</AccordionItem>
+</Accordion>
+```
+
+- The DADS accordion, on the browser's own `<details>`: it works with the keyboard and "find in
+  page" opens the item that holds the word.
+- Several items can be open at once. Give them the same `name` and opening one closes the others.
+- `open` and `onOpenChange` let the app keep which are open; left out, each item keeps it itself.
+- The heading is an `h3` (`headingLevel`). For one line that hides a detail, use `Disclosure`.
+
 ### Cards
 
 ```tsx
@@ -368,6 +385,8 @@ that appears, the side panel sliding in and out. There is one length, in the the
   tooltip), `drop` (a menu, a calendar, a list of choices), `settle` (a new line of a log), `grow` (a dialog), `pop` (the tick of something done), `fromRight` (the
   side panel), `fromEdge` (the drawer); going away, `fade`, `toRight` and `shrink` (words leaving a sentence). Change one there and
   every part that uses it follows.
+- What was closed fades out before it leaves the page: a toast, a menu, a tooltip, and the side
+  panel (which slides away). `usePresence` keeps a part in the page until its way out has ended.
 - An app gives one to anything with a class: `import { enter } from 'mzj-ui-kit'`, then
   `<Card className={enter.rise} />`. In a style of the library: `style([enter.rise, { ... }])`,
   or inside a selector `'&[open]': entering.grow`. No keyframes anywhere else.
@@ -949,6 +968,11 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 | `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                  |
 | `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |
 | `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                              |
+
+The scripts behind these are in `scripts/`: the behaviour tests in `scripts/behaviour/` (one file
+for each part of the library: forms, dates, files, chat, data, screens), the checks of the audit in
+`scripts/audit/inspectPage.cjs`, and what both share in `scripts/lib/`. They follow the same code
+rules as the library; `pnpm lint` checks them too.
 
 ## Releasing
 

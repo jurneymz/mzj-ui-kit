@@ -94,6 +94,7 @@ before sending → `CompletionMessage` in place of the form.
 | Nothing here                              | `EmptyState`                                     |
 | How much of a limit is used               | `UsageMeter`                                     |
 | A word that needs explaining              | `Term`                                           |
+| Questions and answers, settings in groups | `Accordion` of `AccordionItem`s                  |
 | Something small with more to say on hover | `Tooltip`                                        |
 
 ### Data

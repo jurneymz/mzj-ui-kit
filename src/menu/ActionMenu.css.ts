@@ -2,6 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { forcedColors, reducedMotion } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
+import { leave } from '../theme/motion.css';
 
 export const root = style({ position: 'relative', display: 'inline-flex', flex: 'none' });
 
@@ -57,3 +58,6 @@ export const item = styleVariants({
   danger: [itemBase, { color: vars.color.error }],
 });
 export const itemLabel = style({ flex: 1, minWidth: 0, overflowWrap: 'anywhere' });
+
+/** On its way out after it was closed: it fades, and cannot be pressed meanwhile. */
+export const leaving = style([leave.fade, { pointerEvents: 'none' }]);

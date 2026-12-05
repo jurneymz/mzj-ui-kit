@@ -89,6 +89,15 @@ export const storyDictionary = {
   // motion
   Play: '再生',
 
+  // accordion
+  'Who can apply?': '誰が申請できますか',
+  'Businesses with 20 employees or fewer that are registered in the prefecture.':
+    '従業員20人以下で、県内に登記のある事業者が対象です。',
+  'An identity document, your bank account details and the tax return of last year.':
+    '本人確認書類、口座情報、前年の確定申告書が必要です。',
+  'About two weeks from the day all the documents have arrived.':
+    'すべての書類が届いた日から、約2週間かかります。',
+
   // table
   'Three sample rows': 'サンプルの3行',
   Currency: '通貨',

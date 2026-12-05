@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usePrefersReducedMotion } from '../theme/usePrefersReducedMotion';
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 export interface Presence {
   /** Keep it in the page: it is open, or still on its way out. */
@@ -13,6 +13,9 @@ export interface Presence {
 /**
  * Lets something leave with an animation. The app only says `open`; this keeps the part in the page
  * until the animation has ended. With reduced motion there is no animation, so it leaves at once.
+ *
+ * Draw the part while `present`; give it a `leave` movement while `closing`; call `finish` from
+ * its `onAnimationEnd`.
  */
 export function usePresence(open: boolean): Presence {
   const reducedMotion = usePrefersReducedMotion();

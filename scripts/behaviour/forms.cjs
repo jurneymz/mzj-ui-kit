@@ -1,0 +1,361 @@
+// Forms: fields, errors, the form libraries, choosing from a list.
+// Part of the behaviour tests: see ../behaviour.cjs.
+const { devices } = require('playwright');
+const { expect, story, toIso } = require('./harness.cjs');
+
+module.exports = {
+  async 'plain form: errors, focus, submit'(page) {
+    await page.goto(story('examples-forms-contact-form--default'));
+    await page.getByRole('button', { name: 'Send' }).click();
+    const name = page.getByRole('textbox', { name: /Name/ });
+    expect(
+      'focus moves to the first field with an error',
+      await name.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    expect('the field is marked invalid', await name.getAttribute('aria-invalid'), 'true');
+    expect(
+      'the error is linked to the field',
+      await name.evaluate(
+        (el) => document.getElementById(el.getAttribute('aria-describedby')).textContent,
+      ),
+      'Enter your name.',
+    );
+    await name.fill('Hana Tanaka');
+    await page.getByRole('textbox', { name: /Email/ }).fill('hana@example.com');
+    await page.getByRole('combobox', { name: /Topic/ }).selectOption('billing');
+    await page.getByRole('radio', { name: 'Email' }).check();
+    await page.getByRole('checkbox', { name: /agree/ }).check();
+    await page.getByRole('button', { name: 'Send' }).click();
+    expect('no field is left invalid', await page.locator('[aria-invalid="true"]').count(), 0);
+    const dialog = page.getByRole('dialog');
+    expect('a dialog asks before sending', await dialog.getByText('Send this message?').count(), 1);
+    expect('and shows what was entered', await dialog.locator('dd').allTextContents(), [
+      'Hana Tanaka',
+      'hana@example.com',
+      'Billing',
+      'Email',
+    ]);
+    await dialog.getByRole('button', { name: 'Back' }).click();
+    expect(
+      'Back returns to the form with the values kept',
+      [await dialog.count(), await name.inputValue()],
+      [0, 'Hana Tanaka'],
+    );
+    await page.getByRole('button', { name: 'Send' }).click();
+    await dialog.getByRole('button', { name: 'Send' }).click();
+    expect('the form is replaced by the result', await page.locator('form').count(), 0);
+    expect(
+      'and focus moves to the result',
+      await page.evaluate(() => document.activeElement.textContent),
+      'Message sent',
+    );
+    await page.getByRole('button', { name: 'Send another message' }).click();
+    expect(
+      'a new form starts empty',
+      await page.getByRole('textbox', { name: /Name/ }).inputValue(),
+      '',
+    );
+  },
+
+  async 'React Hook Form: register, errors, upload guard, reset'(page) {
+    await page.goto(story('examples-forms-contact-form-react-hook-form--default'));
+    await page.getByRole('button', { name: 'Send' }).click();
+    const name = page.getByRole('textbox', { name: /Name/ });
+    expect(
+      'focus moves to the first field with an error',
+      await name.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    expect('five errors are shown', await page.locator('p:has(svg)').count(), 5);
+    expect(
+      'and listed at the top in the order of the fields',
+      await page.getByRole('alert').first().locator('li').allTextContents(),
+      [
+        'Enter your name.',
+        'Enter an email address that includes @.',
+        'Select a topic.',
+        'Choose how we should reply.',
+        'Agree to the terms to continue.',
+      ],
+    );
+    await name.fill('Hana Tanaka');
+    const email = page.getByRole('combobox', { name: /Email/ });
+    await email.click();
+    await page.keyboard.type('hana@g');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(
+      'a suggestion chosen with the keyboard reaches the form',
+      await email.inputValue(),
+      'hana@gmail.com',
+    );
+    await page.getByRole('combobox', { name: /Topic/ }).selectOption('billing');
+    await page.getByRole('radio', { name: 'Phone' }).check();
+    await page.getByRole('checkbox', { name: /agree/ }).check();
+    await page
+      .locator('input[type=file]')
+      .setInputFiles([
+        { name: 'report.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(2000) },
+      ]);
+    await page.getByRole('button', { name: 'Send' }).click();
+    expect(
+      'submitting while a file uploads is blocked',
+      await page.getByTestId('values').count(),
+      0,
+    );
+    expect(
+      'and says why, at the field and in the summary',
+      await page.getByText('Wait until every file has finished uploading.').count(),
+      2,
+    );
+    await page.getByText('Uploaded', { exact: true }).waitFor({ timeout: 8000 });
+    await page.getByRole('button', { name: 'Send' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Send' }).click();
+    const values = JSON.parse(await page.getByTestId('values').textContent());
+    expect(
+      'the submitted values',
+      { ...values, files: values.files.length },
+      {
+        name: 'Hana Tanaka',
+        email: 'hana@gmail.com',
+        topic: 'billing',
+        message: '',
+        reply: 'phone',
+        files: 1,
+        agree: true,
+      },
+    );
+    await page.getByRole('button', { name: 'Send another message' }).click();
+    expect(
+      'a new form starts empty',
+      [await name.inputValue(), await email.inputValue()],
+      ['', ''],
+    );
+    expect('with no radio chosen', await page.getByRole('radio', { checked: true }).count(), 0);
+  },
+
+  async 'combobox: filter, choose, leave'(page) {
+    await page.goto(story('parts-form-combobox--empty'));
+    const box = page.getByRole('combobox', { name: 'Prefecture' });
+    const sent = () => page.locator('input[name="prefecture"]').inputValue();
+    await box.click();
+    expect('clicking opens the whole list', await page.getByRole('option').count(), 13);
+    await page.keyboard.type('ka');
+    expect('typing narrows it down', await page.getByRole('option').allTextContents(), [
+      'Hokkaido',
+      'Kanagawa',
+      'Osaka',
+      'Fukuoka',
+    ]);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter chooses the active row',
+      [await box.inputValue(), await sent()],
+      ['Kanagawa', 'kanagawa'],
+    );
+    await box.fill('zzz');
+    expect('no match says so', await page.getByText('Nothing matches').first().isVisible(), true);
+    await page.keyboard.press('Tab');
+    expect(
+      'leaving with text that matches nothing keeps the last choice',
+      [await box.inputValue(), await sent()],
+      ['Kanagawa', 'kanagawa'],
+    );
+    await box.fill('');
+    await page.keyboard.press('Tab');
+    expect('emptying the input clears the choice', await sent(), '');
+  },
+
+  async 'switch and date input'(page) {
+    await page.goto(story('parts-form-switch--off'));
+    const toggle = page.getByRole('switch', { name: 'Email notifications' });
+    expect('the switch starts off', await toggle.getAttribute('aria-checked'), 'false');
+    await page.getByText('Email notifications').click();
+    expect('pressing the label turns it on', await toggle.getAttribute('aria-checked'), 'true');
+    await toggle.press('Space');
+    expect('Space turns it off', await toggle.getAttribute('aria-checked'), 'false');
+
+    await page.goto(story('parts-dates-dateinput--with-error'));
+    const day = page.getByRole('textbox', { name: 'Day' });
+    expect(
+      'each box is marked invalid by the fieldset',
+      await day.getAttribute('aria-invalid'),
+      'true',
+    );
+    expect(
+      'the three boxes belong to the question',
+      await page
+        .getByRole('group', { name: /Date of birth/ })
+        .getByRole('textbox')
+        .count(),
+      3,
+    );
+  },
+
+  async 'React Hook Form: combobox, date range and switch'(page) {
+    await page.goto(story('examples-forms-booking-form-react-hook-form--default'));
+    const send = page.getByRole('button', { name: 'Send' });
+    await send.waitFor();
+    await send.click();
+    expect(
+      'both problems are listed',
+      await page.getByRole('alert').first().locator('li').allTextContents(),
+      ['Choose a prefecture.', 'Enter both dates.'],
+    );
+    const prefecture = page.getByRole('combobox', { name: /Prefecture/ });
+    expect(
+      'focus moves to the combobox',
+      await prefecture.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await prefecture.fill('kyo');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+
+    const boxes = page.getByRole('textbox');
+    const type = async (index, text) => boxes.nth(index).fill(text);
+    // start 2025-02-18, end 2025-02-12: the wrong way round
+    for (const [index, text] of [
+      [0, '2025'],
+      [1, '2'],
+      [2, '18'],
+      [3, '2025'],
+      [4, '2'],
+      [5, '12'],
+    ]) {
+      await type(index, text);
+    }
+    await send.click();
+    expect(
+      'a range that ends before it starts is refused',
+      await page.getByRole('alert').first().locator('li').allTextContents(),
+      ['Enter an end date on or after the start date.'],
+    );
+    expect(
+      'and focus moves to the first date box',
+      await boxes.nth(0).evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await type(5, '21');
+    await page.getByRole('switch').click();
+    await send.click();
+    const values = JSON.parse(await page.getByTestId('values').textContent());
+    expect(
+      'the form receives the option value, the two dates and the switch',
+      [values.prefecture, toIso(values.period.start), toIso(values.period.end), values.notify],
+      ['kyoto', '2025-2-18', '2025-2-21', false],
+    );
+  },
+
+  async 'email suggestions: keyboard, pointer, scrolling'(page) {
+    await page.goto(story('parts-form-formfield--email-with-domains'));
+    const box = page.getByRole('combobox', { name: 'Email address' });
+    const active = () =>
+      box.evaluate(
+        (el) =>
+          document.getElementById(el.getAttribute('aria-activedescendant') || '')?.textContent ??
+          null,
+      );
+    await box.click();
+    await page.keyboard.type('hana');
+    expect('nothing is offered before "@"', await box.getAttribute('aria-expanded'), 'false');
+    await page.keyboard.type('@');
+    expect('the list opens after "@"', await box.getAttribute('aria-expanded'), 'true');
+    const total = await page.getByRole('option').count();
+    await page.keyboard.press('ArrowUp');
+    expect(
+      'Up from the top wraps to the last row',
+      await active(),
+      await page
+        .getByRole('option')
+        .nth(total - 1)
+        .textContent(),
+    );
+    expect(
+      'the active row is scrolled into view',
+      await page.evaluate(() => {
+        const list = document.querySelector('[role=listbox]').getBoundingClientRect();
+        const row = document.querySelector('[aria-selected=true]').getBoundingClientRect();
+        return row.top >= list.top - 1 && row.bottom <= list.bottom + 1;
+      }),
+      true,
+    );
+    // The height is that of five rows of text: measured once the font is there.
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      'the list shows five rows at most',
+      await page
+        .getByRole('listbox')
+        .evaluate((el) => Math.round(el.getBoundingClientRect().height) <= 230),
+      true,
+    );
+    await page.keyboard.press('Escape');
+    expect('Esc closes the list', await box.getAttribute('aria-expanded'), 'false');
+    expect('and keeps what was typed', await box.inputValue(), 'hana@');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect('Enter takes the active suggestion', await box.inputValue(), 'hana@example.co.jp');
+    await box.fill('hana@g');
+    await page.getByRole('option', { name: 'hana@gmail.com' }).click();
+    expect('a click takes a suggestion', await box.inputValue(), 'hana@gmail.com');
+    expect(
+      'focus stays in the input',
+      await box.evaluate((el) => el === document.activeElement),
+      true,
+    );
+  },
+
+  async 'Japanese: built-in text and sample text switch together'(page) {
+    await page.goto(story('examples-forms-contact-form-react-hook-form--default', 'ja'));
+    await page.getByRole('button', { name: '送信' }).click();
+    expect(
+      'the page language is set',
+      await page.evaluate(() => document.documentElement.lang),
+      'ja',
+    );
+    expect(
+      'errors are Japanese',
+      await page.locator('p:has(svg)').first().textContent(),
+      '氏名を入力してください。',
+    );
+    expect('"Required" is Japanese', await page.getByText('必須').first().isVisible(), true);
+    expect(
+      'the upload button is Japanese',
+      await page.getByRole('button', { name: 'ファイルを選択' }).count(),
+      1,
+    );
+  },
+
+  async 'touch screens: no sticky hover, larger targets'(page, { browser }) {
+    const context = await browser.newContext({ ...devices['iPhone 13'] });
+    const phone = await context.newPage();
+    await phone.goto(story('parts-actions-button--outline'));
+    const button = phone.getByRole('button').first();
+    const before = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await button.tap();
+    expect(
+      'a tap leaves no hover style behind',
+      await button.evaluate((el) => getComputedStyle(el).backgroundColor),
+      before,
+    );
+    await phone.goto(story('parts-actions-button--sizes'));
+    expect(
+      'the small button grows to 44px',
+      await phone
+        .getByRole('button', { name: 'Small' })
+        .evaluate((el) => el.getBoundingClientRect().height),
+      44,
+    );
+    await phone.goto(story('parts-files-fileupload--multiple'));
+    expect(
+      'the drop hint is hidden',
+      await phone.getByText('or drop files here').isVisible(),
+      false,
+    );
+    await context.close();
+  },
+};
