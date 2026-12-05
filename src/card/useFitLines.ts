@@ -1,14 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useMeasureAgain } from './useMeasureAgain';
 
 interface Fit {
-  /** The text this was worked out for. */
-  text: string;
   /** The size this text needs by itself: 0 is the largest. */
   own: number;
-  /** The size of the room when `own` was worked out: in another room it is worked out again. */
-  room: string;
-  /** Goes up when the room changes size by itself (the window), so the measuring runs again. */
-  round: number;
+  /** What it was worked out for (the text and the size of its room). */
+  madeFor: string;
 }
 
 function sizeOf(room: HTMLElement) {
@@ -21,7 +18,7 @@ function sizeOf(room: HTMLElement) {
  * tried; if the text needs more, it tries the next smaller size; at the last size the text is cut
  * at that many lines.
  *
- * A size made smaller is remembered together with the room it was made smaller for; in a room of
+ * A smaller size is remembered together with what it was made for; for another text or a room of
  * another size the search starts from the largest size again. `around` is whatever else changes
  * the room (the size of the title above): when it changes, the room is measured again.
  *
@@ -31,17 +28,10 @@ function sizeOf(room: HTMLElement) {
 export function useFitLines(text: string, lastStep: number, atLeast = 0, around: unknown = null) {
   const roomRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
-  const [fit, setFit] = useState<Fit>({ text, own: 0, room: '', round: 0 });
-
-  // Another text: from the largest size again.
-  let current = fit;
-  if (fit.text !== text) {
-    current = { text, own: 0, room: '', round: fit.round };
-    setFit(current);
-  }
-  const { own, room: fittedRoom, round } = current;
+  const [fit, setFit] = useState<Fit>({ own: 0, madeFor: '' });
+  const { times, again } = useMeasureAgain();
   // The other cards of the grid may ask for a smaller size than this text needs by itself.
-  const step = Math.max(own, atLeast);
+  const step = Math.max(fit.own, atLeast);
 
   // Before the browser paints, so a size that does not fit is never seen.
   useLayoutEffect(() => {
@@ -49,14 +39,13 @@ export function useFitLines(text: string, lastStep: number, atLeast = 0, around:
     const words = textRef.current;
     if (!room) return;
     if (!words) return;
-    const size = sizeOf(room);
+    const now = `${sizeOf(room)}\n${text}`;
 
-    // Made smaller for a room of another size: that answer is old.
-    const madeSmaller = own > 0;
-    const forAnotherRoom = fittedRoom !== size;
-    const isOld = madeSmaller && forAnotherRoom;
+    // Made smaller for something else: that answer is old.
+    const madeSmaller = fit.own > 0;
+    const isOld = madeSmaller && fit.madeFor !== now;
     if (isOld) {
-      setFit({ text, own: 0, room: size, round });
+      setFit({ own: 0, madeFor: now });
       return;
     }
 
@@ -72,8 +61,8 @@ export function useFitLines(text: string, lastStep: number, atLeast = 0, around:
 
     // Too long for the room, and a smaller size is left to try.
     const shrinks = needs > holds && step < lastStep;
-    if (shrinks) setFit({ text, own: step + 1, room: size, round });
-  }, [text, own, fittedRoom, step, lastStep, round, around]);
+    if (shrinks) setFit({ own: step + 1, madeFor: now });
+  }, [text, fit, step, lastStep, times, around]);
 
   // The room changed size without a render (the window got another width): measure again.
   useLayoutEffect(() => {
@@ -85,11 +74,11 @@ export function useFitLines(text: string, lastStep: number, atLeast = 0, around:
       const now = sizeOf(room);
       if (now === before) return;
       before = now;
-      setFit((last) => ({ ...last, round: last.round + 1 }));
+      again();
     });
     observer.observe(room);
     return () => observer.disconnect();
-  }, []);
+  }, [again]);
 
-  return { roomRef, textRef, step, own };
+  return { roomRef, textRef, step, own: fit.own };
 }

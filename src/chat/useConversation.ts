@@ -50,7 +50,6 @@ function lastQuestion(turns: ConversationTurn[]) {
  */
 export function useConversation({ send, initialTurns = [] }: ConversationOptions) {
   const [turns, setTurns] = useState(initialTurns);
-  const [busy, setBusy] = useState(false);
   const nextId = useRef(initialTurns.length);
   // The answer being written: its turn, and the switch that stops it. `null` when nothing runs.
   const running = useRef<{ id: number; abort: AbortController } | null>(null);
@@ -87,7 +86,6 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
       if (running.current === null) return;
       if (running.current.id !== id) return;
       running.current = null;
-      setBusy(false);
       apply(id, event);
     },
     [apply],
@@ -101,7 +99,6 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
       running.current = { id, abort };
 
       setTurns((before) => [...before, { id, role: 'assistant', text: '', answer: emptyAnswer }]);
-      setBusy(true);
 
       // Events of an answer that was stopped, or replaced by a newer one, are dropped.
       const emit = (event: AnswerEvent) => {
@@ -153,6 +150,10 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
     setTurns((before) => before.slice(0, -1));
     void answer(question);
   }, [answer]);
+
+  // Not kept apart from the turns: an answer is being written exactly when the last turn says so.
+  const last = turns[turns.length - 1];
+  const busy = last !== undefined && last.answer.status === 'writing';
 
   return { turns, busy, ask, stop, regenerate };
 }
