@@ -4,6 +4,35 @@ const { devices } = require('playwright');
 const { expect, story, toIso } = require('./harness.cjs');
 
 module.exports = {
+  async 'busy button: stays reachable, does nothing when pressed'(page) {
+    await page.goto(story('parts-actions-button--busy-in-a-form'));
+    const count = page.locator('output');
+    await page.getByRole('button', { name: 'Save' }).click();
+    const busy = page.getByRole('button', { name: 'Saving...' });
+    await busy.waitFor();
+    expect('the first press sends the form', (await count.innerText()).trim(), 'Times sent: 1');
+
+    // Forced: the test tool itself will not press a button that says it is disabled.
+    await busy.click({ force: true });
+    await busy.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Space');
+    expect(
+      'pressed again while busy, by pointer, Enter and Space, the form is not sent again',
+      (await count.innerText()).trim(),
+      'Times sent: 1',
+    );
+    expect(
+      'a busy button can still be focused, and says it cannot be used now',
+      [
+        await busy.evaluate((button) => button === document.activeElement),
+        await busy.getAttribute('aria-disabled'),
+        await busy.isDisabled(),
+      ],
+      [true, 'true', true],
+    );
+  },
+
   async 'plain form: errors, focus, submit'(page) {
     await page.goto(story('examples-forms-contact-form--default'));
     await page.getByRole('button', { name: 'Send' }).click();
@@ -337,6 +366,15 @@ module.exports = {
     const button = phone.getByRole('button').first();
     const before = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
     await button.tap();
+    // The browser keeps a tapped button "pressed" for a moment, and the colour then fades back:
+    // give it that moment. A hover style that stuck would still be there after it.
+    await phone
+      .waitForFunction(
+        ([el, colour]) => getComputedStyle(el).backgroundColor === colour,
+        [await button.elementHandle(), before],
+        { timeout: 2000 },
+      )
+      .catch(() => {});
     expect(
       'a tap leaves no hover style behind',
       await button.evaluate((el) => getComputedStyle(el).backgroundColor),

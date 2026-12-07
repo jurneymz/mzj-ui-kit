@@ -80,7 +80,21 @@ module.exports = {
       ],
       [1, 1],
     );
+    // Counts the requests that are cancelled from here on.
+    await page.evaluate(() => {
+      window.cancelled = 0;
+      const cancel = AbortController.prototype.abort;
+      AbortController.prototype.abort = function countAndCancel(reason) {
+        window.cancelled += 1;
+        return cancel.call(this, reason);
+      };
+    });
     await stop.click();
+    expect(
+      'Stop cancels the request itself (its signal), so the backend can stop working too',
+      await page.evaluate(() => window.cancelled),
+      1,
+    );
     expect(
       'Stop ends the answer and Send comes back',
       [await stop.count(), await page.getByRole('button', { name: 'Send' }).count()],

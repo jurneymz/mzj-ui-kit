@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DownloadIcon, InboxIcon, NewWindowIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
+import { BusySubmit } from '../storybook/BusySubmit';
 import { Button } from './Button';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
@@ -31,6 +32,11 @@ export const Outline: Story = { args: { variant: 'outline' } };
 export const Text: Story = { args: { variant: 'text' } };
 export const WithIcon: Story = { args: { icon: 'Download', children: 'Download' } };
 export const Busy: Story = { args: { busy: true, children: 'Saving...' } };
+/**
+ * A busy button of a form does not send the form again: press it, then press it once more, or
+ * press Enter on it. The count stays at 1.
+ */
+export const BusyInAForm: Story = { render: () => <BusySubmit /> };
 /** The native `disabled` attribute and `busy` look the same. Only `busy` stays reachable by keyboard. */
 export const Disabled: Story = {
   render: (args) => (
