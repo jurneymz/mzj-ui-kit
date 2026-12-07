@@ -264,9 +264,77 @@ module.exports = {
     await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
     await page.waitForFunction(() => document.querySelector('dialog[open]') === null);
     expect(
-      'after deleting, the row and its button are gone: the focus is put somewhere, not dropped',
-      (await focusedName()) !== 'BODY',
-      true,
+      'after deleting, the row and its button are gone: the focus goes to the list',
+      await focusedName(),
+      'Conversations',
+    );
+  },
+
+  async 'document review: marks lead to findings, the bar counts what is dealt with'(page) {
+    await page.setViewportSize({ width: 1280, height: 700 });
+    await page.goto(story('examples-chat-and-ai-document-review--nothing-handled'));
+    const mark = page.getByRole('link', { name: /Finding 3/ });
+    await mark.waitFor();
+    expect(
+      'a mark in the text is a link that says its number, how much it weighs, and the words',
+      (await mark.innerText()).replace(/\s+/g, ' ').trim(),
+      '3 Finding 3, Recommended: building work 400,000 yen.',
+    );
+    await mark.click();
+    expect(
+      'it leads to the finding of the same number, which scrolls into view',
+      [
+        new URL(page.url()).hash,
+        await page.locator('#finding-3').evaluate((card) => {
+          const box = card.getBoundingClientRect();
+          return box.top >= 0 && box.top < window.innerHeight;
+        }),
+      ],
+      ['#finding-3', true],
+    );
+    expect(
+      'a finding says its severity in a word, not by colour alone',
+      await page.locator('#finding-1').getByText('Required', { exact: true }).count(),
+      1,
+    );
+
+    const bar = page.getByRole('progressbar', { name: 'Handled' });
+    const confirm = page.getByRole('button', { name: /Required findings left|Confirm/ });
+    expect(
+      'at first nothing is dealt with, and the button says what is left instead of only being grey',
+      [
+        await bar.getAttribute('aria-valuenow'),
+        await confirm.innerText(),
+        await confirm.getAttribute('aria-disabled'),
+      ],
+      ['0', 'Required findings left: 2', 'true'],
+    );
+    const stays = () =>
+      confirm.evaluate((button) => {
+        const box = button.getBoundingClientRect();
+        return box.bottom <= window.innerHeight && box.top >= window.innerHeight - 120;
+      });
+    expect('the bar is at the bottom of the window', await stays(), true);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    expect('and stays there when the page is scrolled', await stays(), true);
+
+    await page.locator('#finding-1').getByRole('checkbox', { name: 'Handled' }).check();
+    await page.locator('#finding-2').getByRole('checkbox', { name: 'Handled' }).check();
+    expect(
+      'with every required finding dealt with the count has moved and the button can be pressed',
+      [
+        await bar.getAttribute('aria-valuenow'),
+        await confirm.innerText(),
+        await confirm.getAttribute('aria-disabled'),
+      ],
+      ['2', 'Confirm', 'false'],
+    );
+
+    await page.getByRole('radio', { name: 'Findings only' }).check();
+    expect(
+      'Findings only hides the reasons',
+      await page.getByText('The purpose and the budget of an application must agree.').count(),
+      0,
     );
   },
 

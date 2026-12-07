@@ -155,3 +155,31 @@ export const motionBox = style({
   fontFamily: vars.font.mono,
   ...text.caption,
 });
+
+/* Document review: a sheet of the document, and a part of it that still has to be filled in */
+export const sheet = style({
+  display: 'grid',
+  gap: vars.space[24],
+  padding: vars.space[24],
+  border: `1px solid ${vars.color.divider}`,
+  borderRadius: vars.radius[8],
+  background: vars.color.surface,
+});
+export const sheetPart = style({ display: 'grid', gap: vars.space[8] });
+export const missing = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: vars.space[12],
+  padding: vars.space[16],
+  borderRadius: vars.radius[8],
+  background: vars.color.errorSubtle,
+});
+export const missingName = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: vars.space[8],
+});
+export const panelStack = style({ display: 'grid', gap: vars.space[24] });

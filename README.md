@@ -50,6 +50,7 @@ Every component has a page in Storybook with its states and its props. This is t
 | Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                                                                            |
 | Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                                                                          |
 | Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                                                                   |
+| Review            | `Finding`, `FindingList`, `FindingSummary`, `FindingMark`, `ActionBar`, `ProgressCount`                                                                                      |
 | Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                                                                               |
 | Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `SelectionBar`, `FilterBar`, `FilterField`, `SearchBox`, `CopyField`, `CardGrid`, `Card`          |
 | Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                                                                        |
@@ -593,6 +594,50 @@ General parts for showing what a search found and what it suggests. They go anyw
   sentence and the words after it close up, and the mark on what won fades to plain text. It
   takes three times the usual length (`vars.motion.follow`), because the words around it move.
   On its own, `<TextDiff settle="after" />` (or `"before"`) does the same.
+
+### Reviewing a document
+
+A document at the left, what a review found in it at the right, and a bar at the bottom that
+says how far the person is (see Examples / Chat and AI / Document review):
+
+```tsx
+<SplitLayout
+  panel={
+    <SidePanel title="Findings">
+      <FindingSummary required={2} recommended={1} />
+      <FindingList severity="required" note="Deal with these before you confirm.">
+        <Finding id="finding-1" index={1} severity="required" where="1 Purpose" basis="Rule"
+          title="It says no building work is planned, but the budget lists building work.">
+          The purpose and the budget of an application must agree.
+        </Finding>
+      </FindingList>
+    </SidePanel>
+  }
+>
+  <p>
+    We will make our shop easier to enter.{' '}
+    <FindingMark index={1} severity="required" href="#finding-1">No building work is planned.</FindingMark>
+  </p>
+</SplitLayout>
+
+<ActionBar action={<Button aria-disabled={left > 0}>{left > 0 ? `Required findings left: ${left}` : 'Confirm'}</Button>}>
+  <ProgressCount label="Handled" value={handled} max={3} />
+</ActionBar>
+```
+
+- A `Finding` and its `FindingMark` share a number; the mark is a link to the finding (`href` to
+  its `id`). The severity is `required` or `recommended`, always written as a word: the red and
+  the yellow only add to it.
+- `Finding` takes anything as children: the reason, a `CitationMark`, a `TextDiff` of the
+  correction, buttons or a `Checkbox` to mark it as dealt with. What "dealt with" means is the
+  app's.
+- `ActionBar` stays at the bottom of the window, from edge to edge (inside `AppShell` too). Put
+  it last in the page. While its button cannot be used, mark the button `aria-disabled` and let
+  its text say what is left: a grey button that does not say why is a dead end.
+- `ProgressCount` is a count and a bar ("Handled 2 / 6") for work done one thing at a time.
+  `UsageMeter` is for how much of a limit is used.
+- A part of the document that is still empty needs no part of its own: a `Badge tone="error"`
+  beside its name and a `Button` to fill it in.
 
 ### Content with a panel at the right
 

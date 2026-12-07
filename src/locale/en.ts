@@ -79,6 +79,11 @@ export const en: Messages = {
     nearLimit: (percent) => `${percent}% used. Close to the limit.`,
     overLimit: (percent) => `${percent}% used. The limit is reached.`,
   },
+  review: {
+    required: 'Required',
+    recommended: 'Recommended',
+    finding: (index) => `Finding ${index}`,
+  },
   suggestion: {
     list: 'Suggestions',
     accept: 'Apply',

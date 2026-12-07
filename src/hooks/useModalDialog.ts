@@ -25,7 +25,12 @@ export function useModalDialog(
       return;
     }
     dialog.close();
-    const dropped = document.activeElement === document.body;
-    if (dropped) fallback?.current?.focus();
+    // Nowhere to go back to: the focus is still on a button of the closed dialog (and falls
+    // off it a moment later), or has already fallen to the top of the page.
+    const focused = document.activeElement;
+    const leftBehind = dialog.contains(focused);
+    const dropped = focused === document.body;
+    const nowhere = leftBehind || dropped;
+    if (nowhere) fallback?.current?.focus();
   }, [ref, open, fallback]);
 }

@@ -56,14 +56,15 @@ colour (`color="#0f766e"`, made into three by `createFocusColor`), `focusColors.
 
 ### Actions
 
-| Need                                       | Use                                                                                                                                                                                           |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A button                                   | `Button` (`solid` once per view for the main action, `outline`, `text`)                                                                                                                       |
-| A button with only an icon                 | `IconButton` (needs `aria-label`)                                                                                                                                                             |
-| A button that cannot be used right now     | `busy` while a request is on its way, `aria-disabled` otherwise. Both keep the focus and do nothing when pressed (a submit button does not send its form). Not `disabled`: it drops the focus |
-| A few actions for one row or card          | `ActionMenu`                                                                                                                                                                                  |
-| Ask before something that cannot be undone | `ConfirmDialog`. When it deletes the row it was opened from, pass `focusAfterClose={ref}` (the list the row was in)                                                                           |
-| Any other dialog                           | `Dialog` with `DialogTitle`, `DialogDescription`, `DialogClose`                                                                                                                               |
+| Need                                                 | Use                                                                                                                                                                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A button                                             | `Button` (`solid` once per view for the main action, `outline`, `text`)                                                                                                                       |
+| A button with only an icon                           | `IconButton` (needs `aria-label`)                                                                                                                                                             |
+| A button that cannot be used right now               | `busy` while a request is on its way, `aria-disabled` otherwise. Both keep the focus and do nothing when pressed (a submit button does not send its form). Not `disabled`: it drops the focus |
+| The button that finishes a long page, always in view | `ActionBar` at the bottom, with a `ProgressCount` in it. While the button cannot be used, `aria-disabled` and its text says what is left                                                      |
+| A few actions for one row or card                    | `ActionMenu`                                                                                                                                                                                  |
+| Ask before something that cannot be undone           | `ConfirmDialog`. When it deletes the row it was opened from, pass `focusAfterClose={ref}` (the list the row was in)                                                                           |
+| Any other dialog                                     | `Dialog` with `DialogTitle`, `DialogDescription`, `DialogClose`                                                                                                                               |
 
 ### Forms
 
@@ -87,18 +88,19 @@ before sending → `CompletionMessage` in place of the form.
 
 ### Messages and states
 
-| Need                                      | Use                                                                                                                                          |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| A message that stays in the page          | `Banner` (`info`, `success`, `warning`, `error`)                                                                                             |
-| A message that goes away by itself        | `ToastProvider` once, then `useToast()`. Shows at the top; `placement="bottom"` only when nothing is typed or sent at the bottom of the page |
-| A short state on a row                    | `Badge`                                                                                                                                      |
-| Waiting, nothing to show yet              | `Spinner`                                                                                                                                    |
-| Waiting, the shape of what comes is known | `Skeleton`                                                                                                                                   |
-| Nothing here                              | `EmptyState`                                                                                                                                 |
-| How much of a limit is used               | `UsageMeter`                                                                                                                                 |
-| A word that needs explaining              | `Term`                                                                                                                                       |
-| Questions and answers, settings in groups | `Accordion` of `AccordionItem`s                                                                                                              |
-| Something small with more to say on hover | `Tooltip`                                                                                                                                    |
+| Need                                        | Use                                                                                                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| A message that stays in the page            | `Banner` (`info`, `success`, `warning`, `error`)                                                                                             |
+| A message that goes away by itself          | `ToastProvider` once, then `useToast()`. Shows at the top; `placement="bottom"` only when nothing is typed or sent at the bottom of the page |
+| A short state on a row                      | `Badge`                                                                                                                                      |
+| Waiting, nothing to show yet                | `Spinner`                                                                                                                                    |
+| Waiting, the shape of what comes is known   | `Skeleton`                                                                                                                                   |
+| Nothing here                                | `EmptyState`                                                                                                                                 |
+| How much of a limit is used                 | `UsageMeter`                                                                                                                                 |
+| How far work has come, as a count and a bar | `ProgressCount` ("Handled 2 / 6")                                                                                                            |
+| A word that needs explaining                | `Term`                                                                                                                                       |
+| Questions and answers, settings in groups   | `Accordion` of `AccordionItem`s                                                                                                              |
+| Something small with more to say on hover   | `Tooltip`                                                                                                                                    |
 
 ### Data
 
@@ -115,24 +117,25 @@ before sending → `CompletionMessage` in place of the form.
 
 ### Chat and AI
 
-| Need                                             | Use                                                                                                                          |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| The page of a conversation                       | `ChatLayout`                                                                                                                 |
-| The messages                                     | `MessageList` with `Message`                                                                                                 |
-| Buttons under a message (copy, write again)      | `MessageActions` with `IconButton`s, in the `footer` of a `Message`                                                          |
-| Writing a message                                | `Composer` (`maxLength`, `busy` + `onStop`)                                                                                  |
-| A file with a message                            | `AttachmentList` of `Attachment`s: in `Composer` (`attachments`, with `onRemove`), in `Message` (`attachments`, with `href`) |
-| The state of a conversation and the backend      | `useConversation({ send })`                                                                                                  |
-| An answer, piece by piece                        | `AnswerParts` (`applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`)                                             |
-| A step the assistant took with a tool            | `ToolCall`                                                                                                                   |
-| Asking before an action                          | `ApprovalRequest`                                                                                                            |
-| Was this answer useful                           | `AnswerRating`                                                                                                               |
-| Formatted text of an answer (HTML from Markdown) | `Prose`                                                                                                                      |
-| Code                                             | `CodeBlock`                                                                                                                  |
-| Earlier conversations in the sidebar             | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`                                            |
-| Sources of an answer                             | `SourceList` with `SourceCard`, `Score`, `CitationMark`, `Highlight`                                                         |
-| A correction shown in place                      | `TextDiff` (`diffText`)                                                                                                      |
-| Corrections to accept or dismiss                 | `SuggestionList` with `Suggestion`                                                                                           |
+| Need                                             | Use                                                                                                                                                                |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The page of a conversation                       | `ChatLayout`                                                                                                                                                       |
+| The messages                                     | `MessageList` with `Message`                                                                                                                                       |
+| Buttons under a message (copy, write again)      | `MessageActions` with `IconButton`s, in the `footer` of a `Message`                                                                                                |
+| Writing a message                                | `Composer` (`maxLength`, `busy` + `onStop`)                                                                                                                        |
+| A file with a message                            | `AttachmentList` of `Attachment`s: in `Composer` (`attachments`, with `onRemove`), in `Message` (`attachments`, with `href`)                                       |
+| The state of a conversation and the backend      | `useConversation({ send })`                                                                                                                                        |
+| An answer, piece by piece                        | `AnswerParts` (`applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`)                                                                                   |
+| A step the assistant took with a tool            | `ToolCall`                                                                                                                                                         |
+| Asking before an action                          | `ApprovalRequest`                                                                                                                                                  |
+| Was this answer useful                           | `AnswerRating`                                                                                                                                                     |
+| Formatted text of an answer (HTML from Markdown) | `Prose`                                                                                                                                                            |
+| Code                                             | `CodeBlock`                                                                                                                                                        |
+| Earlier conversations in the sidebar             | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`                                                                                  |
+| Sources of an answer                             | `SourceList` with `SourceCard`, `Score`, `CitationMark`, `Highlight`                                                                                               |
+| A correction shown in place                      | `TextDiff` (`diffText`)                                                                                                                                            |
+| Corrections to accept or dismiss                 | `SuggestionList` with `Suggestion`                                                                                                                                 |
+| What a review found in a document                | `FindingSummary`, then a `FindingList` for `required` and one for `recommended`, with `Finding`s; `FindingMark` on the words in the document, with the same number |
 
 ### Whole examples that are also exported
 

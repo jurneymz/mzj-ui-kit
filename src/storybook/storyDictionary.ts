@@ -411,6 +411,49 @@ export const storyDictionary = {
   'business days': '営業日',
   'Monday to Friday, without public holidays.': '土日・祝日を除く月曜日から金曜日です。',
 
+  // document review
+  'Application for a subsidy': '補助金申請書',
+  'Not filled in yet': '未入力',
+  'Fill this in': '入力してください',
+  'Fill in': '入力',
+  Purpose: '目的',
+  Period: '期間',
+  Budget: '予算',
+  'We will make our shop easier to enter for wheelchair users.':
+    '車いすの方が入りやすい店舗にします。',
+  'No building work is planned.': '工事は予定していません。',
+  'From April': '4月から',
+  'Equipment 800,000 yen,': '備品 800,000円、',
+  'building work 400,000 yen.': '工事 400,000円。',
+  Findings: '指摘',
+  'To fill in': '入力が必要',
+  Display: '表示',
+  'Findings only': '指摘のみ',
+  'With reasons': '根拠つき',
+  'Deal with these before you confirm.': '確定の前に対応が必要です。',
+  'You can confirm without these.': '対応しなくても確定できます。',
+  '1 Purpose': '1 目的',
+  '2 Period': '2 期間',
+  '3 Budget': '3 予算',
+  Rule: 'ルール',
+  'It says no building work is planned, but the budget lists building work.':
+    '「工事は予定していません」とありますが、予算に工事費があります。',
+  'Write the start and the end of the period as dates.':
+    '期間の開始日と終了日を日付で書いてください。',
+  'Attach an estimate for building work over 300,000 yen.':
+    '30万円を超える工事には見積書を添付してください。',
+  'The purpose and the budget of an application must agree.':
+    '申請の目的と予算は一致している必要があります。',
+  'The guide asks for both dates, for example 1 April 2026 to 31 March 2027.':
+    '手引きでは両方の日付が必要です（例: 2026年4月1日〜2027年3月31日）。',
+  'Applications with an estimate are decided sooner.': '見積書がある申請は審査が早く進みます。',
+  Handled: '対応済み',
+  Confirm: '確定',
+  'Required findings left: ': '必須の指摘が残っています: ',
+  'Your draft is not changed. Only the corrections you accept are applied.':
+    '草案の原文は書き換えません。採用した修正だけが反映されます。',
+  'Steps done': '完了した手順',
+
   // table and share list
   Country: '国',
   Network: 'ネットワーク',

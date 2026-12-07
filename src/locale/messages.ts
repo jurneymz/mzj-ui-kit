@@ -141,6 +141,13 @@ export interface Messages {
     nearLimit: (percent: number) => string;
     overLimit: (percent: number) => string;
   };
+  review: {
+    /** The two severities of a finding, on its badge and above its list. */
+    required: string;
+    recommended: string;
+    /** Read before a finding and its mark, in place of the number in the circle: "Finding 3". */
+    finding: (index: number) => string;
+  };
   suggestion: {
     /** Accessible name of a list of suggestions. */
     list: string;

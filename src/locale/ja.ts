@@ -83,6 +83,11 @@ export const ja: Messages = {
     nearLimit: (percent) => `${percent}%使用。上限に近づいています。`,
     overLimit: (percent) => `${percent}%使用。上限に達しました。`,
   },
+  review: {
+    required: '必須',
+    recommended: '推奨',
+    finding: (index) => `指摘${index}`,
+  },
   suggestion: {
     list: '修正案',
     accept: '反映する',

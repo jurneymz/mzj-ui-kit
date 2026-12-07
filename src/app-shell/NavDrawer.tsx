@@ -49,7 +49,9 @@ export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
           {messages.appShell.closeMenu}
         </MenuButton>
       </div>
-      <nav aria-label={messages.appShell.navigation}>{children}</nav>
+      {/* Only while it is open: the same navigation is in the sidebar too, and a closed copy
+          here would put every link, id and ref of it in the page twice. */}
+      {open && <nav aria-label={messages.appShell.navigation}>{children}</nav>}
     </dialog>
   );
 }
