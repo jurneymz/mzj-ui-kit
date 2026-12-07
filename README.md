@@ -118,6 +118,11 @@ Check, confirm, then replace the form with the result (see Examples / Forms / Co
 <CompletionMessage title="Message sent">We will reply within 3 business days.</CompletionMessage>
 ```
 
+- While the request is on its way, give the submit button `busy`: it greys out, keeps the focus
+  and does nothing when pressed again, so the form is not sent twice. `aria-disabled` does the
+  same on `Button`, `IconButton`, `Switch`, `Checkbox`, `Radio`, `Input` and `Textarea`: the
+  control stays reachable by keyboard and screen reader, and cannot be pressed or changed.
+
 ### Dates
 
 ```tsx

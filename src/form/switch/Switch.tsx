@@ -1,6 +1,13 @@
-import { forwardRef, useId, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useId,
+  type ComponentPropsWithoutRef,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { CheckIcon } from '../../icons';
 import { cx } from '../../theme/cx';
+import { isMarkedDisabled } from '../../hooks/markedDisabled';
 import { useControllableState } from '../../hooks/useControllableState';
 import * as s from './Switch.css';
 
@@ -24,13 +31,20 @@ export interface SwitchProps extends Omit<
  * For a choice that is sent with a form, use `Checkbox`.
  */
 export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
-  { checked, defaultChecked = false, onChange, name, id, className, children, ...rest },
+  { checked, defaultChecked = false, onChange, onClick, name, id, className, children, ...rest },
   ref,
 ) {
   const [on, setOn] = useControllableState(checked, defaultChecked, onChange);
   const ownId = useId();
   const buttonId = id ?? ownId;
-  const handleClick = () => setOn(!on);
+  // Marked `aria-disabled`, it keeps the focus and stays as it is. Otherwise a press switches
+  // it, and then calls the `onClick` of the app, if there is one.
+  const locked = isMarkedDisabled(rest['aria-disabled']);
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (locked) return;
+    setOn(!on);
+    onClick?.(event);
+  };
 
   return (
     <span className={cx(s.root, className)}>
@@ -41,8 +55,8 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
         role="switch"
         aria-checked={on}
         className={s.button}
-        onClick={handleClick}
         {...rest}
+        onClick={handleClick}
       >
         <span className={s.track}>
           <span className={s.thumb}>

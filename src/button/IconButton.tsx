@@ -1,4 +1,6 @@
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { forwardRef, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from 'react';
+import { isMarkedDisabled } from '../hooks/markedDisabled';
+
 import { cx } from '../theme/cx';
 import * as s from './IconButton.css';
 
@@ -23,11 +25,27 @@ export interface IconButtonProps extends Omit<
  * and it reads the same way as `<Button icon={...}>`.
  */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { icon, variant = 'solid', className, type = 'button', ...rest },
+  { icon, variant = 'solid', className, type = 'button', onClick, ...rest },
   ref,
 ) {
+  // Marked `aria-disabled`, it keeps the focus and does nothing when pressed.
+  const inert = isMarkedDisabled(rest['aria-disabled']);
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (inert) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+  };
+
   return (
-    <button ref={ref} type={type} className={cx(s.root[variant], className)} {...rest}>
+    <button
+      ref={ref}
+      type={type}
+      className={cx(s.root[variant], className)}
+      {...rest}
+      onClick={handleClick}
+    >
       {icon}
     </button>
   );

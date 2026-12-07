@@ -5,6 +5,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import { isMarkedDisabled } from '../../hooks/markedDisabled';
 import { cx } from '../../theme/cx';
 import * as s from '../choice.css';
 import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';
@@ -31,7 +32,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
 ) {
   const { size: scale, invalid: isInvalid, radio } = useChoiceGroup({ size, invalid });
   // aria-disabled keeps the radio focusable; it must not change.
-  const locked = Boolean(rest['aria-disabled']);
+  const locked = isMarkedDisabled(rest['aria-disabled']);
 
   // Inside a RadioGroup the group owns the name and decides which radio is selected.
   let groupProps = {};

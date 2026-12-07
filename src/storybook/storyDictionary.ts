@@ -8,6 +8,7 @@ export const storyDictionary = {
   Save: '保存',
   'Saving...': '保存中...',
   'Times sent:': '送信した回数:',
+  'Times pressed:': '押した回数:',
   Send: '送信',
   Reset: 'リセット',
   Cancel: 'キャンセル',

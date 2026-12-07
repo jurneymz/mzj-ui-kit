@@ -1,4 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
+import { isMarkedDisabled } from '../../hooks/markedDisabled';
 import { cx } from '../../theme/cx';
 import { control } from '../control.css';
 import { useFieldControl } from '../field/useFieldControl';
@@ -33,7 +34,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       ref={mergedRef}
       className={cx(control({ size }), className)}
       // aria-disabled keeps the input focusable and readable; it must not be editable.
-      readOnly={props['aria-disabled'] ? true : readOnly}
+      readOnly={isMarkedDisabled(props['aria-disabled']) || readOnly}
       {...props}
     />
   );

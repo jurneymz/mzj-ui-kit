@@ -1,4 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
+import { isMarkedDisabled } from '../../hooks/markedDisabled';
 import { cx } from '../../theme/cx';
 import { control, textarea } from '../control.css';
 import { useFieldControl } from '../field/useFieldControl';
@@ -36,7 +37,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       ref={mergedRef}
       rows={rows ?? rowsBySize[size]}
       className={cx(control(), resize, className)}
-      readOnly={props['aria-disabled'] ? true : readOnly}
+      readOnly={isMarkedDisabled(props['aria-disabled']) || readOnly}
       {...props}
     />
   );

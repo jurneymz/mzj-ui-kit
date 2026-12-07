@@ -33,6 +33,35 @@ module.exports = {
     );
   },
 
+  async 'aria-disabled: a button, an icon button and a switch do nothing when pressed'(page) {
+    await page.goto(story('parts-actions-button--marked-as-disabled'));
+    const count = page.locator('output');
+    await count.waitFor();
+    const press = async (control) => {
+      await control.click({ force: true });
+      await control.focus();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Space');
+    };
+    await press(page.getByRole('button', { name: 'Save' }));
+    expect('the button', (await count.innerText()).trim(), 'Times pressed: 0');
+    await press(page.getByRole('button', { name: 'Delete' }));
+    expect('the icon button', (await count.innerText()).trim(), 'Times pressed: 0');
+    const toggle = page.getByRole('switch');
+    await press(toggle);
+    expect(
+      'the switch stays off',
+      [(await count.innerText()).trim(), await toggle.getAttribute('aria-checked')],
+      ['Times pressed: 0', 'false'],
+    );
+    await page.getByRole('checkbox').click({ force: true });
+    expect(
+      'aria-disabled="false" switches nothing off: the checkbox can be ticked',
+      [(await count.innerText()).trim(), await page.getByRole('checkbox').isChecked()],
+      ['Times pressed: 1', true],
+    );
+  },
+
   async 'plain form: errors, focus, submit'(page) {
     await page.goto(story('examples-forms-contact-form--default'));
     await page.getByRole('button', { name: 'Send' }).click();

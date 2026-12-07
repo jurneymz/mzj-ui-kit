@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DownloadIcon, InboxIcon, NewWindowIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
 import { BusySubmit } from '../storybook/BusySubmit';
+import { MarkedDisabled } from '../storybook/MarkedDisabled';
 import { Button } from './Button';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
@@ -37,6 +38,11 @@ export const Busy: Story = { args: { busy: true, children: 'Saving...' } };
  * press Enter on it. The count stays at 1.
  */
 export const BusyInAForm: Story = { render: () => <BusySubmit /> };
+/**
+ * `aria-disabled` on a button, an icon button or a switch: it keeps the focus and does nothing
+ * when pressed, like `busy`. (`aria-disabled="false"`, on the checkbox, switches nothing off.)
+ */
+export const MarkedAsDisabled: Story = { render: () => <MarkedDisabled /> };
 /** The native `disabled` attribute and `busy` look the same. Only `busy` stays reachable by keyboard. */
 export const Disabled: Story = {
   render: (args) => (

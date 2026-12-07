@@ -6,6 +6,7 @@ import {
   type ReactNode,
   type MouseEvent,
 } from 'react';
+import { isMarkedDisabled } from '../../hooks/markedDisabled';
 import { cx } from '../../theme/cx';
 import { useMergedRefs } from '../../hooks/useMergedRefs';
 import { CheckIcon, RemoveIcon } from '../../icons';
@@ -39,7 +40,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
 
   // aria-disabled keeps the box focusable; it must not change.
   const handleClick = (event: MouseEvent<HTMLInputElement>) => {
-    if (rest['aria-disabled']) event.preventDefault();
+    if (isMarkedDisabled(rest['aria-disabled'])) event.preventDefault();
     onClick?.(event);
   };
 

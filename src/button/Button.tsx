@@ -1,4 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from 'react';
+import { isMarkedDisabled } from '../hooks/markedDisabled';
 import { cx } from '../theme/cx';
 import * as s from './Button.css';
 
@@ -17,6 +18,7 @@ export type ButtonProps = ComponentPropsWithoutRef<'button'> &
     /**
      * Greys the button out and ignores presses (a submit button does not send its form) but
      * keeps it focusable, so keyboard and screen-reader users can still find out what it is.
+     * `aria-disabled` does the same.
      */
     busy?: boolean;
   };
@@ -26,10 +28,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   { variant, size, icon, busy, className, children, onClick, type = 'button', ...rest },
   ref,
 ) {
-  // A busy button does nothing at all: not its own `onClick`, and not what the browser would do
-  // for it (send or reset the form it is in).
+  // A button that is busy or marked `aria-disabled` does nothing at all: not its own `onClick`,
+  // and not what the browser would do for it (send or reset the form it is in).
+  const inert = busy || isMarkedDisabled(rest['aria-disabled']);
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (busy) {
+    if (inert) {
       event.preventDefault();
       return;
     }
