@@ -1,7 +1,7 @@
 // Forms: fields, errors, the form libraries, choosing from a list.
 // Part of the behaviour tests: see ../behaviour.cjs.
 const { devices } = require('playwright');
-const { expect, story, toIso } = require('./harness.cjs');
+const { expect, story, toIso, leftThePage } = require('./harness.cjs');
 
 module.exports = {
   async 'busy button: stays reachable, does nothing when pressed'(page) {
@@ -60,6 +60,136 @@ module.exports = {
       [(await count.innerText()).trim(), await page.getByRole('checkbox').isChecked()],
       ['Times pressed: 1', true],
     );
+  },
+
+  async 'keys in a form: Enter goes to the open control, otherwise it sends the form'(page) {
+    await page.goto(story('guides-keys-in-a-form-and-in-a-dialog--in-a-form'));
+    const sent = async () => (await page.locator('output').innerText()).trim();
+    const prefecture = page.getByRole('combobox', { name: 'Prefecture' });
+
+    await prefecture.click();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter on a highlighted row of the combobox takes the row, and the form is not sent',
+      [await prefecture.inputValue(), await sent()],
+      ['Tokyo', 'Times sent: 0'],
+    );
+
+    const email = page.getByRole('combobox', { name: 'Email address' });
+    await email.fill('ada@ex');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(
+      'the same for a suggested email address',
+      [await email.inputValue(), await sent()],
+      ['ada@example.co.jp', 'Times sent: 0'],
+    );
+
+    await page.getByRole('button', { name: 'Choose from the calendar' }).click();
+    await page.getByRole('dialog', { name: 'Calendar' }).waitFor();
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter on a day of the calendar chooses the day; the form is not sent',
+      [await page.getByRole('dialog', { name: 'Calendar' }).count(), await sent()],
+      [0, 'Times sent: 0'],
+    );
+    expect(
+      'and the day is in the three boxes',
+      (await page.getByRole('textbox', { name: 'Year' }).inputValue()).length,
+      4,
+    );
+
+    const toggle = page.getByRole('switch');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter on a switch switches it; the form is not sent',
+      [await toggle.getAttribute('aria-checked'), await sent()],
+      ['true', 'Times sent: 0'],
+    );
+
+    await page.getByRole('button', { name: 'Actions for the application' }).click();
+    await page.getByRole('menuitem', { name: 'Rename' }).waitFor();
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter on a menu item chooses it; the form is not sent',
+      [await page.getByText('Chosen: rename').count(), await sent()],
+      [1, 'Times sent: 0'],
+    );
+
+    await page.getByRole('button', { name: 'business days' }).focus();
+    await page.keyboard.press('Enter');
+    expect('Enter on a word with a tooltip does not send the form', await sent(), 'Times sent: 0');
+
+    await prefecture.focus();
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter in a text box whose list is closed sends the form, as in any form',
+      await sent(),
+      'Times sent: 1',
+    );
+  },
+
+  async 'keys in a dialog: Esc closes the innermost thing first'(page) {
+    await page.goto(story('guides-keys-in-a-form-and-in-a-dialog--in-a-dialog'));
+    const dialog = page.locator('dialog');
+    const open = () => dialog.evaluate((el) => el.open);
+    await dialog.waitFor();
+
+    const prefecture = page.getByRole('combobox', { name: 'Prefecture' });
+    await prefecture.click();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Escape');
+    expect(
+      'Esc with the list of a combobox open closes the list; the dialog stays',
+      [await prefecture.getAttribute('aria-expanded'), await open()],
+      ['false', true],
+    );
+
+    const email = page.getByRole('combobox', { name: 'Email address' });
+    await email.fill('ada@ex');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Escape');
+    expect(
+      'the same for the suggestions of an email address',
+      [await email.getAttribute('aria-expanded'), await open()],
+      ['false', true],
+    );
+
+    await page.getByRole('button', { name: 'Choose from the calendar' }).click();
+    const calendar = page.getByRole('dialog', { name: 'Calendar' });
+    await calendar.waitFor();
+    await page.keyboard.press('Escape');
+    expect(
+      'Esc in the calendar closes the calendar; the dialog stays',
+      [await calendar.count(), await open()],
+      [0, true],
+    );
+
+    await page.getByRole('button', { name: 'Actions for the application' }).click();
+    await page.getByRole('menuitem', { name: 'Rename' }).waitFor();
+    await page.keyboard.press('Escape');
+    await leftThePage(page);
+    expect(
+      'Esc in the menu closes the menu; the dialog stays',
+      [await page.getByRole('menuitem').count(), await open()],
+      [0, true],
+    );
+
+    const term = page.getByRole('button', { name: 'business days' });
+    await term.focus();
+    await page.getByRole('tooltip').waitFor();
+    await page.keyboard.press('Escape');
+    await leftThePage(page);
+    expect(
+      'Esc on a word with its tooltip showing hides the tooltip; the dialog stays',
+      [await page.getByRole('tooltip').isVisible(), await open()],
+      [false, true],
+    );
+
+    await page.keyboard.press('Escape');
+    expect('with nothing inside open, Esc closes the dialog', await open(), false);
   },
 
   async 'plain form: errors, focus, submit'(page) {

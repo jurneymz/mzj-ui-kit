@@ -48,7 +48,13 @@ export function Tooltip({
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key !== 'Escape') return;
+    // Without a tip showing, Esc is for whatever is around (a dialog closes).
+    if (!open) return;
+    // With one, Esc hides the tip and stops there: a dialog around it stays open.
+    event.preventDefault();
+    event.stopPropagation();
+    setOpen(false);
   };
 
   return (

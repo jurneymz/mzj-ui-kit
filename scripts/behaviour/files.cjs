@@ -75,6 +75,54 @@ module.exports = {
     );
   },
 
+  async 'file upload: removed while uploading, retried in a hurry, at most three at once'(page) {
+    await page.goto(story('parts-files-fileupload--multiple'));
+    const pdf = (name) => ({ name, mimeType: 'application/pdf', buffer: Buffer.alloc(1000) });
+    const rows = page.getByRole('listitem');
+    const row = (name) => rows.filter({ hasText: name });
+    const statesNow = () => rows.evaluateAll((all) => all.map((item) => item.innerText));
+
+    await page
+      .locator('input[type=file]')
+      .setInputFiles([pdf('a.pdf'), pdf('b.pdf'), pdf('c.pdf'), pdf('d.pdf'), pdf('e-fail.pdf')]);
+    await row('a.pdf').getByRole('progressbar').waitFor();
+    const atStart = await statesNow();
+    expect(
+      'five files chosen: three upload at once, two wait their turn',
+      [
+        atStart.filter((text) => text.includes('Waiting')).length,
+        await page.getByRole('progressbar').count(),
+      ],
+      [2, 3],
+    );
+
+    await page.getByRole('button', { name: 'Remove b.pdf' }).click();
+    expect('a file removed while it uploads is gone at once', await row('b.pdf').count(), 0);
+    await row('d.pdf').getByRole('progressbar').waitFor({ timeout: 3000 });
+    expect(
+      'and its place goes to a file that was waiting',
+      await page.getByRole('progressbar').count(),
+      3,
+    );
+
+    await page.getByText('Failed: The server refused this file.').waitFor({ timeout: 10000 });
+    const done = await page.getByText('Uploaded', { exact: true }).count();
+    expect(
+      'the removed file never comes back as uploaded or failed',
+      [done, await rows.count()],
+      [3, 4],
+    );
+
+    const retry = page.getByRole('button', { name: 'Try e-fail.pdf again' });
+    await retry.dblclick();
+    await page.getByText('Failed: The server refused this file.').waitFor({ timeout: 10000 });
+    expect(
+      'Try again pressed twice in a hurry uploads the file once more, not twice',
+      [await row('e-fail.pdf').count(), await rows.count()],
+      [1, 4],
+    );
+  },
+
   async 'S3 uploader: bytes, names, signature, retry, cancel'(page, { s3 }) {
     await page.goto(story('parts-files-fileupload-with-s3--default'));
     const pick = (files) => page.locator('input[type=file]').setInputFiles(files);

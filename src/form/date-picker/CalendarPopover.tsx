@@ -27,7 +27,11 @@ export function CalendarPopover({ onClose, children }: CalendarPopoverProps) {
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Escape') return;
-    event.stopPropagation(); // a dialog around the picker stays open
+    // A dialog around the picker stays open. The browser closes a <dialog> on Esc by itself,
+    // unless the key press is taken here (`preventDefault`); `stopPropagation` is for a parent
+    // that listens with React.
+    event.preventDefault();
+    event.stopPropagation();
     onClose();
   };
 

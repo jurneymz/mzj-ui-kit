@@ -118,6 +118,10 @@ Check, confirm, then replace the form with the result (see Examples / Forms / Co
 <CompletionMessage title="Message sent">We will reply within 3 business days.</CompletionMessage>
 ```
 
+- Keys go to the innermost thing that is open. Enter on a highlighted row of a list, on a day
+  of a calendar or on a menu item does that; otherwise Enter in a text box sends the form. Esc
+  closes an open list, calendar, menu or tooltip, and only then the dialog around it (see Guides
+  / Keys in a form and in a dialog).
 - While the request is on its way, give the submit button `busy`: it greys out, keeps the focus
   and does nothing when pressed again, so the form is not sent twice. `aria-disabled` does the
   same on `Button`, `IconButton`, `Switch`, `Checkbox`, `Radio`, `Input` and `Textarea`: the
