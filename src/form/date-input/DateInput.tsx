@@ -1,11 +1,11 @@
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, ClipboardEvent, CompositionEvent } from 'react';
 import { useMessages } from '../../locale/LocaleContext';
 import { cx } from '../../theme/cx';
 import { useControllableState } from '../../hooks/useControllableState';
 import { useChoiceGroup } from '../fieldset/ChoiceGroupContext';
 import * as s from './DateInput.css';
 import { DatePart } from './DatePart';
-import { emptyDate, toIsoDate, type DateParts } from './dateParts';
+import { digitsOf, emptyDate, readDate, toIsoDate, type DateParts } from './dateParts';
 
 export interface DateInputProps {
   /** What is in the three boxes, when the parent keeps it. */
@@ -48,9 +48,32 @@ export function DateInput({
   const group = useChoiceGroup({ invalid });
   const [date, setDate] = useControllableState(value, defaultValue, onChange);
 
+  const setPart = (box: HTMLInputElement, typed: string) => {
+    const part = box.dataset.part as keyof DateParts;
+    setDate({ ...date, [part]: typed });
+  };
+
+  // The boxes hold digits only. Text that is still being composed (full-width digits from a
+  // Japanese keyboard) is left as it is until it is confirmed: changing it would break it off.
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const part = event.currentTarget.dataset.part as keyof DateParts;
-    setDate({ ...date, [part]: event.currentTarget.value });
+    const box = event.currentTarget;
+    const composing = (event.nativeEvent as InputEvent).isComposing === true;
+    if (composing) {
+      setPart(box, box.value);
+      return;
+    }
+    setPart(box, digitsOf(box.value));
+  };
+  const handleCompositionEnd = (event: CompositionEvent<HTMLInputElement>) => {
+    setPart(event.currentTarget, digitsOf(event.currentTarget.value));
+  };
+
+  // A whole date pasted into any of the boxes fills all three.
+  const handlePaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    const whole = readDate(event.clipboardData.getData('text'));
+    if (!whole) return;
+    event.preventDefault();
+    setDate(whole);
   };
 
   /** What the three boxes share. */
@@ -60,6 +83,8 @@ export function DateInput({
     disabled,
     readOnly,
     onChange: handleChange,
+    onCompositionEnd: handleCompositionEnd,
+    onPaste: handlePaste,
   };
 
   return (

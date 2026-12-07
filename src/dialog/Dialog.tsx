@@ -1,12 +1,6 @@
-import {
-  useId,
-  useMemo,
-  useRef,
-  type ComponentPropsWithoutRef,
-  type MouseEvent,
-  type ReactNode,
-} from 'react';
+import { useId, useMemo, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
+import { useBackdropPress } from '../hooks/useBackdropPress';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import * as s from './Dialog.css';
@@ -36,21 +30,18 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
 
   useModalDialog(ref, open);
 
-  // A click on the backdrop lands on the <dialog> element itself; a click inside lands on a child.
-  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget) onClose();
-  };
+  // A press on the dimmed page behind the dialog closes it.
+  const backdrop = useBackdropPress(onClose);
 
   return (
     // Closing by keyboard is the browser's own Esc handling (onClose), so no key handler is needed here.
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={ref}
       className={cx(s.root, openedHere && s.opened, className)}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onClose={onClose}
-      onClick={handleBackdropClick}
+      {...backdrop}
       {...rest}
     >
       <DialogContext.Provider value={context}>

@@ -40,6 +40,95 @@ module.exports = {
     );
   },
 
+  async 'date input: full-width digits, letters, a pasted date, a date that does not exist'(page) {
+    await page.goto(story('parts-dates-datepicker--empty'));
+    const sent = () => page.locator('input[name="date"]').inputValue();
+    const year = page.getByRole('textbox', { name: 'Year' });
+    const month = page.getByRole('textbox', { name: 'Month' });
+    const day = page.getByRole('textbox', { name: 'Day' });
+    const shown = async () => [
+      await year.inputValue(),
+      await month.inputValue(),
+      await day.inputValue(),
+    ];
+    const clear = async () => {
+      await year.fill('');
+      await month.fill('');
+      await day.fill('');
+    };
+
+    // What a Japanese keyboard gives when it is left in its full-width mode.
+    await year.fill('２０２５');
+    await month.fill('４');
+    await day.fill('１５');
+    expect(
+      'full-width digits are taken as digits, and shown as the usual ones',
+      [await sent(), await shown()],
+      ['2025-04-15', ['2025', '4', '15']],
+    );
+
+    await clear();
+    await year.pressSequentially('20a5x');
+    expect('letters are not taken: the boxes hold digits only', await year.inputValue(), '205');
+
+    await clear();
+    const paste = (box, text) =>
+      box.evaluate((el, pasted) => {
+        const data = new DataTransfer();
+        data.setData('text/plain', pasted);
+        el.dispatchEvent(
+          new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
+        );
+      }, text);
+    await paste(year, '2025/4/15');
+    expect(
+      'a whole date pasted into one box fills all three',
+      [await sent(), await shown()],
+      ['2025-04-15', ['2025', '4', '15']],
+    );
+    await clear();
+    await paste(day, '2024年12月3日');
+    expect('a date written the Japanese way too', await sent(), '2024-12-03');
+    await clear();
+    await paste(month, '20250415');
+    expect('and eight digits in a row', await sent(), '2025-04-15');
+
+    await clear();
+    await year.fill('2025');
+    await month.fill('2');
+    await day.fill('30');
+    expect('a date that does not exist (30 February) is not sent', await sent(), '');
+    await page.getByRole('button', { name: 'Choose from the calendar' }).click();
+    expect(
+      'the calendar still opens, on a day it can show',
+      await page.locator('[data-day][tabindex="0"]').count(),
+      1,
+    );
+  },
+
+  async 'date range picker: an end typed before the start'(page) {
+    await page.goto(story('parts-dates-daterangepicker--empty'));
+    const type = async (end, [year, month, day]) => {
+      const group = page.getByRole('group', { name: end });
+      await group.getByRole('textbox', { name: 'Year' }).fill(year);
+      await group.getByRole('textbox', { name: 'Month' }).fill(month);
+      await group.getByRole('textbox', { name: 'Day' }).fill(day);
+    };
+    await type('Start', ['2025', '2', '20']);
+    await type('End', ['2025', '2', '10']);
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
+    await page.getByRole('button', { name: 'Choose from the calendar' }).click();
+    await page.getByRole('dialog', { name: 'Calendar' }).waitFor();
+    expect('the calendar opens without an error', errors, []);
+    expect(
+      'and marks no range that runs backwards',
+      (await page.locator('[data-day][aria-selected="true"], [data-day][data-in-range]').count()) <=
+        1,
+      true,
+    );
+  },
+
   async 'date range picker: pick two days, type, close'(page) {
     await page.goto(story('parts-dates-daterangepicker--empty'));
     const open = page.getByRole('button', { name: 'Choose from the calendar' });

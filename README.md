@@ -118,6 +118,8 @@ Check, confirm, then replace the form with the result (see Examples / Forms / Co
 <CompletionMessage title="Message sent">We will reply within 3 business days.</CompletionMessage>
 ```
 
+- While Japanese, Korean or Chinese text is being composed, Enter and the arrows are left to the
+  input method: `Composer` does not send, and a list under a text box does not move or choose.
 - Keys go to the innermost thing that is open. Enter on a highlighted row of a list, on a day
   of a calendar or on a menu item does that; otherwise Enter in a text box sends the form. Esc
   closes an open list, calendar, menu or tooltip, and only then the dialog around it (see Guides
@@ -141,6 +143,9 @@ Check, confirm, then replace the form with the result (see Examples / Forms / Co
 
 - The value is what is typed: `{ year, month, day }` as text. `toIsoDate(value)` gives "YYYY-MM-DD", or
   "" while the date is incomplete or not real (31 February). Validate with it.
+- The boxes take digits only. Full-width digits from a Japanese keyboard (２０２５) become the
+  usual ones, and a whole date pasted into any box (2025/4/15, 2025年4月15日, 20250415) fills all
+  three.
 - `DatePicker` and `DateRangePicker` add a calendar button; typing and the calendar fill the same value.
 - The error comes from the `Fieldset` around it. The components do not decide what is wrong: compare
   the two dates of a range yourself and pass the message.
@@ -159,7 +164,8 @@ toast({ message: 'Saved.' });
 ```
 
 - `Banner` stays until closed; set `announce` when it appears after something the person did.
-- A toast is for a short result that needs no answer. It closes itself after 6 seconds. It shows at
+- A toast is for a short result that needs no answer. It closes itself after 6 seconds. The time
+  does not run while the person points at it or has the focus in it. It shows at
   the top of the screen, so it never covers a chat box or a form's buttons at the bottom;
   `<ToastProvider placement="bottom">` for a page whose bottom edge is free.
 - `Badge` is a state label; the text says the state, the colour only helps to scan.

@@ -660,6 +660,21 @@ module.exports = {
 
     await bar.getByRole('button', { name: 'Clear selection' }).click();
     expect('Clear selection empties it', await bar.getByRole('button').count(), 0);
+    expect(
+      'the button that was pressed is gone: the focus goes to the bar, not back to the top of the page',
+      await bar.evaluate((group) => group === document.activeElement),
+      true,
+    );
+
+    await page.getByRole('searchbox').fill('no such applicant');
+    expect(
+      'with no rows to select, the box in the header says it cannot be used',
+      [
+        await page.locator('#storybook-root tbody tr').count(),
+        await page.getByRole('checkbox', { name: 'Select all rows' }).getAttribute('aria-disabled'),
+      ],
+      [0, 'true'],
+    );
   },
 
   async 'accordion: opens and closes, several at once, or one at a time by name'(page) {

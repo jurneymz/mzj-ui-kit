@@ -1,6 +1,7 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { CloseIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
+import { useBackdropPress } from '../hooks/useBackdropPress';
 import { useModalDialog } from '../hooks/useModalDialog';
 import * as s from './AppShell.css';
 import { MenuButton } from './MenuButton';
@@ -23,13 +24,13 @@ export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
 
   useModalDialog(ref, open);
 
+  // A press beside the drawer closes it; so does following a link inside it.
+  const backdrop = useBackdropPress(onClose);
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
+    backdrop.onClick(event);
     const target = event.target as HTMLElement;
-    const onBackdrop = target === event.currentTarget;
     const onLink = target.closest('a') !== null;
-    // A press beside the drawer closes it; so does following a link inside it.
-    if (onBackdrop) onClose();
-    else if (onLink) onClose();
+    if (onLink) onClose();
   };
 
   return (
@@ -40,6 +41,7 @@ export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
       className={s.drawer}
       aria-label={messages.appShell.navigation}
       onClose={onClose}
+      onMouseDown={backdrop.onMouseDown}
       onClick={handleClick}
     >
       <div className={s.drawerTop}>

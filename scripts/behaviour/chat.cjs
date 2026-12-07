@@ -27,6 +27,23 @@ module.exports = {
       [2, 'にほんご'],
     );
 
+    // Safari says the composition is over one key too early: the Enter that confirms it then
+    // arrives as key code 229, the code every key has while an input method is at work.
+    await box.evaluate((el) => {
+      const confirming = new KeyboardEvent('keydown', {
+        key: 'Enter',
+        keyCode: 229,
+        bubbles: true,
+        cancelable: true,
+      });
+      el.dispatchEvent(confirming);
+    });
+    expect(
+      'nor does it in Safari, where that Enter is only known by its key code',
+      [await log.locator('li').count(), await box.inputValue()],
+      [2, 'にほんご'],
+    );
+
     await box.fill('First line');
     await box.press('Shift+Enter');
     await box.pressSequentially('second line');

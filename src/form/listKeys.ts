@@ -1,4 +1,5 @@
 import { useEffect, type KeyboardEvent } from 'react';
+import { isComposing } from '../hooks/composing';
 
 /** What a text box with a list under it (a combobox) gives to `handleListKeys`. */
 export interface ListKeys {
@@ -18,9 +19,13 @@ export interface ListKeys {
  * The keyboard of a text box with a list under it. Down and Up move through the rows (and open
  * the list). Enter takes the highlighted row; Esc closes the list.
  * With the list closed, or no row highlighted, Enter and Esc are left alone: the form around the
- * box submits, the dialog around it closes.
+ * box submits, the dialog around it closes. Keys pressed while Japanese, Korean or Chinese text
+ * is being composed are left to the input method.
  */
 export function handleListKeys(event: KeyboardEvent<HTMLInputElement>, list: ListKeys) {
+  // While text is being composed the arrows and Enter choose and confirm a conversion.
+  if (isComposing(event)) return;
+
   if (event.key === 'ArrowDown') {
     event.preventDefault();
     list.move(1);

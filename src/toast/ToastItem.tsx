@@ -18,7 +18,10 @@ export interface ToastItemProps extends ToastOptions {
   onDismiss: (id: number) => void;
 }
 
-/** One toast. It closes itself after `duration`, or when its close button is pressed. */
+/**
+ * One toast. It closes itself after `duration`, or when its close button is pressed. While it is
+ * pointed at or holds the focus it waits.
+ */
 export function ToastItem({
   id,
   placement,
@@ -43,11 +46,22 @@ export function ToastItem({
     setLeaving(true);
   }, [reducedMotion, onDismiss, id]);
 
+  // The time to close itself does not run while the person points at the toast or has the
+  // focus in it: they are reading it, or about to press its button. It starts again after.
+  const [pointedAt, setPointedAt] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const held = pointedAt || focused;
+  const handlePointerEnter = () => setPointedAt(true);
+  const handlePointerLeave = () => setPointedAt(false);
+  const handleFocus = () => setFocused(true);
+  const handleBlur = () => setFocused(false);
+
   useEffect(() => {
     if (duration === 0) return;
+    if (held) return;
     const timer = setTimeout(close, duration);
     return () => clearTimeout(timer);
-  }, [duration, close]);
+  }, [duration, held, close]);
 
   const handleEnd = (event: AnimationEvent<HTMLDivElement>) => {
     // Only the toast itself: movements of what is inside it come up here too.
@@ -61,7 +75,14 @@ export function ToastItem({
   if (leaving) movement = leave.fade;
 
   return (
-    <div className={cx(s.toast[tone], movement)} onAnimationEnd={handleEnd}>
+    <div
+      className={cx(s.toast[tone], movement)}
+      onAnimationEnd={handleEnd}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+    >
       <ToneIcon tone={tone} />
       <p className={s.message}>{message}</p>
       <IconButton

@@ -139,6 +139,30 @@ module.exports = {
     expect('from one colour of the app the line is made in its hue', own, 'rgb(7, 115, 107)');
   },
 
+  async 'toast: waits while it is pointed at or holds the focus'(page) {
+    await page.goto(`${story('parts-feedback-toast--default')}&args=duration:700`);
+    const toast = page.getByText('Saved.');
+    const save = page.getByRole('button', { name: 'Save', exact: true });
+
+    await save.click();
+    await toast.waitFor();
+    await toast.hover();
+    await page.waitForTimeout(1500);
+    expect('a toast under the pointer stays, however long', await toast.count(), 1);
+    await page.mouse.move(5, 500);
+    await toast.waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
+    expect('it closes itself once the pointer has left', await toast.count(), 0);
+
+    await save.click();
+    await toast.waitFor();
+    await page.getByRole('button', { name: 'Close' }).focus();
+    await page.waitForTimeout(1500);
+    expect('a toast whose close button has the focus stays too', await toast.count(), 1);
+    await save.focus();
+    await toast.waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
+    expect('and closes itself once the focus has left', await toast.count(), 0);
+  },
+
   async 'toast: read out when it appears'(page) {
     await page.goto(story('parts-feedback-toast--default'));
     await page.getByRole('button', { name: 'Save', exact: true }).click();

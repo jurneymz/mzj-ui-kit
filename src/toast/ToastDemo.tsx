@@ -7,14 +7,16 @@ import { useToast } from './ToastContext';
 
 export interface ToastDemoProps {
   startShown?: boolean;
+  /** Milliseconds until a toast closes itself. Default: 6000. */
+  duration?: number;
 }
 
 /** Story helper: buttons that show a toast. `startShown` shows one that stays, for the checks. */
-export function ToastDemo({ startShown = false }: ToastDemoProps) {
+export function ToastDemo({ startShown = false, duration }: ToastDemoProps) {
   const toast = useToast();
   const t = useStoryText();
 
-  const handleSave = () => toast({ message: t('Saved.') });
+  const handleSave = () => toast({ message: t('Saved.'), duration });
   const handleFail = () => toast({ tone: 'error', message: t('The file could not be saved') });
 
   useEffect(() => {

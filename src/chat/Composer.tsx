@@ -4,6 +4,7 @@ import { CharacterCount } from '../form/character-count/CharacterCount';
 import { Textarea } from '../form/textarea/Textarea';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
+import { isComposing } from '../hooks/composing';
 import { useControllableState } from '../hooks/useControllableState';
 import * as s from './Composer.css';
 import { useAutoGrow } from './useAutoGrow';
@@ -84,11 +85,11 @@ export function Composer({
     send();
   };
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    // While Japanese (or any IME) text is being composed, Enter confirms the conversion.
     if (event.key !== 'Enter') return;
     // Shift+Enter starts a new line.
     if (event.shiftKey) return;
-    if (event.nativeEvent.isComposing) return;
+    // While Japanese (or any IME) text is being composed, Enter confirms the conversion.
+    if (isComposing(event)) return;
     event.preventDefault();
     send();
   };

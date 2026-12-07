@@ -76,6 +76,23 @@ module.exports = {
       ['Tokyo', 'Times sent: 0'],
     );
 
+    // While Japanese or Korean is being composed, the arrows and Enter belong to the input
+    // method (they choose and confirm a conversion), not to the list.
+    await prefecture.fill('');
+    await prefecture.evaluate((el) => {
+      const composing = { isComposing: true, bubbles: true, cancelable: true };
+      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', ...composing }));
+      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ...composing }));
+    });
+    expect(
+      'keys pressed while text is being composed do not move through the list or choose from it',
+      [await prefecture.getAttribute('aria-activedescendant'), await prefecture.inputValue()],
+      [null, ''],
+    );
+    await page.keyboard.press('Escape');
+    await prefecture.fill('Tokyo');
+    await prefecture.blur();
+
     const email = page.getByRole('combobox', { name: 'Email address' });
     await email.fill('ada@ex');
     await page.keyboard.press('ArrowDown');
@@ -145,6 +162,19 @@ module.exports = {
       'Esc with the list of a combobox open closes the list; the dialog stays',
       [await prefecture.getAttribute('aria-expanded'), await open()],
       ['false', true],
+    );
+
+    // A press that starts inside and ends on the page behind: selecting text with a drag that
+    // overshoots. The dialog must not take that for a press beside it.
+    const inside = await prefecture.boundingBox();
+    await page.mouse.move(inside.x + 20, inside.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(5, 5, { steps: 5 });
+    await page.mouse.up();
+    expect(
+      'a drag from a text box out onto the page behind leaves the dialog open',
+      await open(),
+      true,
     );
 
     const email = page.getByRole('combobox', { name: 'Email address' });

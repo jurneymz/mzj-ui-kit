@@ -26,6 +26,8 @@ export function SelectAllCell({ keys, selected, onChange }: SelectAllCellProps) 
       <Checkbox
         size="sm"
         aria-label={table.selectAll}
+        // With no rows there is nothing to select: it says so, and stays where it is.
+        aria-disabled={keys.length === 0 || undefined}
         checked={share === 'all'}
         indeterminate={share === 'some'}
         onChange={handleChange}

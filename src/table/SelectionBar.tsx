@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Button } from '../button/Button';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
@@ -20,6 +20,14 @@ export interface SelectionBarProps extends ComponentPropsWithoutRef<'div'> {
  */
 export function SelectionBar({ count, onClear, children, className, ...rest }: SelectionBarProps) {
   const { table } = useMessages();
+  const bar = useRef<HTMLDivElement>(null);
+
+  // "Clear selection" goes away with the selection. The focus moves to the bar, which then
+  // says how to begin again; left alone, it would fall back to the top of the page.
+  const handleClear = () => {
+    onClear();
+    bar.current?.focus();
+  };
 
   let content = <p className={s.selectionHint}>{table.noneSelected}</p>;
   if (count > 0) {
@@ -27,7 +35,7 @@ export function SelectionBar({ count, onClear, children, className, ...rest }: S
       <>
         <p className={s.selectionCount}>{table.selected(count)}</p>
         <div className={s.selectionActions}>{children}</div>
-        <Button variant="text" size="sm" className={s.selectionClear} onClick={onClear}>
+        <Button variant="text" size="sm" className={s.selectionClear} onClick={handleClear}>
           {table.clearSelection}
         </Button>
       </>
@@ -36,6 +44,8 @@ export function SelectionBar({ count, onClear, children, className, ...rest }: S
 
   return (
     <div
+      ref={bar}
+      tabIndex={-1}
       role="group"
       aria-label={table.selection}
       aria-live="polite"
