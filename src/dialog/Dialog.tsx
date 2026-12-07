@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../theme/cx';
 import { useBackdropPress } from '../hooks/useBackdropPress';
-import { useModalDialog } from '../hooks/useModalDialog';
+import { useModalDialog, type FocusTarget } from '../hooks/useModalDialog';
 import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import * as s from './Dialog.css';
 import { DialogContext } from './DialogContext';
@@ -9,6 +9,12 @@ import { DialogContext } from './DialogContext';
 export interface DialogProps extends Omit<ComponentPropsWithoutRef<'dialog'>, 'open' | 'onClose'> {
   open: boolean;
   onClose: () => void;
+  /**
+   * Where the focus goes when the dialog closes and what opened it is no longer there (the row
+   * that was deleted from it): a ref to a list, a heading, a button. Left out, the browser
+   * returns the focus to what opened the dialog, which is right in every other case.
+   */
+  focusAfterClose?: FocusTarget;
   children: ReactNode;
 }
 
@@ -16,7 +22,14 @@ export interface DialogProps extends Omit<ComponentPropsWithoutRef<'dialog'>, 'o
  * Modal dialog built on the native <dialog> element, so the browser supplies the focus trap,
  * Escape to close, the inert page behind it, and returning focus to the trigger.
  */
-export function Dialog({ open, onClose, className, children, ...rest }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  focusAfterClose,
+  className,
+  children,
+  ...rest
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -28,7 +41,7 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
     [titleId, descriptionId, onClose],
   );
 
-  useModalDialog(ref, open);
+  useModalDialog(ref, open, focusAfterClose);
 
   // A press on the dimmed page behind the dialog closes it.
   const backdrop = useBackdropPress(onClose);

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Button } from '../button/Button';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
@@ -38,38 +39,65 @@ export function SuggestionActions({
     tick = enter.pop;
   }
 
-  // Each state has a row of its own (`key`), so the row appears anew when the state changes.
-  if (status === 'pending') {
-    return (
-      <div key="pending" className={row}>
-        <Button variant="outline" size="sm" onClick={onAccept}>
-          {suggestion.accept}
-        </Button>
-        <Button variant="text" size="sm" onClick={onDismiss}>
-          {suggestion.dismiss}
-        </Button>
-      </div>
-    );
-  }
+  // The buttons of one state go away when another is chosen, and the focus with them. After
+  // a press here it moves to the first button of the new row (Undo, or Apply), or to the row
+  // itself when there is none; left alone, it would fall back to the top of the page.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const pressedHere = useRef(false);
+  useEffect(() => {
+    if (!pressedHere.current) return;
+    pressedHere.current = false;
+    const element = rowRef.current;
+    if (!element) return;
+    const next = element.querySelector<HTMLButtonElement>('button') ?? element;
+    next.focus();
+  }, [status]);
 
+  const press = (decide?: () => void) => () => {
+    pressedHere.current = true;
+    decide?.();
+  };
+  const handleAccept = press(onAccept);
+  const handleDismiss = press(onDismiss);
+  let handleUndo;
+  if (onUndo) handleUndo = press(onUndo);
+
+  let content = (
+    <>
+      <Button variant="outline" size="sm" onClick={handleAccept}>
+        {suggestion.accept}
+      </Button>
+      <Button variant="text" size="sm" onClick={handleDismiss}>
+        {suggestion.dismiss}
+      </Button>
+    </>
+  );
   if (status === 'accepted') {
-    return (
-      <div key="accepted" className={row}>
+    content = (
+      <>
         <p className={s.outcome.accepted} role="status">
           <ToneIcon tone="success" className={tick} />
           {suggestion.accepted}
         </p>
-        <UndoButton onUndo={onUndo} />
-      </div>
+        <UndoButton onUndo={handleUndo} />
+      </>
+    );
+  }
+  if (status === 'dismissed') {
+    content = (
+      <>
+        <p className={s.outcome.dismissed} role="status">
+          {suggestion.dismissed}
+        </p>
+        <UndoButton onUndo={handleUndo} />
+      </>
     );
   }
 
+  // Each state has a row of its own (`key`), so the row appears anew when the state changes.
   return (
-    <div key="dismissed" className={row}>
-      <p className={s.outcome.dismissed} role="status">
-        {suggestion.dismissed}
-      </p>
-      <UndoButton onUndo={onUndo} />
+    <div key={status} ref={rowRef} tabIndex={-1} className={row}>
+      {content}
     </div>
   );
 }

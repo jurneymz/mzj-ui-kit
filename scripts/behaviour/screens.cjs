@@ -215,6 +215,15 @@ module.exports = {
       await log.evaluate((el) => el.scrollTop),
       0,
     );
+
+    await box.fill('Fourth question');
+    await box.press('Enter');
+    await page.getByText('Fourth question').waitFor();
+    expect(
+      'a question sent from up there scrolls into view: what was just sent is never out of sight',
+      await atEnd(),
+      true,
+    );
   },
 
   async 'toast: waits while it is pointed at or holds the focus'(page) {

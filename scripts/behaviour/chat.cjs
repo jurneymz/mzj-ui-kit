@@ -214,6 +214,94 @@ module.exports = {
     expect('a press outside closes the menu', await menu.count(), 0);
   },
 
+  async 'conversation list: renaming with Enter and Esc, and where the focus goes after'(page) {
+    await page.goto(story('examples-chat-and-ai-conversation-list--default'));
+    const list = page.getByRole('group', { name: 'Conversations' });
+    const focusedName = () =>
+      page.evaluate(() => {
+        const element = document.activeElement;
+        return element.getAttribute('aria-label') ?? element.tagName;
+      });
+    const first = list.getByRole('button', { name: /^Actions for/ }).first();
+    const firstName = await first.getAttribute('aria-label');
+
+    await first.click();
+    await page.getByRole('menuitem', { name: 'Rename' }).click();
+    const title = page.getByLabel('Title');
+    expect(
+      'the dialog opens with the focus in the box to type in',
+      await title.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await title.fill('Something else');
+    await page.keyboard.press('Escape');
+    expect(
+      'Esc leaves the name as it was, and the focus goes back to the button of that row',
+      [await list.getByRole('link', { name: 'Something else' }).count(), await focusedName()],
+      [0, firstName],
+    );
+
+    await first.click();
+    await page.getByRole('menuitem', { name: 'Rename' }).click();
+    await title.fill('Fees');
+    await page.keyboard.press('Enter');
+    expect(
+      'Enter in the box saves, as the Save button does',
+      [
+        await list.getByRole('link', { name: 'Fees' }).count(),
+        await page.locator('dialog[open]').count(),
+      ],
+      [1, 0],
+    );
+    expect(
+      'and the focus goes back to the button of that row',
+      await focusedName(),
+      'Actions for Fees',
+    );
+
+    await page.getByRole('button', { name: 'Actions for Fees' }).click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+    await page.waitForFunction(() => document.querySelector('dialog[open]') === null);
+    expect(
+      'after deleting, the row and its button are gone: the focus is put somewhere, not dropped',
+      (await focusedName()) !== 'BODY',
+      true,
+    );
+  },
+
+  async 'suggestion: the focus stays in the row when its buttons change'(page) {
+    await page.goto(story('parts-chat-and-ai-suggestion--pending'));
+    const first = page.getByRole('listitem').first();
+    const inRow = () => first.evaluate((row) => row.contains(document.activeElement));
+    const focused = () => page.evaluate(() => document.activeElement.innerText);
+
+    await first.getByRole('button', { name: 'Apply' }).focus();
+    await page.keyboard.press('Enter');
+    expect(
+      'Apply is replaced by Undo: the focus goes to Undo, not back to the top of the page',
+      [await inRow(), await focused()],
+      [true, 'Undo'],
+    );
+    await page.keyboard.press('Enter');
+    expect(
+      'Undo straight away, while the words are still moving, brings the suggestion back whole',
+      [
+        await first.getByRole('button', { name: 'Apply' }).count(),
+        (await first.locator('del').count()) > 0,
+        await inRow(),
+      ],
+      [1, true, true],
+    );
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(500);
+    expect(
+      'and it can be applied again',
+      [await first.getByRole('status').innerText(), await first.locator('del, ins').count()],
+      ['Applied', 0],
+    );
+  },
+
   async 'suggestion: apply, dismiss, undo'(page) {
     await page.goto(story('parts-chat-and-ai-suggestion--pending'));
     const items = page.getByRole('list', { name: 'Suggestions' }).getByRole('listitem');

@@ -120,6 +120,10 @@ Check, confirm, then replace the form with the result (see Examples / Forms / Co
 
 - While Japanese, Korean or Chinese text is being composed, Enter and the arrows are left to the
   input method: `Composer` does not send, and a list under a text box does not move or choose.
+- In a `ConfirmDialog` with a text box (a new name, a reason), Enter in the box presses the main
+  button. When the dialog deletes the thing it was opened from, say where the focus goes next
+  with `focusAfterClose={listRef}`: the row and its button are gone, and the focus would
+  otherwise fall back to the top of the page.
 - Keys go to the innermost thing that is open. Enter on a highlighted row of a list, on a day
   of a calendar or on a menu item does that; otherwise Enter in a text box sends the form. Esc
   closes an open list, calendar, menu or tooltip, and only then the dialog around it (see Guides
@@ -185,8 +189,9 @@ There is no chat-only screen component: a conversation is put together from part
 
 - `Message` has three looks: `own` (right, pale key colour), `other` (left, grey) and `plain` (full
   width, no bubble) for the long answers of an assistant. `footer` takes buttons or an error.
-- `MessageList` announces new messages to screen readers and follows the newest one, unless the person
-  has scrolled up. Give its place a height so it can scroll.
+- `MessageList` announces new messages to screen readers. It follows an answer while it is
+  written, unless the person has scrolled up to read; a new message always scrolls into view, so
+  what was just sent is never out of sight. Give its place a height so it can scroll.
 - `Composer`: Enter sends, Shift+Enter starts a new line, Enter that confirms Japanese input does not
   send. With `busy` and `onStop` the Send button becomes Stop. `tools` and `attachments` take a file
   button and an `AttachmentList` (the files come from `useFileUpload`).

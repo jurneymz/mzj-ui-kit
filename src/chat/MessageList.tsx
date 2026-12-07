@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
+import { Children, useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
 import { EntranceScope } from '../theme/EntranceScope';
@@ -18,7 +18,8 @@ const NEAR_BOTTOM = 80;
  * The messages of a conversation, oldest first. Put `Message` elements inside.
  *
  * - Screen readers announce a message when it is added (`role="log"`).
- * - It scrolls to the newest message, unless the person has scrolled up to read older ones.
+ * - It follows an answer while it is written, unless the person has scrolled up to read older
+ *   messages. A new message always scrolls into view: what was just sent is never out of sight.
  * - It can be focused, so the keyboard can scroll it.
  */
 export function MessageList({ label, className, children, ...rest }: MessageListProps) {
@@ -33,10 +34,18 @@ export function MessageList({ label, className, children, ...rest }: MessageList
     atBottom.current = box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_BOTTOM;
   };
 
+  // How many messages there were at the last render, to tell a new message from a longer one.
+  const count = Children.count(children);
+  const countBefore = useRef(count);
+
   // After every render: new or longer messages have changed the height.
   useEffect(() => {
     const box = list.current;
     if (!box) return;
+    // A new message (the person just sent one, or an answer begins) is shown, wherever they
+    // had scrolled to. A message that only gets longer leaves them where they are reading.
+    if (count > countBefore.current) atBottom.current = true;
+    countBefore.current = count;
     if (atBottom.current) box.scrollTop = box.scrollHeight;
   });
 

@@ -62,7 +62,7 @@ colour (`color="#0f766e"`, made into three by `createFocusColor`), `focusColors.
 | A button with only an icon                 | `IconButton` (needs `aria-label`)                                                                                                                                                             |
 | A button that cannot be used right now     | `busy` while a request is on its way, `aria-disabled` otherwise. Both keep the focus and do nothing when pressed (a submit button does not send its form). Not `disabled`: it drops the focus |
 | A few actions for one row or card          | `ActionMenu`                                                                                                                                                                                  |
-| Ask before something that cannot be undone | `ConfirmDialog`                                                                                                                                                                               |
+| Ask before something that cannot be undone | `ConfirmDialog`. When it deletes the row it was opened from, pass `focusAfterClose={ref}` (the list the row was in)                                                                           |
 | Any other dialog                           | `Dialog` with `DialogTitle`, `DialogDescription`, `DialogClose`                                                                                                                               |
 
 ### Forms

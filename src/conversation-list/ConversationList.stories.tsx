@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell } from '../app-shell/AppShell';
 import { Button } from '../button/Button';
@@ -41,6 +41,7 @@ function Example() {
   const demo = useConversationsDemo(t);
   const [pending, setPending] = useState<Pending | null>(null);
   const [title, setTitle] = useState('');
+  const list = useRef<HTMLDivElement>(null);
 
   const handleAction = (action: ConversationAction, conversation: DemoConversation) => {
     setTitle(conversation.title);
@@ -74,7 +75,7 @@ function Example() {
           <T>New conversation</T>
         </Button>
       </div>
-      <ConversationList>
+      <ConversationList ref={list}>
         {groups.map((group) => (
           <ConversationGroup key={group.period} period={group.period}>
             {group.items.map((conversation) => (
@@ -116,6 +117,8 @@ function Example() {
         title={<T>Delete this conversation?</T>}
         description={<T>It cannot be restored.</T>}
         confirmLabel={conversationList.delete}
+        // The row and its button are gone after this: the focus goes to the list.
+        focusAfterClose={list}
         onConfirm={handleDelete}
         onCancel={handleCancel}
       />
