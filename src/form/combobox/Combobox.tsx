@@ -40,6 +40,12 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const combobox = useCombobox({ options, value, defaultValue, onChange, onBlur });
   const { open, listId, matches } = combobox;
 
+  // Read out while the list is open: how many choices there are, or that there are none.
+  let announcement = '';
+  if (open) announcement = messages.combobox.count(matches.length);
+  const nothingMatches = open && matches.length === 0;
+  if (nothingMatches) announcement = messages.combobox.empty;
+
   return (
     <div className={cx(s.root, wrapperClassName)}>
       <Input ref={ref} {...rest} {...combobox.inputProps} />
@@ -67,10 +73,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       {open && matches.length === 0 && (
         <div className={cx(list.list, list.empty)}>{messages.combobox.empty}</div>
       )}
-      <VisuallyHidden role="status">
-        {open &&
-          (matches.length > 0 ? messages.combobox.count(matches.length) : messages.combobox.empty)}
-      </VisuallyHidden>
+      <VisuallyHidden role="status">{announcement}</VisuallyHidden>
       {name && <input type="hidden" name={name} value={combobox.chosen} />}
     </div>
   );

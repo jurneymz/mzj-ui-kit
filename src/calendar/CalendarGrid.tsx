@@ -1,6 +1,7 @@
 import type { KeyboardEvent, Ref } from 'react';
 import { useMessages } from '../locale/LocaleContext';
 import * as s from './Calendar.css';
+import { CalendarCell } from './CalendarCell';
 import { CalendarDay, type DayMark } from './CalendarDay';
 import { isOutside, monthAndYear, monthWeeks, todayIso, weekdayNames } from './dates';
 
@@ -30,6 +31,11 @@ export function CalendarGrid({
 }: CalendarGridProps) {
   const { lang } = useMessages();
   const today = todayIso();
+  // A cell with no day in it (before the first, after the last of the month) has no mark.
+  const markOfCell = (day: string | null) => {
+    if (!day) return undefined;
+    return markOf(day);
+  };
 
   return (
     // The arrow keys of the days are handled once, here.
@@ -54,11 +60,7 @@ export function CalendarGrid({
           // A month has a fixed number of weeks, so the position is a safe key.
           <tr key={row}>
             {week.map((day, column) => (
-              <td
-                key={column}
-                className={day ? s.cell[markOf(day) ?? 'none'] : s.cell.none}
-                data-mark={day ? markOf(day) : undefined}
-              >
+              <CalendarCell key={column} mark={markOfCell(day)}>
                 {day && (
                   <CalendarDay
                     day={day}
@@ -70,7 +72,7 @@ export function CalendarGrid({
                     onPoint={onPoint}
                   />
                 )}
-              </td>
+              </CalendarCell>
             ))}
           </tr>
         ))}

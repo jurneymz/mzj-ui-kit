@@ -23,8 +23,12 @@ export function CalendarHeader({ focused, min, max, onGoTo }: CalendarHeaderProp
   const { calendar, lang } = messages;
 
   const thisYear = yearOf(todayIso());
-  const firstYear = min ? yearOf(min) : Math.min(thisYear - YEARS_BACK, yearOf(focused));
-  const lastYear = max ? yearOf(max) : Math.max(thisYear + YEARS_AHEAD, yearOf(focused));
+  // The years to choose from: between `min` and `max` when they are given, otherwise some years
+  // round this one, and always the year that shows.
+  let firstYear = Math.min(thisYear - YEARS_BACK, yearOf(focused));
+  let lastYear = Math.max(thisYear + YEARS_AHEAD, yearOf(focused));
+  if (min) firstYear = yearOf(min);
+  if (max) lastYear = yearOf(max);
   const years = [];
   for (let year = firstYear; year <= lastYear; year += 1) years.push(year);
 

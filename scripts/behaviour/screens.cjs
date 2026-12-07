@@ -48,11 +48,15 @@ module.exports = {
   },
 
   async 'leaving: a toast, a menu and a tooltip fade out before they go'(page) {
+    // Slower than it is, so the moment of leaving can be looked at whatever the machine is doing.
+    const slowDown = (target) =>
+      target.addStyleTag({ content: ':root { --mzj-motion-duration: 600ms; }' });
     const fading = (target) =>
       // A movement that leaves stays at its end (`forwards`); one that enters fills both ways.
       target.evaluate((el) => getComputedStyle(el).animationFillMode === 'forwards');
 
     await page.goto(story('parts-feedback-toast--default'));
+    await slowDown(page);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     const toast = page.getByText('Saved.');
     await toast.waitFor();
@@ -68,6 +72,7 @@ module.exports = {
     expect('then it is gone', await toast.count(), 0);
 
     await page.goto(story('parts-overlays-actionmenu--open'));
+    await slowDown(page);
     const menu = page.getByRole('menu');
     await menu.waitFor();
     await page.keyboard.press('Escape');
@@ -76,6 +81,7 @@ module.exports = {
     expect('then it is gone', await menu.count(), 0);
 
     await page.goto(story('parts-feedback-tooltip--default'));
+    await slowDown(page);
     const tip = page.getByRole('tooltip');
     await page.getByRole('button').hover();
     expect('the tooltip shows', await tip.isVisible(), true);

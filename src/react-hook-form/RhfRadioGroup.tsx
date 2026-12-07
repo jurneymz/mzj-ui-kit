@@ -10,6 +10,21 @@ import { RadioGroup, type RadioGroupProps } from '../form/radio/RadioGroup';
 import { messageOf } from './useFieldError';
 import { useMessages } from '../locale/LocaleContext';
 
+const SELECTED = 'input:checked:not(:disabled)';
+const USABLE = 'input:not(:disabled)';
+
+/** Moves the focus to the selected radio of a group, or to the first one that can be used. */
+function focusRadio(groupId: string) {
+  const group = document.getElementById(groupId);
+  if (!group) return;
+  const selected = group.querySelector<HTMLInputElement>(SELECTED);
+  if (selected) {
+    selected.focus();
+    return;
+  }
+  group.querySelector<HTMLInputElement>(USABLE)?.focus();
+}
+
 export interface RhfRadioGroupProps<T extends FieldValues> extends Omit<
   RadioGroupProps,
   'name' | 'value' | 'defaultValue' | 'onChange' | 'error'
@@ -33,17 +48,7 @@ export function RhfRadioGroup<T extends FieldValues = FieldValues>({
   // On a failed submit React Hook Form focuses the field: send that to the selected (or first) radio.
   const { ref } = field;
   useEffect(() => {
-    ref({
-      focus: () => {
-        const group = document.getElementById(groupId);
-        if (!group) return;
-        // The selected radio if there is one, otherwise the first that can be used.
-        const target =
-          group.querySelector<HTMLInputElement>('input:checked:not(:disabled)') ??
-          group.querySelector<HTMLInputElement>('input:not(:disabled)');
-        if (target) target.focus();
-      },
-    });
+    ref({ focus: () => focusRadio(groupId) });
   });
   return (
     <RadioGroup

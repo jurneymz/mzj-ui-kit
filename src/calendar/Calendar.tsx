@@ -37,7 +37,10 @@ export function Calendar({
   const [chosen, setChosen] = useControllableState(value, defaultValue, onChange);
   const view = useCalendarView(chosen, min, max);
 
-  const markOf = (day: string): DayMark => (day === chosen ? 'selected' : undefined);
+  const markOf = (day: string): DayMark => {
+    if (day === chosen) return 'selected';
+    return undefined;
+  };
 
   const handleClear = () => setChosen('');
   const handleToday = () => {

@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useId,
   useState,
   type ChangeEvent,
@@ -8,6 +7,8 @@ import {
   type MouseEvent,
 } from 'react';
 import { useControllableState } from '../../theme/useControllableState';
+import { wrapAround } from '../../theme/roving';
+import { handleListKeys, openingRow, useKeepInView } from '../listKeys';
 
 export interface ComboboxOption {
   /** What is stored and sent. */
@@ -60,12 +61,7 @@ export function useCombobox({
     if (active >= 0) activeId = `${listId}-${active}`;
   }
 
-  // Keep the active row in view while moving through a scrolling list.
-  useEffect(() => {
-    if (!activeId) return;
-    const row = document.getElementById(activeId);
-    if (row) row.scrollIntoView({ block: 'nearest' });
-  }, [activeId]);
+  useKeepInView(activeId);
 
   const close = () => {
     setOpen(false);
@@ -83,15 +79,10 @@ export function useCombobox({
     const last = matches.length - 1;
     if (!open) {
       setOpen(true);
-      setActive(step === 1 ? 0 : last);
+      setActive(openingRow(step, last));
       return;
     }
-    setActive((prev) => {
-      const next = prev + step;
-      if (next > last) return 0;
-      if (next < 0) return last;
-      return next;
-    });
+    setActive((before) => wrapAround(before + step, last));
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -115,28 +106,9 @@ export function useCombobox({
     onBlur?.(event);
   };
 
+  const chooseActive = () => choose(matches[active]);
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        move(1);
-        return;
-      case 'ArrowUp':
-        event.preventDefault();
-        move(-1);
-        return;
-      case 'Enter':
-        if (!open) return;
-        if (active < 0) return; // nothing highlighted: let the form submit
-        event.preventDefault();
-        choose(matches[active]);
-        return;
-      case 'Escape':
-        if (!open) return; // let the dialog around it close
-        event.preventDefault();
-        close();
-        return;
-    }
+    handleListKeys(event, { open, active, move, choose: chooseActive, close });
   };
 
   return {

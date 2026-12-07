@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import { useControllableState } from '../theme/useControllableState';
+import { rovingIndex } from '../theme/roving';
 
 export interface ActionMenuState {
   /** Whether the menu shows. Leave it out and the menu keeps it itself. */
@@ -63,12 +64,7 @@ export function useActionMenu({ open, defaultOpen = false, onOpenChange }: Actio
     const index = all.indexOf(document.activeElement as HTMLElement);
     const last = all.length - 1;
 
-    let next = -1;
-    if (event.key === 'ArrowDown') next = index >= last ? 0 : index + 1;
-    if (event.key === 'ArrowUp') next = index <= 0 ? last : index - 1;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = last;
-
+    const next = rovingIndex(event.key, index, last, 'column');
     if (next >= 0) {
       event.preventDefault();
       all[next].focus();

@@ -15,6 +15,51 @@ export interface PipelineRun {
   reset: () => void;
 }
 
+/** What one stage looks like when the run has gone on for `elapsed` seconds. */
+function stateOf(stage: Stage, startsAt: number, status: RunStatus, elapsed: number): StageState {
+  const waiting: StageState = { stage, status: 'pending', elapsed: 0 };
+  const finished: StageState = { stage, status: 'done', elapsed: stage.duration };
+  // How long this stage itself has been running. Negative: it has not started.
+  const own = elapsed - startsAt;
+
+  if (status === 'idle') return waiting;
+  if (status === 'done') return finished;
+  if (own >= stage.duration) return finished;
+  if (own >= 0) return { stage, status: 'active', elapsed: own };
+  return waiting;
+}
+
+/** Every stage of the run. A stage starts when the ones before it have taken their time. */
+function stageStates(stages: Stage[], status: RunStatus, elapsed: number): StageState[] {
+  let startsAt = 0;
+  return stages.map((stage) => {
+    const state = stateOf(stage, startsAt, status, elapsed);
+    startsAt += stage.duration;
+    return state;
+  });
+}
+
+/** The stage that is running, or the last one when the run is done. */
+function currentStage(states: StageState[], status: RunStatus): StageState | undefined {
+  if (status === 'done') return states[states.length - 1];
+  return states.find((state) => state.status === 'active');
+}
+
+/** A little more than nothing, so a line due exactly now is not lost to rounding. */
+const ROUNDING = 1e-6;
+
+/**
+ * The lines of the running stage that have appeared so far. They are spread evenly over the
+ * stage: the command at the start, the last line when the stage ends.
+ */
+function logSoFar(current: StageState | undefined): LogEntry[] {
+  if (!current) return [];
+  const { stage, elapsed } = current;
+  const gaps = Math.max(stage.log.length - 1, 1);
+  const between = stage.duration / gaps;
+  return stage.log.filter((_, index) => index * between <= elapsed + ROUNDING);
+}
+
 /**
  * Headless pipeline timer. It owns no markup, so the parts can be rearranged freely,
  * or you can skip this hook and drive the parts from real deployment events.
@@ -56,30 +101,9 @@ export function usePipelineRun(stages: Stage[], onComplete?: () => void): Pipeli
     setStatus('idle');
   }, [stop]);
 
-  const states = useMemo<StageState[]>(() => {
-    return stages.map((stage, index) => {
-      // When this stage starts: the durations of the stages before it, added up.
-      const begin = stages.slice(0, index).reduce((sum, earlier) => sum + earlier.duration, 0);
-      const local = elapsed - begin;
-      if (status === 'idle') return { stage, status: 'pending', elapsed: 0 };
-      const finished: StageState = { stage, status: 'done', elapsed: stage.duration };
-      if (status === 'done') return finished;
-      if (local >= stage.duration) return finished;
-      if (local >= 0) return { stage, status: 'active', elapsed: local };
-      return { stage, status: 'pending', elapsed: 0 };
-    });
-  }, [stages, elapsed, status]);
-
-  const current =
-    status === 'done' ? states[states.length - 1] : states.find((s) => s.status === 'active');
-
-  // Lines are spread evenly: the command at 0, the last line when the stage ends.
-  const log = useMemo<LogEntry[]>(() => {
-    if (!current) return [];
-    const { stage, elapsed: local } = current;
-    const step = stage.duration / Math.max(stage.log.length - 1, 1);
-    return stage.log.filter((_, i) => i * step <= local + 1e-6);
-  }, [current]);
+  const states = useMemo(() => stageStates(stages, status, elapsed), [stages, status, elapsed]);
+  const current = currentStage(states, status);
+  const log = useMemo(() => logSoFar(current), [current]);
 
   return { status, elapsed, total, stages: states, current, log, start, reset };
 }

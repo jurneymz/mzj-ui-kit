@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useId,
   useRef,
   useState,
@@ -11,6 +10,8 @@ import {
 import { suggestEmails, typeInto } from './emailSuggestions';
 import type { InputProps } from '../input/Input';
 import { useControllableState } from '../../theme/useControllableState';
+import { wrapAround } from '../../theme/roving';
+import { handleListKeys, openingRow, useKeepInView } from '../listKeys';
 
 export interface EmailComboboxOptions extends Pick<
   InputProps,
@@ -57,12 +58,7 @@ export function useEmailCombobox({
     if (active >= 0) activeId = `${listId}-${active}`;
   }
 
-  // Keep the active row in view while moving through a scrolling list.
-  useEffect(() => {
-    if (!activeId) return;
-    const row = document.getElementById(activeId);
-    if (row) row.scrollIntoView({ block: 'nearest' });
-  }, [activeId]);
+  useKeepInView(activeId);
 
   const close = () => {
     setDismissed(true);
@@ -79,15 +75,10 @@ export function useEmailCombobox({
     const last = suggestions.length - 1;
     if (!open) {
       setDismissed(false);
-      setActive(step === 1 ? 0 : last);
+      setActive(openingRow(step, last));
       return;
     }
-    setActive((prev) => {
-      const next = prev + step;
-      if (next > last) return 0;
-      if (next < 0) return last;
-      return next;
-    });
+    setActive((before) => wrapAround(before + step, last));
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -108,32 +99,13 @@ export function useEmailCombobox({
     onBlur?.(event);
   };
 
+  const chooseActive = () => choose(suggestions[active]);
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
     if (suggestions.length === 0) return;
 
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        move(1);
-        return;
-      case 'ArrowUp':
-        event.preventDefault();
-        move(-1);
-        return;
-      case 'Enter':
-        if (!open) return;
-        if (active < 0) return; // nothing highlighted: let the form submit
-        event.preventDefault();
-        choose(suggestions[active]);
-        return;
-      case 'Escape':
-        if (!open) return; // let the dialog around it close
-        event.preventDefault();
-        close();
-        return;
-    }
+    handleListKeys(event, { open, active, move, choose: chooseActive, close });
   };
 
   return {

@@ -95,6 +95,33 @@ function readEtag(xhr: XMLHttpRequest): string | undefined {
   return raw.replace(/"/g, '');
 }
 
+/** The headers or fields to send, with the Content-Type that was signed when none is given. */
+function withContentType(given: Record<string, string> | undefined, contentType: string) {
+  const all = { ...given };
+  if (!header(all, 'Content-Type')) all['Content-Type'] = contentType;
+  return all;
+}
+
+/** A presigned POST: the policy fields first, the file last. S3 ignores every field after `file`. */
+function sendAsForm(xhr: XMLHttpRequest, file: File, target: PresignedUpload, contentType: string) {
+  const form = new FormData();
+  const fields = withContentType(target.fields, contentType);
+  for (const [key, value] of Object.entries(fields)) form.append(key, value);
+  form.append('file', file);
+  xhr.send(form);
+}
+
+/**
+ * A presigned PUT: the File itself is the body. Raw bytes, never base64 or text, so nothing is
+ * re-encoded on the way.
+ */
+function sendAsBody(xhr: XMLHttpRequest, file: File, target: PresignedUpload, contentType: string) {
+  const headers = withContentType(target.headers, contentType);
+  for (const [key, value] of Object.entries(headers)) xhr.setRequestHeader(key, value);
+  xhr.send(file);
+}
+
+/** Sends the file to the presigned address. Resolves with the ETag, rejects with a readable reason. */
 function send(
   file: File,
   target: PresignedUpload,
@@ -106,6 +133,7 @@ function send(
     const xhr = new XMLHttpRequest();
     const method = target.method ?? 'PUT';
     xhr.open(method, target.url);
+
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(event.loaded / event.total);
     };
@@ -122,20 +150,10 @@ function send(
     signal.addEventListener('abort', () => xhr.abort(), { once: true });
 
     if (method === 'POST') {
-      // Policy fields first, the file last: S3 ignores every field after `file`.
-      const form = new FormData();
-      const fields = { ...target.fields };
-      if (!header(fields, 'Content-Type')) fields['Content-Type'] = contentType;
-      for (const [key, value] of Object.entries(fields)) form.append(key, value);
-      form.append('file', file);
-      xhr.send(form);
-    } else {
-      const headers = { ...target.headers };
-      if (!header(headers, 'Content-Type')) headers['Content-Type'] = contentType;
-      for (const [key, value] of Object.entries(headers)) xhr.setRequestHeader(key, value);
-      // The File itself is the body: raw bytes, never base64 or text, so nothing is re-encoded on the way.
-      xhr.send(file);
+      sendAsForm(xhr, file, target, contentType);
+      return;
     }
+    sendAsBody(xhr, file, target, contentType);
   });
 }
 

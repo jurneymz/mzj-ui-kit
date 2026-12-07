@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { fileExtension, formatBytes, normalizeFileName } from './fileName';
-import type { RejectReason, Rejection, UploadItem, Uploader } from './types';
+import { formatBytes } from './fileName';
+import { sortFiles } from './sortFiles';
+import type { Rejection, UploadItem, Uploader } from './types';
 import { en } from '../locale/en';
 import { useMessages } from '../locale/LocaleContext';
 import type { Messages } from '../locale/messages';
@@ -43,29 +44,6 @@ export interface UseFileUploadOptions<R> {
   onChange?: (items: UploadItem<R>[]) => void;
   messages?: Partial<FileUploadMessages>;
 }
-
-function accepts(file: File, accept: string | undefined): boolean {
-  if (!accept) return true;
-  const extension = fileExtension(file.name);
-  return accept
-    .split(',')
-    .map((token) => token.trim().toLowerCase())
-    .filter(Boolean)
-    .some((token) => {
-      if (token.startsWith('.')) return extension === token;
-      if (token.endsWith('/*')) return file.type.toLowerCase().startsWith(token.slice(0, -1));
-      return file.type.toLowerCase() === token;
-    });
-}
-
-let counter = 0;
-const newId = () =>
-  typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `file-${Date.now()}-${(counter += 1)}`;
-
-const sameFile = (a: File, b: File) =>
-  a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
 
 /** What `useFileUpload` returns. Anything with this shape can drive `FileUpload` (see `mzj-ui-kit/uppy`). */
 export interface FileUploadController<R = unknown> {
@@ -129,9 +107,14 @@ export function useFileUpload<R = unknown>({
 
   const patch = useCallback(
     (id: string, change: Partial<UploadItem<R>>) => {
+      const changed = (item: UploadItem<R>) => {
+        if (item.id !== id) return item;
+        return { ...item, ...change };
+      };
       update((before) => {
+        // A file that was taken off the list meanwhile: nothing to change.
         if (!before.some((item) => item.id === id)) return before;
-        return before.map((item) => (item.id === id ? { ...item, ...change } : item));
+        return before.map(changed);
       });
     },
     [update],
@@ -188,41 +171,10 @@ export function useFileUpload<R = unknown>({
   const add = useCallback(
     (incoming: FileList | readonly File[], { replace = false }: { replace?: boolean } = {}) => {
       // `replace` swaps the whole list for the new files (single-file mode).
-      const current = replace ? [] : list.current;
-      const accepted: UploadItem<R>[] = [];
-      const rejected: Rejection[] = [];
-      const reject = (file: File, reason: RejectReason, message: string) =>
-        rejected.push({ name: normalizeFileName(file.name), reason, message });
-      let overLimit = false;
-      // No limit given: nothing is too large, and the list is never full.
-      const sizeLimit = maxSize ?? Infinity;
-      const fileLimit = maxFiles ?? Infinity;
-
-      for (const file of Array.from(incoming)) {
-        const name = normalizeFileName(file.name);
-        const already = [...current, ...accepted];
-
-        // The first reason that applies is the one the person is told.
-        if (!accepts(file, accept)) {
-          reject(file, 'type', text.type(name));
-          continue;
-        }
-        if (file.size > sizeLimit) {
-          reject(file, 'size', text.size(name, sizeLimit));
-          continue;
-        }
-        if (already.some((item) => sameFile(item.file, file))) {
-          reject(file, 'duplicate', text.duplicate(name));
-          continue;
-        }
-        if (already.length >= fileLimit) {
-          overLimit = true;
-          continue;
-        }
-        accepted.push({ id: newId(), file, name, status: 'queued', progress: 0 });
-      }
-      // One message for all the files that were one too many.
-      if (overLimit) rejected.push({ name: '', reason: 'count', message: text.count(fileLimit) });
+      let current = list.current;
+      if (replace) current = [];
+      const rules = { accept, maxSize, maxFiles };
+      const { accepted, rejected } = sortFiles(Array.from(incoming), current, rules, text);
 
       setRejections(rejected);
       if (accepted.length === 0) return;

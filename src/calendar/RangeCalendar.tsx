@@ -47,7 +47,11 @@ export function RangeCalendar({
 
   const markOf = (day: string): DayMark => {
     if (!range.start) return undefined;
-    if (day === range.start) return end ? 'start' : 'selected';
+    // The first day alone is simply chosen; with an end it is where the range starts.
+    if (day === range.start) {
+      if (end) return 'start';
+      return 'selected';
+    }
     if (day === end) return 'end';
     if (day > range.start) {
       if (day < end) return 'between';

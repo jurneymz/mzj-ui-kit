@@ -1,5 +1,6 @@
 import { useId, useRef, type KeyboardEvent } from 'react';
 import { useControllableState } from '../theme/useControllableState';
+import { rovingIndex } from '../theme/roving';
 
 export interface TabsState {
   /** The `id` of the tab that shows. Leave it out and the tabs keep it themselves. */
@@ -30,18 +31,10 @@ export function useTabs(
     const index = ids.indexOf(selected);
     const last = ids.length - 1;
 
-    let next = -1;
     // Tabs side by side move with Left and Right; tabs in a column with Up and Down.
-    let forward = 'ArrowRight';
-    let back = 'ArrowLeft';
-    if (vertical) {
-      forward = 'ArrowDown';
-      back = 'ArrowUp';
-    }
-    if (event.key === forward) next = index >= last ? 0 : index + 1;
-    if (event.key === back) next = index <= 0 ? last : index - 1;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = last;
+    let direction: 'row' | 'column' = 'row';
+    if (vertical) direction = 'column';
+    const next = rovingIndex(event.key, index, last, direction);
     if (next < 0) return;
 
     event.preventDefault();

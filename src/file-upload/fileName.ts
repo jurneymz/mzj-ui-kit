@@ -20,7 +20,10 @@ export function normalizeFileName(name: string): string {
 /** Extension in lower case with the dot (".pdf"), or '' when there is none. */
 export function fileExtension(name: string): string {
   const dot = name.lastIndexOf('.');
-  return dot > 0 && dot < name.length - 1 ? name.slice(dot).toLowerCase() : '';
+  // A dot at the very start (".gitignore") or at the very end ("notes.") is not an extension.
+  const hasExtension = dot > 0 && dot < name.length - 1;
+  if (!hasExtension) return '';
+  return name.slice(dot).toLowerCase();
 }
 
 /**
@@ -50,5 +53,8 @@ export function formatBytes(bytes: number): string {
     value /= 1024;
     unit += 1;
   }
-  return `${value >= 10 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+  // One decimal under ten ("1.2 MB"), none from ten on ("12 MB").
+  let amount = value.toFixed(1);
+  if (value >= 10) amount = String(Math.round(value));
+  return `${amount} ${units[unit]}`;
 }
