@@ -969,6 +969,10 @@ This repo uses pnpm (`corepack enable` picks up the pinned version).
 | `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |
 | `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                              |
 
+`pnpm audit:a11y` opens every story at six settings in both languages: a few minutes, and it says
+how far it has got as it goes. It looks at three settings at the same time;
+`AUDIT_AT_ONCE=6 pnpm audit:a11y` is faster on a machine with memory to spare.
+
 The scripts behind these are in `scripts/`: the behaviour tests in `scripts/behaviour/` (one file
 for each part of the library: forms, dates, files, chat, data, screens), the checks of the audit in
 `scripts/audit/inspectPage.cjs`, and what both share in `scripts/lib/`. They follow the same code

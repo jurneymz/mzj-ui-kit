@@ -6,6 +6,7 @@
 //   node scripts/audit.cjs                every story, in English
 //   node scripts/audit.cjs ja             in Japanese
 //   node scripts/audit.cjs en "card|tab"  only the stories whose id matches
+//   AUDIT_AT_ONCE=6 node scripts/audit.cjs   six settings at the same time (default: three)
 //
 // The checks that look at a page are in scripts/audit/inspectPage.cjs.
 const { chromium } = require('playwright');
@@ -55,6 +56,14 @@ const LISTS = [
 /** Console messages that say nothing about the library (a font or a file the test server lacks). */
 const NOT_OURS = /fonts\.g|Failed to load resource|net::ERR|preload assets/;
 const AXE_IS_BUSY = /already running/;
+/**
+ * How many settings are looked at at the same time, each in a browser window of its own.
+ * More is faster and takes more memory: `AUDIT_AT_ONCE=6 pnpm audit:a11y` on a machine that has it.
+ */
+const AT_ONCE = Number(process.env.AUDIT_AT_ONCE) || 3;
+const TAB_DIED = /Target crashed|Target page, context or browser has been closed/;
+/** How often a setting says how far it has got, in stories. */
+const PROGRESS_EVERY = 50;
 /** How many times Tab is pressed in a story to look at its focus indicators. */
 const TAB_STOPS = 25;
 
@@ -149,22 +158,64 @@ async function auditStory(page, story, setting, consoleMessages) {
   if (setting.checksFocus) await checkFocusIndicators(page, story, setting);
 }
 
+/** Says how far a setting has got, every so many stories: the audit takes minutes. */
+function reportProgress(setting, done, total) {
+  const isLast = done === total;
+  const isStep = done % PROGRESS_EVERY === 0;
+  const worthSaying = isLast || isStep;
+  if (worthSaying) console.log(`  ${setting.name}: ${done}/${total}`);
+}
+
+/** A page at one setting, with the list its console messages are collected in. */
+async function openPage(context, setting) {
+  const page = await context.newPage();
+  if (setting.media) await page.emulateMedia(setting.media);
+  return { page, consoleMessages: listenToConsole(page) };
+}
+
+/** Opens every story at one setting, in a browser window of its own. */
+async function auditSetting(browser, stories, setting) {
+  const context = await browser.newContext({
+    viewport: { width: setting.width, height: setting.height },
+  });
+  let { page, consoleMessages } = await openPage(context, setting);
+
+  let done = 0;
+  for (const story of stories) {
+    try {
+      await auditStory(page, story, setting, consoleMessages);
+    } catch (error) {
+      // The browser tab died (it happens when the machine is short of memory): a new tab, and
+      // this story once more. Anything else is a real error.
+      if (!TAB_DIED.test(error.message)) throw error;
+      ({ page, consoleMessages } = await openPage(context, setting));
+      await auditStory(page, story, setting, consoleMessages);
+    }
+    done += 1;
+    reportProgress(setting, done, stories.length);
+  }
+  await context.close();
+}
+
+/** Runs the settings, at most `AT_ONCE` of them at the same time. */
+async function auditSettings(browser, stories) {
+  const waiting = [...SETTINGS];
+  const worker = async () => {
+    for (let setting = waiting.shift(); setting; setting = waiting.shift()) {
+      await auditSetting(browser, stories, setting);
+    }
+  };
+  const workers = Array.from({ length: AT_ONCE }, worker);
+  await Promise.all(workers);
+}
+
 async function main() {
   const server = await serveStorybook(PORT);
   const browser = await chromium.launch();
   const stories = listStories().filter((story) => ONLY.test(story.id));
 
-  for (const setting of SETTINGS) {
-    const context = await browser.newContext({
-      viewport: { width: setting.width, height: setting.height },
-    });
-    const page = await context.newPage();
-    if (setting.media) await page.emulateMedia(setting.media);
-    const consoleMessages = listenToConsole(page);
-
-    for (const story of stories) await auditStory(page, story, setting, consoleMessages);
-    await context.close();
-  }
+  console.log(`[${LOCALE}] ${stories.length} stories x ${SETTINGS.length} settings...`);
+  await auditSettings(browser, stories);
 
   const kinds = Object.keys(findings).sort();
   for (const kind of kinds) {
