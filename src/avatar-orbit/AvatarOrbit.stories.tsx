@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChatBubbleIcon, InboxIcon, LinkIcon } from '../icons';
 import { iconArg } from '../storybook/iconControl';
-import { vars } from '../theme/tokens.css';
 import { AvatarOrbit } from './AvatarOrbit';
 import * as st from '../storybook/story.css';
 

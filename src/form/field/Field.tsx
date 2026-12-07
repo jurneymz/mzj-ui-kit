@@ -32,9 +32,9 @@ export function Field({
   const register = useCallback((part: Part) => {
     // The same object when nothing changes, so the field is not drawn again for nothing.
     const set = (present: boolean) =>
-      setHas((prev) => {
-        if (prev[part] === present) return prev;
-        return { ...prev, [part]: present };
+      setHas((before) => {
+        if (before[part] === present) return before;
+        return { ...before, [part]: present };
       });
     set(true);
     return () => set(false);

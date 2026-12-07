@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 import { useMessages } from '../../locale/LocaleContext';
 import { cx } from '../../theme/cx';
-import { useControllableState } from '../../theme/useControllableState';
+import { useControllableState } from '../../hooks/useControllableState';
 import { useChoiceGroup } from '../fieldset/ChoiceGroupContext';
 import * as s from './DateInput.css';
 import { DatePart } from './DatePart';

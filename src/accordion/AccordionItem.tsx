@@ -7,7 +7,7 @@ import {
 import { ArrowDownIcon } from '../icons';
 import { cx } from '../theme/cx';
 import { enter } from '../theme/motion.css';
-import { useControllableState } from '../theme/useControllableState';
+import { useControllableState } from '../hooks/useControllableState';
 import * as s from './Accordion.css';
 
 export interface AccordionItemProps extends Omit<

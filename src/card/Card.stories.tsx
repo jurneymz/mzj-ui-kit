@@ -4,7 +4,7 @@ import { SampleThumbnail } from '../storybook/SampleThumbnail';
 import { useStoryText } from '../storybook/storyLocale';
 import * as st from '../storybook/story.css';
 import { Card } from './Card';
-import type { CardOrientation } from './CardFitContext';
+import type { CardOrientation } from './CardOrientationContext';
 import { CardGrid } from './CardGrid';
 
 interface ExampleProps {
@@ -17,9 +17,10 @@ interface ExampleProps {
 }
 
 /**
- * Four cards with very different amounts of text, all the same height. A text that does not fit
- * its room is set smaller first (the second card); when that is not enough it ends in an ellipsis
- * (the fourth card), and the whole text shows when the pointer rests on it. Tags keep to one line,
+ * Four cards with very different amounts of text; those side by side are the same height. A
+ * title shows up to two lines and a description up to three, then ends in an ellipsis (the
+ * fourth card), and the whole text shows when the pointer rests on it. The text is smaller in a
+ * narrower card. Tags keep to one line,
  * with a count of those that did not fit ("+2").
  * The whole card is one link.
  */

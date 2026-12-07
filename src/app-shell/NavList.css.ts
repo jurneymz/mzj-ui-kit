@@ -2,6 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { listReset, row } from '../theme/common.css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
+import { focus } from '../theme/focus.css';
 
 /**
  * The DADS menu list, "box" type: flat rows as wide as their container.
@@ -26,10 +27,10 @@ const base = style({
     // DADS focus for a row that touches its container: yellow fill, the black outline drawn inside.
     '&:focus-visible': {
       position: 'relative',
-      outline: `4px solid ${vars.color.focusOutline}`,
+      outline: `4px solid ${focus.outline}`,
       outlineOffset: -4,
-      background: vars.color.focusRing,
-      boxShadow: `inset 0 0 0 6px ${vars.color.focusRing}`,
+      background: focus.fill,
+      boxShadow: `inset 0 0 0 6px ${focus.fill}`,
     },
   },
 });

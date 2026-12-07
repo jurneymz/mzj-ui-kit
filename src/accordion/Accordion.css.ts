@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { stack, text } from '../theme/common.css';
-import { focusRing, narrowScreen } from '../theme/focus.css';
+import { focus, focusRing, narrowScreen } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 /** The circle with the arrow: 32px, 24px on a narrow screen. The words start after it and a gap. */
@@ -32,7 +32,7 @@ export const summary = style({
   ':hover': { background: vars.color.surfaceHover },
   selectors: {
     '&::-webkit-details-marker': { display: 'none' },
-    '&:focus-visible': { background: vars.color.focusRing },
+    '&:focus-visible': { background: focus.fill },
   },
   '@media': { [narrowScreen]: { paddingRight: vars.space[8] } },
 });

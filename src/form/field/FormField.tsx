@@ -1,9 +1,9 @@
 import { type ReactNode } from 'react';
-import { Field, FieldProps } from './Field';
+import { Field, type FieldProps } from './Field';
 import * as s from './Field.css';
 import { FieldDescription } from './FieldDescription';
 import { FieldError } from './FieldError';
-import { FieldLabel, FieldLabelProps } from './FieldLabel';
+import { FieldLabel, type FieldLabelProps } from './FieldLabel';
 import { RequiredMark } from './RequiredMark';
 
 export interface FormFieldProps extends Omit<FieldProps, 'invalid'> {

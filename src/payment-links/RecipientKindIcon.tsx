@@ -1,5 +1,5 @@
 import { ApartmentIcon, MeIcon } from '../icons';
-import { Recipient } from './RecipientsTable';
+import { type Recipient } from './RecipientsTable';
 
 export interface KindIconProps {
   kind: Recipient['kind'];

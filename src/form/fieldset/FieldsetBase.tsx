@@ -1,11 +1,11 @@
 import { useId, useMemo, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx } from '../../theme/cx';
-import { joinIds } from '../../theme/refs';
+import { joinIds } from '../../hooks/refs';
 import { FieldDescription } from '../field/FieldDescription';
 import { FieldError } from '../field/FieldError';
 import { RequiredMark } from '../field/RequiredMark';
 import * as s from './Fieldset.css';
-import { ChoiceSize, GroupContext, GroupContextValue } from './ChoiceGroupContext';
+import { type ChoiceSize, GroupContext, type GroupContextValue } from './ChoiceGroupContext';
 
 export interface FieldsetProps extends Omit<ComponentPropsWithoutRef<'fieldset'>, 'children'> {
   /** The question the group answers. Read out before each option. */

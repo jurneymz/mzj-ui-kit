@@ -4,7 +4,7 @@ import { CharacterCount } from '../form/character-count/CharacterCount';
 import { Textarea } from '../form/textarea/Textarea';
 import { useMessages } from '../locale/LocaleContext';
 import { cx } from '../theme/cx';
-import { useControllableState } from '../theme/useControllableState';
+import { useControllableState } from '../hooks/useControllableState';
 import * as s from './Composer.css';
 import { useAutoGrow } from './useAutoGrow';
 

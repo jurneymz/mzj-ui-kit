@@ -15,7 +15,10 @@ const meta = {
     (Story) => (
       <ToastProvider>
         <div className={st.stage}>
-          <Story />
+          {/* The toast shows at the top: the buttons sit below it. */}
+          <div className={st.roomAbove}>
+            <Story />
+          </div>
         </div>
       </ToastProvider>
     ),

@@ -1,7 +1,7 @@
 import { forwardRef, useId, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { CheckIcon } from '../../icons';
 import { cx } from '../../theme/cx';
-import { useControllableState } from '../../theme/useControllableState';
+import { useControllableState } from '../../hooks/useControllableState';
 import * as s from './Switch.css';
 
 export interface SwitchProps extends Omit<

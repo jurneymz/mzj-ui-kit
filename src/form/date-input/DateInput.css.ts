@@ -46,7 +46,7 @@ const boxBase = style({
   textAlign: 'center',
   ...focusRing,
   selectors: {
-    '&:hover:enabled:not([readonly])': { borderColor: vars.color.focusOutline },
+    '&:hover:enabled:not([readonly])': { borderColor: vars.color.lineStrong },
     '&[aria-invalid="true"]': { borderColor: vars.color.error },
     '&[aria-invalid="true"]:hover:enabled:not([readonly])': { borderColor: vars.color.errorHover },
     // Read-only: dashed, so it is not told apart by colour alone.

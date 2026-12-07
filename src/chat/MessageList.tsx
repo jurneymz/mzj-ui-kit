@@ -28,17 +28,16 @@ export function MessageList({ label, className, children, ...rest }: MessageList
   const atBottom = useRef(true);
 
   const handleScroll = () => {
-    const el = list.current;
-    if (!el) return;
-    atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM;
+    const box = list.current;
+    if (!box) return;
+    atBottom.current = box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_BOTTOM;
   };
 
   // After every render: new or longer messages have changed the height.
   useEffect(() => {
-    const el = list.current;
-    if (el) {
-      if (atBottom.current) el.scrollTop = el.scrollHeight;
-    }
+    const box = list.current;
+    if (!box) return;
+    if (atBottom.current) box.scrollTop = box.scrollHeight;
   });
 
   return (

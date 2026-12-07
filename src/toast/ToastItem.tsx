@@ -4,20 +4,24 @@ import { CloseIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
 import { ToneIcon } from '../tone/ToneIcon';
 import * as s from './Toast.css';
-import type { ToastOptions } from './ToastContext';
+import type { ToastOptions, ToastPlacement } from './ToastContext';
 import { cx } from '../theme/cx';
 import { enter, leave } from '../theme/motion.css';
 import { useArrivedLater } from '../theme/useArrivedLater';
 import { usePrefersReducedMotion } from '../theme/usePrefersReducedMotion';
 
+const ARRIVAL = { top: enter.drop, bottom: enter.rise };
+
 export interface ToastItemProps extends ToastOptions {
   id: number;
+  placement: ToastPlacement;
   onDismiss: (id: number) => void;
 }
 
 /** One toast. It closes itself after `duration`, or when its close button is pressed. */
 export function ToastItem({
   id,
+  placement,
   message,
   tone = 'success',
   duration = 6000,
@@ -52,7 +56,8 @@ export function ToastItem({
   };
 
   let movement;
-  if (arrivedLater) movement = enter.rise;
+  // It comes in from the edge it sits at: down from the top, up from the bottom.
+  if (arrivedLater) movement = ARRIVAL[placement];
   if (leaving) movement = leave.fade;
 
   return (

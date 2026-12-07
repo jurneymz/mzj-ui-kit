@@ -1,6 +1,6 @@
 import { createVar, fallbackVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 import { listReset, row } from '../theme/common.css';
-import { reducedMotion } from '../theme/focus.css';
+import { focus, reducedMotion } from '../theme/focus.css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
@@ -8,25 +8,18 @@ import { vars } from '../theme/tokens.css';
  * The DADS card (card examples 2 and 3): a white box with a 1px gray-420 line and 16px corners,
  * no shadow.
  *
- * Every card is the same shape, whatever it says, built from the golden ratio:
- * - upright: a golden rectangle for the picture on one of the same size for the words;
+ * A card is built from the golden ratio:
+ * - upright: a golden rectangle for the picture, on one of at least the same size for the words;
  * - lying: the picture beside the words, the width divided 38.2% to 61.8%, both the same height.
- * The title and the description share the room the words have. A text that does not fit is set
- * smaller first (down to 14px, the smallest size DADS allows); if it still does not fit, it ends
- * in an ellipsis. The tags keep to one line.
+ * All of it is CSS. The text sizes follow the width of the card (`clamp`), the title shows up to
+ * two lines and the description up to three (`line-clamp`), and the cards of a row are as tall
+ * as the tallest of them (the grid). Only the tags are counted by a script, for their "+2".
  */
 const PAD = vars.space[24];
 const LINE = `1px solid ${vars.color.divider}`;
 
 /** The golden ratio, as everywhere in the frame of a screen (see `proportion`). */
 const GOLDEN = '1.618 / 1';
-/** The words of a lying card: 61.8% of the width, as tall as the picture beside them. */
-const GOLDEN_SQUARED = '2.618 / 1';
-/**
- * The least height of the words of a lying card: a title of two lines at its larger size, one
- * line of description and the tags, with the space around them.
- */
-const LYING_AT_LEAST = '11.25em';
 /** A lying card narrower than this stands up: the picture would be too small beside the words. */
 const LYING_FROM = '20em';
 const ROOM_TO_LIE = `(min-width: ${LYING_FROM})`;
@@ -34,15 +27,13 @@ const ROOM_TO_LIE = `(min-width: ${LYING_FROM})`;
 const LYING_COLUMN = '30em';
 /**
  * A lying card narrower than its column (a phone): it stays lying, so a list of them stays short,
- * with less space around the words and a lower least height.
+ * with less space around the words.
  */
 const TIGHT = `(min-width: ${LYING_FROM}) and (max-width: ${LYING_COLUMN})`;
-const TIGHT_AT_LEAST = '10.25em';
 
-/** The space around the words, and the least height of a lying card: less in a tight card. */
+/** The space around the words: less in a tight card. */
 const pad = createVar();
 const padTop = createVar();
-const least = createVar();
 
 const CAN_HOVER = '(hover: hover)';
 /** How far under itself the "+2" of the tags can be touched: about 28px of it and 8px each way are 44px. */
@@ -78,6 +69,8 @@ globalStyle(`${oneColumn} > li`, { maxWidth: 'none' });
 
 export const card = style({
   position: 'relative',
+  // The grid makes the cards of a row equally tall; what is inside fills that height.
+  display: 'grid',
   minWidth: 0,
   border: LINE,
   borderRadius: vars.radius[16],
@@ -110,9 +103,9 @@ export const card = style({
     '&:has(a:active)': pressed,
     // The whole card is the link, so the whole card shows the focus (the DADS focus indicator).
     '&:has(a:focus-visible)': {
-      outline: `4px solid ${vars.color.focusOutline}`,
+      outline: `4px solid ${focus.outline}`,
       outlineOffset: 2,
-      boxShadow: `0 0 0 2px ${vars.color.focusRing}`,
+      boxShadow: `0 0 0 2px ${focus.ring}`,
     },
   },
 });
@@ -126,7 +119,7 @@ export const layout = styleVariants({
       '@container': {
         [ROOM_TO_LIE]: { flexDirection: 'row' },
         [TIGHT]: {
-          vars: { [pad]: vars.space[16], [padTop]: vars.space[12], [least]: TIGHT_AT_LEAST },
+          vars: { [pad]: vars.space[16], [padTop]: vars.space[12] },
         },
       },
     },
@@ -145,8 +138,13 @@ export const thumbnail = style({
   '@container': {
     [ROOM_TO_LIE]: {
       selectors: {
+        // As tall as the words beside it, and never lower than its golden shape
+        // (38.2% of the card's width, divided by 1.618). The picture fills it.
         [`${layout.horizontal} > &`]: {
+          position: 'relative',
           flex: '0 0 38.2%',
+          aspectRatio: 'auto',
+          minHeight: '23.6cqi',
           borderBottom: 'none',
           borderRight: LINE,
         },
@@ -162,23 +160,19 @@ export const thumbnail = style({
 export const body = style({
   display: 'flex',
   flexDirection: 'column',
+  // At least a golden rectangle. Words that need more make it taller, and so does a taller
+  // card beside it in the row.
+  flex: '1 0 auto',
   aspectRatio: GOLDEN,
   minWidth: 0,
-  minHeight: 0,
   '@container': {
     [ROOM_TO_LIE]: {
       selectors: {
         [`${layout.horizontal} > &`]: {
           flex: 1,
-          aspectRatio: GOLDEN_SQUARED,
-          // Never lower than a title of two lines, a line of description and the tags need. On a
-          // card too narrow to give that by its shape, the picture is cropped a little taller.
-          minHeight: fallbackVar(least, LYING_AT_LEAST),
-        },
-        // Lying without a picture: a low row of one set height, not a share of the full width.
-        [`${layout.horizontal} > &:only-child`]: {
+          // As tall as the picture beside it (which keeps its golden shape), or as tall as the
+          // words need: then the picture is cropped a little taller.
           aspectRatio: 'auto',
-          height: fallbackVar(least, LYING_AT_LEAST),
         },
       },
     },
@@ -190,6 +184,10 @@ globalStyle(`${thumbnail} > :where(img, svg, video)`, {
   height: '100%',
   objectFit: 'cover',
 });
+// Lying, the picture fills the box beside the words, however tall the words make it.
+globalStyle(`${layout.horizontal} > ${thumbnail} > *`, {
+  '@container': { [ROOM_TO_LIE]: { position: 'absolute', inset: 0 } },
+});
 
 /**
  * The link of the title covers the whole card. The other words lie on top of that cover, so they
@@ -198,28 +196,33 @@ globalStyle(`${thumbnail} > :where(img, svg, video)`, {
 const aboveTheLink = { position: 'relative', zIndex: 1, pointerEvents: 'none' } as const;
 
 /** A box that shows a set number of lines and ends the last one in an ellipsis. */
-function lines(count: number, fontSize: string, lineHeight: number) {
+function lines(count: number) {
   return {
     display: '-webkit-box',
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: count,
     overflow: 'hidden',
-    fontSize,
-    lineHeight,
   } as const;
 }
 
 /**
- * The room for the title and the description together: what the body has left above the tags.
- * The title takes what it needs, the description starts right under it and has the rest, so a
- * short title leaves no hole above the description.
+ * Text sizes that follow the width of the card (`cqi` is 1% of it): smaller in a narrow card,
+ * larger in a wide one, and never outside the two ends. In em of the card's 16px.
+ * - title: 17px in a card 18em wide, 20px from 28em;
+ * - description: 14px (the smallest size DADS allows) up to 18em, 16px from 28em.
+ */
+const TITLE_SIZE = 'clamp(1.0625em, 0.725em + 1.875cqi, 1.25em)';
+const DESCRIPTION_SIZE = 'clamp(0.875em, 0.65em + 1.25cqi, 1em)';
+
+/**
+ * The title and the description together, above the tags. The description starts right under
+ * the title; what is left of the height is empty space above the tags.
  */
 export const text = style({
   display: 'flex',
   flexDirection: 'column',
   gap: vars.space[8],
   flex: 1,
-  minHeight: 0,
   margin: `${fallbackVar(padTop, vars.space[16])} ${fallbackVar(pad, PAD)} 0`,
 });
 
@@ -239,11 +242,11 @@ const underlineRoom = style({
   paddingBottom: UNDERLINE_ROOM,
   marginBottom: `calc(${UNDERLINE_ROOM} * -1)`,
 });
-/** Step 0: up to two lines of 20px. Step 1: up to two lines of 16px, which leaves a line more below. */
-export const titleText = styleVariants({
-  0: [underlineRoom, lines(2, '1.25em', 1.5)],
-  1: [underlineRoom, lines(2, '1em', 1.4)],
-});
+/** Up to two lines. */
+export const titleText = style([
+  underlineRoom,
+  { ...lines(2), fontSize: TITLE_SIZE, lineHeight: 1.5 },
+]);
 
 /**
  * The title as a link. Its `::after` covers the card, so pressing anywhere on the card follows it,
@@ -262,22 +265,18 @@ export const link = style({
   selectors: { [`${card}:hover &`]: { textDecorationThickness: 3, textDecorationSkipInk: 'none' } },
 });
 
-/** What the title leaves of the room. */
-export const description = style({ flex: 1, minHeight: 0, overflow: 'hidden' });
-/**
- * Step 0: 16px. Step 1: 14px. How many lines show is worked out from the room that is left
- * (`useFitLines`) and set on the element.
- */
-const descriptionBase = style({
+/** Up to three lines; two in a lying card. */
+export const description = style({
   ...aboveTheLink,
-  display: '-webkit-box',
-  WebkitBoxOrient: 'vertical',
-  overflow: 'hidden',
+  ...lines(3),
+  flex: 'none',
   margin: 0,
-});
-export const descriptionText = styleVariants({
-  0: [descriptionBase, { fontSize: '1em', lineHeight: 1.7 }],
-  1: [descriptionBase, { fontSize: '0.875em', lineHeight: 1.45 }],
+  fontSize: DESCRIPTION_SIZE,
+  lineHeight: 1.6,
+  // Lying, the words have less width beside the picture: two lines keep the card low.
+  '@container': {
+    [ROOM_TO_LIE]: { selectors: { [`${layout.horizontal} &`]: lines(2) } },
+  },
 });
 
 /**

@@ -5,6 +5,7 @@ import { CopyIcon, UpdateIcon } from '../icons';
 import { useStoryText } from './storyLocale';
 import { T } from './T';
 import type { AssistantDemoMessage } from './useAssistantDemo';
+import { MessageActions } from '../chat/MessageActions';
 
 export interface AnswerFooterProps {
   message: AssistantDemoMessage;
@@ -30,7 +31,7 @@ export function AnswerFooter({ message, onCopy, onRegenerate }: AnswerFooterProp
   }
 
   return (
-    <>
+    <MessageActions>
       <IconButton
         variant="ghost"
         aria-label={t('Copy the answer')}
@@ -43,6 +44,6 @@ export function AnswerFooter({ message, onCopy, onRegenerate }: AnswerFooterProp
         icon={<UpdateIcon />}
         onClick={onRegenerate}
       />
-    </>
+    </MessageActions>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { useMessages } from '../../locale/LocaleContext';
+import { usePressOutside } from '../../hooks/usePressOutside';
 import * as s from './DatePicker.css';
 
 export interface CalendarPopoverProps {
@@ -21,16 +22,8 @@ export function CalendarPopover({ onClose, children }: CalendarPopoverProps) {
   }, []);
 
   // A press outside the whole picker (field, button and panel) closes it.
-  useEffect(() => {
-    const handlePress = (event: PointerEvent) => {
-      const picker = panel.current?.parentElement;
-      if (picker) {
-        if (!picker.contains(event.target as Node)) onClose();
-      }
-    };
-    document.addEventListener('pointerdown', handlePress);
-    return () => document.removeEventListener('pointerdown', handlePress);
-  }, [onClose]);
+  const picker = () => panel.current?.parentElement;
+  usePressOutside(picker, onClose);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Escape') return;

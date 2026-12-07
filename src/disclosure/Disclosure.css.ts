@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { row, stack, text } from '../theme/common.css';
-import { focusRing } from '../theme/focus.css';
+import { focus, focusRing } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 /** Follows the DADS React example (Disclosure.tsx): no box, the arrow before the words. */
@@ -19,7 +19,7 @@ export const summary = style({
   ':hover': { textDecoration: 'underline' },
   selectors: {
     '&::-webkit-details-marker': { display: 'none' },
-    '&:focus-visible': { background: vars.color.focusRing },
+    '&:focus-visible': { background: focus.fill },
   },
 });
 

@@ -1,4 +1,10 @@
-import { createVar, fallbackVar, keyframes, styleVariants } from '@vanilla-extract/css';
+import {
+  createVar,
+  fallbackVar,
+  globalStyle,
+  keyframes,
+  styleVariants,
+} from '@vanilla-extract/css';
 import { reducedMotion } from './focus.css';
 import { vars } from './tokens.css';
 
@@ -142,6 +148,14 @@ export const leaving = forEach(disappear, (kind): MotionRule => ({
   animation: leaveAnimation[kind],
   ...still,
 }));
+
+/**
+ * For people who ask for reduced motion nothing takes time: every change, colours included, is
+ * there at once. One rule, because every length in the library comes from this one duration.
+ */
+globalStyle(':root', {
+  '@media': { [reducedMotion]: { vars: { [vars.motion.duration]: '0s' } } },
+});
 
 /** One class for each way of appearing: `enter.fade`, `enter.rise`, `enter.drop`... */
 export const enter = styleVariants(entering);

@@ -34,3 +34,20 @@ export interface Rejection {
   reason: RejectReason;
   message: string;
 }
+
+/** What `useFileUpload` returns. Anything with this shape can drive `FileUpload` (see `mzj-ui-kit/uppy`). */
+export interface FileUploadController<R = unknown> {
+  items: UploadItem<R>[];
+  /** Files refused by the last `add`, with the reason as a sentence. */
+  rejections: Rejection[];
+  /** True while any file is waiting or uploading. Block the submit button with it. */
+  isUploading: boolean;
+  /** Add files from an `<input type="file">` or a drop. `replace` swaps the whole list (single-file mode). */
+  add: (files: FileList | readonly File[], options?: { replace?: boolean }) => void;
+  /** Take a file off the list. Cancels it if it is still uploading. */
+  remove: (id: string) => void;
+  /** Put a failed file back in the queue. */
+  retry: (id: string) => void;
+  /** Empty the list and cancel everything. */
+  clear: () => void;
+}

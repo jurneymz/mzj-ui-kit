@@ -41,24 +41,24 @@ cannot fall behind the library.
 
 Every component has a page in Storybook with its states and its props. This is the map.
 
-| Group             | Components                                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions           | `Button`, `IconButton`                                                                                                                                              |
-| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`, `CharacterCount`                                                   |
-| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                                                            |
-| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                                                           |
-| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                                                                   |
-| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                                                                 |
-| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                                                          |
-| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                                                                      |
-| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `SelectionBar`, `FilterBar`, `FilterField`, `SearchBox`, `CopyField`, `CardGrid`, `Card` |
-| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                                                               |
-| Conversation      | `ChatLayout`, `MessageList`, `Message`, `Composer`, `AttachmentList`, `Attachment`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating`          |
-| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                                                                     |
-| Answer state      | `useConversation`, `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                                                 |
-| Long text         | `Prose`, `CodeBlock`, `Disclosure`, `Accordion`, `AccordionItem`                                                                                                    |
-| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`                                                        |
-| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                                                                    |
+| Group             | Components                                                                                                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions           | `Button`, `IconButton`                                                                                                                                                       |
+| Text fields       | `FormField`, `Input`, `Textarea`, `Select`, `EmailInput`, `Combobox`, `emailPattern`, `isEmail`, `CharacterCount`                                                            |
+| Choices           | `Checkbox`, `Radio` + `RadioGroup`, `Fieldset`, `Switch`                                                                                                                     |
+| Dates             | `DateInput`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`                                                                                                    |
+| Files             | `FileUpload`, `createS3Uploader`, `useUppyUpload`                                                                                                                            |
+| Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                                                                          |
+| Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                                                                   |
+| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                                                                               |
+| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `SelectionBar`, `FilterBar`, `FilterField`, `SearchBox`, `CopyField`, `CardGrid`, `Card`          |
+| Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                                                                        |
+| Conversation      | `ChatLayout`, `MessageList`, `Message`, `MessageActions`, `Composer`, `AttachmentList`, `Attachment`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
+| Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                                                                              |
+| Answer state      | `useConversation`, `applyAnswerEvent`, `emptyAnswer`, `answerText`, `isAnswerEvent`                                                                                          |
+| Long text         | `Prose`, `CodeBlock`, `Disclosure`, `Accordion`, `AccordionItem`                                                                                                             |
+| Sources           | `SourceList`, `SourceCard`, `Score`, `CitationMark`, `Highlight`, `TextDiff`, `SuggestionList`, `Suggestion`                                                                 |
+| Theme             | `KeyColorScope`, `keyColors`, `createKeyColor`, `LocaleProvider`                                                                                                             |
 
 Sizes, colours and states follow the DADS React examples
 (github.com/digital-go-jp/design-system-example-components-react) wherever DADS has the component.
@@ -150,7 +150,9 @@ toast({ message: 'Saved.' });
 ```
 
 - `Banner` stays until closed; set `announce` when it appears after something the person did.
-- A toast is for a short result that needs no answer. It closes itself after 6 seconds.
+- A toast is for a short result that needs no answer. It closes itself after 6 seconds. It shows at
+  the top of the screen, so it never covers a chat box or a form's buttons at the bottom;
+  `<ToastProvider placement="bottom">` for a page whose bottom edge is free.
 - `Badge` is a state label; the text says the state, the colour only helps to scan.
 - `Term` puts the meaning of a word in a tooltip: `<Term description="Monday to Friday.">business days</Term>`.
 
@@ -275,13 +277,12 @@ There is no chat-only screen component: a conversation is put together from part
   darker while it is pressed. No shadow and no lift.
 - `columns={1}` puts one card to a row, as wide as the grid: a list of results, with more room
   for the words. Left out, the grid fits as many cards to a row as it can.
-- Every card is the same height, whatever it says. The title and the description share the room
-  above the tags: the title takes what it needs (up to two lines), and the description starts
-  right under it and has the rest. A text that does not fit is set smaller first (title 20px → 16px,
-  description 16px → 14px); if it still does not fit, it ends in an ellipsis and the whole of it
-  shows when the pointer rests on it.
-- All the cards of a `CardGrid` use the same sizes: when one of them has to set its title or its
-  description smaller, the others follow, so large and small text never sit side by side.
+- The cards of a row are the same height, whatever they say. The title shows up to two lines and
+  the description up to three (two in a lying card); a longer text ends in an ellipsis and the
+  whole of it shows when the pointer rests on it.
+- The text sizes follow the width of the card: the title is 17px in a narrow card and 20px in a
+  wide one, the description 14px to 16px. The cards of a grid are equally wide, so they all use
+  the same sizes. This is CSS (`clamp` and `line-clamp`); no script measures the text.
 - `tags` is a list of names, or of names with a `tone`. They keep to one line; those that do not
   fit are counted in a "+2" at the end, which names them in a `Tooltip` when it is
   pointed at, focused or tapped (screen readers hear them as its description).
@@ -631,7 +632,36 @@ Only an option can be chosen. The value, not the label, is what `onChange` and t
 ## Key colour
 
 Blue, the DADS key colour, is built in. To use another colour, wrap the app (or one section) in
-`KeyColorScope`. Only the key colour changes; text, borders, errors and the focus ring stay.
+`KeyColorScope`. Text, borders and errors stay. The focus indicator follows the key colour: a
+line in the key colour, a white ring inside it, and the palest key colour behind focused text.
+
+To choose the focus colours yourself, wrap the app (or a part of a page) in `FocusColorScope`:
+
+```tsx
+import { FocusColorScope, focusColors } from 'mzj-ui-kit';
+
+// One colour: the line, the ring and the ground behind focused text are made from it.
+<FocusColorScope color="#0f766e">
+  <App />
+</FocusColorScope>
+
+// The three written out. What is left out keeps following the key colour:
+<FocusColorScope color={{ outline: '#0f766e', fill: '#ccfbf1' }}>...</FocusColorScope>
+
+// The DADS indicator, black with yellow:
+<FocusColorScope color={focusColors.dads}>...</FocusColorScope>
+```
+
+- From one colour (`createFocusColor`, as `createKeyColor` does for the key colour): the line is
+  your colour made as dark as it takes to stand out from white (a pale colour keeps its hue and
+  becomes dark), the ring is white, the ground is a pale tint of the same hue.
+- `outline`: the line round what has the focus. `ring`: the thin ring between the line and the
+  thing, usually the colour of the page. `fill`: the ground behind a focused link or line of text.
+- The three written out are used as given: there the line must stand out from what is around
+  it by 3:1 or more, and nothing checks that for you.
+- Without a wrapper: the same colours are three CSS variables, `--mzj-focus-outline`,
+  `--mzj-focus-ring` and `--mzj-focus-fill`. Set them in your own CSS on `:root`, or get them
+  from `focusColorVariables(color)` to put on an element of your own.
 
 ```tsx
 import { KeyColorScope, keyColors, createKeyColor } from 'mzj-ui-kit';
@@ -952,22 +982,23 @@ return;`), each with its reason beside it. When conditions do belong together, t
 
 This repo uses pnpm (`corepack enable` picks up the pinned version).
 
-| Command                | What it does                                                                                                                                                                                        |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`         | Install dependencies. Once per computer, also `pnpm exec playwright install chromium` for the tests                                                                                                 |
-| `pnpm storybook`       | Open Storybook at http://localhost:6006                                                                                                                                                             |
-| `pnpm build-storybook` | Build the static Storybook into `storybook-static/`                                                                                                                                                 |
-| `pnpm icons`           | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/`                                                                                                                             |
-| `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                         |
-| `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                               |
-| `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                              |
-| `pnpm test`            | Everything a change must pass: builds Storybook, then the accessibility audit and the behaviour tests                                                                                               |
-| `pnpm test:unit`       | Tests of the example adapters in `examples/` (no browser). `pnpm lint` runs them too                                                                                                                |
-| `pnpm test:behaviour`  | Uses the components in a real browser: forms, email suggestions, uploads (with a stand-in S3), Uppy, Japanese, touch, dialog. `node scripts/behaviour.cjs "dialog"` runs one                        |
-| `pnpm lint`            | React rules (hooks, compiler checks) and JSX accessibility rules. Must pass with no warnings                                                                                                        |
-| `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                  |
-| `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once) |
-| `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                              |
+| Command                | What it does                                                                                                                                                                                                                                  |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`         | Install dependencies. Once per computer, also `pnpm exec playwright install chromium` for the tests                                                                                                                                           |
+| `pnpm storybook`       | Open Storybook at http://localhost:6006                                                                                                                                                                                                       |
+| `pnpm build-storybook` | Build the static Storybook into `storybook-static/`                                                                                                                                                                                           |
+| `pnpm icons`           | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/`                                                                                                                                                                       |
+| `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                                                                   |
+| `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                                                                         |
+| `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                                                                        |
+| `pnpm test`            | Everything a change must pass: the unit tests, then builds Storybook and runs the accessibility audit and the behaviour tests                                                                                                                 |
+| `pnpm test:unit`       | Tests of the pure functions (colours, text differences, file rules) and of the example adapters in `examples/`. No browser                                                                                                                    |
+| `pnpm test:behaviour`  | Uses the components in a real browser: forms, email suggestions, uploads (with a stand-in S3), Uppy, Japanese, touch, dialog. `node scripts/behaviour.cjs "dialog"` runs one                                                                  |
+| `pnpm check`           | The quick checks before a commit: `typecheck`, `lint`, `format:check` and `test:unit`. No browser, a few seconds                                                                                                                              |
+| `pnpm lint`            | `lint:code` (React rules: hooks, compiler checks, JSX accessibility; no warnings allowed) and `lint:rules` (the house rules: one condition per `if`, motion from the theme, every export named in `AI_RULES.md`, every story text translated) |
+| `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                                                            |
+| `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once)                                           |
+| `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                                                                        |
 
 `pnpm audit:a11y` opens every story at six settings in both languages: a few minutes, and it says
 how far it has got as it goes. It looks at three settings at the same time;
@@ -1006,13 +1037,15 @@ For public npm set `"access": "public"` in `.changeset/config.json`.
 - Each component has a `.tsx`, a `.css.ts` and a `.stories.tsx`. Stories use made-up data only.
 - Status is never shown by colour or icon alone: add the words with `VisuallyHidden`.
 - No fixed heights around text. Content must survive 320px width, 200% text and forced colours (`pnpm audit:a11y` checks this).
-- Accessibility violations fail a story (`a11y: { test: 'error' }` in `.storybook/preview.ts`).
+- Accessibility violations fail a story (`a11y: { test: 'error' }` in `.storybook/preview.tsx`).
 
 ## Layout
 
 ```
 src/
-  theme/            DADS tokens, key colour, focus ring, VisuallyHidden
+  theme/            DADS tokens, key and focus colours, motion (movements and the hooks that play them), VisuallyHidden
+  hooks/            Behaviour shared by the parts, with no look of its own: useLatest, useControllableState,
+                    useMergedRefs, useCopy, useModalDialog, usePressOutside, and the arrow-key maths (roving.ts)
   button/           Button, IconButton
   dialog/           Dialog, DialogTitle, DialogDescription, DialogClose
   copy-field/       CopyField

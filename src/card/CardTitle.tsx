@@ -1,7 +1,5 @@
 import type { ElementType } from 'react';
 import * as s from './Card.css';
-import { useGridStep, useReportStep } from './useCardFit';
-import { useFitStep } from './useFitStep';
 
 export interface CardTitleProps {
   children: string;
@@ -13,20 +11,13 @@ export interface CardTitleProps {
   linkAs: ElementType;
 }
 
-/** The last step of `titleText`. */
-const SMALLEST = 1;
-
 /**
- * The title of a `Card`: a heading, and a link when the card leads somewhere. A long title is set
- * smaller, then cut off; the whole of it stays in `title`, for a pointer that rests on it.
+ * The title of a `Card`: a heading, and a link when the card leads somewhere. It shows up to two
+ * lines and then ends in an ellipsis; the whole of it stays in `title`, for a pointer that rests
+ * on it.
  */
 export function CardTitle({ children, headingLevel, href, linkAs: Link }: CardTitleProps) {
   const Heading: ElementType = `h${headingLevel}`;
-  // Shown at the size the grid uses; the grid is told what this title needs by itself.
-  const gridStep = useGridStep('title');
-  const { ref, step, own } = useFitStep<HTMLSpanElement>(children, SMALLEST, gridStep);
-  useReportStep('title', own);
-  const size = step === 0 ? s.titleText[0] : s.titleText[1];
 
   let text = <>{children}</>;
   if (href !== undefined) {
@@ -39,7 +30,7 @@ export function CardTitle({ children, headingLevel, href, linkAs: Link }: CardTi
 
   return (
     <Heading className={s.title} title={children}>
-      <span ref={ref} className={size} data-cut="intended">
+      <span className={s.titleText} data-cut="intended">
         {text}
       </span>
     </Heading>

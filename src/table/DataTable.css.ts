@@ -21,7 +21,7 @@ export const caption = style({
 export const headCell = style({
   // The DADS table header: a grey band with a black line under it.
   padding: `${vars.space[12]} ${vars.space[16]}`,
-  borderBottom: `1px solid ${vars.color.focusOutline}`,
+  borderBottom: `1px solid ${vars.color.lineStrong}`,
   background: vars.color.track,
   textAlign: 'left',
   ...text.label,

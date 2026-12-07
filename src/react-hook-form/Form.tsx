@@ -7,7 +7,7 @@ import {
   type SubmitHandler,
   type UseFormReturn,
 } from 'react-hook-form';
-import { Guard, GuardContext } from './guards';
+import { type Guard, GuardContext } from './guards';
 
 export interface FormProps<T extends FieldValues> extends Omit<
   ComponentPropsWithoutRef<'form'>,

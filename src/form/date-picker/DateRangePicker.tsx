@@ -2,7 +2,7 @@ import type { DateRange } from '../../calendar/dateRange';
 import { RangeCalendar } from '../../calendar/RangeCalendar';
 import { useMessages } from '../../locale/LocaleContext';
 import { cx } from '../../theme/cx';
-import { useControllableState } from '../../theme/useControllableState';
+import { useControllableState } from '../../hooks/useControllableState';
 import { DateInput } from '../date-input/DateInput';
 import { emptyDate, toDateParts, toIsoDate, type DateParts } from '../date-input/dateParts';
 import { CalendarButton } from './CalendarButton';

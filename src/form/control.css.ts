@@ -25,7 +25,7 @@ export const control = recipe({
     ...text.body,
     ...focusRing,
     selectors: {
-      [`&:hover${live}`]: { borderColor: vars.color.focusOutline },
+      [`&:hover${live}`]: { borderColor: vars.color.lineStrong },
       '&[aria-invalid="true"]': { borderColor: vars.color.error },
       [`&[aria-invalid="true"]:hover${live}`]: { borderColor: vars.color.errorHover },
       // Read-only: can be focused and copied, cannot be edited. Dashed so it is not told apart by colour alone.

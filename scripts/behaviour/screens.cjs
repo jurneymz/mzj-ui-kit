@@ -103,5 +103,64 @@ module.exports = {
       await opener.evaluate((el) => el === document.activeElement),
       true,
     );
+
+    await opener.click();
+    await page.getByRole('dialog').waitFor();
+    // The corner of the page: outside the dialog, on the dimmed page behind it.
+    await page.mouse.click(5, 5);
+    expect(
+      'a press on the page behind it closes it too',
+      await page.getByRole('dialog').count(),
+      0,
+    );
+  },
+
+  async 'focus colour: follows the key colour, or is set by the app'(page) {
+    const outlineOfSave = async (storyName) => {
+      await page.goto(story(`theme-focus-colours--${storyName}`));
+      const save = page.getByRole('button', { name: 'Save' });
+      await save.waitFor();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
+      return save.evaluate((button) => {
+        const style = getComputedStyle(button);
+        return [document.activeElement === button, style.outlineColor, style.backgroundColor];
+      });
+    };
+
+    const [focused, line, fill] = await outlineOfSave('follows-the-key-colour');
+    expect('Tab reaches the button', focused, true);
+    expect('left alone, the line is the key colour (the colour of the button)', line, fill);
+
+    const [, dads] = await outlineOfSave('dads');
+    expect('with the DADS colours the line is black', dads, 'rgb(0, 0, 0)');
+
+    const [, own] = await outlineOfSave('own');
+    expect('from one colour of the app the line is made in its hue', own, 'rgb(7, 115, 107)');
+  },
+
+  async 'toast: read out when it appears'(page) {
+    await page.goto(story('parts-feedback-toast--default'));
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.getByText('Saved.').waitFor();
+    expect(
+      'the toast is inside a live region, so a screen reader says it',
+      await page.getByRole('status').filter({ hasText: 'Saved.' }).count(),
+      1,
+    );
+  },
+
+  async 'copy field: copies exactly what it shows'(page) {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(story('parts-data-copyfield--default'));
+    const field = page.locator('#storybook-root input').first();
+    await field.waitFor();
+    const shown = await field.inputValue();
+    await page.locator('#storybook-root button').first().click();
+    expect(
+      'the clipboard holds the value, with nothing added',
+      await page.evaluate(() => navigator.clipboard.readText()),
+      shown,
+    );
   },
 };

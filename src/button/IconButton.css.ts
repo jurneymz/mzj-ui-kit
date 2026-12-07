@@ -26,7 +26,7 @@ export const root = styleVariants({
       selectors: {
         '&:hover': { background: vars.color.textStrong },
         // Pressed: the only feedback a touch screen gives.
-        '&:active': { background: vars.color.focusOutline },
+        '&:active': { background: vars.color.lineStrong },
       },
     },
   ],

@@ -16,13 +16,13 @@ export function Panel({ className, animateHeight, style, children, ...rest }: Pa
   const [height, setHeight] = useState<number>();
 
   useLayoutEffect(() => {
-    const el = content.current;
+    const box = content.current;
     if (!animateHeight) return;
-    if (!el) return;
-    const measure = () => setHeight(el.offsetHeight);
+    if (!box) return;
+    const measure = () => setHeight(box.offsetHeight);
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(el);
+    observer.observe(box);
     return () => observer.disconnect();
   }, [animateHeight]);
 

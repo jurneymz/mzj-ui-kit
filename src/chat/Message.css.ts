@@ -74,5 +74,22 @@ export const body = styleVariants({
 export const footer = style({
   ...row(vars.space[4]),
   flexWrap: 'wrap',
+  // Clear of the last line of the message, and of the focus indicator of a button in it.
+  marginTop: vars.space[8],
   selectors: { [`${message.own} &`]: { justifyContent: 'flex-end' } },
+});
+
+/** How far the icon of an icon button is from the edge of its circle. */
+const ICON_INSET = `calc((${vars.size.target} - ${vars.size.icon.md}) / 2)`;
+
+/**
+ * A row of icon buttons under a message. Moved out by the inset of an icon, so the first icon
+ * lines up with the text above (with its right edge, under a message of one's own).
+ */
+export const actions = style({
+  ...row(vars.space[4]),
+  marginLeft: `calc(${ICON_INSET} * -1)`,
+  selectors: {
+    [`${message.own} &`]: { marginLeft: 0, marginRight: `calc(${ICON_INSET} * -1)` },
+  },
 });

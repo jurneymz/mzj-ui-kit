@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLatest } from '../hooks/useLatest';
 import { applyAnswerEvent, emptyAnswer, type Answer, type AnswerEvent } from './answer';
 
 /** One turn of a conversation: what the person asked, or what the assistant answered. */
@@ -65,10 +66,7 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
 
   // The newest `send` and turns, for the functions below: they keep their identity from one
   // render to the next, so a turn drawn with them does not have to be drawn again.
-  const latest = useRef({ send, turns });
-  useEffect(() => {
-    latest.current = { send, turns };
-  });
+  const latest = useLatest({ send, turns });
 
   /** The one way an answer changes: an event, through the reducer. */
   const apply = useCallback((id: number, event: AnswerEvent) => {
@@ -123,7 +121,7 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
         end(id, FAILED);
       }
     },
-    [apply, end],
+    [apply, end, latest],
   );
 
   const ask = useCallback(
@@ -149,7 +147,7 @@ export function useConversation({ send, initialTurns = [] }: ConversationOptions
     const question = lastQuestion(latest.current.turns);
     setTurns((before) => before.slice(0, -1));
     void answer(question);
-  }, [answer]);
+  }, [answer, latest]);
 
   // Not kept apart from the turns: an answer is being written exactly when the last turn says so.
   const last = turns[turns.length - 1];

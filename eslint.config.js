@@ -24,7 +24,7 @@ export default [
     ],
   },
   {
-    files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}', 'examples/**/*.ts', 'tests/**/*.ts'],
     languageOptions: {
       parser: babelParser,
       parserOptions: {

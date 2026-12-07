@@ -1,33 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { formatBytes } from './fileName';
+import { fileUploadMessagesOf, type FileUploadMessages } from './fileUploadMessages';
 import { sortFiles } from './sortFiles';
-import type { Rejection, UploadItem, Uploader } from './types';
-import { en } from '../locale/en';
+import type { FileUploadController, Rejection, UploadItem, Uploader } from './types';
+import { useUploadList } from './useUploadList';
 import { useMessages } from '../locale/LocaleContext';
-import type { Messages } from '../locale/messages';
-
-export interface FileUploadMessages {
-  type: (name: string) => string;
-  size: (name: string, maxSize: number) => string;
-  count: (maxFiles: number) => string;
-  duplicate: (name: string) => string;
-  /** Shown when the uploader throws something without a message. */
-  failed: string;
-}
-
-/** The rejection and failure messages in the given locale. */
-export function fileUploadMessagesOf({ fileUpload }: Messages): FileUploadMessages {
-  return {
-    type: fileUpload.rejectType,
-    size: (name, maxSize) => fileUpload.rejectSize(name, formatBytes(maxSize)),
-    count: fileUpload.rejectCount,
-    duplicate: fileUpload.rejectDuplicate,
-    failed: fileUpload.failed,
-  };
-}
-
-/** English messages. The hook uses the current locale; this is for code that runs outside React. */
-export const defaultFileUploadMessages = fileUploadMessagesOf(en);
+import { useLatest } from '../hooks/useLatest';
 
 export interface UseFileUploadOptions<R> {
   /** Sends one file. Use `createS3Uploader` for S3, or write your own. */
@@ -45,26 +22,24 @@ export interface UseFileUploadOptions<R> {
   messages?: Partial<FileUploadMessages>;
 }
 
-/** What `useFileUpload` returns. Anything with this shape can drive `FileUpload` (see `mzj-ui-kit/uppy`). */
-export interface FileUploadController<R = unknown> {
-  items: UploadItem<R>[];
-  /** Files refused by the last `add`, with the reason as a sentence. */
-  rejections: Rejection[];
-  /** True while any file is waiting or uploading. Block the submit button with it. */
-  isUploading: boolean;
-  /** Add files from an `<input type="file">` or a drop. `replace` swaps the whole list (single-file mode). */
-  add: (files: FileList | readonly File[], options?: { replace?: boolean }) => void;
-  /** Take a file off the list. Cancels it if it is still uploading. */
-  remove: (id: string) => void;
-  /** Put a failed file back in the queue. */
-  retry: (id: string) => void;
-  /** Empty the list and cancel everything. */
-  clear: () => void;
+/** Why an upload failed, as a sentence: what the uploader threw, or `fallback` when it said nothing. */
+function reasonOf(error: unknown, fallback: string): string {
+  if (!(error instanceof Error)) return fallback;
+  if (!error.message) return fallback;
+  return error.message;
 }
+
+const withinOne = (fraction: number) => Math.min(Math.max(fraction, 0), 1);
+
+const isWaiting = (item: UploadItem) => item.status === 'queued';
+const isRunning = (item: UploadItem) => item.status === 'uploading';
 
 /**
  * State for a list of uploads: validation, a queue with limited concurrency, progress, cancel and retry.
  * `FileUpload` uses it. Call it yourself to build a different layout from `FileDropzone` and `FileList`.
+ *
+ * In three parts: the list (`useUploadList`), the queue that sends the files, and what the
+ * person can do with the list (`add`, `remove`, `retry`, `clear`).
  */
 export function useFileUpload<R = unknown>({
   upload,
@@ -75,120 +50,74 @@ export function useFileUpload<R = unknown>({
   onChange,
   messages,
 }: UseFileUploadOptions<R>): FileUploadController<R> {
-  const [items, setItems] = useState<UploadItem<R>[]>([]);
-  const [rejections, setRejections] = useState<Rejection[]>([]);
-  const controllers = useRef(new Map<string, AbortController>());
   const locale = useMessages();
   const text = useMemo(
     () => ({ ...fileUploadMessagesOf(locale), ...messages }),
     [locale, messages],
   );
+  const { items, current, update, patch } = useUploadList<R>(onChange);
+  const [rejections, setRejections] = useState<Rejection[]>([]);
+  // The newest props, for uploads that are still running when the parent has drawn again.
+  const latest = useLatest({ upload, text });
 
-  // The newest props, for callbacks that outlive a render (an upload can take minutes).
-  // Kept in a ref and refreshed after every render, so those callbacks never see stale values.
-  const latest = useRef({ upload, onChange, text });
-  useEffect(() => {
-    latest.current = { upload, onChange, text };
-  });
-
-  // The list as it is now, for the same callbacks. `update` is the one place it changes: it
-  // shows the new list and tells the parent in the same step. (Telling the parent from an effect
-  // that watches the list would draw the parent a second time, and tell it once more on mount.)
-  const list = useRef<UploadItem<R>[]>([]);
-  const gone = useRef(false);
-  const update = useCallback((change: (before: UploadItem<R>[]) => UploadItem<R>[]) => {
-    if (gone.current) return;
-    const next = change(list.current);
-    if (next === list.current) return;
-    list.current = next;
-    setItems(next);
-    latest.current.onChange?.(next);
+  // The queue. One switch per upload in flight, to cancel it.
+  const controllers = useRef(new Map<string, AbortController>());
+  const cancelAll = useCallback(() => {
+    controllers.current.forEach((controller) => controller.abort());
   }, []);
-
-  const patch = useCallback(
-    (id: string, change: Partial<UploadItem<R>>) => {
-      const changed = (item: UploadItem<R>) => {
-        if (item.id !== id) return item;
-        return { ...item, ...change };
-      };
-      update((before) => {
-        // A file that was taken off the list meanwhile: nothing to change.
-        if (!before.some((item) => item.id === id)) return before;
-        return before.map(changed);
-      });
-    },
-    [update],
-  );
 
   const start = useCallback(
     (item: UploadItem<R>) => {
       const controller = new AbortController();
       controllers.current.set(item.id, controller);
       patch(item.id, { status: 'uploading', progress: 0, error: undefined });
+
+      const succeed = (result: R) => patch(item.id, { status: 'done', progress: 1, result });
+      const fail = (error: unknown) => {
+        if (controller.signal.aborted) return; // removed by the user
+        patch(item.id, { status: 'error', error: reasonOf(error, latest.current.text.failed) });
+      };
+      const forget = () => controllers.current.delete(item.id);
+
       latest.current
         .upload(item.file, {
           name: item.name,
           signal: controller.signal,
-          onProgress: (fraction) =>
-            patch(item.id, { progress: Math.min(Math.max(fraction, 0), 1) }),
+          onProgress: (fraction) => patch(item.id, { progress: withinOne(fraction) }),
         })
-        .then(
-          (result) => patch(item.id, { status: 'done', progress: 1, result }),
-          (error: unknown) => {
-            if (controller.signal.aborted) return; // removed by the user
-            let message = latest.current.text.failed;
-            if (error instanceof Error) {
-              if (error.message) message = error.message;
-            }
-            patch(item.id, { status: 'error', error: message });
-          },
-        )
-        .finally(() => controllers.current.delete(item.id));
+        .then(succeed, fail)
+        .finally(forget);
     },
-    [patch],
+    [patch, latest],
   );
 
-  // Run the queue: start waiting files while there is room.
+  // Start waiting files while there is room.
   useEffect(() => {
-    const running = items.filter((item) => item.status === 'uploading').length;
-    items
-      .filter((item) => item.status === 'queued' && !controllers.current.has(item.id))
-      .slice(0, Math.max(0, concurrency - running))
-      .forEach(start);
+    const room = concurrency - items.filter(isRunning).length;
+    const notStarted = (item: UploadItem<R>) => !controllers.current.has(item.id);
+    items.filter(isWaiting).filter(notStarted).slice(0, Math.max(0, room)).forEach(start);
   }, [items, concurrency, start]);
 
-  // Leaving the page cancels what is still in flight, and nothing is reported after that.
-  useEffect(() => {
-    const live = controllers.current;
-    gone.current = false;
-    return () => {
-      gone.current = true;
-      live.forEach((controller) => controller.abort());
-    };
-  }, []);
+  // Leaving the page cancels what is still in flight.
+  useEffect(() => cancelAll, [cancelAll]);
 
-  /** Add files from an `<input type="file">` or a drop. Files that break a rule go to `rejections`. */
-  const add = useCallback(
-    (incoming: FileList | readonly File[], { replace = false }: { replace?: boolean } = {}) => {
+  // What the person can do with the list.
+  const add = useCallback<FileUploadController<R>['add']>(
+    (incoming, { replace = false } = {}) => {
       // `replace` swaps the whole list for the new files (single-file mode).
-      let current = list.current;
-      if (replace) current = [];
+      let kept = current();
+      if (replace) kept = [];
       const rules = { accept, maxSize, maxFiles };
-      const { accepted, rejected } = sortFiles(Array.from(incoming), current, rules, text);
+      const { accepted, rejected } = sortFiles(Array.from(incoming), kept, rules, text);
 
       setRejections(rejected);
       if (accepted.length === 0) return;
-      if (replace) {
-        controllers.current.forEach((controller) => controller.abort());
-        update(() => accepted);
-        return;
-      }
-      update((before) => [...before, ...accepted]);
+      if (replace) cancelAll();
+      update(() => [...kept, ...accepted]);
     },
-    [accept, maxSize, maxFiles, text, update],
+    [accept, maxSize, maxFiles, text, current, update, cancelAll],
   );
 
-  /** Take a file off the list. Cancels it if it is still uploading. */
   const remove = useCallback(
     (id: string) => {
       controllers.current.get(id)?.abort();
@@ -197,28 +126,17 @@ export function useFileUpload<R = unknown>({
     [update],
   );
 
-  /** Put a failed file back in the queue. */
   const retry = useCallback(
     (id: string) => patch(id, { status: 'queued', progress: 0, error: undefined }),
     [patch],
   );
 
-  /** Empty the list and cancel everything. */
   const clear = useCallback(() => {
-    controllers.current.forEach((controller) => controller.abort());
+    cancelAll();
     update(() => []);
     setRejections([]);
-  }, [update]);
+  }, [update, cancelAll]);
 
-  return {
-    items,
-    /** Files refused by the last `add`, with the reason as a sentence. */
-    rejections,
-    /** True while any file is waiting or uploading. Block the submit button with it. */
-    isUploading: items.some((item) => item.status === 'queued' || item.status === 'uploading'),
-    add,
-    remove,
-    retry,
-    clear,
-  };
+  const isUploading = items.some(isWaiting) || items.some(isRunning);
+  return { items, rejections, isUploading, add, remove, retry, clear };
 }

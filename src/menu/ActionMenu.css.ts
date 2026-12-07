@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
-import { forcedColors, reducedMotion } from '../theme/focus.css';
+import { focus, forcedColors } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 import { leave } from '../theme/motion.css';
 
@@ -44,9 +44,9 @@ const itemBase = style({
     '&:hover': { background: vars.color.surfaceSubtle, textDecoration: 'underline' },
     // The DADS focus for a row that touches its container: yellow, the black outline inside.
     '&:focus-visible': {
-      outline: `4px solid ${vars.color.focusOutline}`,
+      outline: `4px solid ${focus.outline}`,
       outlineOffset: -4,
-      background: vars.color.focusRing,
+      background: focus.fill,
     },
   },
   '@media': { [forcedColors]: { selectors: { '&:focus-visible': { outlineColor: 'Highlight' } } } },

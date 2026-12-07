@@ -1,29 +1,21 @@
-import { useCallback, useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { FieldError } from '../form/field/FieldError';
 import { Fieldset } from '../form/fieldset/Fieldset';
 import { type FieldsetProps } from '../form/fieldset/FieldsetBase';
-import { useMergedRefs } from '../theme/useMergedRefs';
+import { useLatest } from '../hooks/useLatest';
+import { useMergedRefs } from '../hooks/useMergedRefs';
 import { VisuallyHidden } from '../theme/VisuallyHidden';
 import * as s from './FileUpload.css';
-import type { UploadItem, UploadStatus, Uploader } from './types';
-import {
-  useFileUpload,
-  type FileUploadController,
-  type UseFileUploadOptions,
-} from './useFileUpload';
+import type { FileUploadController, UploadItem, Uploader } from './types';
+import { useUploadAnnouncements, type FileUploadAnnouncements } from './useUploadAnnouncements';
+import { useFileUpload, type UseFileUploadOptions } from './useFileUpload';
 import { FileDropzone } from './FileDropzone';
 import { FileList } from './FileList';
-import { FileListLabels } from './fileListLabels';
+import { type FileListLabels } from './fileListLabels';
 import { useMessages } from '../locale/LocaleContext';
 
 const missingUpload: Uploader<never> = () =>
   Promise.reject(new Error('FileUpload needs an `upload` function or a `controller`.'));
-
-export interface FileUploadAnnouncements {
-  done: (name: string) => string;
-  error: (name: string) => string;
-  removed: (name: string) => string;
-}
 
 export interface FileUploadProps<R = unknown>
   extends
@@ -94,38 +86,17 @@ export function FileUpload<R = unknown>({
   // With a controller, report its items the same way the built-in queue reports its own.
   let external: UploadItem<R>[] | undefined;
   if (controller) external = controller.items;
-  // The newest `onChange` and wording, for the two effects below: they run when the items change,
-  // not when the parent passes a new function or new words.
-  const latest = useRef({ onChange, say });
-  useEffect(() => {
-    latest.current = { onChange, say };
-  });
-
+  // The newest `onChange`: the effect runs when the items change, not when the parent passes a new function.
+  const latest = useLatest(onChange);
   useEffect(() => {
     if (!external) return;
-    latest.current.onChange?.(external);
-  }, [external]);
+    latest.current?.(external);
+  }, [external, latest]);
 
   const button = useRef<HTMLButtonElement | null>(null);
   const chooseButtonRef = useMergedRefs(button, buttonRef);
 
-  // The live region is written to directly: an announcement is a message to the screen reader,
-  // not something the component needs to render from state.
-  const live = useRef<HTMLSpanElement>(null);
-  const announce = useCallback((message: string) => {
-    if (live.current) live.current.textContent = message;
-  }, []);
-
-  // Tell screen readers when a file finishes or fails. Percentages are not read out: too noisy.
-  const seen = useRef(new Map<string, UploadStatus>());
-  useEffect(() => {
-    for (const item of uploader.items) {
-      if (seen.current.get(item.id) === item.status) continue;
-      seen.current.set(item.id, item.status);
-      if (item.status === 'done') announce(latest.current.say.done(item.name));
-      if (item.status === 'error') announce(latest.current.say.error(item.name));
-    }
-  }, [uploader.items, announce]);
+  const { liveRef, announce } = useUploadAnnouncements(uploader.items, say);
 
   const handleRemove = (id: string) => {
     const item = uploader.items.find((entry) => entry.id === id);
@@ -180,7 +151,7 @@ export function FileUpload<R = unknown>({
           onRetry={actions.retry}
           labels={labels}
         />
-        <VisuallyHidden ref={live} role="status" />
+        <VisuallyHidden ref={liveRef} role="status" />
       </div>
     </Fieldset>
   );

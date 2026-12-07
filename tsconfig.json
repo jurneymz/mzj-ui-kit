@@ -5,10 +5,14 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "examples", "tests", ".storybook/*.ts", ".storybook/*.tsx"]
+  "include": ["src", "examples", "tests", ".storybook/*.ts", ".storybook/*.tsx", "vite.*.ts"]
 }

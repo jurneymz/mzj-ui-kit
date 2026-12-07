@@ -81,7 +81,7 @@ const frameStates = (input: string, filled: boolean): StyleRule => {
   const on = filled ? ':is(:checked, :indeterminate)' : ':checked';
   return {
     selectors: {
-      [`${input}:hover${live} + &`]: { borderColor: vars.color.focusOutline },
+      [`${input}:hover${live} + &`]: { borderColor: vars.color.lineStrong },
       [`${input}${invalid} + &`]: { borderColor: vars.color.error },
       [`${input}${invalid}:hover${live} + &`]: { borderColor: vars.color.errorHover },
       [`${input}${on} + &`]: paint(vars.color.key),

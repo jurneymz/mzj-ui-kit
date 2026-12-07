@@ -2,7 +2,7 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { cx } from '../../theme/cx';
 import { control, textarea } from '../control.css';
 import { useFieldControl } from '../field/useFieldControl';
-import { useMergedRefs } from '../../theme/useMergedRefs';
+import { useMergedRefs } from '../../hooks/useMergedRefs';
 
 export type TextareaSize = 'lg' | 'md' | 'sm';
 

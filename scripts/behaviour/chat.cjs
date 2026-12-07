@@ -10,6 +10,23 @@ module.exports = {
     await box.waitFor();
     await box.press('Enter');
     expect('Enter on an empty box sends nothing', await log.locator('li').count(), 2);
+    // Typing Japanese: Enter confirms the conversion and must not send what is half written.
+    await box.fill('にほんご');
+    await box.evaluate((el) => {
+      const confirming = new KeyboardEvent('keydown', {
+        key: 'Enter',
+        isComposing: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      el.dispatchEvent(confirming);
+    });
+    expect(
+      'Enter that confirms Japanese input does not send',
+      [await log.locator('li').count(), await box.inputValue()],
+      [2, 'にほんご'],
+    );
+
     await box.fill('First line');
     await box.press('Shift+Enter');
     await box.pressSequentially('second line');

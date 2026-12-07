@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { centered, row } from '../theme/common.css';
-import { focusRing, forcedColors } from '../theme/focus.css';
+import { focus, focusRing, forcedColors } from '../theme/focus.css';
 import { vars } from '../theme/tokens.css';
 
 /** Sizes and states follow the DADS React example (Calendar.stories.tsx). */
@@ -89,7 +89,7 @@ const dayBase = style({
   cursor: 'pointer',
   ...focusRing,
   selectors: {
-    '&:focus-visible': { background: vars.color.focusRing, color: vars.color.text },
+    '&:focus-visible': { background: focus.fill, color: vars.color.text },
     '&:disabled': { color: vars.color.disabledOnSurface, cursor: 'default' },
   },
 });

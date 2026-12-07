@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
-import { useControllableState } from '../theme/useControllableState';
-import { rovingIndex } from '../theme/roving';
+import { useControllableState } from '../hooks/useControllableState';
+import { rovingIndex } from '../hooks/roving';
+import { usePressOutside } from '../hooks/usePressOutside';
 
 export interface ActionMenuState {
   /** Whether the menu shows. Leave it out and the menu keeps it itself. */
@@ -42,16 +43,9 @@ export function useActionMenu({ open, defaultOpen = false, onOpenChange }: Actio
   }, [isOpen]);
 
   // A press anywhere outside closes it, without moving the focus the person just chose.
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (rootRef.current) {
-        if (!rootRef.current.contains(event.target as Node)) setOpen(false);
-      }
-    };
-    document.addEventListener('pointerdown', handlePointerDown);
-    return () => document.removeEventListener('pointerdown', handlePointerDown);
-  }, [isOpen, setOpen]);
+  const root = () => rootRef.current;
+  const closeQuietly = () => setOpen(false);
+  usePressOutside(root, closeQuietly, isOpen);
 
   const handleButtonKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== 'ArrowDown') return;

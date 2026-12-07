@@ -37,30 +37,32 @@ export function RecipientsTable({ recipients }: RecipientsTableProps) {
       id: 'name',
       header: text.columns.name,
       rowHeader: true,
-      cell: (r) => (
+      cell: (recipient) => (
         <span className={s.name}>
           <span className={s.avatar}>
-            <KindIcon kind={r.kind} />
+            <KindIcon kind={recipient.kind} />
           </span>
-          {r.name}
+          {recipient.name}
         </span>
       ),
     },
     {
       id: 'currency',
       header: text.columns.currency,
-      cell: (r) => <CellText primary={r.currency} secondary={r.country} />,
+      cell: (recipient) => <CellText primary={recipient.currency} secondary={recipient.country} />,
     },
-    { id: 'method', header: text.columns.method, cell: (r) => r.method },
+    { id: 'method', header: text.columns.method, cell: (recipient) => recipient.method },
     {
       id: 'account',
       header: text.columns.account,
-      cell: (r) => <CellText primary={r.account} secondary={r.accountType} />,
+      cell: (recipient) => (
+        <CellText primary={recipient.account} secondary={recipient.accountType} />
+      ),
     },
     {
       id: 'share',
       header: text.columns.link,
-      cell: (r) => <ShareLinkButton recipient={r} onShare={setSharing} />,
+      cell: (recipient) => <ShareLinkButton recipient={recipient} onShare={setSharing} />,
     },
   ];
 
@@ -70,7 +72,7 @@ export function RecipientsTable({ recipients }: RecipientsTableProps) {
         caption={text.caption(recipients.length)}
         columns={columns}
         rows={recipients}
-        rowKey={(r) => r.id}
+        rowKey={(recipient) => recipient.id}
       />
       <SharePaymentLinkDialog open={sharing !== null} onClose={closeDialog} link={link} />
     </>

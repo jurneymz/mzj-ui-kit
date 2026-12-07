@@ -224,31 +224,47 @@ module.exports = {
     );
   },
 
-  async 'cards: one height, text made smaller then cut, one link'(page) {
+  async 'cards: one height in a row, text cut after its lines, one link'(page) {
     await page.setViewportSize({ width: 700, height: 900 });
     await page.goto(story('parts-data-card--with-thumbnails'));
     const cards = page.getByRole('listitem');
     await cards.first().waitFor();
     const heights = await cards.evaluateAll((all) => all.map((card) => card.offsetHeight));
     expect(
-      'four cards with very different text, on two rows, are all the same height',
-      [heights.length, new Set(heights).size],
-      [4, 1],
+      'two cards with very different text, side by side, are the same height',
+      [heights.length, heights[0] === heights[1], heights[2] === heights[3]],
+      [4, true, true],
     );
     const sizes = (selector) =>
       cards.evaluateAll(
         (all, inner) => all.map((card) => getComputedStyle(card.querySelector(inner)).fontSize),
         selector,
       );
+    const titleSizes = await sizes('h3 > span');
+    const descriptionSizes = await sizes('p');
     expect(
-      'one long title sets the size for every title of the grid, so the cards match',
-      await sizes('h3 > span'),
-      ['16px', '16px', '16px', '16px'],
+      'every title of the grid is the same size, and so is every description',
+      [new Set(titleSizes).size, new Set(descriptionSizes).size],
+      [1, 1],
     );
     expect(
-      'and one long description sets it for every description, down to 14px',
-      await sizes('p'),
-      ['14px', '14px', '14px', '14px'],
+      'the sizes follow the width of the card, between 17 and 20px and between 14 and 16px',
+      [
+        parseFloat(titleSizes[0]) >= 17,
+        parseFloat(titleSizes[0]) <= 20,
+        parseFloat(descriptionSizes[0]) >= 14,
+        parseFloat(descriptionSizes[0]) <= 16,
+      ],
+      [true, true, true, true],
+    );
+    await page.setViewportSize({ width: 1100, height: 900 });
+    const wider = await sizes('h3 > span');
+    await page.setViewportSize({ width: 700, height: 900 });
+    const narrower = await sizes('h3 > span');
+    expect(
+      'a narrower card sets its title smaller, with no script',
+      parseFloat(narrower[0]) < parseFloat(wider[0]),
+      true,
     );
     const cut = (selector) =>
       cards.evaluateAll(
@@ -267,21 +283,25 @@ module.exports = {
       }),
     );
     expect(
-      'the description starts right under the title, whether the title has one line or three',
+      'the description starts right under the title, whether the title has one line or two',
       new Set(gaps).size,
       1,
     );
+    const lineCounts = await cards.evaluateAll((all) =>
+      all.map((card) => {
+        const text = card.querySelector('p');
+        return Math.round(text.clientHeight / parseFloat(getComputedStyle(text).lineHeight));
+      }),
+    );
     const cuts = await cut('p');
     expect(
-      'short descriptions are whole; the one too long for the smallest size is cut off',
-      [cuts[0], cuts[2], cuts[3]],
-      [false, false, true],
+      'short descriptions are whole; a long one shows three lines and is cut off',
+      [cuts[0], cuts[2], cuts[3], lineCounts[3]],
+      [false, false, true, 3],
     );
     expect(
       'the whole of a text that was cut is kept in its title',
-      (await cards.nth(3).locator('p').locator('..').getAttribute('title')).endsWith(
-        'before the deadline.',
-      ),
+      (await cards.nth(3).locator('p').getAttribute('title')).endsWith('before the deadline.'),
       true,
     );
     const shapes = await cards.first().evaluate((card) =>
@@ -291,9 +311,9 @@ module.exports = {
       }),
     );
     expect(
-      'the picture and the words are two golden rectangles of the same size',
-      shapes,
-      [1.6, 1.6],
+      'the picture is a golden rectangle, and the words have at least as much',
+      [shapes[0], shapes[1] <= 1.6],
+      [1.6, true],
     );
     const body = cards.nth(3).locator(':scope > div > div').last();
     const tagRow = body.locator(':scope > div').last();
@@ -420,8 +440,24 @@ module.exports = {
       Math.round((picture.width / (picture.width + words.width)) * 100),
       38,
     );
+    const lowest = await cards.evaluateAll((all) =>
+      all.map((card) => card.offsetHeight >= Math.floor((card.offsetWidth * 0.382) / 1.618)),
+    );
+    expect(
+      'a lying card with few words is still as tall as the golden shape of its picture',
+      lowest.includes(false),
+      false,
+    );
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.waitForTimeout(300);
     const heights = await cards.evaluateAll((all) => all.map((card) => card.offsetHeight));
-    expect('lying cards are all the same height too', new Set(heights).size, 1);
+    expect(
+      'two lying cards side by side are the same height',
+      [heights[0] === heights[1], heights[2] === heights[3]],
+      [true, true],
+    );
+    await page.setViewportSize({ width: 800, height: 900 });
+    await page.waitForTimeout(300);
 
     await page.setViewportSize({ width: 375, height: 900 });
     await page.waitForTimeout(300);

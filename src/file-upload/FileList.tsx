@@ -4,7 +4,7 @@ import { EntranceScope } from '../theme/EntranceScope';
 import * as s from './FileUpload.css';
 import type { UploadItem } from './types';
 import { FileItem } from './FileItem';
-import { FileListLabels } from './fileListLabels';
+import { type FileListLabels } from './fileListLabels';
 
 export interface FileListProps<R = unknown> extends Omit<
   ComponentPropsWithoutRef<'ul'>,

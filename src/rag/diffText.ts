@@ -15,17 +15,17 @@ function unitsOf(text: string, lang: string): string[] {
 }
 
 /**
- * How much the ends of two lists have in common: `table[o][n]` is the number of units that
- * `old` from `o` on and `next` from `n` on share, in order. Filled from the ends backwards.
+ * How much the ends of two lists have in common: `table[oldAt][nextAt]` is the number of units that
+ * `old` from `oldAt` on and `next` from `nextAt` on share, in order. Filled from the ends backwards.
  */
 function commonEnds(old: string[], next: string[]): number[][] {
   const table = Array.from({ length: old.length + 1 }, () =>
     new Array<number>(next.length + 1).fill(0),
   );
-  for (let o = old.length - 1; o >= 0; o -= 1) {
-    for (let n = next.length - 1; n >= 0; n -= 1) {
-      table[o][n] = Math.max(table[o + 1][n], table[o][n + 1]);
-      if (old[o] === next[n]) table[o][n] = table[o + 1][n + 1] + 1;
+  for (let oldAt = old.length - 1; oldAt >= 0; oldAt -= 1) {
+    for (let nextAt = next.length - 1; nextAt >= 0; nextAt -= 1) {
+      table[oldAt][nextAt] = Math.max(table[oldAt + 1][nextAt], table[oldAt][nextAt + 1]);
+      if (old[oldAt] === next[nextAt]) table[oldAt][nextAt] = table[oldAt + 1][nextAt + 1] + 1;
     }
   }
   return table;
@@ -53,28 +53,28 @@ export function diffText(before: string, after: string, lang: string): DiffPiece
   const common = commonEnds(old, next);
   const pieces: DiffPiece[] = [];
 
-  // Walk both texts from the start. `o` and `n` are how far each has been read.
-  let o = 0;
-  let n = 0;
-  while (o < old.length && n < next.length) {
-    if (old[o] === next[n]) {
-      addRun(pieces, 'same', old[o]);
-      o += 1;
-      n += 1;
+  // Walk both texts from the start. `oldAt` and `nextAt` are how far each has been read.
+  let oldAt = 0;
+  let nextAt = 0;
+  while (oldAt < old.length && nextAt < next.length) {
+    if (old[oldAt] === next[nextAt]) {
+      addRun(pieces, 'same', old[oldAt]);
+      oldAt += 1;
+      nextAt += 1;
       continue;
     }
     // They differ here. Dropping the old unit is right when that loses nothing in common.
-    const dropsOld = common[o + 1][n] >= common[o][n + 1];
+    const dropsOld = common[oldAt + 1][nextAt] >= common[oldAt][nextAt + 1];
     if (dropsOld) {
-      addRun(pieces, 'removed', old[o]);
-      o += 1;
+      addRun(pieces, 'removed', old[oldAt]);
+      oldAt += 1;
       continue;
     }
-    addRun(pieces, 'added', next[n]);
-    n += 1;
+    addRun(pieces, 'added', next[nextAt]);
+    nextAt += 1;
   }
   // One text has ended: what is left of the other was removed, or added.
-  for (const unit of old.slice(o)) addRun(pieces, 'removed', unit);
-  for (const unit of next.slice(n)) addRun(pieces, 'added', unit);
+  for (const unit of old.slice(oldAt)) addRun(pieces, 'removed', unit);
+  for (const unit of next.slice(nextAt)) addRun(pieces, 'added', unit);
   return pieces;
 }

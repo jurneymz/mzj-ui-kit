@@ -6,6 +6,11 @@ export { VisuallyHidden } from './theme/VisuallyHidden';
 export { KeyColorScope } from './theme/KeyColorScope';
 export type { KeyColorScopeProps } from './theme/KeyColorScope';
 export { keyColors } from './theme/keyColors';
+export { FocusColorScope } from './theme/FocusColorScope';
+export type { FocusColorScopeProps } from './theme/FocusColorScope';
+export { focusColors, focusColorVariables } from './theme/focusColors';
+export { createFocusColor } from './theme/createFocusColor';
+export type { FocusColor } from './theme/focusColors';
 export { createKeyColor } from './theme/createKeyColor';
 export type { KeyColor, KeyColorName } from './theme/keyColors';
 
@@ -71,7 +76,7 @@ export { Banner } from './banner/Banner';
 export type { BannerProps } from './banner/Banner';
 export { ToastProvider } from './toast/ToastProvider';
 export { useToast } from './toast/ToastContext';
-export type { ToastOptions } from './toast/ToastContext';
+export type { ToastOptions, ToastPlacement } from './toast/ToastContext';
 export { Badge } from './badge/Badge';
 export type { BadgeProps } from './badge/Badge';
 export { Spinner } from './spinner/Spinner';
@@ -113,6 +118,8 @@ export { Avatar } from './avatar/Avatar';
 export type { AvatarProps } from './avatar/Avatar';
 export { MessageList } from './chat/MessageList';
 export type { MessageListProps } from './chat/MessageList';
+export { MessageActions } from './chat/MessageActions';
+export type { MessageActionsProps } from './chat/MessageActions';
 export { Message } from './chat/Message';
 export type { MessageProps } from './chat/Message';
 export { ChatLayout } from './chat/ChatLayout';
@@ -200,7 +207,7 @@ export type { CardProps } from './card/Card';
 export type { CardTag } from './card/CardTags';
 export { CardGrid } from './card/CardGrid';
 export type { CardGridProps } from './card/CardGrid';
-export type { CardOrientation } from './card/CardFitContext';
+export type { CardOrientation } from './card/CardOrientationContext';
 
 // Ways of appearing and going away, as classes: `<Card className={enter.rise} />`.
 export { enter, leave } from './theme/motion.css';

@@ -39,6 +39,32 @@ export interface LongTaskOptions {
   failAt?: number;
 }
 
+/** How many tool calls the stages before `stage` have. */
+function toolsBefore(stage: number): number {
+  return LONG_TASK.slice(0, stage).reduce((count, earlier) => count + earlier.tools.length, 0);
+}
+
+/** The stage being worked on when `finished` tool calls are done. `LONG_TASK.length` when all are. */
+function stageAt(finished: number): number {
+  const notFinished = (_: LongTaskStage, index: number) => finished < toolsBefore(index + 1);
+  const stage = LONG_TASK.findIndex(notFinished);
+  if (stage < 0) return LONG_TASK.length;
+  return stage;
+}
+
+/** The tool calls of the stage so far. One that has not started yet is not shown. */
+function toolsOf(stage: number, finished: number, failed: boolean): LongTaskTool[] {
+  if (stage === LONG_TASK.length) return [];
+  const doneHere = finished - toolsBefore(stage);
+  const started = LONG_TASK[stage].tools.slice(0, doneHere + 1);
+  return started.map((name, position) => {
+    let status: ToolCallStatus = 'running';
+    if (failed) status = 'failed';
+    if (position < doneHere) status = 'done';
+    return { name, status };
+  });
+}
+
 /**
  * A made-up long task for the story: one tool call finishes every moment until all are done.
  * Nothing is called. An app would get the same numbers from its backend (a stream, or polling).
@@ -61,29 +87,8 @@ export function useLongTaskDemo({ startAt = 0, running = false, failAt }: LongTa
     return () => clearTimeout(timer);
   }, [working, finished]);
 
-  // The stage being worked on, and the state of each of its tool calls.
-  let before = 0;
-  let stage = LONG_TASK.length;
-  let tools: LongTaskTool[] = [];
-  LONG_TASK.forEach((candidate, index) => {
-    const end = before + candidate.tools.length;
-    // The first stage that is not finished yet is the one being worked on.
-    const notFound = stage === LONG_TASK.length;
-    const isCurrent = notFound && finished < end;
-    if (isCurrent) {
-      stage = index;
-      const doneHere = finished - before;
-      tools = candidate.tools.map((name, position) => {
-        let status: ToolCallStatus = 'running';
-        if (failed) status = 'failed';
-        if (position < doneHere) status = 'done';
-        return { name, status };
-      });
-      // A tool call that has not started yet is not shown.
-      tools = tools.slice(0, doneHere + 1);
-    }
-    before = end;
-  });
+  const stage = stageAt(finished);
+  const tools = toolsOf(stage, finished, failed);
 
   const start = () => setStarted(true);
   const retry = () => setRetried(true);

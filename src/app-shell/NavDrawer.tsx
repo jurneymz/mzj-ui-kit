@@ -1,6 +1,7 @@
-import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { CloseIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
+import { useModalDialog } from '../hooks/useModalDialog';
 import * as s from './AppShell.css';
 import { MenuButton } from './MenuButton';
 
@@ -20,16 +21,7 @@ export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
   const messages = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (open) {
-      if (!el.open) el.showModal();
-    }
-    if (!open) {
-      if (el.open) el.close();
-    }
-  }, [open]);
+  useModalDialog(ref, open);
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
     const target = event.target as HTMLElement;

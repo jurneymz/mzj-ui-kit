@@ -1,6 +1,7 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 import { text } from '../theme/common.css';
 import { vars } from '../theme/tokens.css';
+import { focus } from '../theme/focus.css';
 
 export const root = style({
   fontFamily: vars.font.sans,
@@ -51,10 +52,10 @@ globalStyle(`${root} :where(a):hover`, {
   textDecorationSkipInk: 'none',
 });
 globalStyle(`${root} :where(a):focus-visible`, {
-  outline: `4px solid ${vars.color.focusOutline}`,
+  outline: `4px solid ${focus.outline}`,
   outlineOffset: 2,
-  background: vars.color.focusRing,
-  boxShadow: `0 0 0 2px ${vars.color.focusRing}`,
+  background: focus.fill,
+  boxShadow: `0 0 0 2px ${focus.ring}`,
 });
 
 inside('strong, b', { fontWeight: vars.fontWeight.bold });
@@ -84,7 +85,7 @@ inside('th, td', {
   verticalAlign: 'top',
 });
 inside('thead th', {
-  borderBottomColor: vars.color.focusOutline,
+  borderBottomColor: vars.color.lineStrong,
   background: vars.color.track,
   fontWeight: vars.fontWeight.bold,
 });

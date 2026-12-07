@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState, type FocusEvent } from 'react';
+import { useId, useRef, type FocusEvent } from 'react';
 import { CheckIcon, CopyIcon } from '../icons';
+import { useCopy } from '../hooks/useCopy';
 import * as s from './CopyField.css';
 import { useMessages } from '../locale/LocaleContext';
 
@@ -20,24 +21,16 @@ export function CopyField({ label, value, copyLabel, copiedMessage, onCopy }: Co
   const copyName = copyLabel ?? messages.copy.button;
   const copiedText = copiedMessage ?? messages.copy.copied;
   const input = useRef<HTMLInputElement>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
 
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // Clipboard blocked: leave the text selected so Ctrl/Cmd+C works.
-      if (input.current) input.current.select();
+  const handleCopy = async () => {
+    const done = await copy(value);
+    if (done) {
+      onCopy?.(value);
       return;
     }
-    setCopied(true);
-    onCopy?.(value);
+    // Clipboard blocked: leave the text selected so Ctrl/Cmd+C works.
+    if (input.current) input.current.select();
   };
 
   // Focusing the field selects the whole link, ready for Ctrl/Cmd+C.
@@ -54,7 +47,7 @@ export function CopyField({ label, value, copyLabel, copiedMessage, onCopy }: Co
       </label>
       <div className={s.control}>
         <input ref={input} id={id} className={s.input} value={value} readOnly onFocus={selectAll} />
-        <button type="button" className={s.copy} aria-label={copyName} onClick={copy}>
+        <button type="button" className={s.copy} aria-label={copyName} onClick={handleCopy}>
           {icon}
         </button>
       </div>

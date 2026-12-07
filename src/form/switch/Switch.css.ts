@@ -43,7 +43,7 @@ export const track = style({
     [`${button}${on} &`]: { borderColor: vars.color.key, background: vars.color.keySubtle },
     // A grey halo shows the switch reacts: wider while pressed.
     [`${button}:hover:enabled &`]: {
-      borderColor: vars.color.focusOutline,
+      borderColor: vars.color.lineStrong,
       boxShadow: `0 0 0 4px ${vars.color.divider}`,
     },
     [`${button}${on}:hover:enabled &`]: { borderColor: vars.color.keyHover },
@@ -73,7 +73,7 @@ export const thumb = style({
   color: vars.color.textOnFill,
   selectors: {
     [`${button}${on} &`]: { marginLeft: 'auto', background: vars.color.key },
-    [`${button}:hover:enabled &`]: { background: vars.color.focusOutline },
+    [`${button}:hover:enabled &`]: { background: vars.color.lineStrong },
     [`${button}${on}:hover:enabled &`]: { background: vars.color.keyHover },
     [`${button}:disabled &`]: { background: vars.color.disabledFill },
   },

@@ -36,6 +36,8 @@ import { LocaleProvider } from 'mzj-ui-kit';
 
 Icons come from `mzj-ui-kit/icons` only. Forms with React Hook Form use `mzj-ui-kit/react-hook-form`.
 Another key colour: wrap the app in `KeyColorScope` with one of `keyColors` or `createKeyColor(hex)`.
+The focus indicator follows the key colour. For another one: `FocusColorScope` with one
+colour (`color="#0f766e"`, made into three by `createFocusColor`), `focusColors.dads`, or three of your own (`focusColorVariables` gives the same as CSS variables).
 
 ## What to use
 
@@ -84,18 +86,18 @@ before sending → `CompletionMessage` in place of the form.
 
 ### Messages and states
 
-| Need                                      | Use                                              |
-| ----------------------------------------- | ------------------------------------------------ |
-| A message that stays in the page          | `Banner` (`info`, `success`, `warning`, `error`) |
-| A message that goes away by itself        | `ToastProvider` once, then `useToast()`          |
-| A short state on a row                    | `Badge`                                          |
-| Waiting, nothing to show yet              | `Spinner`                                        |
-| Waiting, the shape of what comes is known | `Skeleton`                                       |
-| Nothing here                              | `EmptyState`                                     |
-| How much of a limit is used               | `UsageMeter`                                     |
-| A word that needs explaining              | `Term`                                           |
-| Questions and answers, settings in groups | `Accordion` of `AccordionItem`s                  |
-| Something small with more to say on hover | `Tooltip`                                        |
+| Need                                      | Use                                                                                                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| A message that stays in the page          | `Banner` (`info`, `success`, `warning`, `error`)                                                                                             |
+| A message that goes away by itself        | `ToastProvider` once, then `useToast()`. Shows at the top; `placement="bottom"` only when nothing is typed or sent at the bottom of the page |
+| A short state on a row                    | `Badge`                                                                                                                                      |
+| Waiting, nothing to show yet              | `Spinner`                                                                                                                                    |
+| Waiting, the shape of what comes is known | `Skeleton`                                                                                                                                   |
+| Nothing here                              | `EmptyState`                                                                                                                                 |
+| How much of a limit is used               | `UsageMeter`                                                                                                                                 |
+| A word that needs explaining              | `Term`                                                                                                                                       |
+| Questions and answers, settings in groups | `Accordion` of `AccordionItem`s                                                                                                              |
+| Something small with more to say on hover | `Tooltip`                                                                                                                                    |
 
 ### Data
 
@@ -116,6 +118,7 @@ before sending → `CompletionMessage` in place of the form.
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | The page of a conversation                       | `ChatLayout`                                                                                                                 |
 | The messages                                     | `MessageList` with `Message`                                                                                                 |
+| Buttons under a message (copy, write again)      | `MessageActions` with `IconButton`s, in the `footer` of a `Message`                                                          |
 | Writing a message                                | `Composer` (`maxLength`, `busy` + `onStop`)                                                                                  |
 | A file with a message                            | `AttachmentList` of `Attachment`s: in `Composer` (`attachments`, with `onRemove`), in `Message` (`attachments`, with `href`) |
 | The state of a conversation and the backend      | `useConversation({ send })`                                                                                                  |

@@ -44,8 +44,8 @@ const values = {
     keyTint: keyColor.tint,
     keyTintActive: keyColor.tintActive,
 
-    focusOutline: hex(Neutral.Black),
-    focusRing: hex(Primitive.Yellow[300]),
+    /** The darkest line: under a table header, round a field the pointer is on. */
+    lineStrong: hex(Neutral.Black),
 
     info: hex(Primitive.Blue[900]), // the DADS information banner
     infoText: hex(Primitive.Blue[900]),

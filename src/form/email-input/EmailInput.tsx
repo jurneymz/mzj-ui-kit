@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cx } from '../../theme/cx';
-import { useMergedRefs } from '../../theme/useMergedRefs';
+import { useMergedRefs } from '../../hooks/useMergedRefs';
 import { VisuallyHidden } from '../../theme/VisuallyHidden';
 import * as s from './EmailInput.css';
 import { Suggestion } from './EmailSuggestion';

@@ -21,7 +21,7 @@ const rows: Row[] = [
 function sorted(sort: TableSort | undefined) {
   if (!sort) return rows;
   const key = sort.columnId === 'currency' ? 'code' : 'name';
-  const ordered = [...rows].sort((a, b) => a[key].localeCompare(b[key]));
+  const ordered = [...rows].sort((one, other) => one[key].localeCompare(other[key]));
   if (sort.direction === 'descending') ordered.reverse();
   return ordered;
 }

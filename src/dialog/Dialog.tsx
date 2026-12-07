@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useId,
   useMemo,
   useRef,
@@ -8,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../theme/cx';
+import { useModalDialog } from '../hooks/useModalDialog';
 import { useChangedSinceMount } from '../theme/useChangedSinceMount';
 import * as s from './Dialog.css';
 import { DialogContext } from './DialogContext';
@@ -34,16 +34,7 @@ export function Dialog({ open, onClose, className, children, ...rest }: DialogPr
     [titleId, descriptionId, onClose],
   );
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (open) {
-      if (!el.open) el.showModal();
-    }
-    if (!open) {
-      if (el.open) el.close();
-    }
-  }, [open]);
+  useModalDialog(ref, open);
 
   // A click on the backdrop lands on the <dialog> element itself; a click inside lands on a child.
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {

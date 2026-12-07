@@ -9,6 +9,9 @@ export interface ToastOptions {
   duration?: number;
 }
 
+/** Where toasts show: centred at the top of the screen, or at the bottom. */
+export type ToastPlacement = 'top' | 'bottom';
+
 /** Shows a toast. */
 export type ShowToast = (options: ToastOptions) => void;
 

@@ -16,13 +16,15 @@ export function useCopy() {
     return () => clearTimeout(timer);
   }, [copied]);
 
+  /** Resolves to whether the text is on the clipboard now. */
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      return; // blocked by the browser: the text can still be selected and copied by hand
+      return false; // blocked by the browser: the text can still be selected and copied by hand
     }
     setCopied(true);
+    return true;
   };
 
   return { copied, copy };

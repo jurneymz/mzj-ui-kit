@@ -6,8 +6,8 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
-import { useControllableState } from '../../theme/useControllableState';
-import { wrapAround } from '../../theme/roving';
+import { useControllableState } from '../../hooks/useControllableState';
+import { wrapAround } from '../../hooks/roving';
 import { handleListKeys, openingRow, useKeepInView } from '../listKeys';
 
 export interface ComboboxOption {

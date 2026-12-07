@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rovingIndex, wrapAround } from '../src/theme/roving.ts';
+import { rovingIndex, wrapAround } from '../src/hooks/roving.ts';
 
 test('past the last comes the first, before the first the last', () => {
   assert.equal(wrapAround(3, 2), 0);

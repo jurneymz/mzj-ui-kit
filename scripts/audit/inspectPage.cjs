@@ -169,6 +169,14 @@ function inspectPage() {
     return levels.join('>');
   }
 
+  // --- motion: what is still moving (looked at with reduced motion asked for)
+  /** Animations and transitions of the story itself, not of Storybook's own loader around it. */
+  function runningAnimations() {
+    const ofTheStory = (animation) => root.contains(animation.effect.target);
+    const running = (animation) => animation.playState === 'running';
+    return document.getAnimations().filter(ofTheStory).filter(running).length;
+  }
+
   return {
     overflow: sidewaysScroll(),
     smallTargets: targets.filter(tooSmall),
@@ -181,7 +189,7 @@ function inspectPage() {
     headingSkip: skippedHeading(),
     unnamed: usable.filter((el) => !hasName(el)).map(startOf),
     clipped: clippedTexts(),
-    running: document.getAnimations().filter((a) => a.playState === 'running').length,
+    running: runningAnimations(),
   };
 }
 

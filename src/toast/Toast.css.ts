@@ -3,16 +3,19 @@ import { stack, text } from '../theme/common.css';
 import { proportion } from '../theme/layout.css';
 import { vars } from '../theme/tokens.css';
 
-/** Bottom centre of the screen, above the page. Clicks pass through the empty part. */
-export const region = style({
+/** Centred at the top or the bottom of the screen, above the page. Clicks pass through the empty part. */
+const regionBase = style({
   position: 'fixed',
   insetInline: 0,
-  bottom: vars.space[24],
   zIndex: 1000,
   ...stack(vars.space[8]),
   justifyItems: 'center',
   padding: `0 ${vars.space[16]}`,
   pointerEvents: 'none',
+});
+export const region = styleVariants({
+  top: [regionBase, { top: vars.space[24] }],
+  bottom: [regionBase, { bottom: vars.space[24] }],
 });
 
 /**

@@ -7,7 +7,7 @@ import {
   type MouseEvent,
 } from 'react';
 import { cx } from '../../theme/cx';
-import { useMergedRefs } from '../../theme/useMergedRefs';
+import { useMergedRefs } from '../../hooks/useMergedRefs';
 import { CheckIcon, RemoveIcon } from '../../icons';
 import * as s from '../choice.css';
 import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';

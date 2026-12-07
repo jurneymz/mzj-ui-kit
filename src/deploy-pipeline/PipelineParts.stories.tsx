@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../button/Button';
-import { vars } from '../theme/tokens.css';
 import { defaultStages } from './defaultStages';
 import { LogView } from './LogView';
 import { Panel } from './Panel';

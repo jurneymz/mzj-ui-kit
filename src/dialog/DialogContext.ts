@@ -9,7 +9,7 @@ interface DialogContextValue {
 export const DialogContext = createContext<DialogContextValue | null>(null);
 
 export const useDialog = (part: string) => {
-  const ctx = useContext(DialogContext);
-  if (!ctx) throw new Error(`<${part}> must be used inside <Dialog>`);
-  return ctx;
+  const dialog = useContext(DialogContext);
+  if (!dialog) throw new Error(`<${part}> must be used inside <Dialog>`);
+  return dialog;
 };

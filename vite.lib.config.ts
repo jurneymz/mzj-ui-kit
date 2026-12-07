@@ -1,7 +1,7 @@
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { css } from './vite.config';
+import { css } from './vite.shared';
 
 /**
  * Library build. Compiles vanilla-extract ahead of time, so consumers get plain JS plus one CSS file

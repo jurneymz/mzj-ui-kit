@@ -30,10 +30,7 @@ const groups: Record<string, [string, string][]> = {
     ['progress', vars.color.progress],
     ['progressSubtle', vars.color.progressSubtle],
   ],
-  Focus: [
-    ['focusOutline', vars.color.focusOutline],
-    ['focusRing', vars.color.focusRing],
-  ],
+  Focus: [['lineStrong', vars.color.lineStrong]],
 };
 
 function Colors() {

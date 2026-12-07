@@ -19,9 +19,7 @@ export function ToastDemo({ startShown = false }: ToastDemoProps) {
 
   useEffect(() => {
     if (startShown) toast({ message: t('Saved.'), duration: 0 });
-    // Once, when the story opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [startShown, toast, t]);
 
   return (
     <div className={st.buttons}>

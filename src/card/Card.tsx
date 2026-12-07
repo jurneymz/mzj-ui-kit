@@ -2,7 +2,7 @@ import { useContext, type ComponentPropsWithoutRef, type ElementType, type React
 import { cx } from '../theme/cx';
 import * as s from './Card.css';
 import { CardDescription } from './CardDescription';
-import { CardFitContext } from './CardFitContext';
+import { CardOrientationContext } from './CardOrientationContext';
 import { CardTags, type CardTag } from './CardTags';
 import { CardTitle } from './CardTitle';
 
@@ -34,9 +34,10 @@ function toCardTag(tag: string | CardTag): CardTag {
  * A thumbnail, a title, a description and tags, for a set of things to choose from. Put it in a
  * `CardGrid`.
  *
- * Every card is the same height, whatever it says: a long title or description is set smaller
- * first, then ends in an ellipsis, and the tags keep to one line, with a count of the rest. So write for the room there is;
- * the page the card leads to has the whole text.
+ * The cards of a row are the same height, whatever they say: the title shows up to two lines and
+ * the description up to three, then they end in an ellipsis, and the tags keep to one line, with
+ * a count of the rest. So write for the room there is; the page the card leads to has the whole
+ * text.
  * Its four parts are four props, not children: a card has these places and no others.
  */
 export function Card({
@@ -51,7 +52,7 @@ export function Card({
   ...rest
 }: CardProps) {
   // The grid decides whether its cards stand or lie.
-  const { orientation } = useContext(CardFitContext);
+  const orientation = useContext(CardOrientationContext);
 
   return (
     <li className={cx(s.card, className)} {...rest}>

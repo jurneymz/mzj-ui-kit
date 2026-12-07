@@ -12,22 +12,24 @@ export const emptyDate: DateParts = { year: '', month: '', day: '' };
  * Use it to validate and to send the value.
  */
 export function toIsoDate({ year, month, day }: DateParts): string {
-  const y = Number(year);
-  const m = Number(month);
-  const d = Number(day);
+  const yearNumber = Number(year);
+  const monthNumber = Number(month);
+  const dayNumber = Number(day);
   const isComplete = [year, month, day].every((part) => part !== '');
   if (!isComplete) return '';
-  if (![y, m, d].every(Number.isInteger)) return '';
+  if (![yearNumber, monthNumber, dayNumber].every(Number.isInteger)) return '';
 
   // A real date survives the round trip: 31 February comes back as March, so it does not match.
-  const date = new Date(Date.UTC(y, m - 1, d));
-  date.setUTCFullYear(y); // years 0 to 99 would otherwise be read as 1900 to 1999
+  const date = new Date(Date.UTC(yearNumber, monthNumber - 1, dayNumber));
+  date.setUTCFullYear(yearNumber); // years 0 to 99 would otherwise be read as 1900 to 1999
   const real =
-    date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+    date.getUTCFullYear() === yearNumber &&
+    date.getUTCMonth() === monthNumber - 1 &&
+    date.getUTCDate() === dayNumber;
   if (!real) return '';
 
   const pad = (value: number, length: number) => String(value).padStart(length, '0');
-  return `${pad(y, 4)}-${pad(m, 2)}-${pad(d, 2)}`;
+  return `${pad(yearNumber, 4)}-${pad(monthNumber, 2)}-${pad(dayNumber, 2)}`;
 }
 
 /** "1990-04-15" as what the three boxes show: 1990, 4, 15. "" gives three empty boxes. */

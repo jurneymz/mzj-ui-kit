@@ -7,6 +7,7 @@
 //   node scripts/audit.cjs ja             in Japanese
 //   node scripts/audit.cjs en "card|tab"  only the stories whose id matches
 //   AUDIT_AT_ONCE=6 node scripts/audit.cjs   six settings at the same time (default: three)
+//   AUDIT_NOTES=1 node scripts/audit.cjs     also list what is noted but does not fail
 //
 // The checks that look at a page are in scripts/audit/inspectPage.cjs.
 const { chromium } = require('playwright');
@@ -61,6 +62,8 @@ const AXE_IS_BUSY = /already running/;
  * More is faster and takes more memory: `AUDIT_AT_ONCE=6 pnpm audit:a11y` on a machine that has it.
  */
 const AT_ONCE = Number(process.env.AUDIT_AT_ONCE) || 3;
+/** `AUDIT_NOTES=1`: also list what is noted but does not fail. */
+const LISTS_NOTES = process.env.AUDIT_NOTES === '1';
 const TAB_DIED = /Target crashed|Target page, context or browser has been closed/;
 /** How often a setting says how far it has got, in stories. */
 const PROGRESS_EVERY = 50;
@@ -218,10 +221,20 @@ async function main() {
   await auditSettings(browser, stories);
 
   const kinds = Object.keys(findings).sort();
-  for (const kind of kinds) {
+  const failing = kinds.filter((kind) => !kind.startsWith('[info]'));
+  const notes = kinds.filter((kind) => kind.startsWith('[info]'));
+
+  // What fails is always listed. The notes are many and say the same every time: one line for
+  // them, and the whole list when it is asked for.
+  let listed = failing;
+  if (LISTS_NOTES) listed = kinds;
+  for (const kind of listed) {
     console.log(kind, `  x${findings[kind].length}`, 'e.g.', findings[kind][0]);
   }
-  const failing = kinds.filter((kind) => !kind.startsWith('[info]'));
+  if (!LISTS_NOTES) {
+    console.log(`[info] ${notes.length} notes, not failures (targets between 24 and 44px).`);
+    console.log('       AUDIT_NOTES=1 lists them.');
+  }
   console.log(
     `\n[${LOCALE}] ${stories.length} stories x ${SETTINGS.length} settings. Findings: ${failing.length}`,
   );

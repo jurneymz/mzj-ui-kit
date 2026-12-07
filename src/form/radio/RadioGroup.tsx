@@ -1,6 +1,6 @@
 import { useId, useMemo } from 'react';
-import { FieldsetBase, FieldsetProps } from '../fieldset/FieldsetBase';
-import { useControllableState } from '../../theme/useControllableState';
+import { FieldsetBase, type FieldsetProps } from '../fieldset/FieldsetBase';
+import { useControllableState } from '../../hooks/useControllableState';
 
 export interface RadioGroupProps extends Omit<FieldsetProps, 'onChange' | 'defaultValue'> {
   /** Shared `name` of the radios. Generated when omitted. */

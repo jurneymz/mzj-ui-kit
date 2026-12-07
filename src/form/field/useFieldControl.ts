@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { joinIds } from '../../theme/refs';
+import { joinIds } from '../../hooks/refs';
 import { FieldContext, type ControlHandler } from './FieldContext';
 
 /** The props of a control that a field can fill in or add to. */

@@ -14,7 +14,6 @@ import { ChatTurn } from '../storybook/ChatTurn';
 import { demoUpload } from '../storybook/demoUpload';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
 import { useChatDemo } from '../storybook/useChatDemo';
 import { ChatLayout } from './ChatLayout';
 import { Composer } from './Composer';

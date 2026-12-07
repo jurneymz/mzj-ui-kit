@@ -1,8 +1,7 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import { cx } from '../theme/cx';
 import * as s from './Card.css';
-import { CardFitContext, type CardOrientation } from './CardFitContext';
-import { useGridFit } from './useGridFit';
+import { CardOrientationContext, type CardOrientation } from './CardOrientationContext';
 
 export interface CardGridProps extends ComponentPropsWithoutRef<'ul'> {
   /**
@@ -19,9 +18,8 @@ export interface CardGridProps extends ComponentPropsWithoutRef<'ul'> {
 }
 
 /**
- * A grid of `Card`s. Every card is the same shape, and all of them use the same text sizes: when
- * one card has to set its title or its description smaller to fit, the others follow, so the grid
- * stays even.
+ * A grid of `Card`s. The cards of a row are the same height, and all of them use the same text
+ * sizes: the sizes follow the width of a card, and the cards of a grid are equally wide.
  */
 export function CardGrid({
   orientation = 'vertical',
@@ -29,16 +27,14 @@ export function CardGrid({
   className,
   ...rest
 }: CardGridProps) {
-  const fit = useGridFit(orientation);
-
   let width;
   if (columns === 1) {
     width = s.oneColumn;
   }
 
   return (
-    <CardFitContext.Provider value={fit}>
+    <CardOrientationContext.Provider value={orientation}>
       <ul className={cx(s.grid[orientation], width, className)} {...rest} />
-    </CardFitContext.Provider>
+    </CardOrientationContext.Provider>
   );
 }

@@ -19,13 +19,13 @@ export function AvatarOrbit({ avatars = ['AR', 'MK', 'JS', 'TN'], icon }: Avatar
       <svg className={s.ring} viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
         <path className={s.ringPath} d={PATH} />
       </svg>
-      {avatars.map((avatar, i) => (
+      {avatars.map((avatar, index) => (
         <span
-          key={i}
+          key={index}
           className={s.item}
           style={{
             offsetPath: `path('${PATH}')`,
-            animationDelay: `${-(60 / avatars.length) * i - 6}s`,
+            animationDelay: `${-(60 / avatars.length) * index - 6}s`,
           }}
         >
           {avatar}

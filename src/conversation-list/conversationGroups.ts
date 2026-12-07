@@ -31,7 +31,7 @@ export function groupConversations<T extends { updatedAt: Date | string }>(
   today: Date,
 ): ConversationGroupOf<T>[] {
   const time = (item: T) => new Date(item.updatedAt).getTime();
-  const newestFirst = [...conversations].sort((a, b) => time(b) - time(a));
+  const newestFirst = [...conversations].sort((one, other) => time(other) - time(one));
 
   const groups: ConversationGroupOf<T>[] = [];
   for (const period of PERIODS) {
