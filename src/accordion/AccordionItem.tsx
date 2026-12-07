@@ -1,6 +1,10 @@
 import {
+  useLayoutEffect,
+  useReducer,
+  useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type MouseEvent,
   type ReactNode,
   type SyntheticEvent,
 } from 'react';
@@ -9,6 +13,8 @@ import { cx } from '../theme/cx';
 import { enter } from '../theme/motion.css';
 import { useControllableState } from '../hooks/useControllableState';
 import * as s from './Accordion.css';
+
+const countUp = (times: number) => times + 1;
 
 export interface AccordionItemProps extends Omit<
   ComponentPropsWithoutRef<'details'>,
@@ -47,15 +53,38 @@ export function AccordionItem({
   const [pressed, setPressed] = useState(false);
   const Heading = `h${headingLevel}` as const;
 
-  const handlePress = () => setPressed(true);
-  // The browser opens and closes it (a press, "find in page", another item of the same name).
+  const details = useRef<HTMLDetailsElement>(null);
+  const [, drawAgain] = useReducer(countUp, 0);
+
+  // A press asks for the other state; the browser is not left to open it by itself. So an item
+  // whose state the app keeps (`open`) shows what the app says, also when the app says no.
+  const handlePress = (event: MouseEvent<HTMLElement>) => {
+    event.preventDefault();
+    setPressed(true);
+    setOpen(!isOpen);
+  };
+  // The browser opens and closes it too ("find in page", another item of the same `name`).
   const handleToggle = (event: SyntheticEvent<HTMLDetailsElement>) => {
     const now = event.currentTarget.open;
-    if (now !== isOpen) setOpen(now);
+    if (now === isOpen) return;
+    setOpen(now);
+    drawAgain();
   };
+  // After the browser changed it: back to what the state says, if the app did not follow.
+  useLayoutEffect(() => {
+    const element = details.current;
+    if (!element) return;
+    if (element.open !== isOpen) element.open = isOpen;
+  });
 
   return (
-    <details className={cx(s.item, className)} open={isOpen} onToggle={handleToggle} {...rest}>
+    <details
+      ref={details}
+      className={cx(s.item, className)}
+      open={isOpen}
+      onToggle={handleToggle}
+      {...rest}
+    >
       <summary className={s.summary} onClick={handlePress}>
         <span className={s.mark}>
           <ArrowDownIcon size={20} />

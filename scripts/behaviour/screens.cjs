@@ -139,6 +139,84 @@ module.exports = {
     expect('from one colour of the app the line is made in its hue', own, 'rgb(7, 115, 107)');
   },
 
+  async 'app shell: the menu of a narrow screen does not stay over a wide one'(page) {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(story('examples-screens-app-shell--default'));
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const drawer = page.locator('dialog');
+    expect('on a phone the menu opens as a drawer', await drawer.evaluate((el) => el.open), true);
+
+    // The phone is turned, or the window is made wide: the navigation now shows at the side.
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await page.waitForTimeout(300);
+    expect(
+      'the drawer closes by itself, so the page behind it can be used again',
+      await drawer.evaluate((el) => el.open),
+      false,
+    );
+    const link = page.locator('#storybook-root aside a, #storybook-root nav a').first();
+    expect(
+      'a link of the page can be pressed',
+      await link.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return el.contains(top);
+      }),
+      true,
+    );
+  },
+
+  async 'chat: a very long word does not make the page scroll sideways'(page) {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(story('examples-chat-and-ai-chat--default'));
+    const box = page.getByRole('textbox', { name: 'Message' });
+    await box.fill(`https://example.com/${'a-very-long-address/'.repeat(12)}`);
+    await box.press('Enter');
+    await page.getByText('a-very-long-address/a-very').waitFor();
+    expect(
+      'a long address wraps inside its bubble',
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+      true,
+    );
+    const log = page.getByRole('log');
+    expect(
+      'and the list of messages does not scroll sideways either',
+      await log.evaluate((el) => el.scrollWidth <= el.clientWidth),
+      true,
+    );
+  },
+
+  async 'chat: stays where the person scrolled to, follows when they are at the end'(page) {
+    await page.setViewportSize({ width: 700, height: 500 });
+    await page.goto(story('examples-chat-and-ai-assistant--answered'));
+    const log = page.getByRole('log');
+    const box = page.getByRole('textbox', { name: 'Ask a question' });
+    const atEnd = () =>
+      log.evaluate((el) => Math.abs(el.scrollHeight - el.scrollTop - el.clientHeight) < 4);
+    for (const question of ['First question', 'Second question']) {
+      await box.fill(question);
+      await box.press('Enter');
+      await page.getByRole('button', { name: 'Send' }).waitFor({ timeout: 15000 });
+    }
+    expect('while answers arrive the list follows them to the end', await atEnd(), true);
+
+    await box.fill('Third question');
+    await box.press('Enter');
+    await page.getByRole('button', { name: 'Stop' }).waitFor();
+    await log.evaluate((el) => {
+      el.scrollTop = 0;
+      el.dispatchEvent(new Event('scroll'));
+    });
+    await page.getByRole('button', { name: 'Send' }).waitFor({ timeout: 15000 });
+    expect(
+      'scrolled up to read, the list stays there while the answer is written',
+      await log.evaluate((el) => el.scrollTop),
+      0,
+    );
+  },
+
   async 'toast: waits while it is pointed at or holds the focus'(page) {
     await page.goto(`${story('parts-feedback-toast--default')}&args=duration:700`);
     const toast = page.getByText('Saved.');

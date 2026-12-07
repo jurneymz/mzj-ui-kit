@@ -677,6 +677,48 @@ module.exports = {
     );
   },
 
+  async 'state kept by the app: an item it keeps closed, a chosen tab it takes away'(page) {
+    await page.goto(story('guides-state-kept-by-the-app--default'));
+    const item = page.locator('details').first();
+    const asked = page.locator('output');
+    await item.locator('summary').click();
+    expect(
+      'an accordion item the app keeps closed asks once, and stays closed',
+      [(await asked.innerText()).trim(), await item.evaluate((details) => details.open)],
+      ['Times pressed: 1', false],
+    );
+    await item.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    expect(
+      'pressed again with the keyboard: asks again, still closed',
+      [(await asked.innerText()).trim(), await item.evaluate((details) => details.open)],
+      ['Times pressed: 2', false],
+    );
+
+    const tabs = page.getByRole('tab');
+    const chosen = () =>
+      tabs.evaluateAll((all) =>
+        all
+          .filter((tab) => tab.getAttribute('aria-selected') === 'true')
+          .map((tab) => tab.innerText),
+      );
+    expect('the History tab shows at first', await chosen(), ['History']);
+    await page.getByRole('button', { name: 'Delete' }).click();
+    expect(
+      'the chosen tab is taken away: the first tab shows, with its panel',
+      [await chosen(), await page.getByRole('tabpanel').count()],
+      [['Details'], 1],
+    );
+    expect(
+      'and one tab can still be reached with Tab',
+      await tabs.evaluateAll((all) => all.filter((tab) => tab.tabIndex === 0).length),
+      1,
+    );
+    await tabs.first().focus();
+    await page.keyboard.press('ArrowRight');
+    expect('the arrows move on from it', await chosen(), ['Files']);
+  },
+
   async 'accordion: opens and closes, several at once, or one at a time by name'(page) {
     await page.goto(story('parts-data-accordion--default'));
     const items = page.locator('#storybook-root details');

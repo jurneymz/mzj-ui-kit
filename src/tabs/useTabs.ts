@@ -22,7 +22,11 @@ export function useTabs(
 ) {
   const baseId = useId();
   const listRef = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useControllableState(value, defaultValue ?? ids[0], onChange);
+  const [asked, setSelected] = useControllableState(value, defaultValue ?? ids[0], onChange);
+  // A tab that is not there (it was taken away, or the app gave an unknown id) cannot show:
+  // the first one does. Otherwise there would be no panel, and no tab to reach with Tab.
+  let selected = asked;
+  if (!ids.includes(asked)) selected = ids[0];
 
   const tabId = (id: string) => `${baseId}-tab-${id}`;
   const panelId = (id: string) => `${baseId}-panel-${id}`;

@@ -5,6 +5,8 @@ import { cx } from '../theme/cx';
 import * as s from './AppShell.css';
 import { MenuButton } from './MenuButton';
 import { NavDrawer } from './NavDrawer';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { narrowScreen } from '../theme/focus.css';
 
 export interface AppShellProps {
   /** Name of the product, at the left of the header. A link to the start page works well. */
@@ -35,6 +37,13 @@ export function AppShell({ title, actions, nav, children, className }: AppShellP
   const messages = useMessages();
   const main = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // The drawer is the navigation of a narrow screen. When the window gets wide (a phone is
+  // turned, a window is enlarged) the navigation shows at the side, and a drawer left open
+  // would keep the page behind it out of reach: it closes.
+  const narrow = useMediaQuery(narrowScreen);
+  const leftOpenOnWide = menuOpen && !narrow;
+  if (leftOpenOnWide) setMenuOpen(false);
 
   const handleSkip = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
