@@ -1,0 +1,99 @@
+name: CI
+
+# The checks of the cycle in RELEASING.md. They run on every pull request into develop, a release
+# branch or main, and again on those branches after a merge.
+on:
+  push:
+    branches: [main, develop, 'release-*']
+  pull_request:
+    branches: [main, develop, 'release-*']
+
+# A newer push to the same branch makes the run of the older one pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Is the branch named as RELEASING.md says, and does it go where that kind of branch goes?
+  branch:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-branch-name.cjs "$BRANCH" "$TARGET"
+        env:
+          BRANCH: ${{ github.head_ref }}
+          TARGET: ${{ github.base_ref }}
+
+  # A change that goes into develop or a release branch says what it changes for the people who
+  # use the package (`pnpm changeset`). The changelog and the next version are made from that.
+  changeset:
+    if: github.event_name == 'pull_request' && github.base_ref != 'main' && github.head_ref != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the changes are compared with the branch they go into
+      - uses: pnpm/action-setup@v4 # reads the version from "packageManager" in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm changeset status --since="origin/$TARGET"
+        env:
+          TARGET: ${{ github.base_ref }}
+
+  # A few seconds, no browser: types, lint, house rules, formatting, unit tests, the package.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - run: pnpm lint:package
+      # On a release branch: the package as it would be released, to try in an app before it is.
+      - if: github.event_name == 'push' && startsWith(github.ref_name, 'release-')
+        run: pnpm pack
+      - if: github.event_name == 'push' && startsWith(github.ref_name, 'release-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate
+          path: '*.tgz'
+
+  # In a real browser: every story for accessibility, then the parts used as a person would.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Chromatic needs the full history to find the baseline
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build-storybook
+      - run: pnpm test:behaviour
+      - run: pnpm audit:a11y
+      - uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: storybook-static # reuse the build from the step above
+          onlyChanged: true # TurboSnap: snapshot only the stories a change can affect
+          exitZeroOnChanges: true # visual changes wait for review instead of failing CI
