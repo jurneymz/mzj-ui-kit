@@ -1,5 +1,6 @@
 // Dates: the calendar and the pickers.
 // Part of the behaviour tests: see ../behaviour.cjs.
+const { canFakePaste } = require('../lib/browser.cjs');
 const { expect, story } = require('./harness.cjs');
 
 module.exports = {
@@ -80,18 +81,20 @@ module.exports = {
           new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
         );
       }, text);
-    await paste(year, '2025/4/15');
-    expect(
-      'a whole date pasted into one box fills all three',
-      [await sent(), await shown()],
-      ['2025-04-15', ['2025', '4', '15']],
-    );
-    await clear();
-    await paste(day, '2024年12月3日');
-    expect('a date written the Japanese way too', await sent(), '2024-12-03');
-    await clear();
-    await paste(month, '20250415');
-    expect('and eight digits in a row', await sent(), '2025-04-15');
+    if (canFakePaste) {
+      await paste(year, '2025/4/15');
+      expect(
+        'a whole date pasted into one box fills all three',
+        [await sent(), await shown()],
+        ['2025-04-15', ['2025', '4', '15']],
+      );
+      await clear();
+      await paste(day, '2024年12月3日');
+      expect('a date written the Japanese way too', await sent(), '2024-12-03');
+      await clear();
+      await paste(month, '20250415');
+      expect('and eight digits in a row', await sent(), '2025-04-15');
+    }
 
     await clear();
     await year.fill('2025');

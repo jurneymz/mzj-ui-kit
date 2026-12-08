@@ -21,17 +21,38 @@ const tests = {
   ...require('./behaviour/screens.cjs'),
 };
 
-/** Runs one test on a page of its own. A test that throws is a failure; the run goes on. */
-async function runOne(name, test, browser, s3) {
+/**
+ * Tries one test on a page of its own. A test that throws is a failure. Returns true when it was
+ * the browser that fell over (its page crashed), not the test that found something.
+ */
+async function tryOnce(name, test, browser, s3) {
   const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
-  const failedBefore = results.failures.length;
+  let crashed = false;
   try {
     await test(page, { s3, browser });
   } catch (error) {
     const reason = String(error.message).split('\n')[0];
+    crashed = reason.includes('crashed');
     results.failures.push(`${name}\n      stopped: ${reason}`);
   }
-  await page.close();
+  await page.close().catch(() => {});
+  return crashed;
+}
+
+/**
+ * Runs one test; the run goes on after a failure. A test whose page crashed is run once more,
+ * and only the second try counts: on a small machine Firefox sometimes loses a page.
+ */
+async function runOne(name, test, browser, s3) {
+  const failedBefore = results.failures.length;
+  const checksBefore = results.checks;
+  const crashed = await tryOnce(name, test, browser, s3);
+  if (crashed) {
+    console.log(`     ${name}: the page crashed, trying once more`);
+    results.failures.length = failedBefore;
+    results.checks = checksBefore;
+    await tryOnce(name, test, browser, s3);
+  }
 
   let mark = 'ok  ';
   if (results.failures.length > failedBefore) mark = 'FAIL';

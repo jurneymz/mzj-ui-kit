@@ -21,6 +21,8 @@ const launchBrowser = () => playwright[engine].launch();
 const canReadClipboard = engine === 'chromium';
 /** Firefox cannot stand in for a phone (a touch screen with a small window). */
 const canBeAPhone = engine !== 'firefox';
+/** Firefox hands a page no text from a paste that a script made up, only from a real one. */
+const canFakePaste = engine !== 'firefox';
 
 /**
  * The key that moves the focus to the next thing. Safari on a Mac gives Tab to form fields only,
@@ -33,4 +35,4 @@ function nextStopKey() {
 }
 const tabKey = nextStopKey();
 
-module.exports = { engine, launchBrowser, canReadClipboard, canBeAPhone, tabKey };
+module.exports = { engine, launchBrowser, canReadClipboard, canBeAPhone, canFakePaste, tabKey };
