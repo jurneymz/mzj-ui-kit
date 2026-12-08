@@ -1,7 +1,7 @@
 import type { Uploader } from './types';
 
 export interface PresignRequest {
-  /** Normalised file name (NFC). Do not use it as the object key: see the README. */
+  /** Normalised file name (NFC). Do not use it as the object key: see docs/forms.md. */
   name: string;
   /** The exact `Content-Type` the browser will send. Sign this value. */
   contentType: string;
