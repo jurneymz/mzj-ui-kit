@@ -1,5 +1,11 @@
 # mzj-ui-kit
 
+## 0.2.2
+
+### Patch Changes
+
+- 67209e8: A shorter README: what the kit is, a working chat in one example, and links to the guides, which moved to `docs/`.
+
 ## 0.2.1
 
 ### Patch Changes

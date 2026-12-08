@@ -1,6 +1,6 @@
 {
   "name": "mzj-ui-kit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "React parts for screens where a person works with an AI (chat, sources, document review), on the Digital Agency Design System (DADS). Accessible, and bound to any backend with one function.",
   "keywords": [
     "react",
@@ -78,6 +78,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "icons": "node scripts/generate-icons.cjs",
+    "docs:images": "node scripts/readme-images.cjs",
     "build": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/after-build.cjs",
     "typecheck": "tsc --noEmit",
     "lint": "pnpm lint:code && pnpm lint:rules",

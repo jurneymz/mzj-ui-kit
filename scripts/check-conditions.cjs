@@ -1,6 +1,6 @@
 // Fails when an `if` tests more than one condition: `if (a && b)`, `if (a || b)`.
 // One condition to an `if`; several reasons are several lines, or the combination gets a name
-// first (`const isComplete = a && b;`). See "Code style" in the README. Run by `pnpm lint`.
+// first (`const isComplete = a && b;`). See "Code style" in docs/contributing.md. Run by `pnpm lint`.
 const fs = require('fs');
 const path = require('path');
 
