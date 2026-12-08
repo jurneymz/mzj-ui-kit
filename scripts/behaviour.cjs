@@ -25,11 +25,11 @@ const tests = {
  * Tries one test on a page of its own. A test that throws is a failure. Returns true when it was
  * the browser that fell over (its page crashed), not the test that found something.
  */
-async function tryOnce(name, test, browser, s3) {
-  const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
+async function tryOnce(name, test, session) {
+  const page = await session.browser.newPage({ viewport: { width: 900, height: 900 } });
   let crashed = false;
   try {
-    await test(page, { s3, browser });
+    await test(page, session);
   } catch (error) {
     const reason = String(error.message).split('\n')[0];
     crashed = reason.includes('crashed');
@@ -39,20 +39,28 @@ async function tryOnce(name, test, browser, s3) {
   return crashed;
 }
 
+/** After a crash the browser answers nothing more: the tests that follow get a new one. */
+async function startAgain(session) {
+  await session.browser.close().catch(() => {});
+  session.browser = await launchBrowser();
+}
+
 /**
- * Runs one test; the run goes on after a failure. A test whose page crashed is run once more,
- * and only the second try counts: on a small machine Firefox sometimes loses a page.
+ * Runs one test; the run goes on after a failure. A test whose page crashed is run once more in
+ * a new browser, and only the second try counts.
  */
-async function runOne(name, test, browser, s3) {
+async function runOne(name, test, session) {
   const failedBefore = results.failures.length;
   const checksBefore = results.checks;
-  const crashed = await tryOnce(name, test, browser, s3);
+  let crashed = await tryOnce(name, test, session);
   if (crashed) {
     console.log(`     ${name}: the page crashed, trying once more`);
     results.failures.length = failedBefore;
     results.checks = checksBefore;
-    await tryOnce(name, test, browser, s3);
+    await startAgain(session);
+    crashed = await tryOnce(name, test, session);
   }
+  if (crashed) await startAgain(session);
 
   let mark = 'ok  ';
   if (results.failures.length > failedBefore) mark = 'FAIL';
@@ -63,17 +71,17 @@ async function main() {
   const only = process.argv[2];
   const s3 = { mode: 'ok', failsLeft: 0, presigned: [], stored: [] };
   const [storybook, bucket] = await Promise.all([serveStorybook(), serveS3(s3)]);
-  const browser = await launchBrowser();
+  const session = { s3, browser: await launchBrowser() };
 
   for (const [name, test] of Object.entries(tests)) {
     const wanted = only === undefined || name.includes(only);
-    if (wanted) await runOne(name, test, browser, s3);
+    if (wanted) await runOne(name, test, session);
   }
 
   console.log(`\n${results.checks} checks, ${results.failures.length} failed (${engine})`);
   for (const failure of results.failures) console.log(`\n  - ${failure}`);
 
-  await browser.close();
+  await session.browser.close();
   storybook.close();
   bucket.close();
   let exitCode = 0;
