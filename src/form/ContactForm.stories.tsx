@@ -13,7 +13,7 @@ import { Input } from './input/Input';
 import { Radio } from './radio/Radio';
 import { Select } from './select/Select';
 import { Textarea } from './textarea/Textarea';
-import { contactSummary, type ContactAnswers } from '../storybook/contactSummary';
+import { contactSummary, type ContactAnswers } from '../storybook/forms/contactSummary';
 import type { StoryText } from '../storybook/storyDictionary';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';

@@ -4,7 +4,7 @@ import { Disclosure } from '../disclosure/Disclosure';
 import { ChatBubbleIcon } from '../icons';
 import { CodeBlock } from '../prose/CodeBlock';
 import { Prose } from '../prose/Prose';
-import { SendEmailApproval } from '../storybook/SendEmailApproval';
+import { SendEmailApproval } from '../storybook/chat/SendEmailApproval';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';

@@ -7,8 +7,8 @@ import { FormField } from '../form/field/FormField';
 import { Input } from '../form/input/Input';
 import { AddIcon } from '../icons';
 import { useMessages } from '../locale/LocaleContext';
-import { ConversationPane } from '../storybook/ConversationPane';
-import { ConversationRow, type ConversationAction } from '../storybook/ConversationRow';
+import { ConversationPane } from '../storybook/chat/ConversationPane';
+import { ConversationRow, type ConversationAction } from '../storybook/chat/ConversationRow';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';
@@ -16,7 +16,7 @@ import {
   DEMO_TODAY,
   useConversationsDemo,
   type DemoConversation,
-} from '../storybook/useConversationsDemo';
+} from '../storybook/chat/useConversationsDemo';
 import { useToast } from '../toast/ToastContext';
 import { ToastProvider } from '../toast/ToastProvider';
 import { ConversationGroup } from './ConversationGroup';

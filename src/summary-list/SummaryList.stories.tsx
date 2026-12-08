@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { contactSummary } from '../storybook/contactSummary';
+import { contactSummary } from '../storybook/forms/contactSummary';
 import { useStoryText } from '../storybook/storyLocale';
 import * as st from '../storybook/story.css';
 import { SummaryList } from './SummaryList';

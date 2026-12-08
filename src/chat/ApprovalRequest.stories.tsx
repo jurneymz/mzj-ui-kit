@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SendEmailApproval } from '../storybook/SendEmailApproval';
+import { SendEmailApproval } from '../storybook/chat/SendEmailApproval';
 import * as st from '../storybook/story.css';
 
 /**

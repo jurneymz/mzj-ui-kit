@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Banner } from '../banner/Banner';
 import { Button } from '../button/Button';
 import { ApplicationIcon, DocumentsIcon, HouseIcon, MeIcon } from '../icons';
-import { StateBadge } from '../storybook/StateBadge';
+import { StateBadge } from '../storybook/data/StateBadge';
 import { useStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';

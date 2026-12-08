@@ -21,7 +21,7 @@ import { RhfField } from './RhfField';
 import { RhfFieldset } from './RhfFieldset';
 import { RhfFileUpload } from './RhfFileUpload';
 import { RhfRadioGroup } from './RhfRadioGroup';
-import { contactSummary } from '../storybook/contactSummary';
+import { contactSummary } from '../storybook/forms/contactSummary';
 import { useStoryText, type TranslateStoryText } from '../storybook/storyLocale';
 import { T } from '../storybook/T';
 import * as st from '../storybook/story.css';

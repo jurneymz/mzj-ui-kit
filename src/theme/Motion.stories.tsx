@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MotionSample } from '../storybook/MotionSample';
+import { MotionSample } from '../storybook/theme/MotionSample';
 
 /**
  * How things appear and go away. The movements are kept in one file (`src/theme/motion.css.ts`)

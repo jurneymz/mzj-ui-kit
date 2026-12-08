@@ -1111,6 +1111,12 @@ step by step, is in [RELEASING.md](./RELEASING.md).
 ```
 src/
   theme/            DADS tokens, key and focus colours, motion (movements and the hooks that play them), VisuallyHidden
+  storybook/        Only for the stories; not in the package.
+                    At the top: what every story uses (T, story.css.ts, storyLocale.ts,
+                    storyDictionary.ts, iconControl.tsx, and what .storybook/ needs).
+    chat/ data/ forms/ review/ theme/
+                    Helpers and sample data for the stories of that area
+    guides/         Stories that explain a rule, not a part (keys, state, wording)
   hooks/            Behaviour shared by the parts, with no look of its own: useLatest, useControllableState,
                     useMergedRefs, useCopy, useModalDialog, usePressOutside, and the arrow-key maths (roving.ts)
   button/           Button, IconButton

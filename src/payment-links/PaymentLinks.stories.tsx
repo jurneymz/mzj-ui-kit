@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { OpenShareDialog } from '../storybook/OpenShareDialog';
-import { sampleRecipients } from '../storybook/sampleRecipients';
+import { OpenShareDialog } from '../storybook/data/OpenShareDialog';
+import { sampleRecipients } from '../storybook/data/sampleRecipients';
 import { useStoryText } from '../storybook/storyLocale';
 import * as st from '../storybook/story.css';
 import { RecipientsTable } from './RecipientsTable';
