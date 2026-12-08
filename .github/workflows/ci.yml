@@ -73,6 +73,30 @@ jobs:
           name: release-candidate
           path: '*.tgz'
 
+  # The same behaviour tests in the engines of Firefox and Safari. New: until they have been
+  # green for a while, a failure here is reported and does not block a merge.
+  other-browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm build-storybook
+      - run: pnpm test:behaviour
+        env:
+          BROWSER: ${{ matrix.browser }}
+
   # In a real browser: every story for accessibility, then the parts used as a person would.
   browser:
     runs-on: ubuntu-latest

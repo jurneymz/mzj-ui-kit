@@ -1,5 +1,4 @@
 import {
-  useLayoutEffect,
   useReducer,
   useRef,
   useState,
@@ -8,6 +7,7 @@ import {
   type ReactNode,
   type SyntheticEvent,
 } from 'react';
+import { useLayoutEffectInBrowser } from '@/hooks/useLayoutEffectInBrowser';
 import { ArrowDownIcon } from '@/icons';
 import { cx } from '@/theme/cx';
 import { enter } from '@/theme/motion.css';
@@ -71,7 +71,7 @@ export function AccordionItem({
     drawAgain();
   };
   // After the browser changed it: back to what the state says, if the app did not follow.
-  useLayoutEffect(() => {
+  useLayoutEffectInBrowser(() => {
     const element = details.current;
     if (!element) return;
     if (element.open !== isOpen) element.open = isOpen;

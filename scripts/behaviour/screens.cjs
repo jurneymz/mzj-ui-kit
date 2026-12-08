@@ -1,5 +1,6 @@
 // Around the page: the app shell, dialogs, and how things leave.
 // Part of the behaviour tests: see ../behaviour.cjs.
+const { canReadClipboard } = require('../lib/browser.cjs');
 const { expect, story, leftThePage } = require('./harness.cjs');
 
 module.exports = {
@@ -262,6 +263,7 @@ module.exports = {
   },
 
   async 'copy field: copies exactly what it shows'(page) {
+    if (!canReadClipboard) return;
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(story('parts-data-copyfield--default'));
     const field = page.locator('#storybook-root input').first();

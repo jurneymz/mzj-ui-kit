@@ -1,4 +1,4 @@
-import { AvatarOrbit } from '@/avatar-orbit/AvatarOrbit';
+import { AvatarOrbit } from '@/samples/avatar-orbit/AvatarOrbit';
 import { CopyField } from '@/copy-field/CopyField';
 import { Dialog } from '@/dialog/Dialog';
 import { DialogClose } from '@/dialog/DialogClose';

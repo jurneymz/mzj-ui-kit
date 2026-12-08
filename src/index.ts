@@ -39,7 +39,6 @@ export { CopyField } from './copy-field/CopyField';
 export type { CopyFieldProps } from './copy-field/CopyField';
 export { ShareTargetList } from './share/ShareTargetList';
 export type { ShareTarget, ShareTargetListProps } from './share/ShareTargetList';
-export { AvatarOrbit } from './avatar-orbit/AvatarOrbit';
 export { DataTable } from './table/DataTable';
 export { CellText } from './table/CellText';
 export type {
@@ -65,11 +64,6 @@ export type { AttachmentListProps } from './attachment/AttachmentList';
 // Icons live in their own entry point: import { AddIcon } from 'mzj-ui-kit/icons'.
 
 // assembled examples
-export { SharePaymentLinkDialog } from './payment-links/SharePaymentLinkDialog';
-export { RecipientsTable } from './payment-links/RecipientsTable';
-export type { RecipientsTableProps } from './payment-links/RecipientsTable';
-export type { Recipient } from './payment-links/RecipientsTable';
-export * from './deploy-pipeline';
 export { ErrorSummary } from './form/error-summary/ErrorSummary';
 export type { ErrorSummaryProps, ErrorSummaryItem } from './form/error-summary/ErrorSummary';
 export { Banner } from './banner/Banner';

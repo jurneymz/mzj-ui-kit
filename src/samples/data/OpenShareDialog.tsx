@@ -1,4 +1,4 @@
-import { SharePaymentLinkDialog } from '@/payment-links/SharePaymentLinkDialog';
+import { SharePaymentLinkDialog } from '@/samples/payment-links/SharePaymentLinkDialog';
 
 const noop = () => undefined;
 

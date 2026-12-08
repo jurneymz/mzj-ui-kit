@@ -113,6 +113,7 @@ before sending → `CompletionMessage` in place of the form.
 | Label and value pairs                          | `SummaryList`                                                                  |
 | Something that opens to show more              | `Disclosure`                                                                   |
 | A value to copy                                | `CopyField`                                                                    |
+| Ways to share a link (email, chat apps)        | `ShareTargetList`                                                              |
 | A person or an assistant                       | `Avatar`                                                                       |
 
 ### Chat and AI
@@ -136,14 +137,6 @@ before sending → `CompletionMessage` in place of the form.
 | A correction shown in place                      | `TextDiff` (`diffText`)                                                                                                                                            |
 | Corrections to accept or dismiss                 | `SuggestionList` with `Suggestion`                                                                                                                                 |
 | What a review found in a document                | `FindingSummary`, then a `FindingList` for `required` and one for `recommended`, with `Finding`s; `FindingMark` on the words in the document, with the same number |
-
-### Whole examples that are also exported
-
-`DeployPipeline` and its parts (`PipelineCard`, `Panel`, `PipelineHeader`, `RefChip`,
-`StatusIndicator`, `ProgressBar`, `Stepper`, `Step`, `StageList`, `StageRow`, `StatusIcon`,
-`ReadyPanel`, `LogView`, `PipelineFooter`, `usePipelineRun`, `defaultStages`, `defaultStatusLabels`),
-`RecipientsTable`, `SharePaymentLinkDialog`, `ShareTargetList`, `AvatarOrbit`. Use them for what they
-are; do not copy their look into other screens.
 
 ## Screens to start from
 

@@ -1,5 +1,6 @@
 // Conversations: chat, the assistant, agents, sources and suggestions.
 // Part of the behaviour tests: see ../behaviour.cjs.
+const { canReadClipboard } = require('../lib/browser.cjs');
 const { expect, story, leftThePage } = require('./harness.cjs');
 
 module.exports = {
@@ -636,6 +637,7 @@ module.exports = {
       1,
     );
 
+    if (!canReadClipboard) return;
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.getByRole('button', { name: 'Copy code' }).click();
     expect(

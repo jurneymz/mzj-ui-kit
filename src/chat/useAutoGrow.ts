@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { useLayoutEffectInBrowser } from '@/hooks/useLayoutEffectInBrowser';
 
 /** A length of the box in pixels: `px(box, 'padding-top')`. */
 function px(box: HTMLElement, property: string): number {
@@ -26,7 +27,7 @@ function heightOfRows(box: HTMLTextAreaElement, rows: number): number {
 export function useAutoGrow(value: string, maxRows: number) {
   const ref = useRef<HTMLTextAreaElement>(null);
 
-  useLayoutEffect(() => {
+  useLayoutEffectInBrowser(() => {
     const box = ref.current;
     if (!box) return;
     const height = Math.min(heightOfText(box), heightOfRows(box, maxRows));

@@ -10,7 +10,7 @@
 //   AUDIT_NOTES=1 node scripts/audit.cjs     also list what is noted but does not fail
 //
 // The checks that look at a page are in scripts/audit/inspectPage.cjs.
-const { chromium } = require('playwright');
+const { launchBrowser } = require('./lib/browser.cjs');
 const fs = require('fs');
 const { serveStorybook, listStories } = require('./lib/serveStorybook.cjs');
 const { inspectPage, focusedElement } = require('./audit/inspectPage.cjs');
@@ -214,7 +214,7 @@ async function auditSettings(browser, stories) {
 
 async function main() {
   const server = await serveStorybook(PORT);
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   const stories = listStories().filter((story) => ONLY.test(story.id));
 
   console.log(`[${LOCALE}] ${stories.length} stories x ${SETTINGS.length} settings...`);

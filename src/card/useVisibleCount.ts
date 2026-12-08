@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useLayoutEffectInBrowser } from '@/hooks/useLayoutEffectInBrowser';
 import { isOutdated, notShrunk } from './fit';
 import { rowOf, wrapsToSecondLine } from './measure';
 import { useMeasureAgain } from './useMeasureAgain';
@@ -16,7 +17,7 @@ export function useVisibleCount<T extends HTMLElement>(key: string, total: numbe
   const count = Math.max(0, total - fit.own);
 
   // Before the browser paints, so the second line is never seen.
-  useLayoutEffect(() => {
+  useLayoutEffectInBrowser(() => {
     const row = ref.current;
     if (!row) return;
 

@@ -5,10 +5,11 @@
 //   pnpm build-storybook       first
 //   pnpm test:behaviour        all of them
 //   node scripts/behaviour.cjs "dialog"    only the tests with "dialog" in their name
+//   BROWSER=webkit pnpm test:behaviour      in another browser: firefox, or webkit (Safari)
 //
 // The tests are in scripts/behaviour/, one file for each part of the library. Each is a function
 // named by what it checks; it gets a fresh page and uses `expect` from harness.cjs.
-const { chromium } = require('playwright');
+const { engine, launchBrowser } = require('./lib/browser.cjs');
 const { results, serveStorybook, serveS3 } = require('./behaviour/harness.cjs');
 
 const tests = {
@@ -41,14 +42,14 @@ async function main() {
   const only = process.argv[2];
   const s3 = { mode: 'ok', failsLeft: 0, presigned: [], stored: [] };
   const [storybook, bucket] = await Promise.all([serveStorybook(), serveS3(s3)]);
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
 
   for (const [name, test] of Object.entries(tests)) {
     const wanted = only === undefined || name.includes(only);
     if (wanted) await runOne(name, test, browser, s3);
   }
 
-  console.log(`\n${results.checks} checks, ${results.failures.length} failed`);
+  console.log(`\n${results.checks} checks, ${results.failures.length} failed (${engine})`);
   for (const failure of results.failures) console.log(`\n  - ${failure}`);
 
   await browser.close();

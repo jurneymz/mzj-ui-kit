@@ -1,4 +1,4 @@
-import type { Recipient } from '@/payment-links/RecipientsTable';
+import type { Recipient } from '@/samples/payment-links/RecipientsTable';
 import type { StoryText } from '@/storybook/storyDictionary';
 import type { TranslateStoryText } from '@/storybook/storyLocale';
 

@@ -1,6 +1,7 @@
 // Forms: fields, errors, the form libraries, choosing from a list.
 // Part of the behaviour tests: see ../behaviour.cjs.
 const { devices } = require('playwright');
+const { canBeAPhone } = require('../lib/browser.cjs');
 const { expect, story, toIso, leftThePage } = require('./harness.cjs');
 
 module.exports = {
@@ -549,6 +550,7 @@ module.exports = {
   },
 
   async 'touch screens: no sticky hover, larger targets'(page, { browser }) {
+    if (!canBeAPhone) return;
     const context = await browser.newContext({ ...devices['iPhone 13'] });
     const phone = await context.newPage();
     await phone.goto(story('parts-actions-button--outline'));

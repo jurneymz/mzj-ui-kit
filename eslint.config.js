@@ -39,6 +39,8 @@ export default [
     rules: {
       ...reactHooks.configs.recommended.rules,
       ...jsxA11y.configs.recommended.rules,
+      // The layout effect of this library (src/hooks/useLayoutEffectInBrowser.ts) is checked like React's own.
+      'react-hooks/exhaustive-deps': ['error', { additionalHooks: 'useLayoutEffectInBrowser' }],
       // One component per file: the file name tells you what is inside, and nothing hides below the fold.
       'react/no-multi-comp': 'error',
     },

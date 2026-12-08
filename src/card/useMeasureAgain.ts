@@ -1,4 +1,5 @@
-import { useLayoutEffect, useReducer, type RefObject } from 'react';
+import { useReducer, type RefObject } from 'react';
+import { useLayoutEffectInBrowser } from '@/hooks/useLayoutEffectInBrowser';
 
 const count = (times: number) => times + 1;
 
@@ -20,7 +21,7 @@ export function useMeasureAgain<Box extends HTMLElement>(
 ): number {
   const [times, again] = useReducer(count, 0);
 
-  useLayoutEffect(() => {
+  useLayoutEffectInBrowser(() => {
     const box = ref.current;
     if (!box) return;
 
