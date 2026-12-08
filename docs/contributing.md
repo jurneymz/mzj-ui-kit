@@ -5,11 +5,52 @@
 Readable comes first. If a shorter or cleverer version is harder to follow, the longer one wins.
 Written so the next person can follow a value from where it is decided to where it is used.
 
-- No nested ternaries. A ternary is for one plain either/or; anything more is `if` with early returns,
-  a `switch`, or a small named function (`statusOf`, `stateText`, `messageOf`).
-- One condition to an `if`. Several reasons to stop are several lines (`if (a) return; if (b)
-return;`), each with its reason beside it. When conditions do belong together, the combination
-  gets a name first (`const isComplete = ...`) and the `if` reads the name. `pnpm lint` enforces
+- Ternaries: Never nested. A ternary is for one plain either/or. Anything more is `if` with
+  early returns, a `switch`, or a small named function (`statusOf`, `stateText`, `messageOf`).
+- `if`: One condition each. Several reasons to stop are several lines, each with its reason
+  beside it. When conditions belong together, name the combination first
+  (`const isComplete = ...`) and test the name. `pnpm lint` enforces this.
+- Defaults: Resolved once, near the top, into a named variable. No chains like
+  `a ?? b?.c ?? d`.
+- Context that may be missing: Has a complete default value (`noField`, `noGroup`), so readers
+  of it never write `?.`.
+- `?.()`: Kept for one thing, calling an optional callback prop: `onChange?.(event)`.
+- Shared behaviour: Lives in `hooks/`. `useMergedRefs` (a component's own ref plus the
+  caller's), `useControllableState` (a value the parent may or may not own), `useLatest`.
+- Imports: A file in another folder is imported through the alias `@/`, which is `src`:
+  `import { cx } from '@/theme/cx'`. A file in the same folder is `./Button.css`. `pnpm lint`
+  enforces this. The build writes the alias back as relative paths in the published type files.
+- Files: One component per file, named after it (`FieldLabel.tsx`). Context and hooks sit in
+  their own files next to it. `pnpm lint` enforces this.
+- `:hover`: Write it as usual. The build wraps every hover rule in `@media (hover: hover)`, so
+  it never sticks after a tap on a phone.
+- `:active`: Give it to anything pressable too. That is what touch users see.
+- Touch targets: One under 44px grows on touch screens with the `touch` query from
+  `theme/focus.css.ts`.
+- Repeated styles: Come from `theme/common.css.ts`: `...text.caption`, `...listReset`,
+  `...row(gap)`, `...stack(gap)`, `...centered`.
+- Style names: The outermost element of a component is always `root`. The other parts are named
+  after what they are (`title`, `list`, `close`), not after how they look.
+- Sizes: Those that repeat are tokens: `vars.size.target` (44px), `vars.size.control.sm/md/lg`,
+  `vars.size.icon.sm/md/lg/xl`. A size used in one place stays a number in that place.
+- Story text: Goes through `<T>` or `useStoryText()`, and must have a Japanese entry in
+  `storybook/storyDictionary.ts`. `pnpm lint` and `pnpm typecheck` fail when one is missing.
+- `style={{ ... }}`: Not for looks, in components or in stories. Styles go in a `.css.ts` file.
+  Inline style is only for a value worked out at run time, such as a progress amount.
+- Props: Always a named interface right above the component:
+  `export interface AvatarProps { ... }`, then `function Avatar({ name }: AvatarProps)`. Never a
+  type written inside the signature. To add to the props of another component, `extends`.
+- `interface` or `type`: `interface` for props and any other object shape. `type` only for what
+  an interface cannot say: a union, a function type, an alias.
+- Choosing between two elements: Not with a ternary inside JSX, least of all inside a `.map()`.
+  Move the choice into a small component that returns early. `{condition && <X />}` is fine.
+- Event handlers: Named functions above the `return` (`handleClick`, `handleDrop`), not logic
+  written inside the JSX.
+- Lint: `pnpm lint` runs the React team's own rules (Rules of Hooks, effect dependencies, the
+  React Compiler checks) and the JSX accessibility rules. A rule is switched off on a single
+  line only, with the reason written above it.
+  return;`), each with its reason beside it. When conditions do belong together, the combination
+gets a name first (`const isComplete = ...`) and the `if`reads the name.`pnpm lint` enforces
   this.
 - A default is resolved once, near the top, into a named variable. No chains like `a ?? b?.c ?? d`.
 - A context that may be missing has a complete default value (`noField`, `noGroup`), so readers of it
@@ -102,22 +143,28 @@ step by step, is in [RELEASING.md](../RELEASING.md).
 
 1. Create a project at chromatic.com and copy its project token.
 2. Locally: `CHROMATIC_PROJECT_TOKEN=<token> pnpm chromatic`.
-3. In GitHub: add the token as the repository secret `CHROMATIC_PROJECT_TOKEN`. `.github/workflows/chromatic.yml` then type-checks, builds, audits and publishes on every push to `main` and on every pull request.
+3. In GitHub: add the token as the repository secret `CHROMATIC_PROJECT_TOKEN`. `.github/workflows/ci.yml` then publishes on every pull request and on every push to `main`, `develop` and release branches.
 
 ## Rules for new components
 
-- Colours, fonts, radii and shadows come from `src/theme/tokens.css.ts`. Never write a raw colour in a component.
-- A transition or an animation that plays once takes its length from `vars.motion` (`change`, `enter`, `leave`): 0.1 second everywhere.
-- Text uses a purpose-named style (`vars.text.body`, `vars.text.label`, ...), not a size step.
-- A project may only replace the key colour, in `src/theme/key-color.ts`.
-- Every interactive element spreads `focusRing` from `src/theme/focus.css.ts`.
-- Text is 14px or larger. Click targets are 44px or larger where layout allows.
-- Public prop types are written by hand, not derived from vanilla-extract types, so the published types stay self-contained (the build fails otherwise).
-- A prop that takes an icon is typed `ReactNode`. In its story, use `iconArg` from `src/storybook/` so the Controls panel shows a dropdown of icon names instead of a raw object.
-- Each component has a `.tsx`, a `.css.ts` and a `.stories.tsx`. Stories use made-up data only.
-- Status is never shown by colour or icon alone: add the words with `VisuallyHidden`.
-- No fixed heights around text. Content must survive 320px width, 200% text and forced colours (`pnpm audit:a11y` checks this).
-- Accessibility violations fail a story (`a11y: { test: 'error' }` in `.storybook/preview.tsx`).
+- Colours, fonts, radii: From `src/theme/tokens.css.ts`. Never a raw colour in a component.
+- Motion: A transition or an animation that plays once takes its length from `vars.motion`
+  (`change`, `enter`, `leave`). 0.1 second everywhere.
+- Text: Uses a style named after its purpose (`vars.text.body`, `vars.text.label`), not a size
+  step. 14px or larger.
+- Focus: Every interactive element spreads `focusRing` from `src/theme/focus.css.ts`.
+- Targets: 44px or larger where the layout allows.
+- Prop types: Written by hand, not derived from vanilla-extract types, so the published types
+  stay self-contained. The build fails otherwise.
+- Icon props: Typed `ReactNode`. In the story, use `iconArg` from `src/storybook/` so the
+  Controls panel shows a list of icon names.
+- Files: Each component has a `.tsx`, a `.css.ts` and a `.stories.tsx`. Stories use made-up
+  data only, and what they show beyond the component goes in `src/samples/`.
+- State: Never shown by colour or icon alone. Add the words with `VisuallyHidden`.
+- Heights: None fixed around text. Content must survive 320px width, 200% text and forced
+  colours. `pnpm audit:a11y` checks this.
+- Accessibility: A violation fails a story (`a11y: { test: 'error' }` in
+  `.storybook/preview.tsx`).
 
 ## Layout
 

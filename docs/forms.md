@@ -24,20 +24,20 @@ Check, confirm, then replace the form with the result (see Examples / Forms / Co
 <CompletionMessage title="Message sent">We will reply within 3 business days.</CompletionMessage>
 ```
 
-- While Japanese, Korean or Chinese text is being composed, Enter and the arrows are left to the
-  input method: `Composer` does not send, and a list under a text box does not move or choose.
-- In a `ConfirmDialog` with a text box (a new name, a reason), Enter in the box presses the main
-  button. When the dialog deletes the thing it was opened from, say where the focus goes next
-  with `focusAfterClose={listRef}`: the row and its button are gone, and the focus would
-  otherwise fall back to the top of the page.
-- Keys go to the innermost thing that is open. Enter on a highlighted row of a list, on a day
-  of a calendar or on a menu item does that; otherwise Enter in a text box sends the form. Esc
-  closes an open list, calendar, menu or tooltip, and only then the dialog around it (see Guides
-  / Keys in a form and in a dialog).
-- While the request is on its way, give the submit button `busy`: it greys out, keeps the focus
-  and does nothing when pressed again, so the form is not sent twice. `aria-disabled` does the
-  same on `Button`, `IconButton`, `Switch`, `Checkbox`, `Radio`, `Input` and `Textarea`: the
-  control stays reachable by keyboard and screen reader, and cannot be pressed or changed.
+- `busy` on the submit button: While the request is on its way. The button greys out, keeps the
+  focus and does nothing when pressed again, so the form is not sent twice.
+- `aria-disabled`: The same for `Button`, `IconButton`, `Switch`, `Checkbox`, `Radio`, `Input`
+  and `Textarea`. The control can still be reached by keyboard and screen reader, and cannot be
+  pressed or changed.
+- Enter: In a text box it sends the form. On a highlighted row of a list, a day of a calendar or
+  a menu item, it chooses that instead.
+- Esc: Closes the innermost thing that is open (a list, a calendar, a menu, a tooltip), and only
+  then the dialog around it. See Guides / Keys in a form and in a dialog.
+- Japanese, Korean and Chinese input: While text is being composed, Enter and the arrows are left
+  to the input method. `Composer` does not send, and a list under a text box does not move.
+- `ConfirmDialog` with a text box: Enter in the box presses the main button.
+- `focusAfterClose`: For a dialog that deletes the thing it was opened from. The row and its
+  button are gone, so say where the focus goes next: `focusAfterClose={listRef}`.
 
 ## Forms
 
@@ -58,13 +58,15 @@ import { FormField, Input, Select, Textarea, RadioGroup, Radio, Fieldset, Checkb
 `aria-describedby` or `aria-invalid` by hand. For another layout, build from `Field`, `FieldLabel`,
 `FieldDescription` and `FieldError`. To plug in your own control, call `useFieldControl`. Rules from DADS:
 
-- `EmailInput` completes the domain after "@" from the `domains` you pass, in a list that floats under the field
-  (Down/Up, Enter, Esc).
-- No placeholders (the `placeholder` prop is blocked by the types). Put examples in `description`.
-- Write "Required" as text. Do not use an asterisk or colour alone.
-- An error says what is wrong and how to fix it, and sits right under the control.
-- `required` sets `aria-required`, not the browser's own validation. Validate in your submit handler,
-  add `noValidate` to the form, and move focus to the first field with an error (see Examples / Forms / Contact form).
+- `EmailInput`: Completes the domain after "@" from the `domains` you pass, in a list under the
+  field. Down and Up move, Enter chooses, Esc closes.
+- Placeholders: There are none. The `placeholder` prop is blocked by the types. Put examples in
+  `description`.
+- Required: Written as text. Not an asterisk, and not colour alone.
+- Errors: Say what is wrong and how to fix it, right under the control.
+- `required`: Sets `aria-required`, not the browser's own validation. Validate in your submit
+  handler, add `noValidate` to the form, and move the focus to the first field with an error.
+  See Examples / Forms / Contact form.
 
 ## Dates
 
@@ -78,15 +80,17 @@ import { FormField, Input, Select, Textarea, RadioGroup, Radio, Fieldset, Checkb
 </Fieldset>
 ```
 
-- The value is what is typed: `{ year, month, day }` as text. `toIsoDate(value)` gives "YYYY-MM-DD", or
-  "" while the date is incomplete or not real (31 February). Validate with it.
-- The boxes take digits only. Full-width digits from a Japanese keyboard (２０２５) become the
-  usual ones, and a whole date pasted into any box (2025/4/15, 2025年4月15日, 20250415) fills all
-  three.
-- `DatePicker` and `DateRangePicker` add a calendar button; typing and the calendar fill the same value.
-- The error comes from the `Fieldset` around it. The components do not decide what is wrong: compare
-  the two dates of a range yourself and pass the message.
-- Weeks start on Sunday. In Japanese the year list shows the era: 2025年(令和7年).
+- The value: What is typed, `{ year, month, day }` as text.
+- `toIsoDate(value)`: Gives "YYYY-MM-DD", or "" while the date is incomplete or not real
+  (31 February). Validate with it.
+- Digits: The boxes take nothing else. Full-width digits from a Japanese keyboard (２０２５)
+  become the usual ones.
+- Pasting: A whole date pasted into any box fills all three: 2025/4/15, 2025年4月15日, 20250415.
+- `DatePicker`, `DateRangePicker`: Add a calendar button. Typing and the calendar fill the same
+  value.
+- Errors: They come from the `Fieldset` around the date. The components do not decide what is
+  wrong: compare the two dates of a range yourself and pass the message.
+- Calendar: Weeks start on Sunday. In Japanese the year list shows the era: 2025年(令和7年).
 
 ## Checking an email address
 
@@ -210,12 +214,15 @@ Tested with @uppy/core and @uppy/aws-s3 6.3; older majors have the same methods 
 
 What `createS3Uploader` does so uploads do not break:
 
-- Sends the file's raw bytes as the request body. No base64, no text conversion.
-- Sends the same `Content-Type` it gave to `presign` (`application/octet-stream` when the browser knows none).
-  A different value than the signed one is the usual cause of `SignatureDoesNotMatch`.
-- Gives `presign` the file name in NFC. macOS sends Korean and Japanese names decomposed (NFD).
-- Retries network errors and 5xx with a fresh signature; turns S3 error codes into readable messages.
-- One request per file: 5 GB at most, no resume. Multipart upload is not included.
+- Bytes: Sends the file's raw bytes as the request body. No base64, no text conversion.
+- `Content-Type`: Sends the same one it gave to `presign` (`application/octet-stream` when the
+  browser knows none). A different value than the signed one is the usual cause of
+  `SignatureDoesNotMatch`.
+- File names: Gives `presign` the name in NFC. macOS sends Korean and Japanese names decomposed
+  (NFD).
+- Retries: Network errors and 5xx are tried again with a fresh signature. S3 error codes become
+  readable messages.
+- Limits: One request per file, so 5 GB at most and no resume. Multipart upload is not included.
 
 Server side (Node, AWS SDK v3). Not run against a real bucket from this repo: check it in yours.
 
