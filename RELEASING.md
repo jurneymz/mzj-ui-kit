@@ -113,17 +113,17 @@ git push -u origin hotfix/esc-closes-dialog   # then a pull request into main
 Merged into `main`, it is released as `v1.2.1` by itself. Then `main` into `develop`, as after a
 release.
 
-## Installing a release
+## Where a release goes
 
-Until a registry is chosen, a release is the `.tgz` attached to its GitHub Release:
+Each release is published to npm and, with the same package attached, as a GitHub Release:
 
 ```bash
-pnpm add https://github.com/<owner>/<repo>/releases/download/v1.2.0/mzj-ui-kit-1.2.0.tgz
+pnpm add mzj-ui-kit
 ```
 
-To publish to a registry as well (npm, GitHub Packages, a private one), add one step to
-`release.yml` after `pnpm pack`: `pnpm publish --no-git-checks`, with the token of the registry
-as a secret and `publishConfig` in `package.json`.
+The release workflow publishes with the secret `NPM_TOKEN` (an automation token of the npm
+account that owns the package). A version that is already on npm is not published again, so a
+run that failed half-way can be started again.
 
 ## Before the pull request into main
 

@@ -1,7 +1,40 @@
 # mzj-ui-kit
 
-React component library built on the [Digital Agency Design System (DADS)](https://design.digital.go.jp/) tokens.
-TypeScript, vanilla-extract (styles are compiled at build time), Storybook, Chromatic.
+React parts for screens where a person works with an AI: a conversation, an answer with its
+sources, a document under review. Built on the tokens of the
+[Digital Agency Design System (DADS)](https://design.digital.go.jp/), and bound to any backend
+with one function.
+
+## What is different
+
+- **Any backend, one function.** The parts show what they are given: they call no server and
+  have no AWS, OpenAI or other SDK inside. A conversation is bound to a backend by one function,
+  `send(question, emit, signal)`, and nothing else in the screen knows what is behind it. The
+  binding for the AWS "Fullstack solution template for AgentCore" is in
+  [`examples/aws`](https://github.com/jurneymz/mzj-ui-kit/tree/main/examples/aws), with its
+  tests, to copy. See [Connecting a backend](#connecting-a-backend-aws-or-any-other).
+
+  ```tsx
+  const chat = useConversation({ send: agentCoreSend(client, getSession) });
+
+  <ChatLayout composer={<Composer onSend={chat.ask} busy={chat.busy} onStop={chat.stop} />}>
+    <MessageList>{chat.turns.map(renderTurn)}</MessageList>
+  </ChatLayout>;
+  ```
+
+- **The screens AI products keep rebuilding, as parts.** An answer that arrives piece by piece
+  with its tool calls, sources with scores and citation marks, corrections to accept or dismiss,
+  an approval before an action, a document with what a review found in it, a long task and what
+  it costs. Next to the usual ones: forms, dates, uploads to S3, tables, dialogs.
+- **Rules an AI assistant follows.** `AI_RULES.md` ships with the package and tells Claude Code,
+  Cursor or Copilot which part to use for what, so a screen is built from these parts instead of
+  being drawn again. A check keeps the rules in step with the exports.
+- **Accessible, and tested as a person uses it.** Every story is checked in a browser in English
+  and Japanese: at 320px, at 200% zoom, with wider text spacing, in forced colours, with axe.
+  The parts are then pressed, typed into and tabbed through by tests (Japanese input, Esc inside
+  a dialog, the focus after a delete).
+- **Looks like DADS, in your colour.** One key colour in, eight colours out with contrast kept;
+  English and Japanese text built in.
 
 ## Use it in an app
 
