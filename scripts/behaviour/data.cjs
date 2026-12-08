@@ -53,7 +53,9 @@ module.exports = {
       ],
       [['2026-03-12', '2026-03-10'], 'Page 2 of 3'],
     );
-    await next.click();
+    // By keyboard: Safari does not give the focus to a button that is clicked.
+    await next.focus();
+    await page.keyboard.press('Enter');
     expect(
       'on the last page Next cannot be pressed, and it keeps the focus',
       [

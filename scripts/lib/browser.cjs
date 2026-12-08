@@ -22,4 +22,15 @@ const canReadClipboard = engine === 'chromium';
 /** Firefox cannot stand in for a phone (a touch screen with a small window). */
 const canBeAPhone = engine !== 'firefox';
 
-module.exports = { engine, launchBrowser, canReadClipboard, canBeAPhone };
+/**
+ * The key that moves the focus to the next thing. Safari on a Mac gives Tab to form fields only,
+ * unless the person turned on "Press Tab to highlight each item"; Option+Tab reaches everything.
+ */
+function nextStopKey() {
+  if (engine !== 'webkit') return 'Tab';
+  if (process.platform !== 'darwin') return 'Tab';
+  return 'Alt+Tab';
+}
+const tabKey = nextStopKey();
+
+module.exports = { engine, launchBrowser, canReadClipboard, canBeAPhone, tabKey };

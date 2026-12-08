@@ -1,6 +1,6 @@
 // Around the page: the app shell, dialogs, and how things leave.
 // Part of the behaviour tests: see ../behaviour.cjs.
-const { canReadClipboard } = require('../lib/browser.cjs');
+const { canReadClipboard, tabKey } = require('../lib/browser.cjs');
 const { expect, story, leftThePage } = require('./harness.cjs');
 
 module.exports = {
@@ -8,7 +8,7 @@ module.exports = {
     await page.goto(story('examples-screens-app-shell--default'));
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.waitForTimeout(500); // Storybook renders the story once more after it first appears
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey);
     expect(
       'the first Tab stop is the skip link',
       await page.evaluate(() => document.activeElement.textContent),
@@ -34,7 +34,9 @@ module.exports = {
       await page.locator('nav').first().isHidden(),
       true,
     );
-    await menu.click();
+    // By keyboard: Safari does not give the focus to a button that is clicked.
+    await menu.focus();
+    await page.keyboard.press('Enter');
     expect('the menu button opens the drawer', await drawer.isVisible(), true);
     await page.keyboard.press('Escape');
     expect(
@@ -95,7 +97,9 @@ module.exports = {
   async 'dialog: opens, closes with Esc, returns focus'(page) {
     await page.goto(story('parts-overlays-dialog--closed'));
     const opener = page.getByRole('button', { name: 'Open dialog' });
-    await opener.click();
+    // By keyboard: Safari does not give the focus to a button that is clicked.
+    await opener.focus();
+    await page.keyboard.press('Enter');
     expect('the dialog is open', await page.getByRole('dialog').isVisible(), true);
     await page.keyboard.press('Escape');
     expect('Esc closes it', await page.getByRole('dialog').count(), 0);
@@ -121,8 +125,8 @@ module.exports = {
       await page.goto(story(`theme-focus-colours--${storyName}`));
       const save = page.getByRole('button', { name: 'Save' });
       await save.waitFor();
-      await page.keyboard.press('Tab');
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tabKey);
+      await page.keyboard.press(tabKey);
       return save.evaluate((button) => {
         const style = getComputedStyle(button);
         return [document.activeElement === button, style.outlineColor, style.backgroundColor];

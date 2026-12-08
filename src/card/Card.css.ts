@@ -163,7 +163,9 @@ export const body = style({
   // At least a golden rectangle. Words that need more make it taller, and so does a taller
   // card beside it in the row.
   flex: '1 0 auto',
-  aspectRatio: GOLDEN,
+  // As a least height from the width of the card (61.8cqi is its width divided by 1.618), not as
+  // `aspect-ratio`: Safari kept that shape after a change even when the words needed more.
+  minHeight: '61.8cqi',
   minWidth: 0,
   '@container': {
     [ROOM_TO_LIE]: {
@@ -172,7 +174,7 @@ export const body = style({
           flex: 1,
           // As tall as the picture beside it (which keeps its golden shape), or as tall as the
           // words need: then the picture is cropped a little taller.
-          aspectRatio: 'auto',
+          minHeight: 'auto',
         },
       },
     },

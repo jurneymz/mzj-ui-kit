@@ -278,8 +278,9 @@ module.exports = {
     await mark.waitFor();
     expect(
       'a mark in the text is a link that says its number, how much it weighs, and the words',
-      (await mark.innerText()).replace(/\s+/g, ' ').trim(),
-      '3 Finding 3, Recommended: building work 400,000 yen.',
+      // The words as they are in the page: browsers differ in the spaces they show between them.
+      (await mark.textContent()).replace(/\s+/g, ' ').trim(),
+      '3Finding 3, Recommended: building work 400,000 yen.',
     );
     await mark.click();
     expect(
