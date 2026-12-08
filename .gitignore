@@ -3,3 +3,8 @@ storybook-static
 dist
 *.log
 *.tgz
+
+# the editor and the computer of whoever works here
+.vscode
+.idea
+.DS_Store
