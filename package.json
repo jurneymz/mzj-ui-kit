@@ -1,7 +1,32 @@
 {
   "name": "mzj-ui-kit",
-  "version": "0.2.0",
-  "description": "DADS-based React component library (TypeScript + vanilla-extract)",
+  "version": "0.2.1",
+  "description": "React parts for screens where a person works with an AI (chat, sources, document review), on the Digital Agency Design System (DADS). Accessible, and bound to any backend with one function.",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "dads",
+    "accessibility",
+    "a11y",
+    "chat",
+    "ai",
+    "agent",
+    "rag",
+    "aws",
+    "agentcore",
+    "vanilla-extract",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jurneymz/mzj-ui-kit.git"
+  },
+  "homepage": "https://github.com/jurneymz/mzj-ui-kit#readme",
+  "bugs": {
+    "url": "https://github.com/jurneymz/mzj-ui-kit/issues"
+  },
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
@@ -46,6 +71,9 @@
     "icons-src/dads/LICENSE.txt",
     "icons-src/material-symbols/LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

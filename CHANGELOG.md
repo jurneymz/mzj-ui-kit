@@ -1,5 +1,11 @@
 # mzj-ui-kit
 
+## 0.2.1
+
+### Patch Changes
+
+- 48d35bf: Published to npm: `pnpm add mzj-ui-kit`. The README now starts with what is different about the kit, first of all that a conversation is bound to any backend with one function.
+
 ## 0.2.0
 
 ### Minor Changes
