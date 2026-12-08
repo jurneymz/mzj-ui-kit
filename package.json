@@ -1,6 +1,6 @@
 {
   "name": "mzj-ui-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "React parts for screens where a person works with an AI (chat, sources, document review), on the Digital Agency Design System (DADS). Accessible, and bound to any backend with one function.",
   "keywords": [
     "react",
