@@ -1,4 +1,4 @@
-import { style, styleVariants } from '@vanilla-extract/css';
+import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
 import { row, text } from '../theme/common.css';
 import { focusRing, narrowScreen } from '../theme/focus.css';
 import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '../theme/layout.css';
@@ -24,6 +24,12 @@ export const root = style({
   background: vars.color.background,
   fontFamily: vars.font.sans,
   color: vars.color.text,
+});
+
+// A link to a place in the page (a source, a finding) stops under the header band, with a
+// little room, not behind it.
+globalStyle(`html:has(${root})`, {
+  scrollPaddingTop: `calc(${HEADER_HEIGHT} + ${vars.space[16]})`,
 });
 
 /** Off screen until it is focused with Tab; then it sits at the top left, above the header. */

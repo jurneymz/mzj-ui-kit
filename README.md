@@ -632,7 +632,8 @@ says how far the person is (see Examples / Chat and AI / Document review):
   correction, buttons or a `Checkbox` to mark it as dealt with. What "dealt with" means is the
   app's.
 - `ActionBar` stays at the bottom of the window, from edge to edge (inside `AppShell` too). Put
-  it last in the page. While its button cannot be used, mark the button `aria-disabled` and let
+  it last in the page. A `SidePanel` beside the content ends above it, and what is jumped to or
+  takes the focus stops above it too: nothing is left behind the bar. While its button cannot be used, mark the button `aria-disabled` and let
   its text say what is left: a grey button that does not say why is a dead end.
 - `ProgressCount` is a count and a bar ("Handled 2 / 6") for work done one thing at a time.
   `UsageMeter` is for how much of a limit is used.

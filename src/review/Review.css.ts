@@ -59,8 +59,8 @@ export const finding = style({
   border: `1px solid ${vars.color.divider}`,
   borderRadius: vars.radius[8],
   background: vars.color.surface,
-  // Jumped to from its mark in the text: it stops a little under the top of the window.
-  scrollMarginTop: vars.space[24],
+  // Jumped to from its mark in the text: it stops a little under whatever is above it.
+  scrollMarginTop: vars.space[8],
 });
 export const findingHead = style({ ...row(vars.space[8]), flexWrap: 'wrap' });
 export const where = style({ ...text.caption, color: vars.color.textSecondary });

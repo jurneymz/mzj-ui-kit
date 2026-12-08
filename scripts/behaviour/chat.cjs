@@ -292,6 +292,30 @@ module.exports = {
       ],
       ['#finding-3', true],
     );
+    const edges = (selector) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => {
+          const box = element.getBoundingClientRect();
+          return { top: Math.round(box.top), bottom: Math.round(box.bottom) };
+        });
+    const header = await edges('header');
+    const panelTitle = await edges('aside h2');
+    const panel = await edges('aside');
+    const barTop = await page
+      .getByRole('progressbar', { name: 'Handled' })
+      .evaluate((bar) => Math.round(bar.parentElement.parentElement.getBoundingClientRect().top));
+    expect(
+      'the panel has scrolled to it, and its title is still in view under the header',
+      panelTitle.top >= header.bottom,
+      true,
+    );
+    expect(
+      'the panel ends where the bar at the bottom begins: none of it is behind the bar',
+      panel.bottom <= barTop,
+      true,
+    );
     expect(
       'a finding says its severity in a word, not by colour alone',
       await page.locator('#finding-1').getByText('Required', { exact: true }).count(),
@@ -329,6 +353,25 @@ module.exports = {
       ],
       ['2', 'Confirm', 'false'],
     );
+
+    // On a phone the findings are under the document, and the header stays at the top.
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.getByRole('link', { name: /Finding 1/ }).click();
+    const phoneHeader = await edges('header');
+    const jumpedTo = await edges('#finding-1');
+    expect(
+      'on a phone a finding that is jumped to stops under the header, not behind it',
+      jumpedTo.top >= phoneHeader.bottom,
+      true,
+    );
+    await page.getByRole('checkbox', { name: 'Handled' }).last().focus();
+    const focusedBox = await page.evaluate(() => {
+      const box = document.activeElement.getBoundingClientRect();
+      const bar = document.querySelector('[role="progressbar"]').parentElement.parentElement;
+      return box.bottom <= bar.getBoundingClientRect().top;
+    });
+    expect('what takes the focus is not hidden behind the bar at the bottom', focusedBox, true);
+    await page.setViewportSize({ width: 1280, height: 700 });
 
     await page.getByRole('radio', { name: 'Findings only' }).check();
     expect(

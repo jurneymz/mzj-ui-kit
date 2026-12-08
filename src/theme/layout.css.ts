@@ -7,6 +7,12 @@ import { createVar } from '@vanilla-extract/css';
 export const stickyTop = createVar();
 
 /**
+ * The same at the bottom: how much of the window a bar that stays there takes (`ActionBar`).
+ * Something that fills the height of the window (the side panel) ends above it. Without a bar: 0.
+ */
+export const stickyBottom = createVar();
+
+/**
  * The room `AppShell` leaves around the page, at the top, at the sides and at the bottom. A part that
  * must reach the edge of the window (the side panel) takes it back. Without a shell they are 0.
  */
