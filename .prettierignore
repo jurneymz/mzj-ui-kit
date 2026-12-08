@@ -7,3 +7,5 @@ icons-src
 src/icons/generated.tsx
 src/icons/catalog.ts
 .changeset/*.md
+# written by `pnpm version-packages`
+CHANGELOG.md

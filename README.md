@@ -1077,12 +1077,13 @@ rules as the library; `pnpm lint` checks them too.
 
 ## Releasing
 
-1. `pnpm changeset` after each user-visible change, and commit the generated file.
-2. `pnpm version-packages` bumps the version and writes `CHANGELOG.md`.
-3. `pnpm release` builds, checks the package and publishes.
+Git flow, with the checks and the release run by CI: `feature/<name>` into `develop`, a
+`release-<x.y.z>` branch into `main`, a tag and a GitHub Release from there. The whole cycle,
+step by step, is in [RELEASING.md](./RELEASING.md).
 
-Where it publishes is not set yet. For a private registry add `"publishConfig": { "registry": "<url>" }` to `package.json`.
-For public npm set `"access": "public"` in `.changeset/config.json`.
+1. `pnpm changeset` with each change: patch, minor or major, and a sentence for the changelog.
+2. `pnpm version-packages` on the release branch bumps the version and writes `CHANGELOG.md`.
+3. Merging the release branch into `main` releases it.
 
 ## Chromatic
 
