@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { visuallyHidden } from '../theme/VisuallyHidden.css';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { visuallyHidden } from '@/theme/VisuallyHidden.css';
 import { StepMark } from './StepMark';
 import * as s from './StepNavigation.css';
 

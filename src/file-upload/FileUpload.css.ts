@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { forcedColors, reducedMotion, touch } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { listReset, row, stack, text } from '../theme/common.css';
+import { forcedColors, reducedMotion, touch } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { listReset, row, stack, text } from '@/theme/common.css';
 
 export const root = style({ ...stack(vars.space[12]), width: '100%', minWidth: 0 });
 

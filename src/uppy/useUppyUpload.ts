@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
-import { normalizeFileName } from '../file-upload/fileName';
-import type { FileUploadController, Rejection } from '../file-upload/types';
-import { useMessages } from '../locale/LocaleContext';
+import { normalizeFileName } from '@/file-upload/fileName';
+import type { FileUploadController, Rejection } from '@/file-upload/types';
+import { useMessages } from '@/locale/LocaleContext';
 import { uppyItemStore } from './uppyItems';
 import type { UppyLike, UppyUploadResult, UseUppyUploadOptions } from './uppyTypes';
 

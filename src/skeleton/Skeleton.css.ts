@@ -1,7 +1,7 @@
 import { keyframes, style } from '@vanilla-extract/css';
-import { stack } from '../theme/common.css';
-import { forcedColors, reducedMotion } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { stack } from '@/theme/common.css';
+import { forcedColors, reducedMotion } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 const pulse = keyframes({ '50%': { opacity: 0.5 } });
 

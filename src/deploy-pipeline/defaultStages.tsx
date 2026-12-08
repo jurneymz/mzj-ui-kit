@@ -1,4 +1,4 @@
-import { BuildIcon, CloudIcon, ScienceIcon, VisibilityIcon } from '../icons';
+import { BuildIcon, CloudIcon, ScienceIcon, VisibilityIcon } from '@/icons';
 import type { LogEntry, Stage } from './types';
 
 const lines = (command: string, steps: string[], success: string): LogEntry[] => [

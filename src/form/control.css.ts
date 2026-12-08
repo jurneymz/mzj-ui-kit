@@ -1,8 +1,8 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
-import { focusRing, forcedColors, touch } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { disabled, enabled, text } from '../theme/common.css';
+import { focusRing, forcedColors, touch } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { disabled, enabled, text } from '@/theme/common.css';
 
 const off = `&${disabled}`;
 // A read-only field does not react to hover either.

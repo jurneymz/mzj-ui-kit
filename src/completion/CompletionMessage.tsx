@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { CompleteFillIcon } from '../icons';
-import { cx } from '../theme/cx';
+import { CompleteFillIcon } from '@/icons';
+import { cx } from '@/theme/cx';
 import * as s from './CompletionMessage.css';
 
 export interface CompletionMessageProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title'> {

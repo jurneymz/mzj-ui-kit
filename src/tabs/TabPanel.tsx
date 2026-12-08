@@ -1,5 +1,5 @@
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
 import type { TabItem } from './TabButton';
 import * as s from './Tabs.css';
 

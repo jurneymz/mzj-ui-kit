@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
-import { useArrivedLater } from '../theme/useArrivedLater';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
+import { useArrivedLater } from '@/theme/useArrivedLater';
 import * as s from './Message.css';
 
 export interface MessageProps extends Omit<ComponentPropsWithoutRef<'li'>, 'children'> {

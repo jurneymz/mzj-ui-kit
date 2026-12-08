@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { FormField } from '../form/field/FormField';
+import { FormField } from '@/form/field/FormField';
 import * as s from './Search.css';
 
 export interface FilterFieldProps {

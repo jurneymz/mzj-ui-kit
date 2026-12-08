@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { row, stack, text } from '../theme/common.css';
-import { forcedColors, reducedMotion } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { row, stack, text } from '@/theme/common.css';
+import { forcedColors, reducedMotion } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({
   ...stack(vars.space[8]),

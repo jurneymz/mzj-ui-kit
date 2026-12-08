@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 import { Skeleton } from './Skeleton';
 
 /** Grey lines where text is about to appear. Use it when you know roughly what is coming. */

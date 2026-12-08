@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * As wide as the message it sits in, whatever is inside, so the card keeps its size when the

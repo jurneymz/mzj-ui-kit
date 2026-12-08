@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Tabs } from './Tabs';
 import type { TabPosition } from './Tabs.css';
 

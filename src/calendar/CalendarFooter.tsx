@@ -1,5 +1,5 @@
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './Calendar.css';
 
 export interface CalendarFooterProps {

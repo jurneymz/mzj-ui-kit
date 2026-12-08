@@ -1,7 +1,7 @@
 import type { Decorator } from '@storybook/react-vite';
-import { StoryLocaleFrame } from '../src/storybook/StoryLocaleFrame';
-import { StoryKeyColor } from '../src/storybook/StoryKeyColor';
-import { translateArgs, type StoryLocale } from '../src/storybook/storyLocale';
+import { StoryLocaleFrame } from '@/storybook/StoryLocaleFrame';
+import { StoryKeyColor } from '@/storybook/StoryKeyColor';
+import { translateArgs, type StoryLocale } from '@/storybook/storyLocale';
 
 /**
  * In the toolbar: Language, Key colour (presets) and a colour picker for any other key colour.

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
-import { T } from '../storybook/T';
+import { Button } from '@/button/Button';
+import { T } from '@/storybook/T';
 import { EmptyState } from './EmptyState';
 
 /** What a list or a conversation shows while it is empty: why, and what to do next. */

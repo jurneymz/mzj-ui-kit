@@ -1,6 +1,6 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
-import { ArrowDownIcon, CalendarMonthIcon } from '../../icons';
-import { useMessages } from '../../locale/LocaleContext';
+import { ArrowDownIcon, CalendarMonthIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './DatePicker.css';
 
 export interface CalendarButtonProps extends ComponentPropsWithoutRef<'button'> {

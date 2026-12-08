@@ -1,5 +1,5 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { forcedColors } from '../theme/focus.css';
+import { forcedColors } from '@/theme/focus.css';
 import { vars } from './tokens.css';
 
 export const ROW_HEIGHT = 44; // DADS minimum target height

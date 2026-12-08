@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import * as s from '../listbox.css';
+import * as s from '@/form/listbox.css';
 import type { ComboboxOption } from './useCombobox';
 
 interface ComboboxRowProps {

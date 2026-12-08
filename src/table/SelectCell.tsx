@@ -1,6 +1,6 @@
-import { Checkbox } from '../form/checkbox/Checkbox';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { Checkbox } from '@/form/checkbox/Checkbox';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './DataTable.css';
 import { toggleKey } from './selection';
 

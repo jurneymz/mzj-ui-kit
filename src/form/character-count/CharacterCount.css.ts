@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { text } from '../../theme/common.css';
-import { vars } from '../../theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 const base = style({
   margin: 0,

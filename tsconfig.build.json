@@ -12,6 +12,7 @@
     "src/**/*.stories.tsx",
     "src/**/*.stories.css.ts",
     "src/storybook",
+    "src/samples",
     "src/icons/catalog.ts"
   ]
 }

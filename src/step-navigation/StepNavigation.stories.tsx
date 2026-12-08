@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useStoryText } from '../storybook/storyLocale';
+import { useStoryText } from '@/storybook/storyLocale';
 import type { StepMarkKind, StepOrientation } from './StepItem';
 import { StepNavigation } from './StepNavigation';
 

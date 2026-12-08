@@ -1,9 +1,9 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { Button } from '../button/Button';
-import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { visuallyHidden } from '../theme/VisuallyHidden.css';
+import { Button } from '@/button/Button';
+import { ArrowLeftIcon, ArrowRightIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { visuallyHidden } from '@/theme/VisuallyHidden.css';
 import * as s from './Pagination.css';
 
 export interface PaginationProps extends Omit<ComponentPropsWithoutRef<'nav'>, 'children'> {

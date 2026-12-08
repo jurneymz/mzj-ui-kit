@@ -1,8 +1,8 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { forcedColors } from '../theme/focus.css';
-import { vars as theme } from '../theme/tokens.css';
+import { forcedColors } from '@/theme/focus.css';
+import { vars as theme } from '@/theme/tokens.css';
 import { vars } from './tokens.css';
-import { centered, text } from '../theme/common.css';
+import { centered, text } from '@/theme/common.css';
 
 const ping = keyframes({
   '0%': { transform: 'translate(0, -50%)', opacity: 0 },

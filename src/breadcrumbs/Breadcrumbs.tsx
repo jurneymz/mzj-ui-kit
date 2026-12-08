@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType } from 'react';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 import { Breadcrumb, type BreadcrumbItem } from './Breadcrumb';
 import * as s from './Breadcrumbs.css';
 

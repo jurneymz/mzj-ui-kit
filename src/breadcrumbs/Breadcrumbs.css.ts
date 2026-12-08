@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { listReset, text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { listReset, text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * The DADS breadcrumbs: the pages in a line that wraps, a 12px arrow with 8px at each side between

@@ -1,11 +1,11 @@
 import type { Preview } from '@storybook/react-vite';
 import { addons } from 'storybook/preview-api';
-import { KEY_COLOR_PREVIEW } from '../src/storybook/keyColorEvent';
-import { paintKeyColor } from '../src/storybook/paintKeyColor';
+import { KEY_COLOR_PREVIEW } from '@/storybook/keyColorEvent';
+import { paintKeyColor } from '@/storybook/paintKeyColor';
 import { withKeyColor, withLocale } from './decorators';
 import { globalTypes, initialGlobals } from './toolbar';
 // The same font stylesheet the package ships, so Storybook and Chromatic never call Google Fonts.
-import '../src/theme/fonts.css';
+import '@/theme/fonts.css';
 
 /**
  * How every story is shown. toolbar.ts says what can be chosen in the toolbar, decorators.tsx

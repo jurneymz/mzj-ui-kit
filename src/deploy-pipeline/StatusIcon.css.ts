@@ -1,7 +1,7 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { forcedColors } from '../theme/focus.css';
+import { forcedColors } from '@/theme/focus.css';
 import { vars } from './tokens.css';
-import { centered } from '../theme/common.css';
+import { centered } from '@/theme/common.css';
 
 const spin = keyframes({ to: { transform: 'rotate(360deg)' } });
 const base = style({

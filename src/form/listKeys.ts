@@ -1,5 +1,5 @@
 import { useEffect, type KeyboardEvent } from 'react';
-import { isComposing } from '../hooks/composing';
+import { isComposing } from '@/hooks/composing';
 
 /** What a text box with a list under it (a combobox) gives to `handleListKeys`. */
 export interface ListKeys {

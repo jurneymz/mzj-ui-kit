@@ -1,7 +1,7 @@
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { ArrowDownIcon } from '../icons';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
+import { ArrowDownIcon } from '@/icons';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
 import * as s from './Disclosure.css';
 
 export interface DisclosureProps extends Omit<ComponentPropsWithoutRef<'details'>, 'children'> {

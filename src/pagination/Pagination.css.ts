@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { row, text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The DADS page navigation: previous, "3 / 10", next, in a row with 16px between them. */
 // In the middle of its place, so it is centred under a table or a list of any width.

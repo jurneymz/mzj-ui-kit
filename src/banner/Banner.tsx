@@ -1,10 +1,10 @@
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { IconButton } from '../button/IconButton';
-import { CloseIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { ToneIcon } from '../tone/ToneIcon';
-import type { Tone } from '../tone/tone';
+import { IconButton } from '@/button/IconButton';
+import { CloseIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { ToneIcon } from '@/tone/ToneIcon';
+import type { Tone } from '@/tone/tone';
 import * as s from './Banner.css';
 
 export interface BannerProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title'> {

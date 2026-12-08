@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
-import { ToneIcon } from '../tone/ToneIcon';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
+import { ToneIcon } from '@/tone/ToneIcon';
 import * as s from './Suggestion.css';
 import { UndoButton } from './UndoButton';
 

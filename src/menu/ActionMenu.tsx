@@ -1,13 +1,13 @@
 import type { AnimationEvent, ReactNode } from 'react';
-import { IconButton } from '../button/IconButton';
-import { MoreHorizIcon } from '../icons';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
-import { useChangedSinceMount } from '../theme/useChangedSinceMount';
+import { IconButton } from '@/button/IconButton';
+import { MoreHorizIcon } from '@/icons';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
+import { useChangedSinceMount } from '@/theme/useChangedSinceMount';
 import * as s from './ActionMenu.css';
 import { ActionMenuRow, type ActionMenuItem } from './ActionMenuRow';
 import { useActionMenu, type ActionMenuState } from './useActionMenu';
-import { usePresence } from '../theme/usePresence';
+import { usePresence } from '@/theme/usePresence';
 
 export interface ActionMenuProps extends ActionMenuState {
   /** What the button opens, for screen readers: "Actions for Fee question". */

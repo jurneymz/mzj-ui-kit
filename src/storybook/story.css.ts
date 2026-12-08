@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { row, stack, text } from '../theme/common.css';
-import { pageBottom, pageTop, proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { row, stack, text } from '@/theme/common.css';
+import { pageBottom, pageTop, proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * Layout around the samples in stories: how wide the sample is and how its parts are spaced.

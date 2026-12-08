@@ -1,6 +1,6 @@
-import { AttentionFillIcon, CompleteFillIcon, EditIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { visuallyHidden } from '../theme/VisuallyHidden.css';
+import { AttentionFillIcon, CompleteFillIcon, EditIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { visuallyHidden } from '@/theme/VisuallyHidden.css';
 import type { StepMarkKind } from './StepItem';
 import * as s from './StepNavigation.css';
 

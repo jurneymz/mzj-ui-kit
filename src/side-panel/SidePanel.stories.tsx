@@ -1,15 +1,15 @@
 import { useState, type MouseEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppShell } from '../app-shell/AppShell';
-import { Button } from '../button/Button';
-import { CitationMark } from '../rag/CitationMark';
-import { Highlight } from '../rag/Highlight';
-import { SourceCard } from '../rag/SourceCard';
-import { SourceList } from '../rag/SourceList';
-import { TextDiff } from '../rag/TextDiff';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { AppShell } from '@/app-shell/AppShell';
+import { Button } from '@/button/Button';
+import { CitationMark } from '@/rag/CitationMark';
+import { Highlight } from '@/rag/Highlight';
+import { SourceCard } from '@/rag/SourceCard';
+import { SourceList } from '@/rag/SourceList';
+import { TextDiff } from '@/rag/TextDiff';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { SidePanel } from './SidePanel';
 import { SplitLayout } from './SplitLayout';
 

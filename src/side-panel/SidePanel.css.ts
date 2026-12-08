@@ -1,6 +1,6 @@
 import { fallbackVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { narrowScreen, reducedMotion } from '../theme/focus.css';
+import { row, text } from '@/theme/common.css';
+import { narrowScreen, reducedMotion } from '@/theme/focus.css';
 import {
   pageBottom,
   pageSide,
@@ -8,9 +8,9 @@ import {
   proportion,
   stickyBottom,
   stickyTop,
-} from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
-import { enterAnimation, leaveAnimation } from '../theme/motion.css';
+} from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
+import { enterAnimation, leaveAnimation } from '@/theme/motion.css';
 
 /** Panel width: the smaller part of the golden section of the row (38.2%), between a minimum and a maximum that follow the text size. */
 const PANEL_WIDTH = `clamp(${proportion.sidebar}, 38.2%, ${proportion.narrow})`;

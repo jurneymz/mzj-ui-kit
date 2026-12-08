@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
-import { centered, text } from '../theme/common.css';
+import { centered, text } from '@/theme/common.css';
 
 export const root = style({
   display: 'flex',

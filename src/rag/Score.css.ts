@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({
   flex: 'none',

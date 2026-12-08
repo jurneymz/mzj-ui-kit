@@ -1,6 +1,6 @@
-import { AttentionFillIcon, CompleteFillIcon, InformationFillIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { AttentionFillIcon, CompleteFillIcon, InformationFillIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './ToneIcon.css';
 import type { Tone } from './tone';
 

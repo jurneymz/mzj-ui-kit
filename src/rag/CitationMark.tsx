@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './CitationMark.css';
 
 export interface CitationMarkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'children'> {

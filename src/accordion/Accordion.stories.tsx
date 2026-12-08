@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FaqAccordion } from '../storybook/data/FaqAccordion';
+import { FaqAccordion } from '@/samples/data/FaqAccordion';
 
 /**
  * The DADS accordion. Each heading opens what is under it; several can be open at once. With the

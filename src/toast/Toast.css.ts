@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { stack, text } from '../theme/common.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { stack, text } from '@/theme/common.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Centred at the top or the bottom of the screen, above the page. Clicks pass through the empty part. */
 const regionBase = style({

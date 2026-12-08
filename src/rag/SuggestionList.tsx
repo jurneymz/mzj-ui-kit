@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './Suggestion.css';
 
 export interface SuggestionListProps extends ComponentPropsWithoutRef<'ul'> {

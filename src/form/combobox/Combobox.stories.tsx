@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useStoryText } from '../../storybook/storyLocale';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
-import { FormField } from '../field/FormField';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
+import { FormField } from '@/form/field/FormField';
 import { Combobox } from './Combobox';
 
 const prefectures = [

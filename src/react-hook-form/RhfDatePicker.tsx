@@ -5,7 +5,7 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { DatePicker, type DatePickerProps } from '../form/date-picker/DatePicker';
+import { DatePicker, type DatePickerProps } from '@/form/date-picker/DatePicker';
 import { useFocusTarget } from './useFocusTarget';
 
 export interface RhfDatePickerProps<T extends FieldValues> extends Omit<

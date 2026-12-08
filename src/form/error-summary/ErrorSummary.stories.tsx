@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
-import { FormField } from '../field/FormField';
-import { Input } from '../input/Input';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
+import { FormField } from '@/form/field/FormField';
+import { Input } from '@/form/input/Input';
 import { ErrorSummary } from './ErrorSummary';
 
 function Example() {

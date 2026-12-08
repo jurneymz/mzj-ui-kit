@@ -1,7 +1,7 @@
 import { globalStyle, style } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
-import { focus } from '../theme/focus.css';
+import { text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
+import { focus } from '@/theme/focus.css';
 
 export const root = style({
   fontFamily: vars.font.sans,

@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { cx } from '../../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './Field.css';
-import { useMessages } from '../../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface RequiredMarkProps extends ComponentPropsWithoutRef<'span'> {
   /** Shown as text, never as an asterisk or colour alone. */

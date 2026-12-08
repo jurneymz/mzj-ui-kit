@@ -1,6 +1,6 @@
-import { createKeyColor, isHexColor } from '../theme/createKeyColor';
-import { keyColors, type KeyColor, type KeyColorName } from '../theme/keyColors';
-import { keyColorVariables } from '../theme/keyColorVariables';
+import { createKeyColor, isHexColor } from '@/theme/createKeyColor';
+import { keyColors, type KeyColor, type KeyColorName } from '@/theme/keyColors';
+import { keyColorVariables } from '@/theme/keyColorVariables';
 
 /** The toolbar value, a preset name or a picked "#rrggbb", as the eight key colours. */
 export function resolveKeyColor(chosen: string): KeyColor {

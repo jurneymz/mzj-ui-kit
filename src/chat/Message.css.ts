@@ -1,8 +1,8 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { listReset, row, stack, text } from '../theme/common.css';
-import { focusRing } from '../theme/focus.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { listReset, row, stack, text } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The scrolling region. Give its place a height (see the examples). */
 export const log = style({

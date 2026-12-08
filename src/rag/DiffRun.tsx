@@ -1,5 +1,5 @@
-import { useMessages } from '../locale/LocaleContext';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { useMessages } from '@/locale/LocaleContext';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import type { DiffPiece } from './diffText';
 import { LeavingRun } from './LeavingRun';
 import * as s from './TextDiff.css';

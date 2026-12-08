@@ -1,7 +1,7 @@
 import { useId, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from 'react';
-import { useMessages } from '../../locale/LocaleContext';
-import { cx } from '../../theme/cx';
-import { ToneIcon } from '../../tone/ToneIcon';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { ToneIcon } from '@/tone/ToneIcon';
 import * as s from './ErrorSummary.css';
 
 export interface ErrorSummaryItem {

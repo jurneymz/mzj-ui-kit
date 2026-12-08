@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { focusRing } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { text } from '../theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { text } from '@/theme/common.css';
 
 // No rounded corners: with the scrolling they would cut the ends of the lines under the rows.
 export const root = style({ overflowX: 'auto', ...focusRing });

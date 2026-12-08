@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { centered, row } from '../theme/common.css';
-import { focus, focusRing, forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { centered, row } from '@/theme/common.css';
+import { focus, focusRing, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Sizes and states follow the DADS React example (Calendar.stories.tsx). */
 

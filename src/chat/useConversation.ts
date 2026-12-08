@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useLatest } from '../hooks/useLatest';
+import { useLatest } from '@/hooks/useLatest';
 import { applyAnswerEvent, emptyAnswer, type Answer, type AnswerEvent } from './answer';
 
 /** One turn of a conversation: what the person asked, or what the assistant answered. */

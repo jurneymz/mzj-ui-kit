@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './Review.css';
 
 export interface FindingSummaryProps extends ComponentPropsWithoutRef<'dl'> {

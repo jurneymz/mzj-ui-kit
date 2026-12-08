@@ -1,5 +1,5 @@
 import { styleVariants } from '@vanilla-extract/css';
-import { vars } from '../theme/tokens.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = styleVariants({
   info: { flex: 'none', color: vars.color.info },

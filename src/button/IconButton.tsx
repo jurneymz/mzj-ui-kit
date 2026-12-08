@@ -1,7 +1,7 @@
 import { forwardRef, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from 'react';
-import { isMarkedDisabled } from '../hooks/markedDisabled';
+import { isMarkedDisabled } from '@/hooks/markedDisabled';
 
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './IconButton.css';
 
 export interface IconButtonProps extends Omit<

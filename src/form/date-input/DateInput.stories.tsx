@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../../storybook/T';
-import { Fieldset } from '../fieldset/Fieldset';
+import { T } from '@/storybook/T';
+import { Fieldset } from '@/form/fieldset/Fieldset';
 import { DateInput, type DateInputProps } from './DateInput';
 
 interface ExampleProps extends DateInputProps {

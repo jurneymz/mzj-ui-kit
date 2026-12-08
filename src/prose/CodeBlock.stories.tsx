@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 import { CodeBlock } from './CodeBlock';
 
 const sql = `SELECT id, name, state

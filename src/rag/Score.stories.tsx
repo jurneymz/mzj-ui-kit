@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 import { Score } from './Score';
 
 /** How well a document matched a search, as a percentage with a short bar. `value` is 0 to 1. */

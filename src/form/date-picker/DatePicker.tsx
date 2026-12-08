@@ -1,8 +1,8 @@
-import { Calendar } from '../../calendar/Calendar';
-import { cx } from '../../theme/cx';
-import { useControllableState } from '../../hooks/useControllableState';
-import { DateInput, type DateInputProps } from '../date-input/DateInput';
-import { emptyDate, toDateParts, toIsoDate } from '../date-input/dateParts';
+import { Calendar } from '@/calendar/Calendar';
+import { cx } from '@/theme/cx';
+import { useControllableState } from '@/hooks/useControllableState';
+import { DateInput, type DateInputProps } from '@/form/date-input/DateInput';
+import { emptyDate, toDateParts, toIsoDate } from '@/form/date-input/dateParts';
 import { CalendarButton } from './CalendarButton';
 import { CalendarPopover } from './CalendarPopover';
 import * as s from './DatePicker.css';

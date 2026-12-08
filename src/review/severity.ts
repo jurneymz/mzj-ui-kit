@@ -1,4 +1,4 @@
-import type { Tone } from '../tone/tone';
+import type { Tone } from '@/tone/tone';
 
 /** How much a finding weighs: it must be dealt with, or it would be better to. */
 export type FindingSeverity = 'required' | 'recommended';

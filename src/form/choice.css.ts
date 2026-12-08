@@ -1,7 +1,7 @@
 import { style, styleVariants, type StyleRule } from '@vanilla-extract/css';
-import { focusRing, forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { centered, disabled, enabled } from '../theme/common.css';
+import { focusRing, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { centered, disabled, enabled } from '@/theme/common.css';
 
 /**
  * Shared look of Checkbox and Radio.

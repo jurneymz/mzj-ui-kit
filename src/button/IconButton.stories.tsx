@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AddIcon, CloseIcon, SearchIcon } from '../icons';
-import { iconArg } from '../storybook/iconControl';
+import { AddIcon, CloseIcon, SearchIcon } from '@/icons';
+import { iconArg } from '@/storybook/iconControl';
 import { IconButton } from './IconButton';
 
 const icon = iconArg(

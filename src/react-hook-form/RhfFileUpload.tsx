@@ -6,11 +6,11 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { FileUpload, type FileUploadProps } from '../file-upload/FileUpload';
-import type { UploadItem } from '../file-upload/types';
+import { FileUpload, type FileUploadProps } from '@/file-upload/FileUpload';
+import type { UploadItem } from '@/file-upload/types';
 import { GuardContext } from './guards';
 import { messageOf } from './useFieldError';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface RhfFileUploadProps<T extends FieldValues, R> extends Omit<
   FileUploadProps<R>,

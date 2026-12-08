@@ -1,8 +1,8 @@
 import { useId, useRef, type FocusEvent } from 'react';
-import { CheckIcon, CopyIcon } from '../icons';
-import { useCopy } from '../hooks/useCopy';
+import { CheckIcon, CopyIcon } from '@/icons';
+import { useCopy } from '@/hooks/useCopy';
 import * as s from './CopyField.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface CopyFieldProps {
   label: string;

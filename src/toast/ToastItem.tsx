@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState, type AnimationEvent } from 'react';
-import { IconButton } from '../button/IconButton';
-import { CloseIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { ToneIcon } from '../tone/ToneIcon';
+import { IconButton } from '@/button/IconButton';
+import { CloseIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { ToneIcon } from '@/tone/ToneIcon';
 import * as s from './Toast.css';
 import type { ToastOptions, ToastPlacement } from './ToastContext';
-import { cx } from '../theme/cx';
-import { enter, leave } from '../theme/motion.css';
-import { useArrivedLater } from '../theme/useArrivedLater';
-import { usePrefersReducedMotion } from '../theme/usePrefersReducedMotion';
+import { cx } from '@/theme/cx';
+import { enter, leave } from '@/theme/motion.css';
+import { useArrivedLater } from '@/theme/useArrivedLater';
+import { usePrefersReducedMotion } from '@/theme/usePrefersReducedMotion';
 
 const ARRIVAL = { top: enter.drop, bottom: enter.rise };
 

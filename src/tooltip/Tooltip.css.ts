@@ -1,9 +1,9 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { focusRing, forcedColors } from '../theme/focus.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
-import { enter } from '../theme/motion.css';
+import { text } from '@/theme/common.css';
+import { focusRing, forcedColors } from '@/theme/focus.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
+import { enter } from '@/theme/motion.css';
 
 export const root = styleVariants({
   /** The tip is placed from this box. */

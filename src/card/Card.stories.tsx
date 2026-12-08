@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ApplicationIcon, DocumentsIcon, MoneyIcon } from '../icons';
-import { SampleThumbnail } from '../storybook/data/SampleThumbnail';
-import { useStoryText } from '../storybook/storyLocale';
-import * as st from '../storybook/story.css';
+import { ApplicationIcon, DocumentsIcon, MoneyIcon } from '@/icons';
+import { SampleThumbnail } from '@/samples/data/SampleThumbnail';
+import { useStoryText } from '@/storybook/storyLocale';
+import * as st from '@/storybook/story.css';
 import { Card } from './Card';
 import type { CardOrientation } from './CardOrientationContext';
 import { CardGrid } from './CardGrid';

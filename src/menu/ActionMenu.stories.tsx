@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DeleteIcon, EditIcon, PrinterIcon } from '../icons';
-import { useStoryText } from '../storybook/storyLocale';
-import * as st from '../storybook/story.css';
+import { DeleteIcon, EditIcon, PrinterIcon } from '@/icons';
+import { useStoryText } from '@/storybook/storyLocale';
+import * as st from '@/storybook/story.css';
 import { ActionMenu } from './ActionMenu';
 
 interface ExampleProps {

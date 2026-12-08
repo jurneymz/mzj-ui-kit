@@ -1,7 +1,7 @@
-import { Button } from '../button/Button';
-import { PlayArrowFillIcon, UpdateIcon } from '../icons';
+import { Button } from '@/button/Button';
+import { PlayArrowFillIcon, UpdateIcon } from '@/icons';
 import type { RunStatus } from './types';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface RunButtonProps {
   status: RunStatus;

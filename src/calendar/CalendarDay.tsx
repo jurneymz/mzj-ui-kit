@@ -1,4 +1,4 @@
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './Calendar.css';
 import { dayOf, fullDate } from './dates';
 

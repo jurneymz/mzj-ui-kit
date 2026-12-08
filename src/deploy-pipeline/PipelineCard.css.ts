@@ -1,5 +1,5 @@
 import { style } from '@vanilla-extract/css';
-import { vars as theme } from '../theme/tokens.css';
+import { vars as theme } from '@/theme/tokens.css';
 import { vars } from './tokens.css';
 
 export const root = style({

@@ -1,5 +1,5 @@
-import { cx } from '../theme/cx';
-import { useChangedSinceMount } from '../theme/useChangedSinceMount';
+import { cx } from '@/theme/cx';
+import { useChangedSinceMount } from '@/theme/useChangedSinceMount';
 import type { TabItem } from './TabButton';
 import { TabList } from './TabList';
 import { TabPanel } from './TabPanel';

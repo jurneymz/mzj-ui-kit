@@ -1,9 +1,9 @@
 import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { focusRing, narrowScreen } from '../theme/focus.css';
-import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
-import { enterAnimation, entering } from '../theme/motion.css';
+import { row, text } from '@/theme/common.css';
+import { focusRing, narrowScreen } from '@/theme/focus.css';
+import { pageBottom, pageSide, pageTop, proportion, stickyTop } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
+import { enterAnimation, entering } from '@/theme/motion.css';
 
 const HEADER_HEIGHT = '56px';
 /**

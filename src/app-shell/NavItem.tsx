@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './NavList.css';
 
 export interface NavItemProps extends ComponentPropsWithoutRef<'a'> {

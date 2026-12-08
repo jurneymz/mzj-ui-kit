@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { InformationFillIcon } from '../icons';
-import { Term } from '../term/Term';
+import { InformationFillIcon } from '@/icons';
+import { Term } from '@/term/Term';
 import * as s from './Sizes.stories.css';
 import * as t from './Typography.stories.css';
 

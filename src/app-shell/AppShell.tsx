@@ -1,12 +1,12 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { MenuIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { MenuIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './AppShell.css';
 import { MenuButton } from './MenuButton';
 import { NavDrawer } from './NavDrawer';
-import { useMediaQuery } from '../hooks/useMediaQuery';
-import { narrowScreen } from '../theme/focus.css';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { narrowScreen } from '@/theme/focus.css';
 
 export interface AppShellProps {
   /** Name of the product, at the left of the header. A link to the start page works well. */

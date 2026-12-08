@@ -1,6 +1,6 @@
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './Skeleton.css';
 
 export interface SkeletonProps {

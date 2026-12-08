@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CopyField } from './CopyField';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 
 const meta = {
   title: 'Parts/Data/CopyField',

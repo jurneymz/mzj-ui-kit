@@ -1,7 +1,7 @@
 import { recipe } from '@vanilla-extract/recipes';
-import { focusRing, forcedColors, touch } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { disabled, enabled, text } from '../theme/common.css';
+import { focusRing, forcedColors, touch } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { disabled, enabled, text } from '@/theme/common.css';
 
 // Both ways of disabling a button look the same: the native `disabled` attribute and `aria-disabled`
 // (which `busy` sets, so the button stays focusable).

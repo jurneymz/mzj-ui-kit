@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { focusRing, forcedColors } from '../../theme/focus.css';
-import { vars } from '../../theme/tokens.css';
+import { focusRing, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Sizes and states follow the DADS React example (SeparatedDatePicker). */
 const base = style({

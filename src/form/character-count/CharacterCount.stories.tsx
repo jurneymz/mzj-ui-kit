@@ -1,9 +1,9 @@
 import { useState, type ChangeEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
-import { FormField } from '../field/FormField';
-import { Textarea } from '../textarea/Textarea';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
+import { FormField } from '@/form/field/FormField';
+import { Textarea } from '@/form/textarea/Textarea';
 import { CharacterCount } from './CharacterCount';
 
 interface ExampleProps {

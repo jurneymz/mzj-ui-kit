@@ -1,8 +1,8 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { focus, forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { leave } from '../theme/motion.css';
+import { row, text } from '@/theme/common.css';
+import { focus, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { leave } from '@/theme/motion.css';
 
 export const root = style({ position: 'relative', display: 'inline-flex', flex: 'none' });
 

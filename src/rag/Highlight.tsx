@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './Highlight.css';
 
 // Nothing of its own: the props of a <mark>.

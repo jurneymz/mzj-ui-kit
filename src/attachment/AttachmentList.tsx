@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
-import { EntranceScope } from '../theme/EntranceScope';
+import { cx } from '@/theme/cx';
+import { EntranceScope } from '@/theme/EntranceScope';
 import * as s from './Attachment.css';
 
 export interface AttachmentListProps extends ComponentPropsWithoutRef<'ul'> {

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from './Checkbox';
-import { Fieldset } from '../fieldset/Fieldset';
-import { RadioGroup } from '../radio/RadioGroup';
-import { Radio } from '../radio/Radio';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
+import { Fieldset } from '@/form/fieldset/Fieldset';
+import { RadioGroup } from '@/form/radio/RadioGroup';
+import { Radio } from '@/form/radio/Radio';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/Checkbox and Radio',

@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { focusRing, forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { focusRing, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 const base = style({
   display: 'inline-grid',

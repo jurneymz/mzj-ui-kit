@@ -1,7 +1,7 @@
-import { Badge, type BadgeProps } from '../badge/Badge';
-import { useMessages } from '../locale/LocaleContext';
-import { visuallyHidden } from '../theme/VisuallyHidden.css';
-import { Tooltip } from '../tooltip/Tooltip';
+import { Badge, type BadgeProps } from '@/badge/Badge';
+import { useMessages } from '@/locale/LocaleContext';
+import { visuallyHidden } from '@/theme/VisuallyHidden.css';
+import { Tooltip } from '@/tooltip/Tooltip';
 import * as s from './Card.css';
 import { useVisibleCount } from './useVisibleCount';
 

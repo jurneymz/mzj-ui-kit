@@ -1,8 +1,8 @@
 import type { ChangeEvent, ComponentPropsWithoutRef, SubmitEvent } from 'react';
-import { Button } from '../button/Button';
-import { Input, type ControlSize } from '../form/input/Input';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { Button } from '@/button/Button';
+import { Input, type ControlSize } from '@/form/input/Input';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './Search.css';
 
 export interface SearchBoxProps extends Omit<

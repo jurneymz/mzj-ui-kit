@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
+import { Button } from '@/button/Button';
 import { defaultStages } from './defaultStages';
 import { LogView } from './LogView';
 import { Panel } from './Panel';
@@ -15,7 +15,7 @@ import { StatusIcon } from './StatusIcon';
 import { StatusIndicator } from './StatusIndicator';
 import { Step } from './Step';
 import { Stepper } from './Stepper';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 
 const [build, test, preview] = defaultStages;
 const meta = { title: 'Parts/Feedback/Pipeline' } satisfies Meta;

@@ -1,4 +1,4 @@
-import { vars as theme } from '../theme/tokens.css';
+import { vars as theme } from '@/theme/tokens.css';
 
 /**
  * Names the pipeline parts use, mapped onto the shared DADS theme.

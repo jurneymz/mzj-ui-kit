@@ -1,8 +1,8 @@
 import { createVar, fallbackVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
-import { listReset, row } from '../theme/common.css';
-import { focus, reducedMotion } from '../theme/focus.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { listReset, row } from '@/theme/common.css';
+import { focus, reducedMotion } from '@/theme/focus.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * The DADS card (card examples 2 and 3): a white box with a 1px gray-420 line and 16px corners,

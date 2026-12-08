@@ -1,4 +1,4 @@
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import type { Column, TableSort } from './DataTable';
 import * as s from './DataTable.css';
 import { SortIcon } from './SortIcon';

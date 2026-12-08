@@ -1,8 +1,8 @@
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { IconButton } from '../button/IconButton';
-import { CloseIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { IconButton } from '@/button/IconButton';
+import { CloseIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './SidePanel.css';
 
 export interface SidePanelProps extends Omit<ComponentPropsWithoutRef<'aside'>, 'title'> {

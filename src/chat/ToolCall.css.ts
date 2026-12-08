@@ -1,8 +1,8 @@
 import { style } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { focusRing } from '../theme/focus.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { row, text } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * A plain line inside an answer, opened like the DADS disclosure (native <details>): no box around

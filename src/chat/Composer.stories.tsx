@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Attachment } from '../attachment/Attachment';
-import { AttachmentList } from '../attachment/AttachmentList';
-import * as st from '../storybook/story.css';
+import { Attachment } from '@/attachment/Attachment';
+import { AttachmentList } from '@/attachment/AttachmentList';
+import * as st from '@/storybook/story.css';
 import { Composer } from './Composer';
 
 /**

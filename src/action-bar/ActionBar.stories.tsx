@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
-import { ProgressCount } from '../progress/ProgressCount';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
+import { Button } from '@/button/Button';
+import { ProgressCount } from '@/progress/ProgressCount';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
 import { ActionBar } from './ActionBar';
 
 interface ExampleProps {

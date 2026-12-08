@@ -1,9 +1,9 @@
-import { IconButton } from '../button/IconButton';
-import { CheckIcon, CopyIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { useCopy } from '../hooks/useCopy';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { IconButton } from '@/button/IconButton';
+import { CheckIcon, CopyIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { useCopy } from '@/hooks/useCopy';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './CodeBlock.css';
 
 export interface CodeBlockProps {

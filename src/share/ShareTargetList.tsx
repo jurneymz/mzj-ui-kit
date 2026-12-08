@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './ShareTargetList.css';
 
 export interface ShareTarget {

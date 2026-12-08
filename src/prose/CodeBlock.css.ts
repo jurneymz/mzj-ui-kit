@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { focusRing } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { row, text } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** A flat grey block between two lines: part of the page, not a dark terminal window. */
 export const root = style({

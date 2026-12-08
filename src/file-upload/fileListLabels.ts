@@ -1,5 +1,5 @@
-import { en } from '../locale/en';
-import type { Messages } from '../locale/messages';
+import { en } from '@/locale/en';
+import type { Messages } from '@/locale/messages';
 
 export interface FileListLabels {
   queued: string;

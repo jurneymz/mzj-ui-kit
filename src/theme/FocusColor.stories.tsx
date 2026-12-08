@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FocusColorSample } from '../storybook/theme/FocusColorSample';
+import { FocusColorSample } from '@/samples/theme/FocusColorSample';
 
 /**
  * The colours of the focus indicator. Press Tab to see it. Left alone it follows the key colour;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Tooltip } from '../tooltip/Tooltip';
+import { Tooltip } from '@/tooltip/Tooltip';
 import * as s from './Term.css';
 
 export interface TermProps {

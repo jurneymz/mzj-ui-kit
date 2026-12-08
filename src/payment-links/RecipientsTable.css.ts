@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { vars } from '../theme/tokens.css';
-import { centered, row } from '../theme/common.css';
+import { vars } from '@/theme/tokens.css';
+import { centered, row } from '@/theme/common.css';
 
 export const name = style({ ...row(vars.space[12]) });
 export const avatar = style({

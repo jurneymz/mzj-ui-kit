@@ -1,5 +1,6 @@
 // Finishing touches on dist/ after the library build:
 //   - ships the font stylesheet and the type files that let the two stylesheets be imported;
+//   - writes the `@/` alias of the source as relative paths in the type files;
 //   - fails the build if a published type file needs vanilla-extract.
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +21,41 @@ function shipStylesheets() {
   fs.writeFileSync(path.join(DIST, 'fonts.css.d.ts'), EMPTY_TYPES);
   // For projects that have no CSS module declarations.
   fs.writeFileSync(path.join(DIST, 'styles.css.d.ts'), EMPTY_TYPES);
+}
+
+/** `'@/theme/cx'` in a type file: the alias for `src`, which only this repository knows. */
+const ALIAS_IMPORT = /'@\/([^']+)'/g;
+
+/** Every type file in dist, in every folder. */
+function allTypeFiles(folder = DIST) {
+  return fs.readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(folder, entry.name);
+    if (entry.isDirectory()) return allTypeFiles(file);
+    if (entry.name.endsWith('.d.ts')) return [file];
+    return [];
+  });
+}
+
+/** The path from one type file to another file of dist, as an import writes it: "../theme/cx". */
+function pathFrom(file, target) {
+  const relative = path
+    .relative(path.dirname(file), path.join(DIST, target))
+    .split(path.sep)
+    .join('/');
+  if (relative.startsWith('.')) return relative;
+  return `./${relative}`;
+}
+
+/**
+ * The source imports through the alias `@/` (= src). An app that installs the package has no
+ * such alias, so in the published type files every one of them becomes a relative path.
+ */
+function writeAliasesAsPaths() {
+  for (const file of allTypeFiles()) {
+    const source = fs.readFileSync(file, 'utf8');
+    const written = source.replace(ALIAS_IMPORT, (_, target) => `'${pathFrom(file, target)}'`);
+    if (written !== source) fs.writeFileSync(file, written);
+  }
 }
 
 /** Every type file reachable from the entries, each one once. */
@@ -44,6 +80,7 @@ function needsVanillaExtract(file) {
 }
 
 shipStylesheets();
+writeAliasesAsPaths();
 
 const typeFiles = reachableTypeFiles();
 const offenders = typeFiles.filter(needsVanillaExtract).map((file) => path.relative(DIST, file));

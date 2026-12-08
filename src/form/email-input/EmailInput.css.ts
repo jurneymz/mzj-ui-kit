@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { list, option } from '../listbox.css';
-import { vars } from '../../theme/tokens.css';
+import { list, option } from '@/form/listbox.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({ position: 'relative', minWidth: 0 });
 

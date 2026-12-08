@@ -1,9 +1,9 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
-import { isMarkedDisabled } from '../../hooks/markedDisabled';
-import { cx } from '../../theme/cx';
-import { control, textarea } from '../control.css';
-import { useFieldControl } from '../field/useFieldControl';
-import { useMergedRefs } from '../../hooks/useMergedRefs';
+import { isMarkedDisabled } from '@/hooks/markedDisabled';
+import { cx } from '@/theme/cx';
+import { control, textarea } from '@/form/control.css';
+import { useFieldControl } from '@/form/field/useFieldControl';
+import { useMergedRefs } from '@/hooks/useMergedRefs';
 
 export type TextareaSize = 'lg' | 'md' | 'sm';
 

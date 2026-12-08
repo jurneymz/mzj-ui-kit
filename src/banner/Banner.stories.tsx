@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Banner } from './Banner';
 
 /**

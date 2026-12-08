@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './ChatLayout.css';
 
 export interface ChatLayoutProps {

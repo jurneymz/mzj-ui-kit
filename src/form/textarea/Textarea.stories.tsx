@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../../storybook/T';
-import { FormField } from '../field/FormField';
+import { T } from '@/storybook/T';
+import { FormField } from '@/form/field/FormField';
 import { Textarea } from './Textarea';
-import * as st from '../../storybook/story.css';
+import * as st from '@/storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/Textarea',

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './PipelineCard.css';
 
 export interface PanelProps extends ComponentPropsWithoutRef<'div'> {

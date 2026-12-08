@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import { isoDuration } from './format';
-import { CompleteFillIcon } from '../icons';
+import { CompleteFillIcon } from '@/icons';
 import type { StageStatus } from './types';
 import * as s from './Stepper.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface StepProps {
   label: string;

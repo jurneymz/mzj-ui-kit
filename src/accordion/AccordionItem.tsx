@@ -8,10 +8,10 @@ import {
   type ReactNode,
   type SyntheticEvent,
 } from 'react';
-import { ArrowDownIcon } from '../icons';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
-import { useControllableState } from '../hooks/useControllableState';
+import { ArrowDownIcon } from '@/icons';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
+import { useControllableState } from '@/hooks/useControllableState';
 import * as s from './Accordion.css';
 
 const countUp = (times: number) => times + 1;

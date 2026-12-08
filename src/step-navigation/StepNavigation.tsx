@@ -1,4 +1,4 @@
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import { StepItem, type Step, type StepOrientation, type StepState } from './StepItem';
 import * as s from './StepNavigation.css';
 

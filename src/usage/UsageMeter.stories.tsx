@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useStoryText } from '../storybook/storyLocale';
-import * as st from '../storybook/story.css';
+import { useStoryText } from '@/storybook/storyLocale';
+import * as st from '@/storybook/story.css';
 import { UsageMeter } from './UsageMeter';
 
 interface ExampleProps {

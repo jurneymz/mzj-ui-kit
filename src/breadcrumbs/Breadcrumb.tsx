@@ -1,6 +1,6 @@
 import type { ElementType, ReactNode } from 'react';
-import { ArrowRightIcon } from '../icons';
-import { link } from '../theme/link.css';
+import { ArrowRightIcon } from '@/icons';
+import { link } from '@/theme/link.css';
 import * as s from './Breadcrumbs.css';
 
 export interface BreadcrumbItem {

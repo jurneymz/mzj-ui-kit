@@ -1,17 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { StepMarkKind } from '../step-navigation/StepItem';
-import { StepNavigation } from '../step-navigation/StepNavigation';
-import { LongTaskStatus } from '../storybook/chat/LongTaskStatus';
-import { LongTaskTools } from '../storybook/chat/LongTaskTools';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
-import {
-  LONG_TASK,
-  useLongTaskDemo,
-  type LongTaskOptions,
-} from '../storybook/chat/useLongTaskDemo';
-import { UsageMeter } from '../usage/UsageMeter';
+import type { StepMarkKind } from '@/step-navigation/StepItem';
+import { StepNavigation } from '@/step-navigation/StepNavigation';
+import { LongTaskStatus } from '@/samples/chat/LongTaskStatus';
+import { LongTaskTools } from '@/samples/chat/LongTaskTools';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
+import { LONG_TASK, useLongTaskDemo, type LongTaskOptions } from '@/samples/chat/useLongTaskDemo';
+import { UsageMeter } from '@/usage/UsageMeter';
 
 /** The made-up limit of the task. */
 const TOKEN_LIMIT = 200000;

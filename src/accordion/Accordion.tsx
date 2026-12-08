@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './Accordion.css';
 
 export type AccordionProps = ComponentPropsWithoutRef<'div'>;

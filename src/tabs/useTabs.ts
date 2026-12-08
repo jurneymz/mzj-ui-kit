@@ -1,6 +1,6 @@
 import { useId, useRef, type KeyboardEvent } from 'react';
-import { useControllableState } from '../hooks/useControllableState';
-import { rovingIndex } from '../hooks/roving';
+import { useControllableState } from '@/hooks/useControllableState';
+import { rovingIndex } from '@/hooks/roving';
 
 export interface TabsState {
   /** The `id` of the tab that shows. Leave it out and the tabs keep it themselves. */

@@ -1,19 +1,19 @@
 import { useCallback } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AssistantTurn } from '../storybook/chat/AssistantTurn';
-import { useStoryText } from '../storybook/storyLocale';
-import { ModelChoice } from '../storybook/chat/ModelChoice';
-import { Suggestions } from '../storybook/chat/Suggestions';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { AssistantTurn } from '@/samples/chat/AssistantTurn';
+import { useStoryText } from '@/storybook/storyLocale';
+import { ModelChoice } from '@/samples/chat/ModelChoice';
+import { Suggestions } from '@/samples/chat/Suggestions';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import {
   textOf,
   useAssistantDemo,
   type AssistantDemoMessage,
   type AssistantDemoOptions,
-} from '../storybook/chat/useAssistantDemo';
-import { useToast } from '../toast/ToastContext';
-import { ToastProvider } from '../toast/ToastProvider';
+} from '@/samples/chat/useAssistantDemo';
+import { useToast } from '@/toast/ToastContext';
+import { ToastProvider } from '@/toast/ToastProvider';
 import { ChatLayout } from './ChatLayout';
 import { Composer } from './Composer';
 import { MessageList } from './MessageList';

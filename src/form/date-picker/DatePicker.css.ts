@@ -1,8 +1,8 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { row, stack, text } from '../../theme/common.css';
-import { focusRing } from '../../theme/focus.css';
-import { vars } from '../../theme/tokens.css';
-import { enter } from '../../theme/motion.css';
+import { row, stack, text } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { enter } from '@/theme/motion.css';
 
 /** Holds the field and the calendar that opens under it. */
 export const root = style({ position: 'relative', width: 'fit-content', maxWidth: '100%' });

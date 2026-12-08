@@ -3,8 +3,8 @@ import { fileUploadMessagesOf, type FileUploadMessages } from './fileUploadMessa
 import { sortFiles } from './sortFiles';
 import type { FileUploadController, Rejection, UploadItem, Uploader } from './types';
 import { useUploadList } from './useUploadList';
-import { useMessages } from '../locale/LocaleContext';
-import { useLatest } from '../hooks/useLatest';
+import { useMessages } from '@/locale/LocaleContext';
+import { useLatest } from '@/hooks/useLatest';
 
 export interface UseFileUploadOptions<R> {
   /** Sends one file. Use `createS3Uploader` for S3, or write your own. */

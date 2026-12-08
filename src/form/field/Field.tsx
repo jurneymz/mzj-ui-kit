@@ -1,5 +1,5 @@
 import { useCallback, useId, useMemo, useState, type ComponentPropsWithoutRef } from 'react';
-import { cx } from '../../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './Field.css';
 import { FieldContext, type ControlProps, type FieldContextValue, type Part } from './FieldContext';
 

@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
-import * as nav from '../app-shell/NavList.css';
-import { cx } from '../theme/cx';
+import * as nav from '@/app-shell/NavList.css';
+import { cx } from '@/theme/cx';
 import * as s from './ConversationList.css';
 
 export interface ConversationItemProps extends ComponentPropsWithoutRef<'a'> {

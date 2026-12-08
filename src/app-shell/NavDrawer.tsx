@@ -1,8 +1,8 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
-import { CloseIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { useBackdropPress } from '../hooks/useBackdropPress';
-import { useModalDialog } from '../hooks/useModalDialog';
+import { CloseIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { useBackdropPress } from '@/hooks/useBackdropPress';
+import { useModalDialog } from '@/hooks/useModalDialog';
 import * as s from './AppShell.css';
 import { MenuButton } from './MenuButton';
 

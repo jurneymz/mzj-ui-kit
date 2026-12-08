@@ -1,8 +1,8 @@
 import { fallbackVar, globalStyle, style } from '@vanilla-extract/css';
-import { row } from '../theme/common.css';
-import { narrowScreen } from '../theme/focus.css';
-import { pageBottom, pageSide, stickyBottom } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { row } from '@/theme/common.css';
+import { narrowScreen } from '@/theme/focus.css';
+import { pageBottom, pageSide, stickyBottom } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The room `AppShell` leaves around the page. The bar takes it back, to reach the edges. */
 const insetSide = fallbackVar(pageSide, '0px');

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import Uppy from '@uppy/core';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FileUpload } from '../file-upload/FileUpload';
+import { FileUpload } from '@/file-upload/FileUpload';
 import { uppyAccept, useUppyUpload } from './index';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 
 /**
  * A real Uppy instance. In an app you would add your upload plugin here, e.g.

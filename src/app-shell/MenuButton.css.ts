@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { row } from '../theme/common.css';
-import { focusRing } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { row } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Follows the DADS React example (HamburgerMenuButton.tsx), grown to the 44px press target. */
 export const root = style({

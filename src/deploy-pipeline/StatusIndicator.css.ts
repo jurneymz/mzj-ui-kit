@@ -1,5 +1,5 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { forcedColors } from '../theme/focus.css';
+import { forcedColors } from '@/theme/focus.css';
 import { vars } from './tokens.css';
 
 const base = style({

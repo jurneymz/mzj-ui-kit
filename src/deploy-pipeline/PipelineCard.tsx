@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './PipelineCard.css';
 
 /** Grey outer shell. Put a header, panels and a footer inside. */

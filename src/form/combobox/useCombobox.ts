@@ -6,9 +6,9 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
-import { useControllableState } from '../../hooks/useControllableState';
-import { wrapAround } from '../../hooks/roving';
-import { handleListKeys, openingRow, useKeepInView } from '../listKeys';
+import { useControllableState } from '@/hooks/useControllableState';
+import { wrapAround } from '@/hooks/roving';
+import { handleListKeys, openingRow, useKeepInView } from '@/form/listKeys';
 
 export interface ComboboxOption {
   /** What is stored and sent. */

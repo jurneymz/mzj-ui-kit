@@ -1,6 +1,6 @@
 import { forwardRef, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from 'react';
-import { isMarkedDisabled } from '../hooks/markedDisabled';
-import { cx } from '../theme/cx';
+import { isMarkedDisabled } from '@/hooks/markedDisabled';
+import { cx } from '@/theme/cx';
 import * as s from './Button.css';
 
 // Written out by hand (not derived from the recipe) so the published types do not depend on vanilla-extract.

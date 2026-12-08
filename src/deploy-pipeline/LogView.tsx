@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowRightAltIcon } from '../icons';
+import { ArrowRightAltIcon } from '@/icons';
 import type { LogEntry, LogKind } from './types';
 import * as s from './LogView.css';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
 
 const PREFIX: Record<LogKind, ReactNode> = {
   command: '$',

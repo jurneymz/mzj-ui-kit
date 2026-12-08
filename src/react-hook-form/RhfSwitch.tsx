@@ -5,7 +5,7 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { Switch, type SwitchProps } from '../form/switch/Switch';
+import { Switch, type SwitchProps } from '@/form/switch/Switch';
 
 export interface RhfSwitchProps<T extends FieldValues> extends Omit<
   SwitchProps,

@@ -1,4 +1,4 @@
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import { DataCell } from './DataCell';
 import type { Column, TableSelection } from './DataTable';
 import * as s from './DataTable.css';

@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { listReset, row, stack, text } from '../theme/common.css';
-import { focusRing } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { listReset, row, stack, text } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * Follows the DADS resource list, in its two styles: "list" (plain rows with a line under each) and

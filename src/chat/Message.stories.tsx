@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar } from '../avatar/Avatar';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { Avatar } from '@/avatar/Avatar';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Message } from './Message';
 import { MessageList } from './MessageList';
 

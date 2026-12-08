@@ -1,8 +1,8 @@
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './Tooltip.css';
-import { leave } from '../theme/motion.css';
-import { usePresence } from '../theme/usePresence';
+import { leave } from '@/theme/motion.css';
+import { usePresence } from '@/theme/usePresence';
 
 export interface TooltipProps {
   /** What is pointed at or pressed: a word, a count. */

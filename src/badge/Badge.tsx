@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { cx } from '../theme/cx';
-import type { Tone } from '../tone/tone';
+import { cx } from '@/theme/cx';
+import type { Tone } from '@/tone/tone';
 import * as s from './Badge.css';
 
 export interface BadgeProps extends ComponentPropsWithoutRef<'span'> {

@@ -1,6 +1,6 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { vars } from './tokens.css';
-import { text } from '../theme/common.css';
+import { text } from '@/theme/common.css';
 
 const blink = keyframes({ '0%, 55%': { opacity: 1 }, '56%, 100%': { opacity: 0 } });
 const still = { '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } } };

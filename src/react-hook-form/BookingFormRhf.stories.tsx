@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useForm } from 'react-hook-form';
-import { Button } from '../button/Button';
-import { toIsoDate } from '../form/date-input/dateParts';
-import type { DateRangeParts } from '../form/date-picker/DateRangePicker';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { Button } from '@/button/Button';
+import { toIsoDate } from '@/form/date-input/dateParts';
+import type { DateRangeParts } from '@/form/date-picker/DateRangePicker';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Form } from './Form';
 import { RhfCombobox } from './RhfCombobox';
 import { RhfDateRangePicker } from './RhfDateRangePicker';

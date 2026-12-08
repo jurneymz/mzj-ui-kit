@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** A pale yellow fill and bold text: weight carries the meaning where colour cannot. */
 export const root = style({

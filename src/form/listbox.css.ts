@@ -1,8 +1,8 @@
 import { style } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { enter } from '../theme/motion.css';
+import { text } from '@/theme/common.css';
+import { forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { enter } from '@/theme/motion.css';
 
 /**
  * The list that opens under an input, shared by `EmailInput` and `Combobox`.

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 import { Spinner } from './Spinner';
 
 /** Shows that something is loading. Screen readers hear the label ("Loading" unless you set one). */

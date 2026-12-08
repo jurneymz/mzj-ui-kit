@@ -1,9 +1,9 @@
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import { isoDuration } from './format';
 import { StatusIcon } from './StatusIcon';
 import type { StageStatus } from './types';
 import * as s from './StageList.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface StageRowProps {
   label: string;

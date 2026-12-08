@@ -5,12 +5,12 @@ import { FieldError } from './FieldError';
 import { FieldLabel } from './FieldLabel';
 import { FormField } from './FormField';
 import { RequiredMark } from './RequiredMark';
-import { EmailInput } from '../email-input/EmailInput';
-import { Input } from '../input/Input';
-import { Select } from '../select/Select';
-import { Textarea } from '../textarea/Textarea';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
+import { EmailInput } from '@/form/email-input/EmailInput';
+import { Input } from '@/form/input/Input';
+import { Select } from '@/form/select/Select';
+import { Textarea } from '@/form/textarea/Textarea';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/FormField',

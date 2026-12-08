@@ -6,12 +6,12 @@ import {
   type ReactNode,
   type MouseEvent,
 } from 'react';
-import { isMarkedDisabled } from '../../hooks/markedDisabled';
-import { cx } from '../../theme/cx';
-import { useMergedRefs } from '../../hooks/useMergedRefs';
-import { CheckIcon, RemoveIcon } from '../../icons';
-import * as s from '../choice.css';
-import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';
+import { isMarkedDisabled } from '@/hooks/markedDisabled';
+import { cx } from '@/theme/cx';
+import { useMergedRefs } from '@/hooks/useMergedRefs';
+import { CheckIcon, RemoveIcon } from '@/icons';
+import * as s from '@/form/choice.css';
+import { useChoiceGroup, type ChoiceSize } from '@/form/fieldset/ChoiceGroupContext';
 
 export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'type'> {
   /** The label. Clicking it toggles the box. Without it, pass `aria-label`. */

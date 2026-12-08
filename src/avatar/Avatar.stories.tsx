@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChatBubbleIcon } from '../icons';
-import * as st from '../storybook/story.css';
+import { ChatBubbleIcon } from '@/icons';
+import * as st from '@/storybook/story.css';
 import { Avatar } from './Avatar';
 
 /** A round mark for a person or a service. Always put the name next to it as text. */

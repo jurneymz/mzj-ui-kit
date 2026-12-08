@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useChangedSinceMount } from '../theme/useChangedSinceMount';
+import { useChangedSinceMount } from '@/theme/useChangedSinceMount';
 import * as s from './Suggestion.css';
 import { SuggestionActions, type SuggestionActionsProps } from './SuggestionActions';
 import type { DiffSettle } from './DiffRun';

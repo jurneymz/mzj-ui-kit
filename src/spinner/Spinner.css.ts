@@ -1,6 +1,6 @@
 import { keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { reduceMotion } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { reduceMotion } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 const turn = keyframes({ to: { transform: 'rotate(360deg)' } });
 

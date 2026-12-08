@@ -1,7 +1,7 @@
 import { fallbackVar, globalStyle, style } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { pageBottom, pageTop, proportion, stickyTop } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { pageBottom, pageTop, proportion, stickyTop } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 import { log } from './Message.css';
 
 /** What is above and below the column inside `AppShell`: the header band and the room around the page. */

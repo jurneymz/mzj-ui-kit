@@ -54,7 +54,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "pnpm lint:code && pnpm lint:rules",
     "lint:code": "eslint . --max-warnings 0",
-    "lint:rules": "node scripts/check-story-text.cjs && node scripts/check-ai-rules.cjs && node scripts/check-conditions.cjs && node scripts/check-motion.cjs",
+    "lint:rules": "node scripts/check-story-text.cjs && node scripts/check-ai-rules.cjs && node scripts/check-conditions.cjs && node scripts/check-motion.cjs && node scripts/check-imports.cjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

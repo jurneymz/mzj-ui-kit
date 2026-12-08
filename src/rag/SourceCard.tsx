@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import { Score } from './Score';
 import * as s from './Source.css';
 

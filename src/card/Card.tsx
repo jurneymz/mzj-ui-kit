@@ -1,5 +1,5 @@
 import { useContext, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './Card.css';
 import { CardDescription } from './CardDescription';
 import { CardOrientationContext } from './CardOrientationContext';

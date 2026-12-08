@@ -1,6 +1,6 @@
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './RefChip.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface RefChipProps {
   branch: string;

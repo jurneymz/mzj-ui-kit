@@ -1,13 +1,13 @@
 import type { ComponentPropsWithoutRef, ElementType } from 'react';
-import { IconButton } from '../button/IconButton';
-import { formatBytes } from '../file-upload/fileName';
-import { fileListLabelsOf } from '../file-upload/fileListLabels';
-import { AttentionFillIcon, CloseIcon, DocumentsIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { Spinner } from '../spinner/Spinner';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
-import { useArrivedLater } from '../theme/useArrivedLater';
+import { IconButton } from '@/button/IconButton';
+import { formatBytes } from '@/file-upload/fileName';
+import { fileListLabelsOf } from '@/file-upload/fileListLabels';
+import { AttentionFillIcon, CloseIcon, DocumentsIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { Spinner } from '@/spinner/Spinner';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
+import { useArrivedLater } from '@/theme/useArrivedLater';
 import * as s from './Attachment.css';
 
 export interface AttachmentProps extends Omit<ComponentPropsWithoutRef<'li'>, 'children'> {

@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { row, stack, text } from '../theme/common.css';
-import { focus, focusRing } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { row, stack, text } from '@/theme/common.css';
+import { focus, focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Follows the DADS React example (Disclosure.tsx): no box, the arrow before the words. */
 export const root = style({ fontFamily: vars.font.sans, ...text.body, color: vars.color.text });

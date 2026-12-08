@@ -1,8 +1,8 @@
-import { IconButton } from '../button/IconButton';
-import { CloseIcon } from '../icons';
+import { IconButton } from '@/button/IconButton';
+import { CloseIcon } from '@/icons';
 import * as s from './Dialog.css';
 import { useDialog } from './DialogContext';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface DialogCloseProps {
   label?: string;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { currentStage, logSoFar, stageStates, totalDuration } from './pipelineTimeline';
 import type { LogEntry, RunStatus, Stage, StageState } from './types';
-import { useLatest } from '../hooks/useLatest';
+import { useLatest } from '@/hooks/useLatest';
 
 export interface PipelineRun {
   status: RunStatus;

@@ -5,10 +5,10 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { isMarkedDisabled } from '../../hooks/markedDisabled';
-import { cx } from '../../theme/cx';
-import * as s from '../choice.css';
-import { useChoiceGroup, type ChoiceSize } from '../fieldset/ChoiceGroupContext';
+import { isMarkedDisabled } from '@/hooks/markedDisabled';
+import { cx } from '@/theme/cx';
+import * as s from '@/form/choice.css';
+import { useChoiceGroup, type ChoiceSize } from '@/form/fieldset/ChoiceGroupContext';
 
 export interface RadioProps extends Omit<
   ComponentPropsWithoutRef<'input'>,

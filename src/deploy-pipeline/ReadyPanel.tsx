@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { PlayArrowIcon } from '../icons';
+import { PlayArrowIcon } from '@/icons';
 import * as s from './ReadyPanel.css';
 
 export interface ReadyPanelProps {

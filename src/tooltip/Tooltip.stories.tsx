@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge } from '../badge/Badge';
-import * as st from '../storybook/story.css';
+import { Badge } from '@/badge/Badge';
+import * as st from '@/storybook/story.css';
 import { Tooltip } from './Tooltip';
 
 /**

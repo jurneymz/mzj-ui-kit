@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Highlight } from './Highlight';
 import { SourceCard } from './SourceCard';
 import { SourceList } from './SourceList';

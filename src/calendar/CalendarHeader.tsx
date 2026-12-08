@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
-import { Select } from '../form/select/Select';
-import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
+import { Select } from '@/form/select/Select';
+import { ArrowLeftIcon, ArrowRightIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './Calendar.css';
 import { addMonths, monthName, todayIso, withYear, yearName, yearOf } from './dates';
 

@@ -1,5 +1,5 @@
-import { normalizeFileName } from '../file-upload/fileName';
-import type { UploadItem, UploadStatus } from '../file-upload/types';
+import { normalizeFileName } from '@/file-upload/fileName';
+import type { UploadItem, UploadStatus } from '@/file-upload/types';
 import type { UppyFileLike, UppyLike, UppyUploadResult } from './uppyTypes';
 
 export type UppyItem = UploadItem<UppyUploadResult>;

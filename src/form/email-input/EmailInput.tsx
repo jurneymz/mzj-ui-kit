@@ -1,12 +1,12 @@
 import { forwardRef } from 'react';
-import { cx } from '../../theme/cx';
-import { useMergedRefs } from '../../hooks/useMergedRefs';
-import { VisuallyHidden } from '../../theme/VisuallyHidden';
+import { cx } from '@/theme/cx';
+import { useMergedRefs } from '@/hooks/useMergedRefs';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './EmailInput.css';
 import { Suggestion } from './EmailSuggestion';
-import { Input, type InputProps } from '../input/Input';
+import { Input, type InputProps } from '@/form/input/Input';
 import { useEmailCombobox } from './useEmailCombobox';
-import { useMessages } from '../../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface EmailInputProps extends Omit<InputProps, 'type' | 'list' | 'role'> {
   /**

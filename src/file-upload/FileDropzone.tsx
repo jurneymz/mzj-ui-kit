@@ -7,10 +7,10 @@ import {
   type DragEvent,
   type ReactNode,
 } from 'react';
-import { Button } from '../button/Button';
-import { cx } from '../theme/cx';
+import { Button } from '@/button/Button';
+import { cx } from '@/theme/cx';
 import * as s from './FileUpload.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface FileDropzoneProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onDrop'> {
   /** Called with the files the user picked or dropped. */

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
-import { T } from '../storybook/T';
+import { Button } from '@/button/Button';
+import { T } from '@/storybook/T';
 import { CompletionMessage } from './CompletionMessage';
 
 function Example() {

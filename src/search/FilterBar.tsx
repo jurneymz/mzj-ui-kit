@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './Search.css';
 
 export interface FilterBarProps extends ComponentPropsWithoutRef<'div'> {

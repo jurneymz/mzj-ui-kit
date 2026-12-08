@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './UsageMeter.css';
 
 export interface UsageMeterProps {

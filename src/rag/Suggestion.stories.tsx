@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DemoSuggestion } from '../storybook/chat/DemoSuggestion';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { DemoSuggestion } from '@/samples/chat/DemoSuggestion';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { CitationMark } from './CitationMark';
 import type { SuggestionStatus } from './SuggestionActions';
 import { SuggestionList } from './SuggestionList';

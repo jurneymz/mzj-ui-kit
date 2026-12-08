@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
-import { ToastDemo } from './ToastDemo';
+import * as st from '@/storybook/story.css';
+import { ToastDemo } from '@/samples/feedback/ToastDemo';
 import { ToastProvider } from './ToastProvider';
 
 /**

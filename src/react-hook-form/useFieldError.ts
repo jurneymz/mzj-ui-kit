@@ -5,7 +5,7 @@ import {
   type FieldPath,
   type FieldValues,
 } from 'react-hook-form';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 /** Message of the error at `name`, if any. Reads only that field's state, so other fields do not re-render. */
 export function useFieldError<T extends FieldValues>(name: FieldPath<T>): string | undefined {

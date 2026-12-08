@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent } from 'react';
-import { Button } from '../button/Button';
-import { FormField } from '../form/field/FormField';
-import { Textarea } from '../form/textarea/Textarea';
-import { useMessages } from '../locale/LocaleContext';
+import { Button } from '@/button/Button';
+import { FormField } from '@/form/field/FormField';
+import { Textarea } from '@/form/textarea/Textarea';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './AnswerRating.css';
 
 export type Rating = 'helpful' | 'notHelpful';

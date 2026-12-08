@@ -1,9 +1,9 @@
 import { forwardRef } from 'react';
-import { useMessages } from '../../locale/LocaleContext';
-import { cx } from '../../theme/cx';
-import { VisuallyHidden } from '../../theme/VisuallyHidden';
-import { Input, type InputProps } from '../input/Input';
-import * as list from '../listbox.css';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
+import { Input, type InputProps } from '@/form/input/Input';
+import * as list from '@/form/listbox.css';
 import * as s from './Combobox.css';
 import { ComboboxRow } from './ComboboxRow';
 import { useCombobox, type ComboboxOption } from './useCombobox';

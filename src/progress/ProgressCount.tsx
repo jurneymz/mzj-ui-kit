@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
-import * as meter from '../usage/UsageMeter.css';
+import { cx } from '@/theme/cx';
+import * as meter from '@/usage/UsageMeter.css';
 import * as s from './ProgressCount.css';
 
 export interface ProgressCountProps {

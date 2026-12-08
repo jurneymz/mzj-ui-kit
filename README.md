@@ -1009,6 +1009,10 @@ return;`), each with its reason beside it. When conditions do belong together, t
 - `?.()` is kept for one thing: calling an optional callback prop (`onChange?.(event)`).
 - Shared plumbing lives in `theme/`: `useMergedRefs` (a component's own ref plus the caller's),
   `useControllableState` (a value the parent may or may not own), `joinIds`.
+- A file in another folder is imported through the alias `@/`, which is `src`:
+  `import { cx } from '@/theme/cx'`, never `'../../theme/cx'`. A file in the same folder is
+  `./Button.css`. `pnpm lint` enforces this. (The alias is set in `tsconfig.json` and
+  `vite.shared.ts`; the build writes it back as relative paths in the published type files.)
 - One component per file, named after it (`FieldLabel.tsx`, `EmailSuggestion.tsx`). Context and hooks sit in
   their own files next to it (`FieldContext.ts`, `useFieldControl.ts`). `pnpm lint` enforces this.
 - Write `:hover` as usual. The build wraps every hover rule in `@media (hover: hover)`, so it never sticks
@@ -1048,23 +1052,23 @@ return;`), each with its reason beside it. When conditions do belong together, t
 
 This repo uses pnpm (`corepack enable` picks up the pinned version).
 
-| Command                | What it does                                                                                                                                                                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`         | Install dependencies. Once per computer, also `pnpm exec playwright install chromium` for the tests                                                                                                                                           |
-| `pnpm storybook`       | Open Storybook at http://localhost:6006                                                                                                                                                                                                       |
-| `pnpm build-storybook` | Build the static Storybook into `storybook-static/`                                                                                                                                                                                           |
-| `pnpm icons`           | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/`                                                                                                                                                                       |
-| `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                                                                   |
-| `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                                                                         |
-| `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                                                                        |
-| `pnpm test`            | Everything a change must pass: the unit tests, then builds Storybook and runs the accessibility audit and the behaviour tests                                                                                                                 |
-| `pnpm test:unit`       | Tests of the pure functions (colours, text differences, file rules) and of the example adapters in `examples/`. No browser                                                                                                                    |
-| `pnpm test:behaviour`  | Uses the components in a real browser: forms, email suggestions, uploads (with a stand-in S3), Uppy, Japanese, touch, dialog. `node scripts/behaviour.cjs "dialog"` runs one                                                                  |
-| `pnpm check`           | The quick checks before a commit: `typecheck`, `lint`, `format:check` and `test:unit`. No browser, a few seconds                                                                                                                              |
-| `pnpm lint`            | `lint:code` (React rules: hooks, compiler checks, JSX accessibility; no warnings allowed) and `lint:rules` (the house rules: one condition per `if`, motion from the theme, every export named in `AI_RULES.md`, every story text translated) |
-| `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                                                            |
-| `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once)                                           |
-| `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                                                                        |
+| Command                | What it does                                                                                                                                                                                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm install`         | Install dependencies. Once per computer, also `pnpm exec playwright install chromium` for the tests                                                                                                                                                                            |
+| `pnpm storybook`       | Open Storybook at http://localhost:6006                                                                                                                                                                                                                                        |
+| `pnpm build-storybook` | Build the static Storybook into `storybook-static/`                                                                                                                                                                                                                            |
+| `pnpm icons`           | Regenerate `src/icons/generated.tsx` from the SVG files in `icons-src/`                                                                                                                                                                                                        |
+| `pnpm build`           | Build the package into `dist/` (JS, CSS, type declarations)                                                                                                                                                                                                                    |
+| `pnpm lint:package`    | Check the package layout with publint                                                                                                                                                                                                                                          |
+| `pnpm typecheck`       | Type-check the library and the stories                                                                                                                                                                                                                                         |
+| `pnpm test`            | Everything a change must pass: the unit tests, then builds Storybook and runs the accessibility audit and the behaviour tests                                                                                                                                                  |
+| `pnpm test:unit`       | Tests of the pure functions (colours, text differences, file rules) and of the example adapters in `examples/`. No browser                                                                                                                                                     |
+| `pnpm test:behaviour`  | Uses the components in a real browser: forms, email suggestions, uploads (with a stand-in S3), Uppy, Japanese, touch, dialog. `node scripts/behaviour.cjs "dialog"` runs one                                                                                                   |
+| `pnpm check`           | The quick checks before a commit: `typecheck`, `lint`, `format:check` and `test:unit`. No browser, a few seconds                                                                                                                                                               |
+| `pnpm lint`            | `lint:code` (React rules: hooks, compiler checks, JSX accessibility; no warnings allowed) and `lint:rules` (the house rules: one condition per `if`, motion from the theme, every export named in `AI_RULES.md`, every story text translated, `@/` for imports across folders) |
+| `pnpm format`          | Format every file with Prettier (`pnpm format:check` only reports)                                                                                                                                                                                                             |
+| `pnpm audit:a11y`      | After `build-storybook`: checks every story for reflow at 320px, clipped text, text and target size, focus indicators, forced colours and more (needs `pnpm exec playwright install chromium` once)                                                                            |
+| `pnpm chromatic`       | Publish to Chromatic (needs `CHROMATIC_PROJECT_TOKEN`)                                                                                                                                                                                                                         |
 
 `pnpm audit:a11y` opens every story at six settings in both languages: a few minutes, and it says
 how far it has got as it goes. It looks at three settings at the same time;
@@ -1111,12 +1115,11 @@ step by step, is in [RELEASING.md](./RELEASING.md).
 ```
 src/
   theme/            DADS tokens, key and focus colours, motion (movements and the hooks that play them), VisuallyHidden
-  storybook/        Only for the stories; not in the package.
-                    At the top: what every story uses (T, story.css.ts, storyLocale.ts,
-                    storyDictionary.ts, iconControl.tsx, and what .storybook/ needs).
-    chat/ data/ forms/ review/ theme/
-                    Helpers and sample data for the stories of that area
+  storybook/        What Storybook itself needs, and every story uses: T, story.css.ts,
+                    storyLocale.ts, storyDictionary.ts, iconControl.tsx. Not in the package.
     guides/         Stories that explain a rule, not a part (keys, state, wording)
+  samples/          Made-up screens and data that the stories show. Not in the package.
+    chat/ data/ feedback/ forms/ guides/ review/ theme/
   hooks/            Behaviour shared by the parts, with no look of its own: useLatest, useControllableState,
                     useMergedRefs, useCopy, useModalDialog, usePressOutside, and the arrow-key maths (roving.ts)
   button/           Button, IconButton

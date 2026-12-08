@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { stack, text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { stack, text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({
   ...stack(vars.space[12]),

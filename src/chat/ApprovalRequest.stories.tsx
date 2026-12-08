@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SendEmailApproval } from '../storybook/chat/SendEmailApproval';
-import * as st from '../storybook/story.css';
+import { SendEmailApproval } from '@/samples/chat/SendEmailApproval';
+import * as st from '@/storybook/story.css';
 
 /**
  * An assistant asks before it does something that cannot be taken back. Press a button: the buttons

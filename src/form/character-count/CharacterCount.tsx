@@ -1,6 +1,6 @@
-import { useMessages } from '../../locale/LocaleContext';
-import { cx } from '../../theme/cx';
-import { visuallyHidden } from '../../theme/VisuallyHidden.css';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { visuallyHidden } from '@/theme/VisuallyHidden.css';
 import * as s from './CharacterCount.css';
 
 export interface CharacterCountProps {

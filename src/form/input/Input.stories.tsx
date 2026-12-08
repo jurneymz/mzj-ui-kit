@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from './Input';
-import { Select } from '../select/Select';
-import { Textarea } from '../textarea/Textarea';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
+import { Select } from '@/form/select/Select';
+import { Textarea } from '@/form/textarea/Textarea';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 
 const meta = {
   title: 'Parts/Form/Input',

@@ -1,7 +1,7 @@
 import { keyframes, style } from '@vanilla-extract/css';
-import { reduceMotion } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
-import { centered, text } from '../theme/common.css';
+import { reduceMotion } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
+import { centered, text } from '@/theme/common.css';
 
 // One lap takes 60s: in the reference design the avatars cover about 4% of the path in 2.6s.
 const travel = keyframes({ from: { offsetDistance: '0%' }, to: { offsetDistance: '100%' } });

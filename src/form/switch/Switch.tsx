@@ -5,10 +5,10 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { CheckIcon } from '../../icons';
-import { cx } from '../../theme/cx';
-import { isMarkedDisabled } from '../../hooks/markedDisabled';
-import { useControllableState } from '../../hooks/useControllableState';
+import { CheckIcon } from '@/icons';
+import { cx } from '@/theme/cx';
+import { isMarkedDisabled } from '@/hooks/markedDisabled';
+import { useControllableState } from '@/hooks/useControllableState';
 import * as s from './Switch.css';
 
 export interface SwitchProps extends Omit<

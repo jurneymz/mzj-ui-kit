@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { useMessages } from '../../locale/LocaleContext';
-import { usePressOutside } from '../../hooks/usePressOutside';
+import { useMessages } from '@/locale/LocaleContext';
+import { usePressOutside } from '@/hooks/usePressOutside';
 import * as s from './DatePicker.css';
 
 export interface CalendarPopoverProps {

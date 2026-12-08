@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { LocaleProvider } from '../locale/LocaleProvider';
+import { LocaleProvider } from '@/locale/LocaleProvider';
 import { StoryLocaleContext, type StoryLocale } from './storyLocale';
 
 export interface StoryLocaleFrameProps {

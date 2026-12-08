@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { UploadItem } from './types';
-import { useLatest } from '../hooks/useLatest';
+import { useLatest } from '@/hooks/useLatest';
 
 type Change<R> = (before: UploadItem<R>[]) => UploadItem<R>[];
 

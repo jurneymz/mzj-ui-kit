@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { vars } from '../theme/tokens.css';
-import { stack } from '../theme/common.css';
+import { vars } from '@/theme/tokens.css';
+import { stack } from '@/theme/common.css';
 
 export const hero = style({
   borderRadius: vars.radius[16],

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { stack, text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { stack, text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({ margin: 0, fontFamily: vars.font.sans, color: vars.color.text });
 export const item = style({

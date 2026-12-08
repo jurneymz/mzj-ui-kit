@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { listReset, stack, text as textStyle } from '../../theme/common.css';
-import { focusRing } from '../../theme/focus.css';
-import { vars } from '../../theme/tokens.css';
+import { listReset, stack, text as textStyle } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({
   display: 'flex',

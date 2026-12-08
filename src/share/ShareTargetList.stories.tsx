@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CampaignIcon, ChatBubbleIcon, ForumIcon, HubIcon, InboxIcon } from '../icons';
+import { CampaignIcon, ChatBubbleIcon, ForumIcon, HubIcon, InboxIcon } from '@/icons';
 import { ShareTargetList } from './ShareTargetList';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 
 const meta = {
   title: 'Parts/Data/ShareTargetList',

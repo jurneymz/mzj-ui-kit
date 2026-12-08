@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { Tone } from '../tone/tone';
+import type { Tone } from '@/tone/tone';
 
 export interface ToastOptions {
   message: ReactNode;

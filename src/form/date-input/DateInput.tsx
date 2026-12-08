@@ -1,8 +1,8 @@
 import type { ChangeEvent, ClipboardEvent, CompositionEvent } from 'react';
-import { useMessages } from '../../locale/LocaleContext';
-import { cx } from '../../theme/cx';
-import { useControllableState } from '../../hooks/useControllableState';
-import { useChoiceGroup } from '../fieldset/ChoiceGroupContext';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { useControllableState } from '@/hooks/useControllableState';
+import { useChoiceGroup } from '@/form/fieldset/ChoiceGroupContext';
 import * as s from './DateInput.css';
 import { DatePart } from './DatePart';
 import { digitsOf, emptyDate, readDate, toIsoDate, type DateParts } from './dateParts';

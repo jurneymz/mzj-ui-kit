@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 import { ProgressCount } from './ProgressCount';
 
 /**

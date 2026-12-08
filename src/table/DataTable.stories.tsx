@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
+import { Button } from '@/button/Button';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
 import { CellText } from './CellText';
 import { DataTable, type TableSort } from './DataTable';
 

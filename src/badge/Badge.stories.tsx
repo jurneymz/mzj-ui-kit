@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Badge } from './Badge';
 
 /** A short state label. The text says the state; the colour only helps to scan. */

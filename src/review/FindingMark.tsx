@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import { FindingNumber } from './FindingNumber';
 import * as s from './Review.css';
 import type { FindingSeverity } from './severity';

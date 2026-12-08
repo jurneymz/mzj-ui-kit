@@ -1,8 +1,8 @@
 import { globalStyle, style } from '@vanilla-extract/css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
-import { text } from '../theme/common.css';
-import { entering } from '../theme/motion.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { entering } from '@/theme/motion.css';
 
 export const root = style({
   boxSizing: 'border-box',

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { Banner } from '../banner/Banner';
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
+import { Banner } from '@/banner/Banner';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './ApprovalRequest.css';
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected';

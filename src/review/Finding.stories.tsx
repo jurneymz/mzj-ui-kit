@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { findingsOf } from '../storybook/review/reviewSample';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { findingsOf } from '@/samples/review/reviewSample';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { Finding } from './Finding';
 import { FindingList } from './FindingList';
 import { FindingMark } from './FindingMark';

@@ -1,5 +1,5 @@
 import { style } from '@vanilla-extract/css';
-import { vars } from '../theme/tokens.css';
+import { vars } from '@/theme/tokens.css';
 
 export const header = style({ padding: `${vars.space[16]} ${vars.space[16]} ${vars.space[8]}` });
 export const content = style({ padding: `${vars.space[8]} ${vars.space[16]}` });

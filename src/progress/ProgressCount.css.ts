@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { row, text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { row, text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The words and the bar on one line; the bar takes the room that is left. */
 export const root = style({

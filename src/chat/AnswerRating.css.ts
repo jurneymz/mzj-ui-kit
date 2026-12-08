@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { row, stack, text } from '../theme/common.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { row, stack, text } from '@/theme/common.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 export const root = style({
   ...stack(vars.space[12]),

@@ -1,4 +1,4 @@
-import { CompleteFillIcon } from '../icons';
+import { CompleteFillIcon } from '@/icons';
 import type { StageStatus } from './types';
 import * as s from './StatusIcon.css';
 

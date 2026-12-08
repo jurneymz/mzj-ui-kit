@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import type { UploadItem, UploadStatus } from './types';
-import { useLatest } from '../hooks/useLatest';
+import { useLatest } from '@/hooks/useLatest';
 
 export interface FileUploadAnnouncements {
   done: (name: string) => string;

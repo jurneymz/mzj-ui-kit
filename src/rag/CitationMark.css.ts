@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { focusRing } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The DADS link, in brackets. The padding makes it wide enough to press between words. */
 export const root = style({

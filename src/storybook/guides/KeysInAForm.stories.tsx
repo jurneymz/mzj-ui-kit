@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { EveryControlDialog } from './EveryControlDialog';
-import { EveryControlForm } from './EveryControlForm';
-import * as st from '../story.css';
+import { EveryControlDialog } from '@/samples/guides/EveryControlDialog';
+import { EveryControlForm } from '@/samples/guides/EveryControlForm';
+import * as st from '@/storybook/story.css';
 
 /**
  * Which key goes where, when controls with keys of their own sit in a form or in a dialog.

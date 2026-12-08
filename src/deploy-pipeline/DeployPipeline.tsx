@@ -18,9 +18,9 @@ import type { Stage } from './types';
 import { usePipelineRun } from './usePipelineRun';
 import * as s from './DeployPipeline.css';
 import { RunButton } from './RunButton';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { useChangedSinceMount } from '../theme/useChangedSinceMount';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { useChangedSinceMount } from '@/theme/useChangedSinceMount';
 
 export interface DeployPipelineProps {
   className?: string;

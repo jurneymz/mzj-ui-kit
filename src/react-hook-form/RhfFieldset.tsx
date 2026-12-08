@@ -1,6 +1,6 @@
 import { type FieldPath, type FieldValues } from 'react-hook-form';
-import { Fieldset } from '../form/fieldset/Fieldset';
-import { type FieldsetProps } from '../form/fieldset/FieldsetBase';
+import { Fieldset } from '@/form/fieldset/Fieldset';
+import { type FieldsetProps } from '@/form/fieldset/FieldsetBase';
 import { useFieldError } from './useFieldError';
 
 export interface RhfFieldsetProps<T extends FieldValues> extends Omit<FieldsetProps, 'error'> {

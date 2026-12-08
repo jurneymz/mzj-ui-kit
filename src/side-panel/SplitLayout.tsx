@@ -1,8 +1,8 @@
 import type { AnimationEvent, ReactNode } from 'react';
-import { cx } from '../theme/cx';
+import { cx } from '@/theme/cx';
 import * as s from './SidePanel.css';
-import { useChangedSinceMount } from '../theme/useChangedSinceMount';
-import { usePresence } from '../theme/usePresence';
+import { useChangedSinceMount } from '@/theme/useChangedSinceMount';
+import { usePresence } from '@/theme/usePresence';
 
 export interface SplitLayoutProps {
   /** The content: a document, a form, a conversation. */

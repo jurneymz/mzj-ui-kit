@@ -1,13 +1,13 @@
-import { AvatarOrbit } from '../avatar-orbit/AvatarOrbit';
-import { CopyField } from '../copy-field/CopyField';
-import { Dialog } from '../dialog/Dialog';
-import { DialogClose } from '../dialog/DialogClose';
-import { DialogDescription } from '../dialog/DialogDescription';
-import { DialogTitle } from '../dialog/DialogTitle';
-import { CampaignIcon, ChatBubbleIcon, ForumIcon, HubIcon, InboxIcon, LinkIcon } from '../icons';
-import { ShareTargetList, type ShareTarget } from '../share/ShareTargetList';
+import { AvatarOrbit } from '@/avatar-orbit/AvatarOrbit';
+import { CopyField } from '@/copy-field/CopyField';
+import { Dialog } from '@/dialog/Dialog';
+import { DialogClose } from '@/dialog/DialogClose';
+import { DialogDescription } from '@/dialog/DialogDescription';
+import { DialogTitle } from '@/dialog/DialogTitle';
+import { CampaignIcon, ChatBubbleIcon, ForumIcon, HubIcon, InboxIcon, LinkIcon } from '@/icons';
+import { ShareTargetList, type ShareTarget } from '@/share/ShareTargetList';
 import * as s from './SharePaymentLinkDialog.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface SharePaymentLinkDialogProps {
   open: boolean;

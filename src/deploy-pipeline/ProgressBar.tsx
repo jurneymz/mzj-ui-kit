@@ -1,6 +1,6 @@
 import type { RunStatus } from './types';
 import * as s from './ProgressBar.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface ProgressBarProps {
   value: number;

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import { seconds } from './format';
 import type { RunStatus } from './types';
 import * as s from './PipelineFooter.css';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface PipelineFooterProps {
   status: RunStatus;

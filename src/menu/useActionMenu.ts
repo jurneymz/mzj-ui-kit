@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
-import { useControllableState } from '../hooks/useControllableState';
-import { rovingIndex } from '../hooks/roving';
-import { usePressOutside } from '../hooks/usePressOutside';
+import { useControllableState } from '@/hooks/useControllableState';
+import { rovingIndex } from '@/hooks/roving';
+import { usePressOutside } from '@/hooks/usePressOutside';
 
 export interface ActionMenuState {
   /** Whether the menu shows. Leave it out and the menu keeps it itself. */

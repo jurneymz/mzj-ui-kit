@@ -1,10 +1,10 @@
-import type { DateRange } from '../../calendar/dateRange';
-import { RangeCalendar } from '../../calendar/RangeCalendar';
-import { useMessages } from '../../locale/LocaleContext';
-import { cx } from '../../theme/cx';
-import { useControllableState } from '../../hooks/useControllableState';
-import { DateInput } from '../date-input/DateInput';
-import { emptyDate, toDateParts, toIsoDate, type DateParts } from '../date-input/dateParts';
+import type { DateRange } from '@/calendar/dateRange';
+import { RangeCalendar } from '@/calendar/RangeCalendar';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { useControllableState } from '@/hooks/useControllableState';
+import { DateInput } from '@/form/date-input/DateInput';
+import { emptyDate, toDateParts, toIsoDate, type DateParts } from '@/form/date-input/dateParts';
 import { CalendarButton } from './CalendarButton';
 import { CalendarPopover } from './CalendarPopover';
 import * as s from './DatePicker.css';

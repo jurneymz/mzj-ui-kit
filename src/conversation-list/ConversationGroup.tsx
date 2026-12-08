@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './ConversationList.css';
 import type { ConversationPeriod } from './conversationGroups';
 

@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { row, text } from '../../theme/common.css';
-import { focusRing, forcedColors } from '../../theme/focus.css';
-import { vars } from '../../theme/tokens.css';
+import { row, text } from '@/theme/common.css';
+import { focusRing, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Sizes and states follow the DADS React example (Switch.tsx, SwitchOnOff). */
 const on = '[aria-checked="true"]';

@@ -1,7 +1,7 @@
 import { globalStyle, style } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The DADS search box: the text box takes the room, the button follows it. */
 export const searchBox = style({ display: 'flex', gap: vars.space[8], minWidth: 0 });

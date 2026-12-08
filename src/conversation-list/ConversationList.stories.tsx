@@ -1,24 +1,24 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppShell } from '../app-shell/AppShell';
-import { Button } from '../button/Button';
-import { ConfirmDialog } from '../dialog/ConfirmDialog';
-import { FormField } from '../form/field/FormField';
-import { Input } from '../form/input/Input';
-import { AddIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { ConversationPane } from '../storybook/chat/ConversationPane';
-import { ConversationRow, type ConversationAction } from '../storybook/chat/ConversationRow';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { AppShell } from '@/app-shell/AppShell';
+import { Button } from '@/button/Button';
+import { ConfirmDialog } from '@/dialog/ConfirmDialog';
+import { FormField } from '@/form/field/FormField';
+import { Input } from '@/form/input/Input';
+import { AddIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { ConversationPane } from '@/samples/chat/ConversationPane';
+import { ConversationRow, type ConversationAction } from '@/samples/chat/ConversationRow';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import {
   DEMO_TODAY,
   useConversationsDemo,
   type DemoConversation,
-} from '../storybook/chat/useConversationsDemo';
-import { useToast } from '../toast/ToastContext';
-import { ToastProvider } from '../toast/ToastProvider';
+} from '@/samples/chat/useConversationsDemo';
+import { useToast } from '@/toast/ToastContext';
+import { ToastProvider } from '@/toast/ToastProvider';
 import { ConversationGroup } from './ConversationGroup';
 import { ConversationList } from './ConversationList';
 import { groupConversations } from './conversationGroups';

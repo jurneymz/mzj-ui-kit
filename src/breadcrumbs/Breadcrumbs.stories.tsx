@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useStoryText } from '../storybook/storyLocale';
+import { useStoryText } from '@/storybook/storyLocale';
 import { Breadcrumbs } from './Breadcrumbs';
 
 interface ExampleProps {

@@ -1,8 +1,8 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { text } from '../theme/common.css';
-import { forcedColors, reducedMotion } from '../theme/focus.css';
-import { changeAnimation, leaveAnimation, markColor, markLine } from '../theme/motion.css';
-import { vars } from '../theme/tokens.css';
+import { text } from '@/theme/common.css';
+import { forcedColors, reducedMotion } from '@/theme/focus.css';
+import { changeAnimation, leaveAnimation, markColor, markLine } from '@/theme/motion.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * Marked up the way a Japanese office document shows a revision (見え消し): what is taken out stays

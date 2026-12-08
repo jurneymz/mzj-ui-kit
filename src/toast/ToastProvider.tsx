@@ -2,7 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import * as s from './Toast.css';
 import { ToastContext, type ToastOptions, type ToastPlacement } from './ToastContext';
 import { ToastItem } from './ToastItem';
-import { EntranceScope } from '../theme/EntranceScope';
+import { EntranceScope } from '@/theme/EntranceScope';
 
 interface ShownToast extends ToastOptions {
   id: number;

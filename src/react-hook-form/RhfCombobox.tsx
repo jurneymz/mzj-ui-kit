@@ -6,9 +6,9 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { Combobox, type ComboboxProps } from '../form/combobox/Combobox';
-import { FormField } from '../form/field/FormField';
-import { useMessages } from '../locale/LocaleContext';
+import { Combobox, type ComboboxProps } from '@/form/combobox/Combobox';
+import { FormField } from '@/form/field/FormField';
+import { useMessages } from '@/locale/LocaleContext';
 import { messageOf } from './useFieldError';
 
 export interface RhfComboboxProps<T extends FieldValues> extends Omit<

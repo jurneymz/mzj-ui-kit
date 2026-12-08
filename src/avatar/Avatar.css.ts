@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { centered } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { centered } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 const base = style({
   ...centered,

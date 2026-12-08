@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { listReset, text } from '../theme/common.css';
-import { focusRing, forcedColors } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { listReset, text } from '@/theme/common.css';
+import { focusRing, forcedColors } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /**
  * The DADS step navigation, with the sizes of the DADS React example (StepNavigation.tsx), normal

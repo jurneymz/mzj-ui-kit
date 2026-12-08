@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { Badge } from '../badge/Badge';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { Badge } from '@/badge/Badge';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './Review.css';
 import { severityTone, type FindingSeverity } from './severity';
 

@@ -1,10 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { FieldError } from '../form/field/FieldError';
-import { Fieldset } from '../form/fieldset/Fieldset';
-import { type FieldsetProps } from '../form/fieldset/FieldsetBase';
-import { useLatest } from '../hooks/useLatest';
-import { useMergedRefs } from '../hooks/useMergedRefs';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { FieldError } from '@/form/field/FieldError';
+import { Fieldset } from '@/form/fieldset/Fieldset';
+import { type FieldsetProps } from '@/form/fieldset/FieldsetBase';
+import { useLatest } from '@/hooks/useLatest';
+import { useMergedRefs } from '@/hooks/useMergedRefs';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './FileUpload.css';
 import type { FileUploadController, UploadItem, Uploader } from './types';
 import { useUploadAnnouncements, type FileUploadAnnouncements } from './useUploadAnnouncements';
@@ -12,7 +12,7 @@ import { useFileUpload, type UseFileUploadOptions } from './useFileUpload';
 import { FileDropzone } from './FileDropzone';
 import { FileList } from './FileList';
 import { type FileListLabels } from './fileListLabels';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 const missingUpload: Uploader<never> = () =>
   Promise.reject(new Error('FileUpload needs an `upload` function or a `controller`.'));

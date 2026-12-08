@@ -8,10 +8,10 @@ import {
   type MouseEvent,
 } from 'react';
 import { suggestEmails, typeInto } from './emailSuggestions';
-import type { InputProps } from '../input/Input';
-import { useControllableState } from '../../hooks/useControllableState';
-import { wrapAround } from '../../hooks/roving';
-import { handleListKeys, openingRow, useKeepInView } from '../listKeys';
+import type { InputProps } from '@/form/input/Input';
+import { useControllableState } from '@/hooks/useControllableState';
+import { wrapAround } from '@/hooks/roving';
+import { handleListKeys, openingRow, useKeepInView } from '@/form/listKeys';
 
 export interface EmailComboboxOptions extends Pick<
   InputProps,

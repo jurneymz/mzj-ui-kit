@@ -1,7 +1,7 @@
 import { style } from '@vanilla-extract/css';
-import { stack, text } from '../theme/common.css';
-import { focus, focusRing, narrowScreen } from '../theme/focus.css';
-import { vars } from '../theme/tokens.css';
+import { stack, text } from '@/theme/common.css';
+import { focus, focusRing, narrowScreen } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** The circle with the arrow: 32px, 24px on a narrow screen. The words start after it and a gap. */
 const MARK = '2em';

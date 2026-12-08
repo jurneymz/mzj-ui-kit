@@ -1,8 +1,8 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { listReset, row } from '../theme/common.css';
-import { proportion } from '../theme/layout.css';
-import { vars } from '../theme/tokens.css';
-import { focus } from '../theme/focus.css';
+import { listReset, row } from '@/theme/common.css';
+import { proportion } from '@/theme/layout.css';
+import { vars } from '@/theme/tokens.css';
+import { focus } from '@/theme/focus.css';
 
 /**
  * The DADS menu list, "box" type: flat rows as wide as their container.

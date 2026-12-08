@@ -1,5 +1,5 @@
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
 import type { Recipient } from './RecipientsTable';
 
 export interface ShareLinkButtonProps {

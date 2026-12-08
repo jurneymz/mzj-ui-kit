@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppShell } from '../app-shell/AppShell';
-import { NavItem } from '../app-shell/NavItem';
-import { NavList } from '../app-shell/NavList';
-import { Breadcrumbs } from '../breadcrumbs/Breadcrumbs';
-import { EmptyState } from '../empty-state/EmptyState';
-import { ApplicationIcon, HouseIcon } from '../icons';
-import { ApplicationHistory } from '../storybook/data/ApplicationHistory';
-import { StateBadge } from '../storybook/data/StateBadge';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
-import { SummaryList } from '../summary-list/SummaryList';
+import { AppShell } from '@/app-shell/AppShell';
+import { NavItem } from '@/app-shell/NavItem';
+import { NavList } from '@/app-shell/NavList';
+import { Breadcrumbs } from '@/breadcrumbs/Breadcrumbs';
+import { EmptyState } from '@/empty-state/EmptyState';
+import { ApplicationIcon, HouseIcon } from '@/icons';
+import { ApplicationHistory } from '@/samples/data/ApplicationHistory';
+import { StateBadge } from '@/samples/data/StateBadge';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
+import { SummaryList } from '@/summary-list/SummaryList';
 import { Tabs } from './Tabs';
 
 /**

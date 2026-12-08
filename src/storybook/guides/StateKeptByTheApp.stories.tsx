@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { StateKeptByTheApp } from './StateKeptByTheApp';
+import { StateKeptByTheApp } from '@/samples/guides/StateKeptByTheApp';
 
 /**
  * When the app keeps the state of a part (`open`, `value`), the part shows what the app says.

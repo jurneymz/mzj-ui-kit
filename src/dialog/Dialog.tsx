@@ -1,8 +1,8 @@
 import { useId, useMemo, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { cx } from '../theme/cx';
-import { useBackdropPress } from '../hooks/useBackdropPress';
-import { useModalDialog, type FocusTarget } from '../hooks/useModalDialog';
-import { useChangedSinceMount } from '../theme/useChangedSinceMount';
+import { cx } from '@/theme/cx';
+import { useBackdropPress } from '@/hooks/useBackdropPress';
+import { useModalDialog, type FocusTarget } from '@/hooks/useModalDialog';
+import { useChangedSinceMount } from '@/theme/useChangedSinceMount';
 import * as s from './Dialog.css';
 import { DialogContext } from './DialogContext';
 

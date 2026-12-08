@@ -1,8 +1,8 @@
 import type { KeyboardEvent, ReactNode } from 'react';
-import { isComposing } from '../hooks/composing';
-import type { FocusTarget } from '../hooks/useModalDialog';
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
+import { isComposing } from '@/hooks/composing';
+import type { FocusTarget } from '@/hooks/useModalDialog';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
 import { Dialog } from './Dialog';
 import * as s from './ConfirmDialog.css';
 import { DialogDescription } from './DialogDescription';

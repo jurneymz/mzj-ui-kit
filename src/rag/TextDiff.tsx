@@ -1,6 +1,6 @@
 import { useMemo, type ComponentPropsWithoutRef } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import { DiffRun, type DiffSettle } from './DiffRun';
 import { diffText } from './diffText';
 import * as s from './TextDiff.css';

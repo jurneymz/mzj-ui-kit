@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ApplicationList } from '../storybook/data/ApplicationList';
+import { ApplicationList } from '@/samples/data/ApplicationList';
 
 /**
  * A list to search, filter and select from: `FilterBar` (a `SearchBox` and a `FilterField`),

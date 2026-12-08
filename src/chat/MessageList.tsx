@@ -1,7 +1,7 @@
 import { Children, useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { EntranceScope } from '../theme/EntranceScope';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { EntranceScope } from '@/theme/EntranceScope';
 import * as s from './Message.css';
 
 export interface MessageListProps extends ComponentPropsWithoutRef<'ol'> {

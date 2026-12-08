@@ -1,5 +1,5 @@
 import type { KeyboardEvent, Ref } from 'react';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 import * as s from './Calendar.css';
 import { CalendarCell } from './CalendarCell';
 import { CalendarDay, type DayMark } from './CalendarDay';

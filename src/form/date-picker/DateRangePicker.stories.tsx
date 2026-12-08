@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { T } from '../../storybook/T';
-import * as st from '../../storybook/story.css';
-import { Fieldset } from '../fieldset/Fieldset';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
+import { Fieldset } from '@/form/fieldset/Fieldset';
 import { DateRangePicker, type DateRangePickerProps } from './DateRangePicker';
 
 interface ExampleProps extends DateRangePickerProps {

@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { listReset, row, stack, text } from '../theme/common.css';
-import { vars } from '../theme/tokens.css';
+import { listReset, row, stack, text } from '@/theme/common.css';
+import { vars } from '@/theme/tokens.css';
 
 export const list = style({ ...listReset, fontFamily: vars.font.sans, color: vars.color.text });
 

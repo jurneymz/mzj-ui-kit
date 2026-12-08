@@ -6,9 +6,9 @@ import {
   type FieldValues,
   type RegisterOptions,
 } from 'react-hook-form';
-import { RadioGroup, type RadioGroupProps } from '../form/radio/RadioGroup';
+import { RadioGroup, type RadioGroupProps } from '@/form/radio/RadioGroup';
 import { messageOf } from './useFieldError';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 const SELECTED = 'input:checked:not(:disabled)';
 const USABLE = 'input:not(:disabled)';

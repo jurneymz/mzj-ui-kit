@@ -1,7 +1,7 @@
 import { useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
 import * as s from './DataTable.css';
 
 export interface SelectionBarProps extends ComponentPropsWithoutRef<'div'> {

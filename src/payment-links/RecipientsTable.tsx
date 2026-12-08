@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { CellText } from '../table/CellText';
-import { DataTable, type Column } from '../table/DataTable';
+import { CellText } from '@/table/CellText';
+import { DataTable, type Column } from '@/table/DataTable';
 import { ShareLinkButton } from './ShareLinkButton';
 import { SharePaymentLinkDialog } from './SharePaymentLinkDialog';
 import * as s from './RecipientsTable.css';
 import { KindIcon } from './RecipientKindIcon';
-import { useMessages } from '../locale/LocaleContext';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface Recipient {
   id: string;

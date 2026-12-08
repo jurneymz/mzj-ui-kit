@@ -1,9 +1,9 @@
 import { useRef, useState, type SubmitEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
-import { CompletionMessage } from '../completion/CompletionMessage';
-import { ConfirmDialog } from '../dialog/ConfirmDialog';
-import { SummaryList } from '../summary-list/SummaryList';
+import { Button } from '@/button/Button';
+import { CompletionMessage } from '@/completion/CompletionMessage';
+import { ConfirmDialog } from '@/dialog/ConfirmDialog';
+import { SummaryList } from '@/summary-list/SummaryList';
 import { Checkbox } from './checkbox/Checkbox';
 import { ErrorSummary } from './error-summary/ErrorSummary';
 import { FormField } from './field/FormField';
@@ -13,11 +13,11 @@ import { Input } from './input/Input';
 import { Radio } from './radio/Radio';
 import { Select } from './select/Select';
 import { Textarea } from './textarea/Textarea';
-import { contactSummary, type ContactAnswers } from '../storybook/forms/contactSummary';
-import type { StoryText } from '../storybook/storyDictionary';
-import { useStoryText } from '../storybook/storyLocale';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { contactSummary, type ContactAnswers } from '@/samples/forms/contactSummary';
+import type { StoryText } from '@/storybook/storyDictionary';
+import { useStoryText } from '@/storybook/storyLocale';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 
 type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', StoryText>>;
 

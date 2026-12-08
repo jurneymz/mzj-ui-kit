@@ -1,14 +1,14 @@
 import { type ReactNode } from 'react';
-import { IconButton } from '../button/IconButton';
-import { AttentionFillIcon, CloseIcon, CompleteFillIcon, UpdateIcon } from '../icons';
+import { IconButton } from '@/button/IconButton';
+import { AttentionFillIcon, CloseIcon, CompleteFillIcon, UpdateIcon } from '@/icons';
 import { formatBytes } from './fileName';
 import * as s from './FileUpload.css';
 import type { UploadItem, UploadStatus } from './types';
 import { fileListLabelsOf, type FileListLabels } from './fileListLabels';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { enter } from '../theme/motion.css';
-import { useArrivedLater } from '../theme/useArrivedLater';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { enter } from '@/theme/motion.css';
+import { useArrivedLater } from '@/theme/useArrivedLater';
 
 export interface FileItemProps<R = unknown> {
   item: UploadItem<R>;

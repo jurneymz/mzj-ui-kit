@@ -1,5 +1,5 @@
-import { Button } from '../button/Button';
-import { useMessages } from '../locale/LocaleContext';
+import { Button } from '@/button/Button';
+import { useMessages } from '@/locale/LocaleContext';
 
 export interface UndoButtonProps {
   /** Left out, there is no button. */

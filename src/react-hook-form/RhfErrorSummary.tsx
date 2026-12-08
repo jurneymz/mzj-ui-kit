@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { get, useFormState, type FieldPath, type FieldValues } from 'react-hook-form';
-import { ErrorSummary } from '../form/error-summary/ErrorSummary';
-import { useMessages } from '../locale/LocaleContext';
+import { ErrorSummary } from '@/form/error-summary/ErrorSummary';
+import { useMessages } from '@/locale/LocaleContext';
 import { messageOf } from './useFieldError';
 
 export interface RhfErrorSummaryProps<T extends FieldValues> {

@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { useMessages } from '../locale/LocaleContext';
-import { cx } from '../theme/cx';
-import { VisuallyHidden } from '../theme/VisuallyHidden';
+import { useMessages } from '@/locale/LocaleContext';
+import { cx } from '@/theme/cx';
+import { VisuallyHidden } from '@/theme/VisuallyHidden';
 import * as s from './Spinner.css';
 
 export interface SpinnerProps extends ComponentPropsWithoutRef<'span'> {

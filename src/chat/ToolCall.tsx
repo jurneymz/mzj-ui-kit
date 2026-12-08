@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { ArrowDownIcon } from '../icons';
-import { useMessages } from '../locale/LocaleContext';
-import { Spinner } from '../spinner/Spinner';
-import { cx } from '../theme/cx';
-import { ToneIcon } from '../tone/ToneIcon';
+import { ArrowDownIcon } from '@/icons';
+import { useMessages } from '@/locale/LocaleContext';
+import { Spinner } from '@/spinner/Spinner';
+import { cx } from '@/theme/cx';
+import { ToneIcon } from '@/tone/ToneIcon';
 import * as s from './ToolCall.css';
 
 export type ToolCallStatus = 'running' | 'done' | 'failed';

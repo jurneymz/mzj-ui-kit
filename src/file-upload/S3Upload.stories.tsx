@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileUpload } from './FileUpload';
 import { createS3Uploader } from './s3';
-import * as st from '../storybook/story.css';
+import * as st from '@/storybook/story.css';
 
 /**
  * The real `createS3Uploader`, pointed at a presign endpoint on localhost.

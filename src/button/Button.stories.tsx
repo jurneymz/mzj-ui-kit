@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DownloadIcon, InboxIcon, NewWindowIcon } from '../icons';
-import { iconArg } from '../storybook/iconControl';
-import { BusySubmit } from '../storybook/forms/BusySubmit';
-import { MarkedDisabled } from '../storybook/forms/MarkedDisabled';
+import { DownloadIcon, InboxIcon, NewWindowIcon } from '@/icons';
+import { iconArg } from '@/storybook/iconControl';
+import { BusySubmit } from '@/samples/forms/BusySubmit';
+import { MarkedDisabled } from '@/samples/forms/MarkedDisabled';
 import { Button } from './Button';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 
 const icon = iconArg('icon', {
   Inbox: <InboxIcon />,

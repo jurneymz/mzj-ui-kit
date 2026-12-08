@@ -1,7 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { stack, text } from '../../theme/common.css';
-import { focusRing } from '../../theme/focus.css';
-import { vars } from '../../theme/tokens.css';
+import { stack, text } from '@/theme/common.css';
+import { focusRing } from '@/theme/focus.css';
+import { vars } from '@/theme/tokens.css';
 
 /** Styles of the wording guide. Storybook only. */
 

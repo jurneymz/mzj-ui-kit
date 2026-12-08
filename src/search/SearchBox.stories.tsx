@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as st from '../storybook/story.css';
-import { useStoryText } from '../storybook/storyLocale';
+import * as st from '@/storybook/story.css';
+import { useStoryText } from '@/storybook/storyLocale';
 import { SearchBox, type SearchBoxProps } from './SearchBox';
 
 /** Keeps what is typed, as a screen would. */

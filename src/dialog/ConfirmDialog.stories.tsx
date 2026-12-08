@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../button/Button';
-import { T } from '../storybook/T';
-import * as st from '../storybook/story.css';
+import { Button } from '@/button/Button';
+import { T } from '@/storybook/T';
+import * as st from '@/storybook/story.css';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface ExampleProps {
