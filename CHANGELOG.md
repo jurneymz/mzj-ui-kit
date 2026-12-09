@@ -1,5 +1,16 @@
 # mzj-ui-kit
 
+## 0.3.0
+
+### Minor Changes
+
+- b1762b3: The example screens are no longer exported: `DeployPipeline` and its parts (`PipelineCard`, `Panel`, `Stepper`, `usePipelineRun` and the rest), `RecipientsTable`, `SharePaymentLinkDialog` and `AvatarOrbit`. They were screens of one product, not parts of a kit. They stay in the repository under `src/samples/` and in Storybook under Examples, to copy from. The stylesheet is smaller for it.
+
+### Patch Changes
+
+- 1b21a3e: In Safari a card changed while it is shown (laid down and stood up again) kept a height a few pixels too low and cut its tags. The package now ships its `LICENSE` file.
+- b1762b3: With React 18, rendering on a server no longer warns about `useLayoutEffect` (cards with tags, the accordion, the composer). The package is now tried with React 18 as well as 19: types, a build, a run in the browser and a render on a server.
+
 ## 0.2.2
 
 ### Patch Changes
