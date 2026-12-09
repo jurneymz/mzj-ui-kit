@@ -31,6 +31,9 @@ const story = (id, locale = 'en') =>
  * That is when no movement that plays once is still running, and React has drawn what follows.
  */
 async function leftThePage(page) {
+  // A moment first, for the way out to begin: Safari hands a key or the pointer to the page a
+  // little after the test let go of it.
+  await page.waitForTimeout(100);
   await page.waitForFunction(() =>
     document
       .getAnimations()

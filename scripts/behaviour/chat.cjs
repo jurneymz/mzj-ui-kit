@@ -421,7 +421,9 @@ module.exports = {
     await items.first().waitFor();
     const first = items.nth(0);
     const second = items.nth(1);
-    const heightBefore = (await first.boundingBox()).height;
+    // In whole pixels: browsers differ by a part of one when the text of a row changes.
+    const heightOf = async (row) => Math.round((await row.boundingBox()).height);
+    const heightBefore = await heightOf(first);
 
     const moving = () =>
       page.evaluate(
@@ -440,7 +442,7 @@ module.exports = {
       [
         await first.getByRole('status').innerText(),
         await first.getByRole('button', { name: 'Apply' }).count(),
-        (await first.boundingBox()).height,
+        await heightOf(first),
       ],
       ['Applied', 0, heightBefore],
     );
