@@ -76,7 +76,7 @@
   },
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "storybook build --stats-json",
     "icons": "node scripts/generate-icons.cjs",
     "docs:images": "node scripts/readme-images.cjs",
     "build": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/after-build.cjs",
