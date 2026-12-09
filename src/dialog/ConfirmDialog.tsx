@@ -4,8 +4,10 @@ import type { FocusTarget } from '@/hooks/useModalDialog';
 import { Button } from '@/button/Button';
 import { useMessages } from '@/locale/LocaleContext';
 import { Dialog } from './Dialog';
-import * as s from './ConfirmDialog.css';
+import { DialogActions } from './DialogActions';
+import { DialogContent } from './DialogContent';
 import { DialogDescription } from './DialogDescription';
+import { DialogHeader } from './DialogHeader';
 import { DialogTitle } from './DialogTitle';
 
 export interface ConfirmDialogProps {
@@ -65,25 +67,19 @@ export function ConfirmDialog({
 
   return (
     <Dialog open={open} onClose={onCancel} focusAfterClose={focusAfterClose}>
-      <div className={s.header}>
+      <DialogHeader>
         <DialogTitle>{title}</DialogTitle>
         {description && <DialogDescription>{description}</DialogDescription>}
-      </div>
-      {children && (
-        // The key is for the text boxes inside; the div itself takes no focus.
-        // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-        <div className={s.content} onKeyDown={handleKeyDown}>
-          {children}
-        </div>
-      )}
-      <div className={s.actions}>
+      </DialogHeader>
+      {children && <DialogContent onKeyDown={handleKeyDown}>{children}</DialogContent>}
+      <DialogActions>
         <Button variant="text" onClick={onCancel}>
           {cancelLabel ?? messages.confirmDialog.cancel}
         </Button>
         <Button busy={busy} onClick={onConfirm}>
           {confirmLabel ?? messages.confirmDialog.confirm}
         </Button>
-      </div>
+      </DialogActions>
     </Dialog>
   );
 }

@@ -26,6 +26,10 @@ export const root = style({
   color: vars.color.text,
 });
 
+// The shell is the frame of the window: the band reaches its edges, whatever margin the browser
+// gives a page.
+globalStyle(`body:has(${root})`, { margin: 0 });
+
 // A link to a place in the page (a source, a finding) stops under the header band, with a
 // little room, not behind it.
 globalStyle(`html:has(${root})`, {

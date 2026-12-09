@@ -170,6 +170,9 @@ export const storyDictionary = {
 
   // form fields
   Name: '氏名',
+  Team: 'チーム',
+  'Time to a reply: three': '回答までの目安：3',
+  'Fill in both fields': '2つの項目を入力してください',
   'Email address': 'メールアドレス',
   Topic: 'お問い合わせの種類',
   Message: 'お問い合わせ内容',

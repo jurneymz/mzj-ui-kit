@@ -44,15 +44,6 @@ export const values = style({
   whiteSpace: 'pre-wrap',
 });
 
-/* Dialog example */
-export const dialogHeader = style({ padding: '16px 56px 8px 16px' });
-export const dialogActions = style({
-  display: 'flex',
-  justifyContent: 'flex-end',
-  gap: vars.space[8],
-  padding: vars.space[16],
-});
-
 /* Pale rounded panel behind a sample */
 export const panel = style({
   maxWidth: 404,

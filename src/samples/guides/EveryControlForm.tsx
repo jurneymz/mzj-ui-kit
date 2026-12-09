@@ -47,6 +47,7 @@ export function EveryControlForm() {
         <T>Email notifications</T>
       </Switch>
       <p>
+        <T>Time to a reply: three</T>{' '}
         <Term description={t('Monday to Friday, without public holidays.')}>
           <T>business days</T>
         </Term>

@@ -187,3 +187,32 @@ toast({ message: 'Saved.' });
 - `open`, `onOpenChange`: Let the app keep which are open. Left out, each item keeps it itself.
 - `headingLevel`: The heading is an `h3` by default.
 - One line that hides a detail: Use `Disclosure` instead.
+
+## Room between parts
+
+The parts have no space around themselves, so that they fit anywhere. Two things set them apart:
+
+- `Stack`: Puts what is inside one under the other with room between: `gap` 8, 16 (default), 24
+  or 32. Use 16 for the fields of a form and 24 for the parts of a page.
+- `DialogHeader`, `DialogContent`, `DialogActions`: The three bands of a `Dialog`. They carry its
+  padding, so nothing in a dialog touches its edge or the close button.
+
+```tsx
+<Dialog open={open} onClose={close}>
+  <DialogClose />
+  <DialogHeader>
+    <DialogTitle>Add a record</DialogTitle>
+  </DialogHeader>
+  <DialogContent>
+    <FormField label="Name">
+      <Input name="name" />
+    </FormField>
+  </DialogContent>
+  <DialogActions>
+    <Button variant="text" onClick={close}>
+      Cancel
+    </Button>
+    <Button onClick={save}>Add</Button>
+  </DialogActions>
+</Dialog>
+```

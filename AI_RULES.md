@@ -52,19 +52,20 @@ colour (`color="#0f766e"`, made into three by `createFocusColor`), `focusColors.
 | Where the person is in several steps    | `StepNavigation`                                                                |
 | Content with a panel at the right       | `SplitLayout` with `SidePanel`                                                  |
 | Widths and insets                       | `proportion` (`narrow`, `column`, `wide`, `sidebar`, `pageInset`, `frameInset`) |
+| Room between parts, one under the other | `Stack` (`gap` 8, 16, 24 or 32). The parts have no space around themselves      |
 | Text for screen readers only            | `VisuallyHidden`                                                                |
 
 ### Actions
 
-| Need                                                 | Use                                                                                                                                                                                           |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A button                                             | `Button` (`solid` once per view for the main action, `outline`, `text`)                                                                                                                       |
-| A button with only an icon                           | `IconButton` (needs `aria-label`)                                                                                                                                                             |
-| A button that cannot be used right now               | `busy` while a request is on its way, `aria-disabled` otherwise. Both keep the focus and do nothing when pressed (a submit button does not send its form). Not `disabled`: it drops the focus |
-| The button that finishes a long page, always in view | `ActionBar` at the bottom, with a `ProgressCount` in it. While the button cannot be used, `aria-disabled` and its text says what is left                                                      |
-| A few actions for one row or card                    | `ActionMenu`                                                                                                                                                                                  |
-| Ask before something that cannot be undone           | `ConfirmDialog`. When it deletes the row it was opened from, pass `focusAfterClose={ref}` (the list the row was in)                                                                           |
-| Any other dialog                                     | `Dialog` with `DialogTitle`, `DialogDescription`, `DialogClose`                                                                                                                               |
+| Need                                                 | Use                                                                                                                                                                                                                              |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A button                                             | `Button` (`solid` once per view for the main action, `outline`, `text`)                                                                                                                                                          |
+| A button with only an icon                           | `IconButton` (needs `aria-label`)                                                                                                                                                                                                |
+| A button that cannot be used right now               | `busy` while a request is on its way, `aria-disabled` otherwise. Both keep the focus and do nothing when pressed (a submit button does not send its form). Not `disabled`: it drops the focus                                    |
+| The button that finishes a long page, always in view | `ActionBar` at the bottom, with a `ProgressCount` in it. While the button cannot be used, `aria-disabled` and its text says what is left                                                                                         |
+| A few actions for one row or card                    | `ActionMenu`                                                                                                                                                                                                                     |
+| Ask before something that cannot be undone           | `ConfirmDialog`. When it deletes the row it was opened from, pass `focusAfterClose={ref}` (the list the row was in)                                                                                                              |
+| Any other dialog                                     | `Dialog` with `DialogClose`, then `DialogHeader` (`DialogTitle`, `DialogDescription`), `DialogContent` (fields, a summary) and `DialogActions` (the buttons). They give the dialog its spacing: do not write padding around them |
 
 ### Forms
 

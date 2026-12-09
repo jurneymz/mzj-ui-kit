@@ -36,6 +36,7 @@ const preview: Preview = {
             'Feedback',
             'Overlays',
             'Navigation',
+            'Layout',
             'Data',
             'Chat and AI',
           ],

@@ -2,8 +2,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/button/Button';
 import { Dialog } from './Dialog';
+import { DialogActions } from './DialogActions';
 import { DialogClose } from './DialogClose';
 import { DialogDescription } from './DialogDescription';
+import { DialogHeader } from './DialogHeader';
 import { DialogTitle } from './DialogTitle';
 import { T } from '@/storybook/T';
 import * as st from '@/storybook/story.css';
@@ -21,20 +23,20 @@ function Example({ startOpen = false }: ExampleProps) {
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogClose />
-        <div className={st.dialogHeader}>
+        <DialogHeader>
           <DialogTitle>
             <T>Save your changes?</T>
           </DialogTitle>
           <DialogDescription>
             <T>If you close without saving, what you entered is lost.</T>
           </DialogDescription>
-        </div>
-        <div className={st.dialogActions}>
+        </DialogHeader>
+        <DialogActions>
           <Button variant="text" onClick={() => setOpen(false)}>
             <T>Cancel</T>
           </Button>
           <Button onClick={() => setOpen(false)}>Save</Button>
-        </div>
+        </DialogActions>
       </Dialog>
     </>
   );

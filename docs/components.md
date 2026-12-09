@@ -12,8 +12,8 @@ Every component has a page in Storybook with its states and its props. This is t
 | Form flow         | `ErrorSummary`, `ConfirmDialog`, `SummaryList`, `CompletionMessage`                                                                                                          |
 | Messages          | `Banner`, `ToastProvider` + `useToast`, `Badge`, `Spinner`, `Skeleton`, `EmptyState`, `UsageMeter`, `Term`                                                                   |
 | Review            | `Finding`, `FindingList`, `FindingSummary`, `FindingMark`, `ActionBar`, `ProgressCount`                                                                                      |
-| Overlays          | `Dialog` (+ `DialogTitle`, `DialogDescription`, `DialogClose`)                                                                                                               |
-| Screen            | `AppShell`, `NavList`, `NavItem`, `SplitLayout`, `SidePanel`, `DataTable`, `SelectionBar`, `FilterBar`, `FilterField`, `SearchBox`, `CopyField`, `CardGrid`, `Card`          |
+| Overlays          | `Dialog` (+ `DialogClose`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogContent`, `DialogActions`)                                                             |
+| Screen            | `AppShell`, `NavList`, `NavItem`, `Stack`, `SplitLayout`, `SidePanel`, `DataTable`, `SelectionBar`, `FilterBar`, `FilterField`, `SearchBox`, `CopyField`, `CardGrid`, `Card` |
 | Navigation        | `Tabs`, `Breadcrumbs`, `Pagination`, `StepNavigation`                                                                                                                        |
 | Conversation      | `ChatLayout`, `MessageList`, `Message`, `MessageActions`, `Composer`, `AttachmentList`, `Attachment`, `Avatar`, `ToolCall`, `AnswerParts`, `ApprovalRequest`, `AnswerRating` |
 | Conversation list | `ConversationList`, `ConversationGroup`, `ConversationItem`, `groupConversations`, `ActionMenu`                                                                              |

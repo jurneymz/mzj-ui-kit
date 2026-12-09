@@ -26,6 +26,9 @@ export { Dialog } from './dialog/Dialog';
 export { DialogTitle } from './dialog/DialogTitle';
 export { DialogDescription } from './dialog/DialogDescription';
 export { DialogClose } from './dialog/DialogClose';
+export { DialogHeader } from './dialog/DialogHeader';
+export { DialogContent } from './dialog/DialogContent';
+export { DialogActions } from './dialog/DialogActions';
 export type { DialogProps } from './dialog/Dialog';
 export { ConfirmDialog } from './dialog/ConfirmDialog';
 export type { ConfirmDialogProps } from './dialog/ConfirmDialog';
@@ -174,6 +177,8 @@ export type {
   ConversationPeriod,
 } from './conversation-list/conversationGroups';
 export { proportion } from './theme/layout.css';
+export { Stack } from './stack/Stack';
+export type { StackProps } from './stack/Stack';
 export { emailPattern, isEmail } from './form/email';
 export { Tabs } from './tabs/Tabs';
 export type { TabsProps } from './tabs/Tabs';

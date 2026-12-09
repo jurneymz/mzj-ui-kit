@@ -17,6 +17,9 @@ import 'mzj-ui-kit/styles.css'; // once, at the app entry
 
 Works with React 18 and 19, and with the Next.js App Router.
 
+The parts have no space around themselves. Put them in a `Stack` to set them apart, and use
+`DialogHeader`, `DialogContent` and `DialogActions` inside a `Dialog`.
+
 ## Why we made it
 
 Every proof of concept needed the same screens: a chat, a form, a table, a place to check what
