@@ -188,7 +188,7 @@ module.exports = {
       'Rename',
     );
     await page.keyboard.press('Escape');
-    await leftThePage(page);
+    await leftThePage(page, menu);
     expect(
       'Esc closes it and gives the focus back to the button',
       [await menu.count(), await button.evaluate((el) => el === document.activeElement)],

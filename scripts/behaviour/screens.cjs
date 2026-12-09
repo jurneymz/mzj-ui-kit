@@ -80,7 +80,7 @@ module.exports = {
     await menu.waitFor();
     await page.keyboard.press('Escape');
     expect('a closed menu fades', [await menu.count(), await fading(menu)], [1, true]);
-    await leftThePage(page);
+    await leftThePage(page, menu);
     expect('then it is gone', await menu.count(), 0);
 
     await page.goto(story('parts-feedback-tooltip--default'));
@@ -90,7 +90,7 @@ module.exports = {
     expect('the tooltip shows', await tip.isVisible(), true);
     await page.mouse.move(0, 0);
     expect('and fades when the pointer leaves', await fading(tip), true);
-    await leftThePage(page);
+    await leftThePage(page, tip);
     expect('then it is hidden', await tip.isVisible(), false);
   },
 

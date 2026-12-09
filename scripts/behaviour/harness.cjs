@@ -29,8 +29,10 @@ const story = (id, locale = 'en') =>
 /**
  * Waits until what was closed has left the page: a toast, a menu or a tooltip fades out first.
  * That is when no movement that plays once is still running, and React has drawn what follows.
+ * Give `what` (the thing that leaves) where there is one to point at: some browsers do not list
+ * the movements of a page, and then the wait is for the thing itself, for up to three seconds.
  */
-async function leftThePage(page) {
+async function leftThePage(page, what) {
   // A moment first, for the way out to begin: Safari hands a key or the pointer to the page a
   // little after the test let go of it.
   await page.waitForTimeout(100);
@@ -41,6 +43,7 @@ async function leftThePage(page) {
       .every((animation) => animation.playState !== 'running'),
   );
   await page.waitForTimeout(50);
+  if (what) await what.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
 }
 
 /** { year, month, day } -> "2025-2-18", as typed. */

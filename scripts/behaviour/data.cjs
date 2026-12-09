@@ -398,7 +398,7 @@ module.exports = {
     expect('the tooltip stays inside the card', inside, [true, true, true]);
 
     await page.mouse.move(0, 0);
-    await leftThePage(page);
+    await leftThePage(page, tip);
     expect('and goes when the pointer leaves', await tip.isVisible(), false);
 
     const focused = () => page.evaluate(() => document.activeElement.textContent);
@@ -406,7 +406,7 @@ module.exports = {
     expect('it can be focused, and shows then too', await tip.isVisible(), true);
     expect('read as a count', await focused(), '+33 more');
     await page.keyboard.press('Escape');
-    await leftThePage(page);
+    await leftThePage(page, tip);
     expect('Esc closes it', await tip.isVisible(), false);
 
     const before = page.url();
