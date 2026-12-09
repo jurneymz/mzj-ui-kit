@@ -1,5 +1,11 @@
 # mzj-ui-kit
 
+## 0.4.0
+
+### Minor Changes
+
+- eb65678: Spacing that used to be left to the app. `DialogHeader`, `DialogContent` and `DialogActions` give a dialog its padding and the room between its title, fields and buttons. `Stack` puts parts one under the other with room between them (`gap` 8, 16, 24 or 32). `AppShell` takes away the margin a browser gives a page, so its band reaches the edges of the window.
+
 ## 0.3.0
 
 ### Minor Changes
