@@ -5,6 +5,7 @@ import { focusColors, type FocusColor } from '@/theme/focusColors';
 import { useStoryText } from '@/storybook/storyLocale';
 import * as st from '@/storybook/story.css';
 import { T } from '@/storybook/T';
+import { Stack } from '@/stack/Stack';
 
 export interface FocusColorSampleProps {
   /**
@@ -26,16 +27,18 @@ export function FocusColorSample({ colors = 'key' }: FocusColorSampleProps) {
   if (colors === 'own') color = OWN;
 
   return (
-    <FocusColorScope color={color} className={st.fields}>
-      <Input aria-label={t('Name')} />
-      <div className={st.buttons}>
-        <Button>
-          <T>Save</T>
-        </Button>
-        <Button variant="outline">
-          <T>Cancel</T>
-        </Button>
-      </div>
+    <FocusColorScope color={color} className={st.narrow}>
+      <Stack gap={16}>
+        <Input aria-label={t('Name')} />
+        <div className={st.buttons}>
+          <Button>
+            <T>Save</T>
+          </Button>
+          <Button variant="outline">
+            <T>Cancel</T>
+          </Button>
+        </div>
+      </Stack>
     </FocusColorScope>
   );
 }

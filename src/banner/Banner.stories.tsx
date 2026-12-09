@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { T } from '@/storybook/T';
 import * as st from '@/storybook/story.css';
 import { Banner } from './Banner';
+import { Stack } from '@/stack/Stack';
 
 /**
  * A message for the whole page or section. It stays until closed, unlike a toast.
@@ -23,7 +24,7 @@ export const Info: Story = {};
 
 export const Tones: Story = {
   render: () => (
-    <div className={st.fields}>
+    <Stack gap={16} className={st.narrow}>
       <Banner tone="info" title={<T>Maintenance on 12 March</T>}>
         <T>The service is unavailable from 1:00 to 5:00.</T>
       </Banner>
@@ -34,7 +35,7 @@ export const Tones: Story = {
       <Banner tone="error" title={<T>The file could not be saved</T>}>
         <T>Check your connection and try again.</T>
       </Banner>
-    </div>
+    </Stack>
   ),
 };
 

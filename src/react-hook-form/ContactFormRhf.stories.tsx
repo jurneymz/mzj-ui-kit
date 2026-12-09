@@ -25,6 +25,7 @@ import { contactSummary } from '@/samples/forms/contactSummary';
 import { useStoryText, type TranslateStoryText } from '@/storybook/storyLocale';
 import { T } from '@/storybook/T';
 import * as st from '@/storybook/story.css';
+import { Stack } from '@/stack/Stack';
 
 // The rules and the type of the values come from one place.
 // `t` translates the messages, so the same schema serves the English and the Japanese story.
@@ -109,83 +110,85 @@ function ContactFormRhf() {
   }
 
   return (
-    <Form form={form} onSubmit={setChecking} className={st.fieldsLoose}>
-      <RhfErrorSummary<Values>
-        names={['name', 'email', 'topic', 'message', 'reply', 'files', 'agree']}
-      />
-      <Field name="name" label={<T>Name</T>} required>
-        <Input autoComplete="name" />
-      </Field>
-      <Field
-        name="email"
-        label={<T>Email address</T>}
-        required
-        description={<T>Type "@" to choose a domain.</T>}
-      >
-        <EmailInput domains={['example.co.jp', 'example.com', 'gmail.com']} />
-      </Field>
-      <Field name="topic" label={<T>Topic</T>} required>
-        <Select>
-          <option value="">
-            <T>Select a topic</T>
-          </option>
-          <option value="billing">
-            <T>Billing</T>
-          </option>
-          <option value="account">
-            <T>Account</T>
-          </option>
-          <option value="other">
-            <T>Something else</T>
-          </option>
-        </Select>
-      </Field>
-      <Field
-        name="message"
-        label={<T>Message</T>}
-        description={<T>Optional. Up to 500 characters.</T>}
-      >
-        <Textarea />
-      </Field>
-      <RhfRadioGroup<Values> name="reply" legend={<T>How should we reply?</T>} required>
-        <Radio value="email">
-          <T>Email</T>
-        </Radio>
-        <Radio value="phone">
-          <T>Phone</T>
-        </Radio>
-      </RhfRadioGroup>
-      <RhfFileUpload<Values, { key: string }>
-        name="files"
-        label={<T>Attachments</T>}
-        description={<T>Optional. Up to 3 files, 10 MB each.</T>}
-        upload={demoUpload}
-        maxSize={10 * 1024 * 1024}
-      />
-      <RhfFieldset<Values> name="agree" legend={<T>Terms</T>} required>
-        <RhfCheckbox<Values> name="agree">
-          <T>I agree to the terms of use</T>
-        </RhfCheckbox>
-      </RhfFieldset>
-      <div className={st.actions}>
-        <Button type="submit">
-          <T>Send</T>
-        </Button>
-        <Button variant="outline" onClick={handleReset}>
-          <T>Reset</T>
-        </Button>
-      </div>
-      <ConfirmDialog
-        open={checking !== null}
-        title={<T>Send this message?</T>}
-        description={<T>Check what you entered before sending.</T>}
-        confirmLabel={<T>Send</T>}
-        cancelLabel={<T>Back</T>}
-        onConfirm={handleSend}
-        onCancel={handleBack}
-      >
-        {checking && <SummaryList items={contactSummary(checking, t)} />}
-      </ConfirmDialog>
+    <Form form={form} onSubmit={setChecking} className={st.narrow}>
+      <Stack gap={24}>
+        <RhfErrorSummary<Values>
+          names={['name', 'email', 'topic', 'message', 'reply', 'files', 'agree']}
+        />
+        <Field name="name" label={<T>Name</T>} required>
+          <Input autoComplete="name" />
+        </Field>
+        <Field
+          name="email"
+          label={<T>Email address</T>}
+          required
+          description={<T>Type "@" to choose a domain.</T>}
+        >
+          <EmailInput domains={['example.co.jp', 'example.com', 'gmail.com']} />
+        </Field>
+        <Field name="topic" label={<T>Topic</T>} required>
+          <Select>
+            <option value="">
+              <T>Select a topic</T>
+            </option>
+            <option value="billing">
+              <T>Billing</T>
+            </option>
+            <option value="account">
+              <T>Account</T>
+            </option>
+            <option value="other">
+              <T>Something else</T>
+            </option>
+          </Select>
+        </Field>
+        <Field
+          name="message"
+          label={<T>Message</T>}
+          description={<T>Optional. Up to 500 characters.</T>}
+        >
+          <Textarea />
+        </Field>
+        <RhfRadioGroup<Values> name="reply" legend={<T>How should we reply?</T>} required>
+          <Radio value="email">
+            <T>Email</T>
+          </Radio>
+          <Radio value="phone">
+            <T>Phone</T>
+          </Radio>
+        </RhfRadioGroup>
+        <RhfFileUpload<Values, { key: string }>
+          name="files"
+          label={<T>Attachments</T>}
+          description={<T>Optional. Up to 3 files, 10 MB each.</T>}
+          upload={demoUpload}
+          maxSize={10 * 1024 * 1024}
+        />
+        <RhfFieldset<Values> name="agree" legend={<T>Terms</T>} required>
+          <RhfCheckbox<Values> name="agree">
+            <T>I agree to the terms of use</T>
+          </RhfCheckbox>
+        </RhfFieldset>
+        <div className={st.actions}>
+          <Button type="submit">
+            <T>Send</T>
+          </Button>
+          <Button variant="outline" onClick={handleReset}>
+            <T>Reset</T>
+          </Button>
+        </div>
+        <ConfirmDialog
+          open={checking !== null}
+          title={<T>Send this message?</T>}
+          description={<T>Check what you entered before sending.</T>}
+          confirmLabel={<T>Send</T>}
+          cancelLabel={<T>Back</T>}
+          onConfirm={handleSend}
+          onCancel={handleBack}
+        >
+          {checking && <SummaryList items={contactSummary(checking, t)} />}
+        </ConfirmDialog>
+      </Stack>
     </Form>
   );
 }

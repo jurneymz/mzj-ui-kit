@@ -12,6 +12,7 @@ import { Term } from '@/term/Term';
 import { useStoryText } from '@/storybook/storyLocale';
 import { T } from '@/storybook/T';
 import * as st from '@/storybook/story.css';
+import { Stack } from '@/stack/Stack';
 
 const DOMAINS = ['example.co.jp', 'example.com', 'example.org'];
 const PREFECTURES = ['Tokyo', 'Osaka', 'Kyoto'] as const;
@@ -33,42 +34,44 @@ export function EveryControlForm() {
   };
 
   return (
-    <form className={st.fields} onSubmit={handleSubmit}>
-      <FormField label={<T>Prefecture</T>}>
-        <Combobox options={options} name="prefecture" />
-      </FormField>
-      <FormField label={<T>Email address</T>}>
-        <EmailInput domains={DOMAINS} name="email" />
-      </FormField>
-      <Fieldset legend={<T>Preferred date</T>}>
-        <DatePicker name="date" />
-      </Fieldset>
-      <Switch name="notify">
-        <T>Email notifications</T>
-      </Switch>
-      <p>
-        <T>Time to a reply: three</T>{' '}
-        <Term description={t('Monday to Friday, without public holidays.')}>
-          <T>business days</T>
-        </Term>
-      </p>
-      <div className={st.buttons}>
-        <ActionMenu
-          label={t('Actions for the application')}
-          items={[
-            { id: 'rename', label: t('Rename'), icon: <EditIcon /> },
-            { id: 'print', label: t('Print'), icon: <PrinterIcon /> },
-          ]}
-          onSelect={setChosen}
-        />
-        <Button type="submit">
-          <T>Send</T>
-        </Button>
-      </div>
-      <output>
-        <T>Times sent:</T> {sent}
-      </output>
-      <p role="status">{chosen && t('Chosen: ') + chosen}</p>
+    <form className={st.narrow} onSubmit={handleSubmit}>
+      <Stack gap={16}>
+        <FormField label={<T>Prefecture</T>}>
+          <Combobox options={options} name="prefecture" />
+        </FormField>
+        <FormField label={<T>Email address</T>}>
+          <EmailInput domains={DOMAINS} name="email" />
+        </FormField>
+        <Fieldset legend={<T>Preferred date</T>}>
+          <DatePicker name="date" />
+        </Fieldset>
+        <Switch name="notify">
+          <T>Email notifications</T>
+        </Switch>
+        <p>
+          <T>Time to a reply: three</T>{' '}
+          <Term description={t('Monday to Friday, without public holidays.')}>
+            <T>business days</T>
+          </Term>
+        </p>
+        <div className={st.buttons}>
+          <ActionMenu
+            label={t('Actions for the application')}
+            items={[
+              { id: 'rename', label: t('Rename'), icon: <EditIcon /> },
+              { id: 'print', label: t('Print'), icon: <PrinterIcon /> },
+            ]}
+            onSelect={setChosen}
+          />
+          <Button type="submit">
+            <T>Send</T>
+          </Button>
+        </div>
+        <output>
+          <T>Times sent:</T> {sent}
+        </output>
+        <p role="status">{chosen && t('Chosen: ') + chosen}</p>
+      </Stack>
     </form>
   );
 }

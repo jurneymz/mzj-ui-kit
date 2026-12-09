@@ -12,7 +12,7 @@ const meta = {
   argTypes: { size: { control: 'inline-radio', options: ['lg', 'md', 'sm'] } },
   decorators: [
     (Story) => (
-      <div className={st.fields}>
+      <div className={st.narrow}>
         <Story />
       </div>
     ),

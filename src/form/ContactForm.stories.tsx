@@ -18,6 +18,7 @@ import type { StoryText } from '@/storybook/storyDictionary';
 import { useStoryText } from '@/storybook/storyLocale';
 import { T } from '@/storybook/T';
 import * as st from '@/storybook/story.css';
+import { Stack } from '@/stack/Stack';
 
 type Errors = Partial<Record<'name' | 'email' | 'topic' | 'reply' | 'agree', StoryText>>;
 
@@ -84,72 +85,74 @@ function ContactForm() {
   }
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className={st.fieldsLoose}>
-      <ErrorSummary errors={summary} />
-      <FormField label={<T>Name</T>} required error={errors.name && <T>{errors.name}</T>}>
-        <Input name="name" autoComplete="name" />
-      </FormField>
-      <FormField
-        label={<T>Email address</T>}
-        required
-        description={<T>Example: name@example.com</T>}
-        error={errors.email && <T>{errors.email}</T>}
-      >
-        <Input name="email" type="email" autoComplete="email" />
-      </FormField>
-      <FormField label={<T>Topic</T>} required error={errors.topic && <T>{errors.topic}</T>}>
-        <Select name="topic" defaultValue="">
-          <option value="">
-            <T>Select a topic</T>
-          </option>
-          <option value="billing">
-            <T>Billing</T>
-          </option>
-          <option value="account">
-            <T>Account</T>
-          </option>
-          <option value="other">
-            <T>Something else</T>
-          </option>
-        </Select>
-      </FormField>
-      <FormField label={<T>Message</T>} description={<T>Optional. Up to 500 characters.</T>}>
-        <Textarea name="message" maxLength={500} />
-      </FormField>
-      <RadioGroup
-        legend={<T>How should we reply?</T>}
-        name="reply"
-        required
-        error={errors.reply && <T>{errors.reply}</T>}
-      >
-        <Radio value="email">
-          <T>Email</T>
-        </Radio>
-        <Radio value="phone">
-          <T>Phone</T>
-        </Radio>
-      </RadioGroup>
-      <Fieldset legend={<T>Terms</T>} required error={errors.agree && <T>{errors.agree}</T>}>
-        <Checkbox name="agree">
-          <T>I agree to the terms of use</T>
-        </Checkbox>
-      </Fieldset>
-      <div>
-        <Button type="submit">
-          <T>Send</T>
-        </Button>
-      </div>
-      <ConfirmDialog
-        open={checking !== null}
-        title={<T>Send this message?</T>}
-        description={<T>Check what you entered before sending.</T>}
-        confirmLabel={<T>Send</T>}
-        cancelLabel={<T>Back</T>}
-        onConfirm={handleSend}
-        onCancel={handleBack}
-      >
-        {checking && <SummaryList items={contactSummary(checking, t)} />}
-      </ConfirmDialog>
+    <form ref={form} noValidate onSubmit={submit} className={st.narrow}>
+      <Stack gap={24}>
+        <ErrorSummary errors={summary} />
+        <FormField label={<T>Name</T>} required error={errors.name && <T>{errors.name}</T>}>
+          <Input name="name" autoComplete="name" />
+        </FormField>
+        <FormField
+          label={<T>Email address</T>}
+          required
+          description={<T>Example: name@example.com</T>}
+          error={errors.email && <T>{errors.email}</T>}
+        >
+          <Input name="email" type="email" autoComplete="email" />
+        </FormField>
+        <FormField label={<T>Topic</T>} required error={errors.topic && <T>{errors.topic}</T>}>
+          <Select name="topic" defaultValue="">
+            <option value="">
+              <T>Select a topic</T>
+            </option>
+            <option value="billing">
+              <T>Billing</T>
+            </option>
+            <option value="account">
+              <T>Account</T>
+            </option>
+            <option value="other">
+              <T>Something else</T>
+            </option>
+          </Select>
+        </FormField>
+        <FormField label={<T>Message</T>} description={<T>Optional. Up to 500 characters.</T>}>
+          <Textarea name="message" maxLength={500} />
+        </FormField>
+        <RadioGroup
+          legend={<T>How should we reply?</T>}
+          name="reply"
+          required
+          error={errors.reply && <T>{errors.reply}</T>}
+        >
+          <Radio value="email">
+            <T>Email</T>
+          </Radio>
+          <Radio value="phone">
+            <T>Phone</T>
+          </Radio>
+        </RadioGroup>
+        <Fieldset legend={<T>Terms</T>} required error={errors.agree && <T>{errors.agree}</T>}>
+          <Checkbox name="agree">
+            <T>I agree to the terms of use</T>
+          </Checkbox>
+        </Fieldset>
+        <div>
+          <Button type="submit">
+            <T>Send</T>
+          </Button>
+        </div>
+        <ConfirmDialog
+          open={checking !== null}
+          title={<T>Send this message?</T>}
+          description={<T>Check what you entered before sending.</T>}
+          confirmLabel={<T>Send</T>}
+          cancelLabel={<T>Back</T>}
+          onConfirm={handleSend}
+          onCancel={handleBack}
+        >
+          {checking && <SummaryList items={contactSummary(checking, t)} />}
+        </ConfirmDialog>
+      </Stack>
     </form>
   );
 }

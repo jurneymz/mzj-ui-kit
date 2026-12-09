@@ -14,7 +14,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className={st.fieldsLoose}>
+      <div className={st.narrow}>
         <Story />
       </div>
     ),

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { T } from '@/storybook/T';
 import * as st from '@/storybook/story.css';
 import { ToolCall } from './ToolCall';
+import { Stack } from '@/stack/Stack';
 
 /**
  * One step an assistant took with a tool, shown inside its answer. Name it in the words of the person
@@ -21,7 +22,7 @@ export const Done: Story = { args: { status: 'done' } };
 
 export const States: Story = {
   render: () => (
-    <div className={st.fields}>
+    <Stack gap={16} className={st.narrow}>
       <ToolCall name={<T>Searching the application guide</T>} status="done" defaultOpen>
         <T>Query: how to apply. 3 pages found.</T>
       </ToolCall>
@@ -29,6 +30,6 @@ export const States: Story = {
       <ToolCall name={<T>Calculating the fee</T>} status="failed">
         <T>The service did not answer. Try again later.</T>
       </ToolCall>
-    </div>
+    </Stack>
   ),
 };

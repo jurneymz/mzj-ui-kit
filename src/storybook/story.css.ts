@@ -17,9 +17,6 @@ export const wider = style({ ...stack(vars.space[4]), maxWidth: proportion.colum
 export const article = style({ maxWidth: proportion.column });
 export const short = style({ maxWidth: 160 });
 
-/* Stacks of fields */
-export const fields = style({ ...stack(vars.space[16]), maxWidth: proportion.narrow });
-export const fieldsLoose = style({ ...stack(vars.space[24]), maxWidth: proportion.narrow });
 export const choices = style({ display: 'grid', justifyItems: 'start' });
 
 /* Rows of buttons */

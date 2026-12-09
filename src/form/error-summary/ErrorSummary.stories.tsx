@@ -4,6 +4,7 @@ import * as st from '@/storybook/story.css';
 import { FormField } from '@/form/field/FormField';
 import { Input } from '@/form/input/Input';
 import { ErrorSummary } from './ErrorSummary';
+import { Stack } from '@/stack/Stack';
 
 function Example() {
   const errors = [
@@ -11,18 +12,20 @@ function Example() {
     { name: 'email', message: <T>Enter an email address that includes @.</T> },
   ];
   return (
-    <form noValidate className={st.fieldsLoose}>
-      <ErrorSummary errors={errors} />
-      <FormField label={<T>Name</T>} required error={<T>Enter your name.</T>}>
-        <Input name="name" />
-      </FormField>
-      <FormField
-        label={<T>Email address</T>}
-        required
-        error={<T>Enter an email address that includes @.</T>}
-      >
-        <Input name="email" type="email" />
-      </FormField>
+    <form noValidate className={st.narrow}>
+      <Stack gap={24}>
+        <ErrorSummary errors={errors} />
+        <FormField label={<T>Name</T>} required error={<T>Enter your name.</T>}>
+          <Input name="name" />
+        </FormField>
+        <FormField
+          label={<T>Email address</T>}
+          required
+          error={<T>Enter an email address that includes @.</T>}
+        >
+          <Input name="email" type="email" />
+        </FormField>
+      </Stack>
     </form>
   );
 }

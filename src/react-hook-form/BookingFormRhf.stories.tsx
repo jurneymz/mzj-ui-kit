@@ -13,6 +13,7 @@ import { RhfDateRangePicker } from './RhfDateRangePicker';
 import { RhfErrorSummary } from './RhfErrorSummary';
 import { RhfFieldset } from './RhfFieldset';
 import { RhfSwitch } from './RhfSwitch';
+import { Stack } from '@/stack/Stack';
 
 interface Values {
   prefecture: string;
@@ -56,32 +57,34 @@ function BookingForm() {
   };
 
   return (
-    <Form form={form} onSubmit={setSent} className={st.fieldsLoose}>
-      <RhfErrorSummary<Values> names={['prefecture', 'period']} />
-      <RhfCombobox<Values>
-        name="prefecture"
-        label={<T>Prefecture</T>}
-        description={<T>Type to narrow the list down.</T>}
-        required
-        options={options}
-        rules={{ required: t('Choose a prefecture.') }}
-      />
-      <RhfFieldset<Values> name="period" legend={<T>Period of stay</T>} required>
-        <RhfDateRangePicker<Values> name="period" rules={{ validate: checkPeriod }} />
-      </RhfFieldset>
-      <RhfSwitch<Values> name="notify">
-        <T>Email notifications</T>
-      </RhfSwitch>
-      <div>
-        <Button type="submit">
-          <T>Send</T>
-        </Button>
-      </div>
-      {sent && (
-        <pre data-testid="values" className={st.values}>
-          {JSON.stringify(sent, null, 2)}
-        </pre>
-      )}
+    <Form form={form} onSubmit={setSent} className={st.narrow}>
+      <Stack gap={24}>
+        <RhfErrorSummary<Values> names={['prefecture', 'period']} />
+        <RhfCombobox<Values>
+          name="prefecture"
+          label={<T>Prefecture</T>}
+          description={<T>Type to narrow the list down.</T>}
+          required
+          options={options}
+          rules={{ required: t('Choose a prefecture.') }}
+        />
+        <RhfFieldset<Values> name="period" legend={<T>Period of stay</T>} required>
+          <RhfDateRangePicker<Values> name="period" rules={{ validate: checkPeriod }} />
+        </RhfFieldset>
+        <RhfSwitch<Values> name="notify">
+          <T>Email notifications</T>
+        </RhfSwitch>
+        <div>
+          <Button type="submit">
+            <T>Send</T>
+          </Button>
+        </div>
+        {sent && (
+          <pre data-testid="values" className={st.values}>
+            {JSON.stringify(sent, null, 2)}
+          </pre>
+        )}
+      </Stack>
     </Form>
   );
 }
