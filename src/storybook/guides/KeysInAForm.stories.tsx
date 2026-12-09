@@ -28,4 +28,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const InAForm: Story = {};
-export const InADialog: Story = { render: () => <EveryControlDialog /> };
+// Not on the Docs page: it starts open, and an open dialog would cover the page.
+export const InADialog: Story = {
+  render: () => <EveryControlDialog />,
+  tags: ['!autodocs'],
+};

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Button } from '@/button/Button';
 import { Dialog } from '@/dialog/Dialog';
+import { DialogClose } from '@/dialog/DialogClose';
+import { DialogContent } from '@/dialog/DialogContent';
+import { DialogHeader } from '@/dialog/DialogHeader';
 import { DialogTitle } from '@/dialog/DialogTitle';
 import { EveryControlForm } from './EveryControlForm';
 import { T } from '@/storybook/T';
@@ -17,10 +20,15 @@ export function EveryControlDialog() {
         <T>Open dialog</T>
       </Button>
       <Dialog open={open} onClose={handleClose}>
-        <DialogTitle>
-          <T>Preferred date</T>
-        </DialogTitle>
-        <EveryControlForm />
+        <DialogClose />
+        <DialogHeader>
+          <DialogTitle>
+            <T>Preferred date</T>
+          </DialogTitle>
+        </DialogHeader>
+        <DialogContent>
+          <EveryControlForm />
+        </DialogContent>
       </Dialog>
     </>
   );

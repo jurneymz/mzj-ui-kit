@@ -33,7 +33,7 @@ export function EveryControlForm() {
   };
 
   return (
-    <form className={st.narrow} onSubmit={handleSubmit}>
+    <form className={st.fields} onSubmit={handleSubmit}>
       <FormField label={<T>Prefecture</T>}>
         <Combobox options={options} name="prefecture" />
       </FormField>
