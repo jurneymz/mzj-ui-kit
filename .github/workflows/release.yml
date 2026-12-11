@@ -1,9 +1,9 @@
 name: Release
 
 # The last step of the cycle in RELEASING.md. When a release branch or a hotfix is merged into
-# main and package.json has a version that is not out yet, that version is released: published
-# to npm, and a tag (v1.2.0) with a GitHub Release that has the changelog of the version and the
-# package attached.
+# main and package.json has a version that is not out yet, that version is released: staged on
+# npm, where a person approves it, and a tag (v1.2.0) with a GitHub Release that has the changelog
+# of the version and the package attached.
 on:
   push:
     branches: [main]
@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4 # reads the version from "packageManager" in package.json
@@ -25,6 +26,8 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
+      # `npm stage` came with npm 11.15; Node 22 brings npm 10.
+      - run: npm install --global npm@^11.15.0
 
       # What is out already. A merge that did not change the version (documentation, CI)
       # releases nothing; a run that failed half-way does only what is left.
@@ -32,17 +35,16 @@ jobs:
         run: |
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          if npm view "$name@$version" version > /dev/null 2>&1; then
-            echo "on_npm=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "on_npm=false" >> "$GITHUB_OUTPUT"
-          fi
-          if gh release view "v$version" > /dev/null 2>&1; then
-            echo "on_github=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "on_github=false" >> "$GITHUB_OUTPUT"
-          fi
+          on_npm=false
+          if npm view "$name@$version" version > /dev/null 2>&1; then on_npm=true; fi
+          # Waiting on npm for a person to approve it.
+          if npm stage list "$name" 2> /dev/null | grep -Fq "$version"; then on_npm=true; fi
+          echo "on_npm=$on_npm" >> "$GITHUB_OUTPUT"
+          on_github=false
+          if gh release view "v$version" > /dev/null 2>&1; then on_github=true; fi
+          echo "on_github=$on_github" >> "$GITHUB_OUTPUT"
 
       - if: steps.out.outputs.on_npm == 'false' || steps.out.outputs.on_github == 'false'
         run: pnpm install --frozen-lockfile
@@ -51,10 +53,14 @@ jobs:
       - if: steps.out.outputs.on_npm == 'false' || steps.out.outputs.on_github == 'false'
         run: pnpm lint:package
 
+      # The account asks for a second factor to publish, and nobody is here to give one. So the
+      # version is staged: it is on npm but not out, until a person approves it there.
       - if: steps.out.outputs.on_npm == 'false'
-        run: pnpm publish --no-git-checks
+        run: |
+          npm stage publish --access public
+          echo "Staged on npm. Approve it: https://www.npmjs.com/package/$NAME (Staged Packages)" >> "$GITHUB_STEP_SUMMARY"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NAME: ${{ steps.out.outputs.name }}
 
       - if: steps.out.outputs.on_github == 'false'
         run: pnpm pack

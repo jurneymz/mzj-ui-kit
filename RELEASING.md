@@ -121,9 +121,16 @@ Each release is published to npm and, with the same package attached, as a GitHu
 pnpm add mzj-ui-kit
 ```
 
-The release workflow publishes with the secret `NPM_TOKEN` (an automation token of the npm
-account that owns the package). A version that is already on npm is not published again, so a
-run that failed half-way can be started again.
+The npm account asks for a second factor to publish, and a workflow has nobody to give one. So
+the release workflow stages the version (`npm stage publish`, with the secret `NPM_TOKEN`): it is
+on npm but not out. A person lets it out:
+
+1. Open the package on npmjs.com, then **Staged Packages**.
+2. **Approve** the version. npm asks for the second factor here.
+
+`npm view mzj-ui-kit version` shows the new version a moment later. The tag and the GitHub
+Release are made by the same run, without waiting for the approval. A version that is already on
+npm, or staged, is not sent again, so a run that failed half-way can be started again.
 
 ## Before the pull request into main
 
