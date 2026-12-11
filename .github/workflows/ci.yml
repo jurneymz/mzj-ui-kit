@@ -115,7 +115,9 @@ jobs:
       - run: pnpm build-storybook
       - run: pnpm test:behaviour
       - run: pnpm audit:a11y
-      - uses: chromaui/action@latest
+      # Pinned to the commit that `latest` was on 2026-12-10 (Chromatic CLI 18.18.0): a newer one
+      # is taken on purpose, by changing this line, not by itself on some push.
+      - uses: chromaui/action@b0823bc2fecb087fb3afb5166719089cb4862376
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: storybook-static # reuse the build from the step above
