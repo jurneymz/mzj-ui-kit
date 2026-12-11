@@ -1,7 +1,7 @@
 // Forms: fields, errors, the form libraries, choosing from a list.
 // Part of the behaviour tests: see ../behaviour.cjs.
 const { devices } = require('playwright');
-const { canBeAPhone, tabKey } = require('../lib/browser.cjs');
+const { canBeAPhone } = require('../lib/browser.cjs');
 const { expect, story, toIso, leftThePage } = require('./harness.cjs');
 
 module.exports = {
@@ -377,14 +377,16 @@ module.exports = {
     );
     await box.fill('zzz');
     expect('no match says so', await page.getByText('Nothing matches').first().isVisible(), true);
-    await page.keyboard.press(tabKey);
+    // Left by taking the focus away: with nothing after it in the page, where Tab goes from
+    // here is the browser's choice, and Firefox may keep the focus in the box.
+    await box.blur();
     expect(
       'leaving with text that matches nothing keeps the last choice',
       [await box.inputValue(), await sent()],
       ['Kanagawa', 'kanagawa'],
     );
     await box.fill('');
-    await page.keyboard.press(tabKey);
+    await box.blur();
     expect('emptying the input clears the choice', await sent(), '');
   },
 
